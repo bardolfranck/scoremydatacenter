@@ -26,6 +26,10 @@ mérite. RESTENT 34 : les 25 françaises (agent-data-pipeline-FR) et 9 suisses d
 est à corriger avant de trancher (géo de géocodeur probable : la paire disparaît une fois le
 point posé sur le bâtiment — la trancher avant documenterait un artefact).
 
+2026-11-29 : −7 paires Digital Realty (PAR3/PAR5 Saint-Denis, PAR8-11 La Courneuve), tranchées
+confirmed_campus sur les adresses publiées par l'opérateur (newsroom a87723db). Le point partagé
+de PAR8-11 reste imprécis (250 m du bâtiment) : tranché comme campus, PAS comme position.
+
 Quelques-unes, vérifiées à la main, ressemblent très fort à la même fiche deux fois :
   fr-celeste-marylin / fr-marilyn-celeste · fr-colt-paris-sw / fr-colt-paris-sw-dh10
   de-net-build-datacenter-saarwellingen / de-net-build-gmbh
@@ -70,20 +74,6 @@ POSITION_WAIVERS: dict[tuple[str, str], str] = {
      'fr-global-switch-paris-ouest'): '2026-10-02 — même opérateur, jamais tranchée',
     ('fr-goodman-1-projet',
      'fr-goodman-2-projet'): '2026-10-02 — même opérateur, jamais tranchée',
-    ('fr-interxion-digital-reality-par3',
-     'fr-interxion-digital-reality-par5'): '2026-10-02 — même opérateur, jamais tranchée',
-    ('fr-interxion-digital-reality-par8',
-     'fr-interxion-par10'): '2026-10-02 — même opérateur, jamais tranchée',
-    ('fr-interxion-digital-reality-par8',
-     'fr-interxion-par11'): '2026-10-02 — même opérateur, jamais tranchée',
-    ('fr-interxion-digital-reality-par8',
-     'fr-interxion-par9'): '2026-10-02 — même opérateur, jamais tranchée',
-    ('fr-interxion-par10',
-     'fr-interxion-par11'): '2026-10-02 — même opérateur, jamais tranchée',
-    ('fr-interxion-par10',
-     'fr-interxion-par9'): '2026-10-02 — même opérateur, jamais tranchée',
-    ('fr-interxion-par11',
-     'fr-interxion-par9'): '2026-10-02 — même opérateur, jamais tranchée',
     ('fr-lcp-fr-dc1-projet',
      'fr-lcp-fr-dc2-projet'): '2026-10-02 — même opérateur, jamais tranchée',
     ('fr-lcp-fr-dc1-projet',
