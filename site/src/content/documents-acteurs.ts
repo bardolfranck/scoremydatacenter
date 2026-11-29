@@ -34,6 +34,7 @@ const FR = {
     report: "Rapport",
     presentation: "Présentation",
     case_study: "Étude de cas",
+    datasheet: "Fiche technique",
   },
   supports: {
     project_status: "le statut du projet",
@@ -65,6 +66,7 @@ const EN: typeof FR = {
     report: "Report",
     presentation: "Presentation",
     case_study: "Case study",
+    datasheet: "Technical datasheet",
   },
   supports: {
     project_status: "the project status",
@@ -96,6 +98,7 @@ const NL: typeof FR = {
     report: "Rapport",
     presentation: "Presentatie",
     case_study: "Casestudy",
+    datasheet: "Technische fiche",
   },
   supports: {
     project_status: "de projectstatus",
