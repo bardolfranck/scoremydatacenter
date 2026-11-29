@@ -1,0 +1,113 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+// https://scoremydatacenter.org · independent data center acceptability-risk score
+//
+// Volet « Électoral » du portrait (spec R&D 2026-11-29, §8 ; GO Franck 2026-11-29).
+//
+// 🔴 CONSTATER, NE PAS JUGER. Les lignes du ministère sont recopiées telles quelles, dans
+// l'ordre et sous les libellés du fichier officiel : ni somme, ni recalcul, ni regroupement,
+// ni couleur par parti. Chaque scrutin est replié À L'IDENTIQUE — aucun n'est ouvert ni mis
+// en avant. Aucun texte ne commente un vote ni ne le rapproche de la note ou de la
+// contestation.
+//
+// La tranche vient de site/.generated/electoral-fr.json (scripts/build_electoral.py), lue
+// au build par le système de fichiers : jamais importée (pas de gros morceau JSON dans le
+// paquet), jamais servie. Sans newsroom (CI), le fichier est vide et le volet absent.
+import { readFileSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
+import type { LangueDeclaree } from "../content/langues";
+import { ELECTORAL } from "../content/electoral";
+import { copie } from "../content/langues";
+
+interface Props { dcId: string; lang: LangueDeclaree; }
+const { dcId, lang } = Astro.props as Props;
+
+const g = globalThis as any;
+if (g.__smdcElectoral === undefined) {
+  const p = [resolve(process.cwd(), ".generated/electoral-fr.json"),
+             resolve(process.cwd(), "site/.generated/electoral-fr.json")].find((x) => existsSync(x));
+  g.__smdcElectoral = p ? JSON.parse(readFileSync(p, "utf-8")) : {};
+}
+const volet = g.__smdcElectoral[dcId] as any;
+const e = copie(ELECTORAL, lang);
+const fmt = new Intl.DateTimeFormat(e.locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const jour = (iso?: string) => (iso ? fmt.format(new Date(`${iso}T00:00:00Z`)) : "");
+const lien = (s: string) => s.match(/https?:\/\/\S+/)?.[0];
+const sansLien = (s: string) => s.replace(/\s*—\s*https?:\/\/\S+/, "");
+---
+{volet && (
+  <section class="pt-electoral" aria-labelledby="pt-electoral-title">
+    <h2 id="pt-electoral-title">{e.title}</h2>
+    <p class="pt-note">{e.lead}</p>
+    {e.officialLabels && <p class="pt-note">{e.officialLabels}</p>}
+    {volet.plusieurs && <p class="pt-note">{e.plusieurs[volet.plusieurs as "document" | "limite"]}</p>}
+    {volet.communes.map((c: any) => (
+      <div class="el-commune">
+        <h3>{c.nom}{" "}<span class="el-insee">({c.insee})</span></h3>
+        {c.scrutins.map((s: any) => (
+          <details class="el-scrutin">
+            <summary>{`${(e.type as any)[s.type]} ${s.tours[0]?.millesime ?? ""}`}</summary>
+            {s.tours.map((b: any) => (
+              <div class="el-tour">
+                <h4>{`${(e.tour as any)[b.tour] ?? b.tour} · ${jour(b.date)}`}</h4>
+                {b.statut ? (
+                  <p>{(e.statut as any)[b.statut] ?? b.statut}{e.raisonDonnee && b.raison ? ` ${b.raison}.` : ""}</p>
+                ) : (
+                  b.lignes.map((l: any) => {
+                    const sous = l["Libellé du canton"] ?? l["Libellé de la section électorale"];
+                    const pCols = Object.keys(l.participation ?? {});
+                    const rCols = [...new Set((l.resultats ?? []).flatMap((r: any) => Object.keys(r)))] as string[];
+                    return (
+                      <div class="el-ligne">
+                        {sous && <p class="el-sous">{l["Code du canton"] ? `${l["Code du canton"]} · ` : ""}{sous}</p>}
+                        <div class="el-scroll">
+                          <table class="el-table">
+                            <caption>{e.participation}</caption>
+                            <thead><tr>{pCols.map((k) => <th scope="col">{k}</th>)}</tr></thead>
+                            <tbody><tr>{pCols.map((k) => <td>{l.participation[k]}</td>)}</tr></tbody>
+                          </table>
+                        </div>
+                        <div class="el-scroll">
+                          <table class="el-table">
+                            <caption>{e.resultats}</caption>
+                            <thead><tr>{rCols.map((k) => <th scope="col">{k}</th>)}</tr></thead>
+                            <tbody>{l.resultats.map((r: any) => <tr>{rCols.map((k) => <td>{r[k] ?? ""}</td>)}</tr>)}</tbody>
+                          </table>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+                <p class="el-src">
+                  {`${e.source} : `}<a href={b.source.fichier ?? b.source.jeu} rel="noopener">{b.source.mention.replace(/^Source\s*:\s*/, "")}</a>
+                  {b.source.derniere_mise_a_jour && ` · ${e.updated} ${jour(b.source.derniere_mise_a_jour)}`}
+                  {b.source.consulte && ` · ${e.accessed} ${jour(b.source.consulte)}`}
+                  {b.date_source && lien(b.date_source) && (
+                    <>{` · ${e.dateSource} `}<a href={lien(b.date_source)} rel="noopener">{sansLien(b.date_source)}</a></>
+                  )}
+                </p>
+              </div>
+            ))}
+          </details>
+        ))}
+      </div>
+    ))}
+  </section>
+)}
+
+<style>
+  .pt-electoral { margin-top: 2rem; }
+  .el-commune h3 { font-size: 1.05rem; margin: 1.2rem 0 .4rem; }
+  .el-insee { color: var(--muted); font-weight: 400; font-size: .9em; }
+  .el-scrutin { border-top: 1px solid var(--line, #ddd); padding: .5rem 0; }
+  .el-scrutin summary { cursor: pointer; font-weight: 600; }
+  .el-tour h4 { font-size: .95rem; margin: .8rem 0 .3rem; }
+  .el-sous { font-size: .9rem; margin: .4rem 0 .2rem; color: var(--muted); }
+  .el-scroll { overflow-x: auto; max-width: 100%; }
+  .el-table { border-collapse: collapse; font-size: .85rem; margin: .3rem 0 .6rem; }
+  .el-table caption { text-align: left; font-size: .8rem; color: var(--muted); padding-bottom: .2rem; }
+  .el-table th, .el-table td { border: 1px solid var(--line, #ddd); padding: .2rem .45rem; text-align: left; white-space: nowrap; }
+  .el-table th { font-weight: 600; }
+  .el-src { font-size: .8rem; color: var(--muted); }
+</style>

@@ -21,7 +21,7 @@ const FR = {
   metaDescription: "Chaque data center a deux pages chez nous : la fiche technique et le portrait du site. Mêmes faits, deux lecteurs — l'analyste et le riverain.",
   tagline: "Observatoire indépendant",
   h1: "Le portrait du site",
-  lead: "Chaque site noté a <strong>deux pages</strong> chez nous. Les mêmes faits, les mêmes sources, pas une donnée de plus — mais deux lecteurs qui n'ont ni le même temps, ni la même question. Confondre les deux, c'est en perdre un.",
+  lead: "Chaque site noté a <strong>deux pages</strong> chez nous. Les mêmes faits, les mêmes sources — le portrait n'y ajoute que, en France, les résultats électoraux officiels de la commune — mais deux lecteurs qui n'ont ni le même temps, ni la même question. Confondre les deux, c'est en perdre un.",
 
   twoTitle: "Deux pages, deux lecteurs",
   portraitFor: "Le portrait du site",
@@ -94,7 +94,7 @@ const EN: typeof FR = {
   metaDescription: "Every data centre has two pages here: the technical sheet and the site portrait. Same facts, two readers — the analyst and the neighbour.",
   tagline: "Independent observatory",
   h1: "The site portrait",
-  lead: "Every graded site has <strong>two pages</strong> here. The same facts, the same sources, not one datum more — but two readers who share neither the time nor the question. Confuse them and you lose one.",
+  lead: "Every graded site has <strong>two pages</strong> here. The same facts, the same sources — the portrait adds only, in France, the official election results of the municipality — but two readers who share neither the time nor the question. Confuse them and you lose one.",
 
   twoTitle: "Two pages, two readers",
   portraitFor: "The site portrait",
@@ -174,7 +174,7 @@ const NL: typeof FR = {
   metaDescription: "Elk datacenter heeft bij ons twee pagina's: de technische fiche en het portret van de site. Dezelfde feiten, twee lezers — de analist en de omwonende.",
   tagline: "Onafhankelijk observatorium",
   h1: "Het portret van de site",
-  lead: "Elke beoordeelde site heeft bij ons <strong>twee pagina's</strong>. Dezelfde feiten, dezelfde bronnen, geen gegeven extra — maar twee lezers die niet dezelfde tijd en niet dezelfde vraag hebben. Wie ze verwart, raakt er één kwijt.",
+  lead: "Elke beoordeelde site heeft bij ons <strong>twee pagina's</strong>. Dezelfde feiten, dezelfde bronnen — het portret voegt alleen, in Frankrijk, de officiële verkiezingsuitslagen van de gemeente toe — maar twee lezers die niet dezelfde tijd en niet dezelfde vraag hebben. Wie ze verwart, raakt er één kwijt.",
 
   twoTitle: "Twee pagina's, twee lezers",
   portraitFor: "Het portret van de site",
