@@ -43,6 +43,7 @@ import facebookLogo from "@phosphor-icons/core/assets/regular/facebook-logo.svg?
 import linkedinLogo from "@phosphor-icons/core/assets/regular/linkedin-logo.svg?raw";
 import xLogo from "@phosphor-icons/core/assets/regular/x-logo.svg?raw";
 import { COMMUN } from "../content/commun";
+import VoletElectoral from "./VoletElectoral.astro";
 
 interface Props {
   dc: any;
@@ -438,6 +439,8 @@ const seoTitle = [
         </div>
       </>
     )}
+
+    <VoletElectoral dcId={dc.id} lang={lang} />
 
     <div class="pt-actions">
       <p class="pt-cross">↔ <a href={ficheHref}>{t.technicalSheet}</a> — {t.technicalSheetSub}</p>

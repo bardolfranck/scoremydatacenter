@@ -156,6 +156,7 @@ comparator-projection:
 prod-artifacts: validate-corpus
 	uv run python scripts/build_prod_artifacts.py
 	uv run python scripts/build_gazetteer.py
+	uv run python scripts/build_electoral.py
 	$(MAKE) scrub-grades
 # ⚠️ L'ORDRE EST LA MOITIÉ DU CORRECTIF (Franck, 2026-10-23). Le comparateur lit dc/*.json ;
 # construit AVANT le blanchiment, il republiait les lettres de pilier que la fiche retenait —
