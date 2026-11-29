@@ -793,9 +793,10 @@
                   "press_release",
                   "report",
                   "presentation",
-                  "case_study"
+                  "case_study",
+                  "datasheet"
                 ],
-                "description": "Nature of the document."
+                "description": "Nature of the document. `datasheet` = the party's technical sheet for THIS site (added 2026-11-29, Digital Realty PAR5)."
               },
               "title": {
                 "type": "string",
