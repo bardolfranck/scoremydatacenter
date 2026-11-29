@@ -305,14 +305,23 @@ const place = (refPlace ? `${cm.near} ${refPlace} · ` : "")
 // sur ce site-ci, 6 + 0 + 5 = 11 d'un total annoncé de 26. Les quinze autres — ceux que nous
 // n'avons pas cherchés — disparaissaient du compte, c'est-à-dire que la plus grosse part de
 // notre ignorance était la seule à ne pas être dite. Les estimations manquaient aussi.
-const counts = { measured: 0, announced: 0, estimated: 0, missing: 0, not_collected: 0 } as Record<string, number>;
-for (const ind of dc.indicators) counts[ind.status] = (counts[ind.status] ?? 0) + 1;
+// HORS NOTE (Franck 2026-11-29). L6 « contestation observée » et L7 « position des élus »
+// sont retirés du calcul par le moteur (engine/plage_bands.CONTESTATION_ADJACENT, invariant
+// engine/tests/test_noncircularity.py) : la note mesure le site, pas la contestation, sinon
+// « la note annonce la contestation » se prouverait par elle-même. La fiche les affichait
+// pourtant « Absent du dossier — compte comme un zéro » : deux fois faux sur Segro (ordonnance
+// du juge) et Wissous (délibération votée). Ils portent donc leur propre état.
+const HORS_NOTE = new Set(["L6", "L7"]);
+const etat = (ind: any) => (HORS_NOTE.has(ind.id) ? "hors_note" : ind.status);
+const counts = { measured: 0, announced: 0, estimated: 0, missing: 0, not_collected: 0, hors_note: 0 } as Record<string, number>;
+for (const ind of dc.indicators) counts[etat(ind)] = (counts[etat(ind)] ?? 0) + 1;
 const dataState = t.dataState
   .replace("{n}", String(dc.indicators.length))
   .replace("{measured}", String(counts.measured + counts.estimated))
   .replace("{announced}", String(counts.announced))
   .replace("{missing}", String(counts.missing))
-  .replace("{notCollected}", String(counts.not_collected));
+  .replace("{notCollected}", String(counts.not_collected))
+  .replace("{horsNote}", String(counts.hors_note));
 
 // Direct publication (2026-07-15, legal review): the permanent response space is
 // publication.operator_response — attributed, dated, shown whenever present.
@@ -320,6 +329,7 @@ const op = dc.publication.operator_response;
 const lastScored = dc.score_history.length ? dc.score_history[dc.score_history.length - 1].date : null;
 
 const indicatorValue = (ind: any) => {
+  if (HORS_NOTE.has(ind.id)) return "—";
   if (ind.status === "missing") return t.notDisclosed;
   if (ind.status === "not_applicable") return t.indStatus.not_applicable;
   // Une clé technique n'est pas une phrase : `none_within_5km` se lit « aucun site
@@ -1104,11 +1114,11 @@ const seoDesc = seoLead
                             : <span class="sense-na" aria-label={t.notApplicable}>—</span>}
                         </td>
                         <td>
-                          <span class={`status-tag status-${ind.status}`}>{t.indStatus[ind.status] ?? ind.status}</span>
-                          {t.indStatusHint?.[ind.status] && (
-                            <span class="info" tabindex="0" role="note" aria-label={t.indStatusHint[ind.status]}>
+                          <span class={`status-tag status-${etat(ind)}`}>{t.indStatus[etat(ind)] ?? etat(ind)}</span>
+                          {t.indStatusHint?.[etat(ind)] && (
+                            <span class="info" tabindex="0" role="note" aria-label={t.indStatusHint[etat(ind)]}>
                               <span class="info-ico" set:html={icon("info", 12)}></span>
-                              <span class="info-tip">{t.indStatusHint[ind.status]}</span>
+                              <span class="info-tip">{t.indStatusHint[etat(ind)]}</span>
                             </span>
                           )}
                         </td>
