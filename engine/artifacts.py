@@ -436,6 +436,13 @@ def build_artifacts(datacenters: dict[str, dict], methodology: dict,
                                                   key=lambda d: (d["date"] is not None, d["date"] or ""),
                                                   reverse=True)}
                if dc["identity"].get("project_party_documents") else {}),
+            # Contributions et recours de tiers (Franck 2026-11-30) : les objections argumentées,
+            # déposées dans une procédure officielle par une organisation identifiée — LEURS
+            # déclarations, à côté de celles du porteur. Jamais lues par le scoring. Plus récent
+            # d'abord.
+            **({"third_party_documents": sorted(dc["identity"]["third_party_documents"],
+                                                key=lambda d: d["date"], reverse=True)}
+               if dc["identity"].get("third_party_documents") else {}),
             "publication": dc["publication"],
             "score_history": dc["score_history"],
             # Contestation signal (A-21): sourced facts published next to the note,

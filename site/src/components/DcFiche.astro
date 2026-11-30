@@ -27,6 +27,7 @@ import SourceLink from "./SourceLink.astro";
 import DossierEnvironnemental from "./DossierEnvironnemental.astro";
 import DocumentsOfficiels from "./DocumentsOfficiels.astro";
 import DocumentsActeurs from "./DocumentsActeurs.astro";
+import DocumentsTiers from "./DocumentsTiers.astro";
 import LettresEnPastille from "./LettresEnPastille.astro";
 import { ESG, ESRS_PAR_PILIER } from "../content/esg";
 import methodologyData from "../../public/data/methodology.json";
@@ -1025,6 +1026,12 @@ const seoDesc = seoLead
           officiels et séparées d'eux — jamais mélangées, jamais dans la note. */}
       {dc.project_party_documents && (
         <DocumentsActeurs documents={dc.project_party_documents} lang={lang} />
+      )}
+
+      {/* Contributions et recours de tiers (Franck 2026-11-30) : les objections argumentées,
+          APRÈS les déclarations des acteurs — les deux camps, même présentation, hors note. */}
+      {dc.third_party_documents && (
+        <DocumentsTiers documents={dc.third_party_documents} lang={lang} />
       )}
 
       {/* Lecture ESG — une correspondance THÉMATIQUE, hors note, après le dossier et avant

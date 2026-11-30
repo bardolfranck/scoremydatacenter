@@ -46,6 +46,7 @@ TABLES_MODULES: dict[str, str] = {
     "dossier.ts": "le bloc « dossier environnemental » de la fiche",
     "documents-officiels.ts": "le bloc « Documents officiels » de la fiche (liens datés vers l'autorité)",
     "documents-acteurs.ts": "le bloc « Documents des acteurs du projet » de la fiche (leurs déclarations, liées)",
+    "documents-tiers.ts": "le bloc « Contributions et recours de tiers » de la fiche (leurs arguments, liés)",
     # La LECTURE ESG (2026-11-11) : la correspondance pilier → norme ESRS, lue par la
     # méthodologie ET par la fiche — une seule table, trois langues.
     "esg.ts": "la lecture ESG (méthodologie + bloc de la fiche)",
