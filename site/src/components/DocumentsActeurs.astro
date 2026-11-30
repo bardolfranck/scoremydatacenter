@@ -18,6 +18,14 @@ const fmt = (iso: string | null) => {
   const [a, m, j] = String(iso).split("-");
   return t.datePattern.replace("{a}", a).replace("{m}", m).replace("{j}", j);
 };
+// Daté au mois ou à l'année par le document lui-même (« Février 2026 ») : jamais un jour inventé,
+// même règle que les documents officiels (schéma, date_precision).
+const fmtDoc = (d: any) =>
+  !d.date ? t.sansDate
+  : d.date_precision === "year" ? String(d.date).slice(0, 4)
+  : d.date_precision === "month"
+    ? new Intl.DateTimeFormat(DOCUMENTS_OFFICIELS[lang as LangueDeclaree].locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${d.date}T00:00:00Z`))
+    : fmt(d.date);
 const types: Record<string, string> = t.types;
 const roles: Record<string, string> = t.roles;
 const faits: Record<string, string> = t.supports;
@@ -38,7 +46,7 @@ const libelleFaits = (l: string[]) => l.map((k) => faits[k] ?? k).join(", ");
             <a href={d.url} target="_blank" rel="noopener" title={t.verifie.replace("{date}", fmt(d.accessed))}>
               {libelleType(d.type)}</a>
           )}
-          <span class="fiche-docs-date">{fmt(d.date)}</span>
+          <span class="fiche-docs-date">{fmtDoc(d)}</span>
           <span class="fiche-docs-auth">{/* i18n:donnee */ d.actor}{` · ${libelleRole(d.role)}`}</span>
           <span class="fiche-docs-titre">{/* i18n:donnee */ d.title}</span>
           {d.accessible_from && !d.link_unavailable_since && (
