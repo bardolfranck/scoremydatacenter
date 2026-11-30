@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+# https://scoremydatacenter.org · independent data center acceptability-risk score
 """« Contributions et recours de tiers » (Franck 2026-11-30, Fouju).
 
 La fiche servait le dossier du porteur et sa réponse au public, rien des opposants : une histoire
