@@ -24,9 +24,9 @@ import pytest
 from engine.core import REPO_ROOT, load_datacenters, load_methodology
 from engine.scoring import score_datacenter
 
-SOURCE = REPO_ROOT.parent / "smdc-newsroom" / "electoral" / "fr"
+ELECTORAL = REPO_ROOT.parent / "smdc-newsroom" / "electoral"
+SOURCE = ELECTORAL / "fr"
 TABLE = SOURCE / "electoral_fr_communes.json"
-CARTE = SOURCE / "fiches_communes.json"
 SCRIPT = REPO_ROOT / "scripts" / "build_electoral.py"
 COMPOSANT = REPO_ROOT / "site" / "src" / "components" / "VoletElectoral.astro"
 TEXTES = REPO_ROOT / "site" / "src" / "content" / "electoral.ts"
@@ -35,28 +35,45 @@ EXPLAINER = REPO_ROOT / "site" / "src" / "content" / "portrait-explainer.ts"
 needs_newsroom = pytest.mark.skipif(not TABLE.exists(), reason="table électorale absente (pas de newsroom)")
 
 
+def _builder():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_electoral", SCRIPT)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _tables():
+    """(table, carte) de chaque pays versé — FR, NL, … : tous passent les mêmes gardes."""
+    mod = _builder()
+    for pays, (dossier, nom_table, _adapter) in mod.PAYS.items():
+        d = ELECTORAL / dossier
+        if (d / nom_table).exists():
+            yield pays, json.loads((d / nom_table).read_text(encoding="utf-8")), \
+                json.loads((d / "fiches_communes.json").read_text(encoding="utf-8"))
+
+
 def _jsonable(x):
     return json.loads(json.dumps(x, sort_keys=True, default=str))
 
 
 @needs_newsroom
 def test_la_note_ignore_le_vote():
-    table = json.loads(TABLE.read_text(encoding="utf-8"))
-    carte = json.loads(CARTE.read_text(encoding="utf-8"))
     methodology = load_methodology()
     dcs = load_datacenters(REPO_ROOT.parent / "smdc-newsroom" / "calibration")
     vus = 0
-    for dc_id, dc in dcs.items():
-        entree = carte.get(dc_id)
-        if not entree:
-            continue
-        avec = copy.deepcopy(dc)
-        # Le pire cas : la tranche collée sur la fiche, sous plusieurs clés tentantes.
-        tranche = {c["insee"]: table.get(c["insee"]) for c in entree["communes"]}
-        avec["electoral"] = tranche
-        avec.setdefault("identity", {})["electoral"] = tranche
-        assert _jsonable(score_datacenter(avec, methodology)) == _jsonable(score_datacenter(dc, methodology)), dc_id
-        vus += 1
+    for _pays, table, carte in _tables():
+        for dc_id, dc in dcs.items():
+            entree = carte.get(dc_id)
+            if not entree or not entree.get("communes"):
+                continue
+            avec = copy.deepcopy(dc)
+            # Le pire cas : la tranche collée sur la fiche, sous plusieurs clés tentantes.
+            tranche = {c["insee"]: table.get(c["insee"]) for c in entree["communes"]}
+            avec["electoral"] = tranche
+            avec.setdefault("identity", {})["electoral"] = tranche
+            assert _jsonable(score_datacenter(avec, methodology)) == _jsonable(score_datacenter(dc, methodology)), dc_id
+            vus += 1
     assert vus > 300, f"seulement {vus} fiches comparées — l'invariance ne prouverait rien"
 
 
@@ -75,20 +92,45 @@ def test_aucun_module_de_calcul_ne_lit_la_table():
 
 
 @needs_newsroom
-def test_chaque_fiche_fr_a_les_six_scrutins():
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("build_electoral", SCRIPT)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+def test_chaque_fiche_a_tout_le_panel_de_son_pays():
+    mod = _builder()
     if not any(mod.DC_DIR.glob("*.json")):
         pytest.skip("fiches servies pas encore construites")
-    out, trous = mod.construire()
+    out, trous, _attente = mod.construire()
     assert not trous, trous[:10]
-    assert len(out) > 300
+    assert sum(1 for v in out.values() if v["pays"] == "FR") > 300
+    panels = {"FR": [t for t, _ in mod.PANEL_FR], "NL": [t for _, t in mod.PANEL_NL]}
     for dc_id, v in out.items():
         for c in v["communes"]:
-            assert [s["type"] for s in c["scrutins"]] == [t for t, _ in mod.PANEL], dc_id
-            assert sum(len(s["tours"]) for s in c["scrutins"]) == 11, (dc_id, c["insee"])
+            assert [s["type"] for s in c["scrutins"]] == panels[v["pays"]], dc_id
+            if v["pays"] == "FR":
+                assert sum(len(s["tours"]) for s in c["scrutins"]) == 11, (dc_id, c["insee"])
+            for s in c["scrutins"]:
+                assert s["tours"] and all(b.get("lignes") or b.get("statut") for b in s["tours"]), (dc_id, s["type"])
+
+
+def test_l_adaptateur_nl_renomme_sans_calculer():
+    """Le bloc NL ramené à la forme commune garde chaque valeur officielle telle quelle :
+    aucun nombre n'apparaît en sortie qui ne soit pas déjà dans l'entrée."""
+    mod = _builder()
+    bloc = {
+        "scrutin": "GR2026", "type": "Gemeenteraad", "date": "2026-03-18",
+        "source": {"jeu": "https://data.overheid.nl/dataset/x", "fichier_zip": "https://data.overheid.nl/x.zip",
+                   "mention": "Bron: Kiesraad (data.overheid.nl), CC0"},
+        "compteurs": [{"element": "Cast", "valeur": "100"}, {"element": "TotalCounted", "valeur": "60"},
+                      {"element": "RejectedVotes", "valeur": "2", "ReasonCode": "blanco"}],
+        "listes": [{"AffiliationIdentifier": "1", "RegisteredName": "A", "ValidVotes": "40"},
+                   {"AffiliationIdentifier": "2", "RegisteredName": "B", "ValidVotes": "20"}],
+        "listes_elues": [{"AffiliationIdentifier": "1", "RegisteredName": "A", "Elected": "yes"}],
+    }
+    out = mod._nl_bloc(bloc)
+    ligne = out["lignes"][0]
+    assert ligne["participation"] == {"Cast": "100", "TotalCounted": "60", "RejectedVotes blanco": "2"}
+    assert [r["ValidVotes"] for r in ligne["resultats"]] == ["40", "20"]
+    assert [r.get("Elected") for r in ligne["resultats"]] == ["yes", None]
+    assert out["source"]["fichier"] == "https://data.overheid.nl/dataset/x"  # jamais le zip brut
+    nombres_entree = set(re.findall(r"\d+", json.dumps(bloc)))
+    assert set(re.findall(r"\d+", json.dumps(out))) <= nombres_entree
 
 
 def test_le_volet_ne_commente_ni_ne_colore():
