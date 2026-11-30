@@ -373,12 +373,26 @@ def official_documents_gate(paths: list[Path], today: date | None = None) -> lis
         # `null` (une page projet n'en porte pas toujours) : déclarée, jamais devinée.
         # « Même adresse, autre activité » (Franck 2026-11-24) : des actes officiels, mêmes
         # règles d'hôte et de calendrier — seule leur portée diffère (jamais une preuve du DC).
-        for champ in ("official_documents", "same_address_documents", "project_party_documents"):
+        # « Contributions et recours de tiers » (Franck 2026-11-30) : mêmes règles d'hôte et de
+        # calendrier. Non publié par son auteur, le document n'a pas de lien : il est alors
+        # ATTESTÉ par un acte officiel de la même fiche (`attested_by`), jamais par une copie.
+        officiels_fiche = {str(d.get("url")) for d in ident.get("official_documents") or []
+                           if isinstance(d, dict)}
+        for champ in ("official_documents", "same_address_documents", "project_party_documents",
+                      "third_party_documents"):
           for i, doc in enumerate(ident.get(champ) or []):
             if not isinstance(doc, dict):
                 continue  # le schéma le signale
             ou = f"GATE DOCUMENTS OFFICIELS: {p.name}: {champ}[{i}]"
-            url = str(doc.get("url") or "")
+            if champ == "third_party_documents" and doc.get("url") is None:
+                if str(doc.get("attested_by") or "") not in officiels_fiche:
+                    problems.append(
+                        f"{ou}: non publié par son auteur, mais `attested_by` ne désigne aucun document "
+                        f"officiel de cette fiche ({doc.get('attested_by')!r}) — l'existence d'un recours "
+                        f"ou d'une contribution se prouve par l'acte qui l'enregistre")
+                url = str(doc.get("attested_by") or "")
+            else:
+                url = str(doc.get("url") or "")
             hote = (urlparse(url).hostname or "").lower()
             if not hote:
                 problems.append(f"{ou}: url sans hôte ({url!r})")
@@ -389,9 +403,10 @@ def official_documents_gate(paths: list[Path], today: date | None = None) -> lis
                 )
             elif _hote_dans(hote, _HOTES_AGREGATEURS):
                 problems.append(f"{ou}: {hote} est un agrégateur — repérage seulement, jamais servi")
-            if url in vus:
-                problems.append(f"{ou}: même url deux fois sur la fiche ({url})")
-            vus.add(url)
+            if doc.get("url") is not None or champ != "third_party_documents":
+                if url in vus:
+                    problems.append(f"{ou}: même url deux fois sur la fiche ({url})")
+                vus.add(url)
             # Lien mort sans remplaçant (2026-11-21) : l'acte reste servi SANS lien, avec
             # « lien indisponible depuis ». La date est celle où on l'a trouvé mort : jamais
             # avant la dernière ouverture réussie, jamais dans le futur.
@@ -453,7 +468,7 @@ def charger_dictionnaire(dico_dir: Path, catalogue: Path) -> dict:
     `access.url` au catalogue + ses `hotes_documents` — une source n'est décrite qu'une fois."""
     from urllib.parse import urlparse
 
-    out = {"officiel": {}, "acteurs": {}, "heritage": set(), "heritage_rattachement": set(),
+    out = {"officiel": {}, "acteurs": {}, "tiers": {}, "heritage": set(), "heritage_rattachement": set(),
            "problemes": []}
     try:
         cat = {s["source_id"]: s for s in load_json(catalogue)["sources"]}
@@ -490,8 +505,9 @@ def charger_dictionnaire(dico_dir: Path, catalogue: Path) -> dict:
             # Un document d'acteur ouvre son RÔLE et les HÔTES de ses sources — jamais le rôle
             # seul : validée sans hôte, l'entrée « operator » ouvrait n'importe quel domaine de
             # tout le pays (relecteur indépendant, dossier Fouju, 2026-11-30).
-            if e.get("categorie") == "acteurs_du_projet":
-                hotes = out["acteurs"].setdefault(pays, {}).setdefault(e.get("role"), set())
+            if e.get("categorie") in ("acteurs_du_projet", "tiers"):
+                cle = "acteurs" if e.get("categorie") == "acteurs_du_projet" else "tiers"
+                hotes = out[cle].setdefault(pays, {}).setdefault(e.get("role"), set())
             else:
                 hotes = out["officiel"].setdefault(pays, set())
             for s in e.get("sources") or []:
@@ -627,6 +643,22 @@ def documents_dictionary_gate(paths: list[Path], dico_dir: Path, catalogue: Path
                 f"GATE DICTIONNAIRE: {p.name}: project_party_documents[{i}]: {hote or doc.get('url')!r} "
                 f"n'est la source d'aucune entrée validée « acteurs_du_projet » ({role}) en {pays or '?'} — "
                 f"le rôle ne suffit pas, l'hôte de l'acteur doit être au catalogue")
+        # Contributions et recours de tiers (Franck 2026-11-30) : même règle que les acteurs —
+        # le rôle ET l'hôte de l'auteur ont une entrée validée (catégorie `tiers`). Sans lien,
+        # c'est l'acte officiel qui l'atteste qui passe le gate (official_documents_gate).
+        for i, doc in enumerate(ident.get("third_party_documents") or []):
+            if doc.get("url") is None:
+                continue
+            role = doc.get("role")
+            par_role = [dico["tiers"].get(k, {}) for k in (pays, "*")]
+            hote = (urlparse(str(doc.get("url") or "")).hostname or "").lower()
+            ouverts = set().union(*(r.get(role, set()) for r in par_role))
+            if _hote_dans(hote, ouverts) or (p.stem, str(doc.get("url") or "")) in dico["heritage"]:
+                continue
+            problems.append(
+                f"GATE DICTIONNAIRE: {p.name}: third_party_documents[{i}]: {hote or doc.get('url')!r} "
+                f"n'est la source d'aucune entrée validée « tiers » ({role}) en {pays or '?'} — un tiers "
+                f"s'ouvre comme un acteur : témoin, revue croisée, validation")
     return problems
 
 

@@ -909,6 +909,163 @@
             ]
           }
         },
+        "third_party_documents": {
+          "type": "array",
+          "minItems": 1,
+          "description": "OPTIONAL, INFORMATIONAL — never read by the scoring. « Contributions et recours de tiers » (Franck 2026-11-30, Fouju): the ARGUED objections of third parties, shown as THEIR statements, next to the project parties' documents — the fiche tells the whole story, never one side. Four criteria, all required: (1) lodged in an OFFICIAL PROCEDURE (court filing with a case number, written contribution to a public inquiry or consultation, expert report attached to one of those, submission to a public hearing record); (2) authored by an IDENTIFIED ORGANISATION (approved environmental association, local authority, named expert firm) — never a natural person, a petition or a leaflet; (3) linked on the author's own site or the official record, never a copy — when the author does not publish it, `url` is null and `attested_by` names the official document of this fiche that records it; (4) never in the grade. We never judge who is right. Hosts and roles are gated against the source dictionary (category `tiers`) by engine/validate.py. Labels live in site/src/content/documents-tiers.ts, checked against these enums by engine/tests/test_documents_tiers.py.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "author",
+              "type",
+              "procedure",
+              "title",
+              "date",
+              "url",
+              "accessed"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "association",
+                  "local_authority",
+                  "expert_firm"
+                ],
+                "description": "Who lodged it: an approved/declared association, a local authority (municipality, intercommunality, department…), or an expert firm commissioned by a party."
+              },
+              "author": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The organisation's name as it names itself. Never a natural person."
+              },
+              "type": {
+                "enum": [
+                  "court_filing",
+                  "inquiry_contribution",
+                  "consultation_contribution",
+                  "expert_report",
+                  "hearing_submission"
+                ],
+                "description": "Nature of the document within its procedure."
+              },
+              "procedure": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The official procedure it was lodged in, as officially referenced (« Tribunal administratif de Melun, n° 2616159 », « enquête publique 2026-01/DCSE/BPE/EPU »)."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The document's own title, verbatim."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "Date of the filing or contribution — read on the document or in the official record, never guessed."
+              },
+              "date_precision": {
+                "enum": [
+                  "month",
+                  "year"
+                ],
+                "description": "Same rule as official_documents: the 1st of the month (or 1 January) as a marker, never an invented day."
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^https?://\\S+$",
+                "description": "Link on the author's own site or on the official record. Never a copy, an aggregator or an archive. null when the author does not publish it: then `attested_by` is required."
+              },
+              "attested_by": {
+                "type": "string",
+                "pattern": "^https?://\\S+$",
+                "description": "When `url` is null: the url of an official_documents entry of THIS fiche that records the filing (a court decision citing the appeal, an inquiry report summarising the contribution). The fiche shows « non publié par son auteur — cité dans un document officiel »."
+              },
+              "accessed": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "Date the link (or the attesting document) was last opened and checked."
+              },
+              "link_unavailable_since": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "Same rule as official_documents."
+              },
+              "accessible_from": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$",
+                "description": "Same rule as official_documents (geo-blocked site)."
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "url": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "attested_by"
+                  ]
+                },
+                "description": "Not published by its author: the official document that records it is required."
+              },
+              {
+                "if": {
+                  "properties": {
+                    "date_precision": {
+                      "const": "month"
+                    }
+                  },
+                  "required": [
+                    "date_precision"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "date": {
+                      "pattern": "^\\d{4}-\\d{2}-01$"
+                    }
+                  }
+                },
+                "description": "Month precision: day 01, a marker."
+              },
+              {
+                "if": {
+                  "properties": {
+                    "date_precision": {
+                      "const": "year"
+                    }
+                  },
+                  "required": [
+                    "date_precision"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "date": {
+                      "pattern": "^\\d{4}-01-01$"
+                    }
+                  }
+                },
+                "description": "Year precision: 1 January, a marker."
+              }
+            ]
+          }
+        },
         "operator_type": {
           "type": [
             "string",

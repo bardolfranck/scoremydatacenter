@@ -279,6 +279,12 @@ const FR = {
       a: "De sources publiques : réseau électrique, eau, foncier, INSEE, registres, presse locale. Chaque valeur affichée pointe vers sa source, et la méthode est ouverte : n'importe qui peut refaire le calcul.",
     },
     {
+      // TRI DES DOCUMENTS (Franck 2026-11-30, Fouju) : quatre rubriques, un critère chacune, et
+      // les deux camps présentés pareil. Le filtre des tiers est PROCÉDURAL — jamais un avis.
+      q: "Comment triez-vous les documents d'une fiche ?",
+      a: "Par qui les publie, jamais par ce qu'ils disent. <b>Documents officiels</b> : les actes d'une autorité (permis, arrêtés, avis, décisions de justice). <b>Documents des acteurs du projet</b> : ce que publient l'exploitant ou le porteur. <b>Contributions et recours de tiers</b> : les objections argumentées, à quatre conditions — déposées dans une procédure officielle (recours, enquête publique, concertation), par une organisation identifiée (association, collectivité, cabinet d'expertise), reliées chez leur auteur ou au registre officiel (sinon, l'acte qui les enregistre), et jamais comptées dans la note. Nous ne jugeons pas qui a raison : nous montrons les deux camps, de la même façon, avec leur source. Un communiqué, une pétition ou un tract n'entrent pas.",
+    },
+    {
       q: "Pourquoi les projets américains n'ont-ils pas (encore) de note ?",
       a: "Parce que la profondeur suit la donnée. Une note exige des seuils calibrés pays par pays (réseau électrique, eau, foncier, registres, procédures) et un canal de correction et de réponse opérationnel — c'est le cas aujourd'hui en Europe. Aux États-Unis, nous publions d'abord la couche « en veille » : oppositions citoyennes ✋🏼 et moratoires ⏸️ — des faits sourcés, jamais une note. Les premières notes américaines viendront quand les données et la calibration seront au niveau, pas avant : nous ne notons pas l'inconnu.",
     },
@@ -584,6 +590,10 @@ const EN: typeof FR = {
     {
       q: "Where does the data come from?",
       a: "Public sources: power grid, water, land registries, census data, official records, local press. Every displayed value links to its source, and the method is open: anyone can redo the computation.",
+    },
+    {
+      q: "How do you sort the documents on a page?",
+      a: "By who publishes them, never by what they say. <b>Official documents</b>: acts of an authority (permits, orders, opinions, court decisions). <b>Documents from the project's parties</b>: what the operator or the applicant publishes. <b>Third-party submissions and appeals</b>: argued objections, on four conditions — lodged in an official procedure (appeal, public inquiry, consultation), by an identified organisation (association, local authority, expert firm), linked on the author's site or the official record (otherwise, the act that records them), and never counted in the grade. We do not judge who is right: we show both sides, the same way, with their source. A press release, a petition or a leaflet does not qualify.",
     },
     {
       q: "Why don't US projects have a grade (yet)?",
@@ -895,6 +905,10 @@ const NL: typeof FR = {
     {
       q: "Waar komen de gegevens vandaan?",
       a: "Uit publieke bronnen: elektriciteitsnet, water, bodem, INSEE, registers, lokale pers. Elke getoonde waarde verwijst naar haar bron, en de methode is open: iedereen kan de berekening overdoen.",
+    },
+    {
+      q: "Hoe sorteren jullie de documenten op een pagina?",
+      a: "Naar wie ze publiceert, nooit naar wat ze zeggen. <b>Officiële documenten</b>: besluiten van een overheid (vergunningen, besluiten, adviezen, uitspraken). <b>Documenten van projectbetrokkenen</b>: wat de exploitant of de initiatiefnemer publiceert. <b>Inbreng en beroepen van derden</b>: onderbouwde bezwaren, onder vier voorwaarden — ingediend in een officiële procedure (beroep, openbaar onderzoek, inspraak), door een herkenbare organisatie (vereniging, overheid, adviesbureau), gekoppeld aan de site van de indiener of het officiële register (anders het besluit dat ze vermeldt), en nooit meegeteld in het cijfer. Wij oordelen niet wie gelijk heeft: we tonen beide kanten, op dezelfde manier, met hun bron. Een persbericht, petitie of pamflet telt niet.",
     },
     {
       q: "Waarom hebben de Amerikaanse projecten (nog) geen cijfer?",

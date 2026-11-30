@@ -1,0 +1,61 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+// https://scoremydatacenter.org · independent data center acceptability-risk score
+//
+// « Contributions et recours de tiers » (Franck 2026-11-30, Fouju) : les objections argumentées
+// déposées dans une procédure officielle par une organisation identifiée — APRÈS les documents
+// des acteurs du projet, présentées comme des déclarations, hors note. Le lien vers leur auteur
+// (ou vers l'acte officiel qui les enregistre, quand l'auteur ne les publie pas) et la date,
+// rien d'autre. `author`, `title` et `procedure` sont des DONNÉES, servies telles qu'écrites.
+import { DOCUMENTS_TIERS } from "../content/documents-tiers";
+import { DOCUMENTS_OFFICIELS } from "../content/documents-officiels";
+import type { LangueDeclaree } from "../content/langues";
+
+const { documents = [], lang = "fr" } = Astro.props;
+const t = DOCUMENTS_TIERS[lang as LangueDeclaree];
+const fmt = (iso: string) => {
+  const [a, m, j] = String(iso).split("-");
+  return t.datePattern.replace("{a}", a).replace("{m}", m).replace("{j}", j);
+};
+const fmtDoc = (d: any) =>
+  d.date_precision === "year" ? String(d.date).slice(0, 4)
+  : d.date_precision === "month"
+    ? new Intl.DateTimeFormat(DOCUMENTS_OFFICIELS[lang as LangueDeclaree].locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${d.date}T00:00:00Z`))
+    : fmt(d.date);
+const types: Record<string, string> = t.types;
+const roles: Record<string, string> = t.roles;
+const libelleType = (k: string) => types[k] ?? k;
+const libelleRole = (k: string) => roles[k] ?? k;
+---
+{documents.length > 0 && (
+  <section class="fiche-docs fiche-docs-tiers" aria-labelledby="docs-tiers-title">
+    <h2 id="docs-tiers-title" class="fiche-docs-kicker">{t.titre}</h2>
+    <p class="fiche-docs-intro">{t.intro}</p>
+    <ul class="fiche-docs-list">
+      {documents.map((d: any) => (
+        <li>
+          {d.url && !d.link_unavailable_since ? (
+            <a href={d.url} target="_blank" rel="noopener" title={t.verifie.replace("{date}", fmt(d.accessed))}>
+              {libelleType(d.type)}</a>
+          ) : (
+            <span class="fiche-docs-mort">{libelleType(d.type)}</span>
+          )}
+          <span class="fiche-docs-date">{fmtDoc(d)}</span>
+          <span class="fiche-docs-auth">{/* i18n:donnee */ d.author}{` · ${libelleRole(d.role)}`}</span>
+          <span class="fiche-docs-titre">{/* i18n:donnee */ d.title}</span>
+          <span class="fiche-docs-proc">{/* i18n:donnee */ d.procedure}</span>
+          {!d.url && d.attested_by && (
+            <span class="fiche-docs-atteste">{`${t.nonPublie} `}<a href={d.attested_by} target="_blank" rel="noopener">{t.documentOfficiel}</a></span>
+          )}
+          {d.accessible_from && d.url && !d.link_unavailable_since && (
+            <span class="fiche-docs-geo">{t.accessibleDepuis.replace("{pays}", DOCUMENTS_OFFICIELS[lang as LangueDeclaree].paysAcces[d.accessible_from] ?? d.accessible_from)}</span>
+          )}
+          {d.link_unavailable_since && (
+            <span class="fiche-docs-indispo">{t.indisponible.replace("{date}", fmt(d.link_unavailable_since))}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
