@@ -351,6 +351,20 @@ def _hote_dans(hote: str, hotes) -> bool:
     return any(hote == h or hote.endswith("." + h) for h in hotes)
 
 
+def _url_ouverte(url: str, ouverts) -> bool:
+    """Un hôte déclaré SEUL ouvre tout l'hôte ; déclaré AVEC un chemin (« data.over-blog-kiwi.com/
+    1/39/22/77/ »), il n'ouvre que ce préfixe. Un CDN partagé par mille blogs (Overblog, FNE 77,
+    revue croisée 2026-11-30) ne s'ouvre jamais en entier pour un seul auteur."""
+    from urllib.parse import urlparse
+    u = urlparse(url)
+    hote = (u.hostname or "").lower()
+    entier = {h for h in ouverts if "/" not in h}
+    if _hote_dans(hote, entier):
+        return True
+    chemin = hote + (u.path or "/")
+    return any(chemin.startswith(h.lower()) for h in ouverts if "/" in h)
+
+
 def official_documents_gate(paths: list[Path], today: date | None = None) -> list[str]:
     """GATE DOCUMENTS OFFICIELS — un lien servi pointe vers l'AUTORITÉ, et il est daté.
 
@@ -637,7 +651,7 @@ def documents_dictionary_gate(paths: list[Path], dico_dir: Path, catalogue: Path
                 continue
             hote = (urlparse(str(doc.get("url") or "")).hostname or "").lower()
             ouverts = set().union(*(r.get(role, set()) for r in par_role))
-            if _hote_dans(hote, ouverts) or (p.stem, str(doc.get("url") or "")) in dico["heritage"]:
+            if _url_ouverte(str(doc.get("url") or ""), ouverts) or (p.stem, str(doc.get("url") or "")) in dico["heritage"]:
                 continue
             problems.append(
                 f"GATE DICTIONNAIRE: {p.name}: project_party_documents[{i}]: {hote or doc.get('url')!r} "
@@ -653,7 +667,7 @@ def documents_dictionary_gate(paths: list[Path], dico_dir: Path, catalogue: Path
             par_role = [dico["tiers"].get(k, {}) for k in (pays, "*")]
             hote = (urlparse(str(doc.get("url") or "")).hostname or "").lower()
             ouverts = set().union(*(r.get(role, set()) for r in par_role))
-            if _hote_dans(hote, ouverts) or (p.stem, str(doc.get("url") or "")) in dico["heritage"]:
+            if _url_ouverte(str(doc.get("url") or ""), ouverts) or (p.stem, str(doc.get("url") or "")) in dico["heritage"]:
                 continue
             problems.append(
                 f"GATE DICTIONNAIRE: {p.name}: third_party_documents[{i}]: {hote or doc.get('url')!r} "

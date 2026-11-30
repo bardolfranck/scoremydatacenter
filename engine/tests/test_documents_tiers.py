@@ -159,3 +159,15 @@ def test_l_artefact_les_sert_plus_recent_d_abord_et_la_note_les_ignore(tmp_path)
 def test_la_fiche_monte_le_bloc_apres_les_acteurs():
     fiche = (REPO / "site" / "src" / "components" / "DcFiche.astro").read_text(encoding="utf-8")
     assert fiche.index("<DocumentsActeurs") < fiche.index("<DocumentsTiers")
+
+
+def test_un_hote_partage_ne_s_ouvre_que_par_son_chemin(tmp_path):
+    """Overblog sert les PDF de TOUS ses blogs sur data.over-blog-kiwi.com. Déclaré avec le chemin
+    de FNE 77, l'hôte n'ouvre que ce préfixe — jamais le PDF d'un autre blog."""
+    e = _entree(sources=[{"rang": 1, "source_id": "fr-fne77",
+                          "hotes_documents": ["data.over-blog-kiwi.com/1/39/22/77/"]}])
+    d, cat = _dico(tmp_path, [e])
+    bon = {**TIERS, "url": "https://data.over-blog-kiwi.com/1/39/22/77/20251004/ob_contribution.pdf"}
+    assert documents_dictionary_gate(_fiches(tmp_path, third_party_documents=[bon]), d, cat) == []
+    autre = {**TIERS, "url": "https://data.over-blog-kiwi.com/9/99/99/99/20251004/ob_tract.pdf"}
+    assert documents_dictionary_gate(_fiches(tmp_path, third_party_documents=[autre]), d, cat)
