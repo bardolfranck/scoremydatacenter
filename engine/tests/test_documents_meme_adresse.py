@@ -294,6 +294,41 @@ def test_une_date_au_mois_porte_le_01_et_sa_precision():
     assert _schema_errors(_fiche(official_documents=[{**rapport, "date_precision": "jour"}]), _schema(), "t")
 
 
+def test_une_date_de_mise_en_ligne_se_dit_comme_telle():
+    """Calendriers CCBRC (Fouju, Franck 2026-11-30) : aucune date imprimée ; la seule date publiée
+    par l'autorité est la mise en ligne. Elle se sert avec `date_kind: published_online` et la
+    fiche dit « mis en ligne le … » — jamais comme la date de l'acte."""
+    cal = {"type": "public_statement", "authority": "Communauté de communes Brie des Rivières et Châteaux",
+           "reference": None, "date": "2026-09-01", "date_kind": "published_online",
+           "url": "https://www.briedesrivieresetchateaux.fr/wp-content/uploads/2026/09/Calendrier_du_projet_Campus_IA_.pdf",
+           "accessed": "2026-11-30", "supports": ["project_status"],
+           "match": {"operator": "Campus AI", "address": "Fouju (77)", "proof": "dc_named"}}
+    assert _schema_errors(_fiche(official_documents=[cal]), _schema(), "t") == []
+    assert _schema_errors(_fiche(official_documents=[{**cal, "date_kind": "file_created"}]), _schema(), "t")
+    composant = (REPO / "site" / "src" / "components" / "DocumentsOfficiels.astro").read_text(encoding="utf-8")
+    assert 'd.date_kind === "published_online"' in composant and "t.misEnLigne" in composant
+    textes = (REPO / "site" / "src" / "content" / "documents-officiels.ts").read_text(encoding="utf-8")
+    assert textes.count("misEnLigne:") == 3, "fr, en, nl"
+
+
+def test_un_document_d_acteur_date_au_mois_garde_son_mois():
+    """Campus IA, « Enseignements et engagements des maîtres d'ouvrage » : la couverture imprime
+    « Février 2026 », aucun jour. Servi au mois (01 comme marqueur), jamais un jour inventé ; une
+    précision sans date est refusée."""
+    doc = {"role": "developer", "actor": "Campus IA", "type": "report",
+           "title": "Enseignements et engagements des maîtres d'ouvrage", "date": "2026-02-01",
+           "date_precision": "month", "url": "https://www.concertation-campus-ia.fr/api/documents/1094/download",
+           "accessed": "2026-11-30", "supports": ["developer"]}
+    assert _schema_errors(_fiche(project_party_documents=[doc]), _schema(), "t") == []
+    assert _schema_errors(_fiche(project_party_documents=[{**doc, "date": "2026-02-20"}]), _schema(), "t")
+    assert _schema_errors(_fiche(project_party_documents=[{**doc, "date": None}]), _schema(), "t")
+    assert _schema_errors(_fiche(project_party_documents=[{**doc, "date_precision": "day"}]), _schema(), "t")
+    sans = {k: v for k, v in doc.items() if k != "date_precision"}
+    assert _schema_errors(_fiche(project_party_documents=[{**sans, "date": None}]), _schema(), "t") == []
+    composant = (REPO / "site" / "src" / "components" / "DocumentsActeurs.astro").read_text(encoding="utf-8")
+    assert "fmtDoc(d)" in composant and 'd.date_precision === "month"' in composant
+
+
 def test_project_named_rattache_par_le_nom_distinctif_du_projet(tmp_path):
     """OFEN 12665 : « Nom du projet D4 / Exploitant Infomaniak », sans adresse ni commune. Le
     nom « D4 » désigne une seule fiche du corpus : rattaché. « Campus » en désigne plusieurs :

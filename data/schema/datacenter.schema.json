@@ -421,6 +421,10 @@
                 ],
                 "description": "Attachment of the act to the site: same operator AND a proof of place (same_address, official_perimeter, or — official_documents only — dc_named or project_named). Mandatory for every document versed from 2026-11-24, in both sections; the 672 official documents served before carry none and are named in the newsroom's _heritage_rattachement.json (a list that cannot grow)."
               },
+              "date_kind": {
+                "enum": ["published_online"],
+                "description": "Set ONLY when the authority prints NO date on the document (a calendar, an information sheet): `date` is then the date the authority PUT IT ONLINE, read from the authority's own site (e.g. the WordPress media API), never a file's creation date nor a URL path. The fiche shows « mis en ligne le … ». Decision Franck 2026-11-30 (Fouju, calendriers CCBRC)."
+              },
               "date_precision": {
                 "enum": [
                   "month",
@@ -681,6 +685,10 @@
                 ],
                 "description": "Attachment of the act to the site: same operator AND a proof of place. Mandatory for every document versed from 2026-11-24, in both sections; the 672 official documents served before carry none and are named in the newsroom's _heritage_rattachement.json (a list that cannot grow)."
               },
+              "date_kind": {
+                "enum": ["published_online"],
+                "description": "Set ONLY when the authority prints NO date on the document (a calendar, an information sheet): `date` is then the date the authority PUT IT ONLINE, read from the authority's own site (e.g. the WordPress media API), never a file's creation date nor a URL path. The fiche shows « mis en ligne le … ». Decision Franck 2026-11-30 (Fouju, calendriers CCBRC)."
+              },
               "date_precision": {
                 "enum": [
                   "month",
@@ -811,6 +819,10 @@
                 "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
                 "description": "Date of the document; null when the party's page carries none — declared, never guessed."
               },
+              "date_precision": {
+                "enum": ["month", "year"],
+                "description": "Set ONLY when the document itself is dated to the month or the year (a cover « Février 2026 »): `date` then carries the 1st of that month (or 1 January) and the fiche shows « février 2026 » / « 2026 », never a day. Same rule as official_documents (codeur-site 2026-11-24, extended 2026-11-30, Campus IA document 1094)."
+              },
               "url": {
                 "type": "string",
                 "pattern": "^https?://\\S+$",
@@ -848,7 +860,53 @@
                 "pattern": "^[A-Z]{2}$",
                 "description": "ISO 3166-1 code of the only country from which the authority's site answers (geo-blocking: Irish council planning portals answer 403 outside Ireland, to robots and humans alike). Decision Franck 2026-11-21: such a link IS served, with « accessible depuis <pays> » — never counted as broken. The witness is re-read from that country."
               }
-            }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "date_precision": {
+                      "const": "month"
+                    }
+                  },
+                  "required": [
+                    "date_precision",
+                    "date"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "date": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-01$"
+                    }
+                  }
+                },
+                "description": "Month precision: the day is always 01, a marker, not a date; never with a null date."
+              },
+              {
+                "if": {
+                  "properties": {
+                    "date_precision": {
+                      "const": "year"
+                    }
+                  },
+                  "required": [
+                    "date_precision",
+                    "date"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "date": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-01-01$"
+                    }
+                  }
+                },
+                "description": "Year precision: always 1 January, a marker."
+              }
+            ]
           }
         },
         "operator_type": {
