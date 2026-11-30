@@ -12,7 +12,9 @@ public/ : elle n'est lue qu'au build, par le portrait, et n'est jamais servie en
 Entrées (newsroom, versées par codeur-site), un dossier par pays :
   electoral/fr/electoral_fr_communes.json   {INSEE: [un bloc par scrutin et par tour]}
   electoral/nl/electoral_nl_gemeenten.json  {GMxxxx: [un bloc par scrutin, et par waterschap]}
+  electoral/us/electoral_us_unites.json     {GEOID: {scrutins: [un bloc par scrutin et par tour]}}
   electoral/<pays>/fiches_communes.json     {fiche: {communes: [{insee, nom}], …}}
+  electoral/us/fiches_unites.json           {fiche: {unites: [{geoid, nom}], …}}
 
 Chaque pays garde la forme de ses fichiers officiels ; un ADAPTATEUR la ramène à une forme
 commune (scrutins → tours → lignes {participation, resultats} → source), sans rien calculer :
@@ -138,10 +140,64 @@ def _nl(table: dict, insee: str, trous: list[str], dc_id: str) -> list | None:
     return scrutins
 
 
+# US — le county (ou la town, là où la source publie par town), panel tranché le
+# 2026-11-29 : présidentielle, Sénat (dernier scrutin de CHAQUE siège), Chambre, gouverneur ;
+# runoffs et partielles comme tours ; résultats CERTIFIÉS seulement, sinon un statut.
+PANEL_US = ("presidentielle", "senat", "chambre", "gouverneur")
+
+
+def _us_bloc(b: dict) -> dict:
+    """Un bloc US ramené à la forme commune — renommer, jamais calculer."""
+    out = {"tour": b.get("tour"), "date": b.get("date"), "millesime": b.get("millesime")}
+    src = b.get("source") or (b.get("sources") or [{}])[0]
+    if src:
+        organe = src.get("organe", "")
+        out["source"] = {
+            # La page officielle d'abord : lisible par un humain ; le fichier sinon.
+            "fichier": src.get("page") or src.get("fichier"),
+            "mention": organe,
+            "consulte": src.get("consulte"),
+        }
+    if b.get("statut"):
+        out["statut"] = b["statut"]
+        out["raison"] = b.get("raison")
+        return out
+    lignes = []
+    for l in b.get("lignes") or []:
+        sous = " · ".join(str(x) for x in (l.get("contest"), l.get("district")) if x)
+        lignes.append({"sous": sous or None, "participation": {}, "resultats": l.get("resultats") or []})
+    out["lignes"] = lignes
+    return out
+
+
+def _us(table: dict, geoid: str, trous: list[str], dc_id: str) -> list | None:
+    unite = table.get(geoid)
+    if unite is None:
+        trous.append(f"{dc_id} : unité {geoid} absente de la table")
+        return None
+    scrutins = []
+    for typ in PANEL_US:
+        ts = [_us_bloc(b) for b in unite.get("scrutins", []) if b.get("type") == typ]
+        ts = [t for t in ts if t.get("lignes") or t.get("statut")]
+        if not ts:
+            trous.append(f"{dc_id} : {geoid} {typ} sans lignes ni statut")
+            continue
+        scrutins.append({"type": typ, "tours": ts})
+    return scrutins
+
+
+def _carte_us(carte: dict) -> dict:
+    """fiches_unites.json (US) → la forme {communes: [{insee, nom}]} des autres pays."""
+    return {k: {"communes": [{"insee": u["geoid"], "nom": u["nom"]} for u in v.get("unites", [])]}
+            for k, v in carte.items()}
+
+
 PAYS = {
     "FR": ("fr", "electoral_fr_communes.json", _fr),
     "NL": ("nl", "electoral_nl_gemeenten.json", _nl),
+    "US": ("us", "electoral_us_unites.json", _us),
 }
+CARTES = {"US": "fiches_unites.json"}
 
 
 def _fiches_servies(pays: str) -> list[str]:
@@ -164,7 +220,9 @@ def construire(pays_filtre: tuple[str, ...] | None = None) -> tuple[dict, list[s
         if not (source / nom_table).exists():
             continue  # pays pas encore versé : pas de volet, pas de trou
         table = json.loads((source / nom_table).read_text(encoding="utf-8"))
-        carte = json.loads((source / "fiches_communes.json").read_text(encoding="utf-8"))
+        carte = json.loads((source / CARTES.get(pays, "fiches_communes.json")).read_text(encoding="utf-8"))
+        if pays == "US":
+            carte = _carte_us(carte)
         for dc_id in _fiches_servies(pays):
             entree = carte.get(dc_id)
             if entree and entree.get("statut") == "a_trancher":
