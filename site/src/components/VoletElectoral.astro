@@ -43,35 +43,37 @@ const sansLien = (s: string) => s.replace(/\s*—\s*https?:\/\/\S+/, "");
     <h2 id="pt-electoral-title">{e.title}</h2>
     <p class="pt-note">{tp.lead}</p>
     {tp.officialLabels && <p class="pt-note">{tp.officialLabels}</p>}
-    {volet.plusieurs && <p class="pt-note">{e.plusieurs[volet.plusieurs as "document" | "limite"]}</p>}
+    {volet.plusieurs && <p class="pt-note">{(volet.plusieurs === "limite" && tp.limite) || e.plusieurs[volet.plusieurs as "document" | "limite"]}</p>}
     {volet.communes.map((c: any) => (
       <div class="el-commune">
         <h3>{c.nom}{" "}<span class="el-insee">({c.insee})</span></h3>
         {c.scrutins.map((s: any) => (
           <details class="el-scrutin">
-            <summary>{`${e.type[s.type] ?? s.type} ${s.tours[0]?.millesime ?? ""}`}</summary>
+            <summary>{`${e.type[s.type] ?? s.type} ${[...new Set(s.tours.map((b: any) => b.millesime))].join(" · ")}`}</summary>
             {s.plusieurs && <p class="pt-note">{e.plusieursWaterschappen}</p>}
             {s.tours.map((b: any) => (
               <div class="el-tour">
-                <h4>{`${b.libelle ?? (e.tour as any)[b.tour] ?? b.tour} · ${jour(b.date)}`}</h4>
+                <h4>{`${b.libelle ?? e.tour[b.tour] ?? b.tour} · ${jour(b.date)}`}</h4>
                 {b.variante && e.variante[b.variante] && <p class="el-sous">{e.variante[b.variante]}</p>}
                 {b.statut ? (
                   <p>{e.statut[b.statut] ?? b.statut}{e.raisonDonnee && b.raison ? ` ${b.raison}.` : ""}</p>
                 ) : (
                   b.lignes.map((l: any) => {
-                    const sous = l["Libellé du canton"] ?? l["Libellé de la section électorale"];
+                    const sous = l.sous ?? l["Libellé du canton"] ?? l["Libellé de la section électorale"];
                     const pCols = Object.keys(l.participation ?? {});
                     const rCols = [...new Set((l.resultats ?? []).flatMap((r: any) => Object.keys(r)))] as string[];
                     return (
                       <div class="el-ligne">
                         {sous && <p class="el-sous">{l["Code du canton"] ? `${l["Code du canton"]} · ` : ""}{sous}</p>}
-                        <div class="el-scroll">
-                          <table class="el-table">
-                            <caption>{e.participation}</caption>
-                            <thead><tr>{pCols.map((k) => <th scope="col">{k}</th>)}</tr></thead>
-                            <tbody><tr>{pCols.map((k) => <td>{l.participation[k]}</td>)}</tr></tbody>
-                          </table>
-                        </div>
+                        {pCols.length > 0 && (
+                          <div class="el-scroll">
+                            <table class="el-table">
+                              <caption>{e.participation}</caption>
+                              <thead><tr>{pCols.map((k) => <th scope="col">{k}</th>)}</tr></thead>
+                              <tbody><tr>{pCols.map((k) => <td>{l.participation[k]}</td>)}</tr></tbody>
+                            </table>
+                          </div>
+                        )}
                         <div class="el-scroll">
                           <table class="el-table">
                             <caption>{e.resultats}</caption>
@@ -84,9 +86,9 @@ const sansLien = (s: string) => s.replace(/\s*—\s*https?:\/\/\S+/, "");
                   })
                 )}
                 <p class="el-src">
-                  {`${e.source} : `}<a href={b.source.fichier ?? b.source.jeu} rel="noopener">{b.source.mention.replace(/^Source\s*:\s*/, "")}</a>
-                  {b.source.derniere_mise_a_jour && ` · ${e.updated} ${jour(b.source.derniere_mise_a_jour)}`}
-                  {b.source.consulte && ` · ${e.accessed} ${jour(b.source.consulte)}`}
+                  {b.source && <>{`${e.source} : `}<a href={b.source.fichier ?? b.source.jeu} rel="noopener">{(b.source.mention || b.source.fichier).replace(/^Source\s*:\s*/, "")}</a></>}
+                  {b.source?.derniere_mise_a_jour && ` · ${e.updated} ${jour(b.source.derniere_mise_a_jour)}`}
+                  {b.source?.consulte && ` · ${e.accessed} ${jour(b.source.consulte)}`}
                   {b.date_source && lien(b.date_source) && (
                     <>{` · ${e.dateSource} `}<a href={lien(b.date_source)} rel="noopener">{sansLien(b.date_source)}</a></>
                   )}

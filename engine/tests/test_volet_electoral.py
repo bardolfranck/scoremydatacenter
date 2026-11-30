@@ -62,7 +62,9 @@ def test_la_note_ignore_le_vote():
     methodology = load_methodology()
     dcs = load_datacenters(REPO_ROOT.parent / "smdc-newsroom" / "calibration")
     vus = 0
-    for _pays, table, carte in _tables():
+    for pays, table, carte in _tables():
+        if pays == "US":
+            carte = _builder()._carte_us(carte)
         for dc_id, dc in dcs.items():
             entree = carte.get(dc_id)
             if not entree or not entree.get("communes"):
@@ -99,7 +101,7 @@ def test_chaque_fiche_a_tout_le_panel_de_son_pays():
     out, trous, _attente = mod.construire()
     assert not trous, trous[:10]
     assert sum(1 for v in out.values() if v["pays"] == "FR") > 300
-    panels = {"FR": [t for t, _ in mod.PANEL_FR], "NL": [t for _, t in mod.PANEL_NL]}
+    panels = {"FR": [t for t, _ in mod.PANEL_FR], "NL": [t for _, t in mod.PANEL_NL], "US": list(mod.PANEL_US)}
     for dc_id, v in out.items():
         for c in v["communes"]:
             assert [s["type"] for s in c["scrutins"]] == panels[v["pays"]], dc_id
@@ -147,3 +149,23 @@ def test_le_portrait_ne_dit_plus_pas_une_donnee_de_plus():
     texte = EXPLAINER.read_text(encoding="utf-8")
     for phrase in ("pas une donnée de plus", "not one datum more", "geen gegeven extra"):
         assert phrase not in texte, f"« {phrase} » est faux depuis le volet électoral"
+
+
+def test_l_adaptateur_us_renomme_sans_calculer():
+    mod = _builder()
+    bloc = {
+        "type": "presidentielle", "tour": "general", "date": "2024-11-05", "millesime": 2024,
+        "certification": {"statut": "certifie"},
+        "source": {"page": "https://elections.example.gov/p", "fichier": "https://elections.example.gov/f.csv",
+                   "organe": "Example Department of Elections", "consulte": "2026-11-30", "sha256": "ab"},
+        "lignes": [{"unite": "X County", "contest": "President", "resultats": [
+            {"candidat": "A", "parti": "P", "voix": "120"}, {"candidat": "Total Votes Cast", "parti": "", "voix": "200"}]}],
+    }
+    out = mod._us_bloc(bloc)
+    assert out["lignes"][0]["participation"] == {}
+    assert [r["voix"] for r in out["lignes"][0]["resultats"]] == ["120", "200"]
+    assert out["source"]["fichier"] == "https://elections.example.gov/p"
+    sans = mod._us_bloc({"type": "senat", "tour": "general", "date": "2026-11-03", "millesime": 2026,
+                         "statut": "non_certifie", "raison": "UNOFFICIAL"})
+    assert "lignes" not in sans and sans["statut"] == "non_certifie"
+    assert set(re.findall(r"\d+", json.dumps(out))) <= set(re.findall(r"\d+", json.dumps(bloc)))
