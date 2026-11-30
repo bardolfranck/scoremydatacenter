@@ -29,7 +29,7 @@ const FR = {
   } as Record<string, { lead: string; officialLabels: string }>,
   plusieurs: {
     document: "Un document officiel situe le site sur plusieurs communes : un bloc par commune, sans addition.",
-    limite: "Le point du site est approximatif et proche d'une limite communale : les deux communes sont publiées, sans addition.",
+    limite: "Le point du site est approximatif et proche d'une limite communale : chaque commune concernée est publiée, sans addition.",
   },
   type: {
     municipales: "Municipales", legislatives: "Législatives", europeennes: "Européennes",
@@ -76,7 +76,7 @@ const EN: typeof FR = {
   },
   plusieurs: {
     document: "An official document places the site in several municipalities: one block per municipality, never added up.",
-    limite: "The site's location is approximate and close to a municipal boundary: both municipalities are published, never added up.",
+    limite: "The site's location is approximate and close to a municipal boundary: each municipality concerned is published, never added up.",
   },
   type: {
     municipales: "Municipal", legislatives: "Legislative", europeennes: "European",
@@ -123,7 +123,7 @@ const NL: typeof FR = {
   },
   plusieurs: {
     document: "Een officieel document plaatst de site in meerdere gemeenten: één blok per gemeente, nooit opgeteld.",
-    limite: "De locatie van de site is bij benadering en ligt dicht bij een gemeentegrens: beide gemeenten worden gepubliceerd, nooit opgeteld.",
+    limite: "De locatie van de site is bij benadering en ligt dicht bij een gemeentegrens: elke betrokken gemeente wordt gepubliceerd, nooit opgeteld.",
   },
   type: {
     municipales: "Gemeenteraad", legislatives: "Parlement", europeennes: "Europees",
