@@ -100,6 +100,7 @@ def _dico(tmp_path, entrees, heritage=()):
     cat.write_text(json.dumps({"sources": [
         {"source_id": "us-va-deq", "access": {"url": "https://www.deq.virginia.gov/permits"}},
         {"source_id": "ie-epa-leap", "access": {"url": "https://data.epa.ie/leap/api/v1"}},
+        {"source_id": "world-op-cleanarc", "access": {"url": "https://www.cleanarc.com/"}},
     ]}))
     return d, cat
 
@@ -173,11 +174,44 @@ def test_une_source_absente_du_catalogue_est_signalee(tmp_path):
     assert any("inconnue" in p for p in documents_dictionary_gate([], d, cat))
 
 
+def _entree_acteur(**extra):
+    return _entree(**{"categorie": "acteurs_du_projet", "role": "operator",
+                      "sources": [{"rang": 1, "source_id": "world-op-cleanarc"}], **extra})
+
+
 def test_un_document_d_acteur_exige_une_entree_pour_son_role(tmp_path):
-    d, cat = _dico(tmp_path, [_entree(categorie="acteurs_du_projet", role="operator", sources=[])])
+    d, cat = _dico(tmp_path, [_entree_acteur()])
     assert documents_dictionary_gate(_fiches(tmp_path, project_party_documents=[ACTEUR]), d, cat) == []
     archi = {**ACTEUR, "role": "architect"}
     assert documents_dictionary_gate(_fiches(tmp_path, project_party_documents=[archi]), d, cat)
+
+
+def test_le_role_ne_suffit_pas_l_hote_de_l_acteur_compte(tmp_path):
+    """Trou du 2026-11-30 (dossier Fouju) : le gate ne lisait que le rôle. Une entrée « operator »
+    validée ouvrait alors tout domaine du pays — une copie CNDP, un agrégateur, un concurrent."""
+    d, cat = _dico(tmp_path, [_entree_acteur()])
+    for url in ("https://www.debatpublic.fr/dossier.pdf", "https://baxtel.com/x",
+                "https://cleanarc.com.evil.example/va1"):
+        assert documents_dictionary_gate(
+            _fiches(tmp_path, project_party_documents=[{**ACTEUR, "url": url}]), d, cat), url
+    # Un autre hôte de l'acteur (fiche technique PDF) se déclare, comme pour les officiels.
+    sous = {**ACTEUR, "url": "https://go.cleanarc.com/sheet.pdf"}
+    assert documents_dictionary_gate(_fiches(tmp_path, project_party_documents=[sous]), d, cat)
+    d, cat = _dico(tmp_path, [_entree_acteur(sources=[{"rang": 1, "source_id": "world-op-cleanarc",
+                                                       "hotes_documents": ["go.cleanarc.com"]}])])
+    assert documents_dictionary_gate(_fiches(tmp_path, project_party_documents=[sous]), d, cat) == []
+
+
+def test_une_entree_d_acteur_sans_source_n_ouvre_aucun_hote(tmp_path):
+    d, cat = _dico(tmp_path, [_entree_acteur(sources=[])])
+    assert documents_dictionary_gate(_fiches(tmp_path, project_party_documents=[ACTEUR]), d, cat)
+
+
+def test_l_hote_ouvert_pour_un_role_ne_l_est_pas_pour_un_autre(tmp_path):
+    archi = _entree(categorie="acteurs_du_projet", role="architect", entry_id="us-archi", sources=[])
+    d, cat = _dico(tmp_path, [_entree_acteur(), archi])
+    doc = {**ACTEUR, "role": "architect"}
+    assert documents_dictionary_gate(_fiches(tmp_path, project_party_documents=[doc]), d, cat)
 
 
 def test_sans_dictionnaire_rien_ne_se_verse(tmp_path):
