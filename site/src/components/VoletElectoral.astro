@@ -3,7 +3,7 @@
 // Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
 // https://scoremydatacenter.org · independent data center acceptability-risk score
 //
-// Volet « Électoral » du portrait (spec R&D 2026-11-29, §8 ; GO Franck 2026-11-29).
+// Volet « Électoral » du portrait (spec R&D 2026-11-29, §8 ; GO Franck 2026-11-29 FR, 2026-11-30 NL).
 //
 // 🔴 CONSTATER, NE PAS JUGER. Les lignes du ministère sont recopiées telles quelles, dans
 // l'ordre et sous les libellés du fichier officiel : ni somme, ni recalcul, ni regroupement,
@@ -11,7 +11,7 @@
 // en avant. Aucun texte ne commente un vote ni ne le rapproche de la note ou de la
 // contestation.
 //
-// La tranche vient de site/.generated/electoral-fr.json (scripts/build_electoral.py), lue
+// La tranche vient de site/.generated/electoral.json (scripts/build_electoral.py), lue
 // au build par le système de fichiers : jamais importée (pas de gros morceau JSON dans le
 // paquet), jamais servie. Sans newsroom (CI), le fichier est vide et le volet absent.
 import { readFileSync, existsSync } from "node:fs";
@@ -25,12 +25,14 @@ const { dcId, lang } = Astro.props as Props;
 
 const g = globalThis as any;
 if (g.__smdcElectoral === undefined) {
-  const p = [resolve(process.cwd(), ".generated/electoral-fr.json"),
-             resolve(process.cwd(), "site/.generated/electoral-fr.json")].find((x) => existsSync(x));
+  const p = [resolve(process.cwd(), ".generated/electoral.json"),
+             resolve(process.cwd(), "site/.generated/electoral.json")].find((x) => existsSync(x));
   g.__smdcElectoral = p ? JSON.parse(readFileSync(p, "utf-8")) : {};
 }
 const volet = g.__smdcElectoral[dcId] as any;
 const e = copie(ELECTORAL, lang);
+// L'en-tête dit QUELLE source officielle est recopiée : il suit le pays de la fiche.
+const tp = volet ? (e.pays[volet.pays] ?? e.pays.FR) : e.pays.FR;
 const fmt = new Intl.DateTimeFormat(e.locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const jour = (iso?: string) => (iso ? fmt.format(new Date(`${iso}T00:00:00Z`)) : "");
 const lien = (s: string) => s.match(/https?:\/\/\S+/)?.[0];
@@ -39,20 +41,22 @@ const sansLien = (s: string) => s.replace(/\s*—\s*https?:\/\/\S+/, "");
 {volet && (
   <section class="pt-electoral" aria-labelledby="pt-electoral-title">
     <h2 id="pt-electoral-title">{e.title}</h2>
-    <p class="pt-note">{e.lead}</p>
-    {e.officialLabels && <p class="pt-note">{e.officialLabels}</p>}
+    <p class="pt-note">{tp.lead}</p>
+    {tp.officialLabels && <p class="pt-note">{tp.officialLabels}</p>}
     {volet.plusieurs && <p class="pt-note">{e.plusieurs[volet.plusieurs as "document" | "limite"]}</p>}
     {volet.communes.map((c: any) => (
       <div class="el-commune">
         <h3>{c.nom}{" "}<span class="el-insee">({c.insee})</span></h3>
         {c.scrutins.map((s: any) => (
           <details class="el-scrutin">
-            <summary>{`${(e.type as any)[s.type]} ${s.tours[0]?.millesime ?? ""}`}</summary>
+            <summary>{`${e.type[s.type] ?? s.type} ${s.tours[0]?.millesime ?? ""}`}</summary>
+            {s.plusieurs && <p class="pt-note">{e.plusieursWaterschappen}</p>}
             {s.tours.map((b: any) => (
               <div class="el-tour">
-                <h4>{`${(e.tour as any)[b.tour] ?? b.tour} · ${jour(b.date)}`}</h4>
+                <h4>{`${b.libelle ?? (e.tour as any)[b.tour] ?? b.tour} · ${jour(b.date)}`}</h4>
+                {b.variante && e.variante[b.variante] && <p class="el-sous">{e.variante[b.variante]}</p>}
                 {b.statut ? (
-                  <p>{(e.statut as any)[b.statut] ?? b.statut}{e.raisonDonnee && b.raison ? ` ${b.raison}.` : ""}</p>
+                  <p>{e.statut[b.statut] ?? b.statut}{e.raisonDonnee && b.raison ? ` ${b.raison}.` : ""}</p>
                 ) : (
                   b.lignes.map((l: any) => {
                     const sous = l["Libellé du canton"] ?? l["Libellé de la section électorale"];
