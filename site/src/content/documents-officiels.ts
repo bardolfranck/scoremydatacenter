@@ -23,6 +23,7 @@ const FR = {
   atteste: "atteste :",
   verifie: "lien vérifié le {date}",
   indisponible: "lien indisponible depuis le {date}",
+  misEnLigne: "mis en ligne le {date}",
   accessibleDepuis: "accessible depuis {pays}",
   paysAcces: {
     AT: "l'Autriche",
@@ -103,6 +104,7 @@ const EN: typeof FR = {
   atteste: "attests:",
   verifie: "link checked on {date}",
   indisponible: "link unavailable since {date}",
+  misEnLigne: "posted online on {date}",
   accessibleDepuis: "accessible from {pays}",
   paysAcces: {
     AT: "Austria",
@@ -179,6 +181,7 @@ const NL: typeof FR = {
   atteste: "staaft:",
   verifie: "link gecontroleerd op {date}",
   indisponible: "link niet beschikbaar sinds {date}",
+  misEnLigne: "online gezet op {date}",
   accessibleDepuis: "alleen toegankelijk vanuit {pays}",
   paysAcces: {
     AT: "Oostenrijk",

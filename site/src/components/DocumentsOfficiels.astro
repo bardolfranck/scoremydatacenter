@@ -22,8 +22,11 @@ const fmt = (iso: string) => {
 };
 // Date de l'ACTE au mois ou à l'année (2026-11-24, OFEN 12665) : « avril 2026 », jamais un jour
 // inventé. Le 01 de `date` n'est qu'un marqueur (schéma, date_precision).
+// Sans date imprimée, la date est celle de la MISE EN LIGNE par l'autorité (Franck 2026-11-30,
+// calendriers CCBRC) : elle se dit comme telle, jamais comme la date de l'acte.
 const fmtActe = (d: any) =>
-  d.date_precision === "year" ? String(d.date).slice(0, 4)
+  d.date_kind === "published_online" ? t.misEnLigne.replace("{date}", fmt(d.date))
+  : d.date_precision === "year" ? String(d.date).slice(0, 4)
   : d.date_precision === "month"
     ? new Intl.DateTimeFormat(t.locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${d.date}T00:00:00Z`))
     : fmt(d.date);

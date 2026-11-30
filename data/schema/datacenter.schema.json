@@ -421,6 +421,10 @@
                 ],
                 "description": "Attachment of the act to the site: same operator AND a proof of place (same_address, official_perimeter, or — official_documents only — dc_named or project_named). Mandatory for every document versed from 2026-11-24, in both sections; the 672 official documents served before carry none and are named in the newsroom's _heritage_rattachement.json (a list that cannot grow)."
               },
+              "date_kind": {
+                "enum": ["published_online"],
+                "description": "Set ONLY when the authority prints NO date on the document (a calendar, an information sheet): `date` is then the date the authority PUT IT ONLINE, read from the authority's own site (e.g. the WordPress media API), never a file's creation date nor a URL path. The fiche shows « mis en ligne le … ». Decision Franck 2026-11-30 (Fouju, calendriers CCBRC)."
+              },
               "date_precision": {
                 "enum": [
                   "month",
@@ -680,6 +684,10 @@
                   }
                 ],
                 "description": "Attachment of the act to the site: same operator AND a proof of place. Mandatory for every document versed from 2026-11-24, in both sections; the 672 official documents served before carry none and are named in the newsroom's _heritage_rattachement.json (a list that cannot grow)."
+              },
+              "date_kind": {
+                "enum": ["published_online"],
+                "description": "Set ONLY when the authority prints NO date on the document (a calendar, an information sheet): `date` is then the date the authority PUT IT ONLINE, read from the authority's own site (e.g. the WordPress media API), never a file's creation date nor a URL path. The fiche shows « mis en ligne le … ». Decision Franck 2026-11-30 (Fouju, calendriers CCBRC)."
               },
               "date_precision": {
                 "enum": [

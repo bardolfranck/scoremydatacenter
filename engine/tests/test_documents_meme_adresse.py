@@ -294,6 +294,23 @@ def test_une_date_au_mois_porte_le_01_et_sa_precision():
     assert _schema_errors(_fiche(official_documents=[{**rapport, "date_precision": "jour"}]), _schema(), "t")
 
 
+def test_une_date_de_mise_en_ligne_se_dit_comme_telle():
+    """Calendriers CCBRC (Fouju, Franck 2026-11-30) : aucune date imprimée ; la seule date publiée
+    par l'autorité est la mise en ligne. Elle se sert avec `date_kind: published_online` et la
+    fiche dit « mis en ligne le … » — jamais comme la date de l'acte."""
+    cal = {"type": "public_statement", "authority": "Communauté de communes Brie des Rivières et Châteaux",
+           "reference": None, "date": "2026-09-01", "date_kind": "published_online",
+           "url": "https://www.briedesrivieresetchateaux.fr/wp-content/uploads/2026/09/Calendrier_du_projet_Campus_IA_.pdf",
+           "accessed": "2026-11-30", "supports": ["project_status"],
+           "match": {"operator": "Campus AI", "address": "Fouju (77)", "proof": "dc_named"}}
+    assert _schema_errors(_fiche(official_documents=[cal]), _schema(), "t") == []
+    assert _schema_errors(_fiche(official_documents=[{**cal, "date_kind": "file_created"}]), _schema(), "t")
+    composant = (REPO / "site" / "src" / "components" / "DocumentsOfficiels.astro").read_text(encoding="utf-8")
+    assert 'd.date_kind === "published_online"' in composant and "t.misEnLigne" in composant
+    textes = (REPO / "site" / "src" / "content" / "documents-officiels.ts").read_text(encoding="utf-8")
+    assert textes.count("misEnLigne:") == 3, "fr, en, nl"
+
+
 def test_project_named_rattache_par_le_nom_distinctif_du_projet(tmp_path):
     """OFEN 12665 : « Nom du projet D4 / Exploitant Infomaniak », sans adresse ni commune. Le
     nom « D4 » désigne une seule fiche du corpus : rattaché. « Campus » en désigne plusieurs :
