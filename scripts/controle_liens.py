@@ -44,7 +44,10 @@ from engine.core import datacenter_paths  # noqa: E402
 
 CAL = Path(os.environ.get("NEWSROOM_CAL",
                           Path(__file__).resolve().parent.parent.parent / "smdc-newsroom" / "calibration"))
-CHAMPS = ("official_documents", "same_address_documents", "project_party_documents")
+# « Contributions et recours de tiers » (2026-11-30) : servis comme les autres, donc contrôlés.
+# Sans lien (non publié par l'auteur), `url` est null : on ne contrôle que les liens réels.
+CHAMPS = ("official_documents", "same_address_documents", "project_party_documents",
+          "third_party_documents")
 UA = "ScoreMyDataCenter-link-check/1.0 (+https://scoremydatacenter.org)"
 PAUSE_PAR_HOTE = 2.0
 ECHECS = {"casse", "migre", "suspect", "injoignable"}
@@ -131,7 +134,7 @@ def liens(fiche: dict) -> set[str]:
         return set()
     ident = fiche.get("identity") or {}
     return {str(d.get("url")) for c in CHAMPS for d in ident.get(c) or []
-            if isinstance(d, dict) and not d.get("link_unavailable_since")}
+            if isinstance(d, dict) and d.get("url") and not d.get("link_unavailable_since")}
 
 
 def liens_nouveaux(avant: dict | None, apres: dict) -> set[str]:
