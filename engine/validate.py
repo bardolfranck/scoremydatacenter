@@ -445,7 +445,7 @@ def _validation_croisee(v) -> bool:
 def charger_dictionnaire(dico_dir: Path, catalogue: Path) -> dict:
     """Le dictionnaire des sources de documents, réduit à ce que le gate décide.
 
-    Rend {"officiel": {pays: {hôtes}}, "acteurs": {pays: {rôles}}, "heritage": {(fiche, url)},
+    Rend {"officiel": {pays: {hôtes}}, "acteurs": {pays: {rôle: {hôtes}}}, "heritage": {(fiche, url)},
     "problemes": [...]}. Seules les entrées `validee`/`active` (GO Franck, ou validation
     codeur-site après revue croisée) ouvrent un hôte. Le pays `*` (supra.json : Commission,
     BEI, BERD, Banque mondiale, ONU…) ouvre ses hôtes à toutes les fiches :
@@ -487,10 +487,13 @@ def charger_dictionnaire(dico_dir: Path, catalogue: Path) -> dict:
                     f"go_franck, ou validation codeur-site après une revue croisée `ok` d'un 2e agent")
                 continue
             pays = str(e.get("pays", "")).upper()
+            # Un document d'acteur ouvre son RÔLE et les HÔTES de ses sources — jamais le rôle
+            # seul : validée sans hôte, l'entrée « operator » ouvrait n'importe quel domaine de
+            # tout le pays (relecteur indépendant, dossier Fouju, 2026-11-30).
             if e.get("categorie") == "acteurs_du_projet":
-                out["acteurs"].setdefault(pays, set()).add(e.get("role"))
-                continue
-            hotes = out["officiel"].setdefault(pays, set())
+                hotes = out["acteurs"].setdefault(pays, {}).setdefault(e.get("role"), set())
+            else:
+                hotes = out["officiel"].setdefault(pays, set())
             for s in e.get("sources") or []:
                 src = cat.get(s.get("source_id")) or {}
                 h = (urlparse(str((src.get("access") or {}).get("url") or "")).hostname or "").lower()
@@ -609,11 +612,21 @@ def documents_dictionary_gate(paths: list[Path], dico_dir: Path, catalogue: Path
                 f"d'aucune entrée validée du dictionnaire {pays or '?'} ni supra — ajouter l'entrée "
                 f"(témoin + revue croisée + validation) avant de verser")
         for i, doc in enumerate(ident.get("project_party_documents") or []):
-            if doc.get("role") in set(dico["acteurs"].get(pays, ())) | set(dico["acteurs"].get("*", ())):
+            role = doc.get("role")
+            par_role = [dico["acteurs"].get(k, {}) for k in (pays, "*")]
+            if not any(role in r for r in par_role):
+                problems.append(
+                    f"GATE DICTIONNAIRE: {p.name}: project_party_documents[{i}]: aucune entrée validée "
+                    f"« acteurs_du_projet » pour le rôle {role!r} en {pays or '?'}")
+                continue
+            hote = (urlparse(str(doc.get("url") or "")).hostname or "").lower()
+            ouverts = set().union(*(r.get(role, set()) for r in par_role))
+            if _hote_dans(hote, ouverts) or (p.stem, str(doc.get("url") or "")) in dico["heritage"]:
                 continue
             problems.append(
-                f"GATE DICTIONNAIRE: {p.name}: project_party_documents[{i}]: aucune entrée validée "
-                f"« acteurs_du_projet » pour le rôle {doc.get('role')!r} en {pays or '?'}")
+                f"GATE DICTIONNAIRE: {p.name}: project_party_documents[{i}]: {hote or doc.get('url')!r} "
+                f"n'est la source d'aucune entrée validée « acteurs_du_projet » ({role}) en {pays or '?'} — "
+                f"le rôle ne suffit pas, l'hôte de l'acteur doit être au catalogue")
     return problems
 
 
