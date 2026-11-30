@@ -50,7 +50,7 @@ def _tables():
         d = ELECTORAL / dossier
         if (d / nom_table).exists():
             yield pays, json.loads((d / nom_table).read_text(encoding="utf-8")), \
-                json.loads((d / "fiches_communes.json").read_text(encoding="utf-8"))
+                json.loads((d / mod.CARTES.get(pays, "fiches_communes.json")).read_text(encoding="utf-8"))
 
 
 def _jsonable(x):
