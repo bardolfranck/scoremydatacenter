@@ -172,3 +172,14 @@ def test_un_hote_partage_ne_s_ouvre_que_par_son_chemin(tmp_path):
     assert documents_dictionary_gate(_fiches(tmp_path, third_party_documents=[bon]), d, cat) == []
     autre = {**TIERS, "url": "https://data.over-blog-kiwi.com/9/99/99/99/20251004/ob_tract.pdf"}
     assert documents_dictionary_gate(_fiches(tmp_path, third_party_documents=[autre]), d, cat)
+
+
+def test_le_controle_des_liens_ouvre_aussi_les_tiers():
+    """Versement Fouju du 2026-11-30 : « aucun lien nouveau » — le contrôle ignorait la rubrique.
+    Un lien servi est un lien contrôlé ; un tiers sans lien (url null) n'en ajoute aucun."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("controle_liens", REPO / "scripts" / "controle_liens.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    fiche = {"identity": {"third_party_documents": [TIERS, {**TIERS, "url": None, "attested_by": ACTE["url"]}]}}
+    assert mod.liens(fiche) == {TIERS["url"]}
