@@ -49,12 +49,17 @@ jobs:
         working-directory: scoremydatacenter
         run: uv run python scripts/build_prod_artifacts.py   # no media.env in CI → no R2, no media-sat
 
-      - name: Veille FR — digest → newsroom
-        working-directory: scoremydatacenter
-        run: make veille-fr        # detection only, no LLM key needed
+      # Veille FR (GDELT) RETIRÉE le 2026-12-01 : 0 récolte utile depuis le 04-09 (429 ou réponse
+      # vide), cron vert tous les jours. Un robot qui ne reçoit rien est retiré, pas laissé à tourner.
+      # Le futur module « fil actu » du moissonneur la remplacera. `make veille-fr` reste lançable à la main.
 
       - name: Actu — classify (Sonnet) + gate → newsroom archive
         working-directory: scoremydatacenter
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: make veille-actu      # GREEN auto-approved in the archive; RED awaits Franck. NEVER deploys.
+
+      - name: Garde d'effondrement — un robot à 0 plus de 7 jours passe le job au rouge
+        if: always()               # même si une étape a échoué ; consigne d'abord, ne bloque aucun dépôt
+        working-directory: scoremydatacenter
+        run: make garde-robots

@@ -1,4 +1,4 @@
-.PHONY: comparator-projection validate score rescore build test install deploy-worker deploy-pages headers headers-check onepager collect-drafts collect-governance collect-signal onboard-dc refresh-signal promote sync-api-r2 veille-fr veille-actu actu-latest collect-projects status-proof suivi suivi-qualifie habitations validate-corpus controle-liens controle-liens-ecriture
+.PHONY: comparator-projection validate score rescore build test install deploy-worker deploy-pages headers headers-check onepager collect-drafts collect-governance collect-signal onboard-dc refresh-signal promote sync-api-r2 veille-fr veille-actu garde-robots actu-latest collect-projects status-proof suivi suivi-qualifie habitations validate-corpus controle-liens controle-liens-ecriture
 
 # LA COUCHE DE COLLECTE EST PRIVÉE (décision Franck, 2026-10-02). Le dépôt public porte la
 # méthode — moteur de notation, gates, méthodologie, site ; la machine qui va CHERCHER la
@@ -384,6 +384,17 @@ veille-actu:
 	@cd $(NEWSROOM) && git add actu && \
 	  if git diff --cached --quiet; then echo "veille-actu: rien de neuf"; \
 	  else git commit -q -m "actu: archive $$(date +%F)" && (git push -q 2>/dev/null && echo "veille-actu: archive poussée au newsroom" || echo "veille-actu: commit local (push différé — offline?)"); fi
+
+# Garde d'effondrement (2026-12-01) — DERNIÈRE étape du job veille (`if: always()`). Un robot ou un
+# flux sans récolte depuis plus de 7 jours (échec, vide ou manifest absent) écrit `garde` dans son
+# manifest du jour, puis le job passe au ROUGE. Elle consigne d'abord (aucun dépôt n'est bloqué) et
+# ne sort en erreur qu'après. Le radar veille-fr est resté à 0 du 04-09 au 30-11 avec un cron vert.
+garde-robots:
+	@rc=0; $(COLLECT).garde_robots --newsroom $(NEWSROOM) || rc=$$?; \
+	  cd $(NEWSROOM) && git add -- actu && \
+	  if git diff --cached --quiet; then echo "garde-robots: rien à consigner"; \
+	  else git commit -q -m "garde-robots: $$(date +%F)" && (git push -q 2>/dev/null && echo "garde-robots: consigné au newsroom" || echo "garde-robots: commit local (push différé — offline?)"); fi; \
+	  exit $$rc
 
 # Phase-1 « site vivant » — daily OSM pipeline-project collection → newsroom deposit. DETECTION only
 # (like veille-fr): NEVER deploys, NEVER a grade. Feeds the « nouveaux projets » banner downstream.
