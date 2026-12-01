@@ -1,4 +1,4 @@
-.PHONY: comparator-projection validate score rescore build test install deploy-worker deploy-pages headers headers-check onepager collect-drafts collect-governance collect-signal onboard-dc refresh-signal promote sync-api-r2 veille-fr veille-actu garde-robots actu-latest collect-projects status-proof suivi suivi-qualifie habitations validate-corpus controle-liens controle-liens-ecriture
+.PHONY: comparator-projection validate score rescore build test install deploy-worker deploy-pages headers headers-check onepager collect-drafts collect-governance collect-signal onboard-dc refresh-signal promote sync-api-r2 veille-fr veille-actu garde-robots moisson actu-latest collect-projects status-proof suivi suivi-qualifie habitations validate-corpus controle-liens controle-liens-ecriture
 
 # LA COUCHE DE COLLECTE EST PRIVÉE (décision Franck, 2026-10-02). Le dépôt public porte la
 # méthode — moteur de notation, gates, méthodologie, site ; la machine qui va CHERCHER la
@@ -463,6 +463,21 @@ suivi-qualifie:
 	@cd $(NEWSROOM) && git add suivi && \
 	  if git diff --cached --quiet; then echo "suivi: rien de neuf"; \
 	  else git commit -q -m "suivi: passage qualifié $$(date +%F)" && (git push -q 2>/dev/null && echo "suivi: poussé au newsroom" || echo "suivi: commit local (push différé — offline?)"); fi
+
+# Moissonneur (Franck 2026-12-01) — passe HEBDOMADAIRE : chaque module (fil actu pour commencer)
+# rend des sites cités ; le tronc (newsroom pipelines/moisson, EU) les compare au corpus SERVI,
+# rattache ce qui est en stock, fait trier le reste par Jev et écrit moisson/<date>/digest.md.
+# Rien n'est publié, aucune fiche n'est écrite : l'agent du pays crée les fiches par le WORKFLOW.
+# `--juge jev` se dégrade seul sans TYPESAFE_API_KEY (candidats « non jugés », jamais écartés).
+# skrub (2e signal sur les noms) et pandas ne sont pas des dépendances du moteur : --with.
+MOISSON_MODULES ?= fil-actu
+moisson:
+	PYTHONPATH=$(NEWSROOM) uv run --with pandas --with skrub python -m pipelines.moisson.tronc \
+	  --modules $(MOISSON_MODULES) --juge jev --newsroom $(NEWSROOM) --cal $(NEWSROOM)/calibration
+	@cd $(NEWSROOM) && git add -- moisson && \
+	  if git diff --cached --quiet; then echo "moisson: rien de neuf"; \
+	  else git commit -q -m "moisson: passage $$(date +%F)" -- moisson && \
+	    (git pull -q --rebase && git push -q && echo "moisson: poussé au newsroom" || echo "moisson: commit local (push différé)"); fi
 
 # Distance aux premières habitations (OSM) — un FAIT publié à côté de la note, jamais dedans
 # (Franck 2026-09-21 : on ne mesure pas les dB, on mesure l'exposition). Calcule seulement ce qui
