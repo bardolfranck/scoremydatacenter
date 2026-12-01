@@ -1,0 +1,53 @@
+name: Moisson hebdomadaire (sites cités hors stock)
+
+# Franck 2026-12-01 : un moissonneur multiple et modulaire. Chaque module rend les sites qu'il voit
+# citer (fil actu d'abord ; registres et recherche web ensuite) ; le tronc les compare au corpus
+# servi, rattache ce qui est en stock comme signal de suivi, fait trier le reste par Jev et écrit
+# un digest dans la newsroom (moisson/<date>/). Il ne crée aucune fiche, ne note rien, ne déploie
+# pas. Son manifest est lu par la garde d'effondrement (rouge au-delà de 9 jours sans récolte).
+
+on:
+  schedule:
+    - cron: "30 6 * * 1"   # lundi 06:30 UTC — avant le suiveur (07:00), qui lit les rattachements
+  workflow_dispatch: {}
+
+concurrency:
+  group: suivi             # même groupe que le suiveur : les deux poussent dans la newsroom, en série
+  cancel-in-progress: false
+
+jobs:
+  moisson:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code (public)
+        uses: actions/checkout@v4
+        with:
+          path: scoremydatacenter
+
+      - name: Checkout newsroom (private — needs NEWSROOM_TOKEN)
+        uses: actions/checkout@v4
+        with:
+          repository: bardolfranck/smdc-newsroom
+          token: ${{ secrets.NEWSROOM_TOKEN }}
+          path: smdc-newsroom
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install deps
+        working-directory: scoremydatacenter
+        run: uv sync
+
+      - name: Git identity (for the newsroom commit)
+        run: |
+          git config --global user.name  "smdc-moisson-bot"
+          git config --global user.email "moisson@scoremydatacenter.org"
+
+      # `--juge jev` se dégrade seul sans la clé : les candidats sortent « non jugés », jamais
+      # écartés, et le manifest le dit (juge.arret).
+      - name: Moisson → digest (NO deploy, NO fiche)
+        working-directory: scoremydatacenter
+        env:
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+        run: make moisson
