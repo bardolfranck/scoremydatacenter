@@ -118,5 +118,36 @@ const NL: typeof FR = {
   locale: "nl-NL",
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+const DE: typeof FR = {
+  kicker: "Was die Umweltunterlagen angeben",
+  lire: "Stellungnahme lesen (PDF)", pages: "S.", petitionnaire: "Antragsteller",
+  secours: "Notstromaggregate und Kraftstoff", bruit: "Erfasster Lärm", voisinage: "Nachbarschaft",
+  energie: "Energie und Wärme", eau: "Wasser und Kühlung", emissions: "Emissionen",
+  emploi: "Arbeitsplätze", emprise: "Flächeninanspruchnahme und Bebauung", icpe: "ICPE-Einstufung",
+  reserves: "Vorbehalte der Behörde", autresNiv: "Weitere in der Stellungnahme genannte Pegel",
+  periode: "", jour: "Tag", nuit: "Nacht", mesure: "Messung", autres: "Weitere in der Stellungnahme",
+  caveatGroupes: "Notstromleistung – nicht die vom Standort verbrauchte Leistung",
+  bruitNote: "Im UVP-Bericht erfasster Zustand, vor Inbetriebnahme.",
+  pasUneNote: "Diese Zahlen sind keine Bewertung.",
+  pasUneNoteSuite: " Sie stammen aus den vom Antragsteller eingereichten Unterlagen und aus der Stellungnahme der Umweltbehörde (autorité environnementale); wir geben sie mit ihrem Wortlaut und ihrer Seitenangabe wieder, wir bewerten sie nicht.",
+  bloc: "Dieser Block existiert nur für Projekte, die einer Umweltprüfung unterliegen – eine Minderheit der Standorte.",
+  absence: "Sein Fehlen bedeutet nicht, dass es keine Auswirkungen gibt",
+  absenceSuite: ": Es zeigt an, dass in unserem Korpus bisher kein verwertbares öffentliches Dokument ermittelt wurde.",
+  niveauxLabel: "Erfasste Pegel", emergenceLabel: "Pegelerhöhung (Emergenz)",
+  avisPluriel: "Stellungnahmen der Umweltbehörde zu diesem Standort",
+  sansDate: "Datum nicht bestätigt",
+  explication: "Erläuterung",
+  differe: "unterscheidet sich zwischen den Unterlagen",
+  differeNote: "Zu diesem Standort gibt es mehrere Antragsunterlagen. Werte, die sich zwischen ihnen unterscheiden, werden gekennzeichnet und mit ihrem Datum nebeneinander angezeigt. Eine Abweichung kann von einem neu dimensionierten Projekt, einem anderen Bauabschnitt oder einem korrigierten Wert herrühren: Die Stellungnahme sagt nicht, welche Ursache zutrifft, und wir raten nicht.",
+  icpeTip: "Installation classée pour la protection de l'environnement (ICPE): die französische Regelung, die eine Tätigkeit mit möglichem Risiko oder möglicher Belästigung rahmt, genehmigt und überwacht. Jede Nummer bezeichnet die betreffende Tätigkeit in der nationalen Nomenklatur. Eingestuft zu sein heißt nicht, gefährlich zu sein: Es heißt, reguliert und damit kontrolliert zu werden.",
+  valeursMultiples: "{n} Werte",
+  datePattern: "{j}.{m}.{a}",
+  locale: "de-DE",
+};
+
 /** La copie du bloc dossier : `DOSSIER[lang]`. */
-export const DOSSIER: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const DOSSIER: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

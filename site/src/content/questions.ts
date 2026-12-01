@@ -5,6 +5,7 @@
 // the methodology lead (2026-07-06). Single source for the web block AND the
 // printable one-pager: they can never diverge. FR is the authored original;
 // EN is the translation.
+import { cheminDePage } from "../config/routes";
 
 export interface ChecklistItem {
   q: string;
@@ -378,4 +379,130 @@ export const CHECKLIST_NL: Checklist = {
   pdfHref: "/downloads/questions-data-center-nl.pdf",
   printTitle: "De juiste vragen bij een datacenterproject",
   printFooter: "ScoreMyDataCenter — onafhankelijk observatorium · scoremydatacenter.org · CC BY-SA 4.0",
+};
+
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (lot C,
+// `_held-de-site-c-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+// 🔴 LIENS — en attendant les routes /de/ : chaque lien interne part vers la page ANGLAISE
+// de la même famille. `cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI` tant que
+// `FAMILLES` (config/routes.ts) n'a pas de colonne `de` ; le jour où elle existe, le lien la
+// suit sans qu'on rouvre cette table. Un lecteur allemand n'atterrit jamais sur une page
+// française.
+export const CHECKLIST_DE: Checklist = {
+  intro:
+    "In der Bürgerversammlung, in der Sprechstunde oder im Gemeinderat: Diese Fragen lassen sich so stellen, wie sie hier stehen. Sie folgen den fünf Säulen unseres Bewertungsrasters.",
+  groups: [
+    {
+      pillar: "Energie",
+      icon: "energy",
+      items: [
+        {
+          q: "Welche elektrische Leistung beantragen Sie beim Netz, in Megawatt, und wie weit ist der Antrag auf Netzanschluss?",
+          why: "Die Anschlussleistung zeigt die tatsächliche Größe des Projekts besser als die Fläche des Gebäudes.",
+        },
+        {
+          q: "Wird die erzeugte Abwärme genutzt – von wem, und mit welchem unterzeichneten Vertrag?",
+          why: "Die Abwärmenutzung wird oft angekündigt, selten vertraglich vereinbart.",
+        },
+        {
+          q: "Welche Energieeffizienz (PUE, das Verhältnis zwischen dem gesamten verbrauchten Strom und dem Strom, der tatsächlich die Server versorgt) wird nach Inbetriebnahme gemessen und veröffentlicht?",
+          why: "Eine vor dem Bau versprochene Zahl verpflichtet zu nichts, solange sie nicht gemessen und veröffentlicht ist.",
+        },
+      ],
+    },
+    {
+      pillar: "Wasser",
+      icon: "water",
+      items: [
+        {
+          q: "Wie wird der Standort gekühlt, und wie viel Wasser verbraucht er pro Jahr, entnommen woher – Trinkwassernetz, Brunnen, Fluss?",
+          why: "Je nach Kühltechnik reicht der Wasserverbrauch von nahezu null bis zu erheblichen Mengen.",
+        },
+        {
+          q: "Was geschieht bei einem Dürreerlass: Reduziert der Standort seine Entnahmen, und steht das schriftlich fest?",
+          why: "Die Antwort sollte man vor der Krise kennen, nicht währenddessen.",
+        },
+        {
+          q: "Steht die Zusage zum Wasser in den Genehmigungsunterlagen oder nur in der Kommunikation des Projekts?",
+          why: "Nur was in den amtlichen Unterlagen steht, ist durchsetzbar.",
+        },
+      ],
+    },
+    {
+      pillar: "Fläche & Biodiversität",
+      icon: "land",
+      items: [
+        {
+          q: "Welche Fläche wird baulich in Anspruch genommen, und auf welcher Art von Gelände – Brache, landwirtschaftliche Fläche, Naturraum?",
+          why: "Eine Industriebrache und landwirtschaftliche Flächen haben für die Gemeinde nicht dieselben Kosten.",
+        },
+        {
+          q: "Wie fügt sich das Projekt in das Ziel der Gemeinde ein, sparsam mit Fläche umzugehen („Netto-Null-Flächenverbrauch“, französisches Gesetz Climat et résilience, 2021)?",
+          why: "Die hier verbrauchten Hektar fehlen anderswo – für Wohnungen, Einrichtungen, Gewerbe.",
+        },
+        {
+          q: "Liegen geschützte oder inventarisierte Gebiete (Natura 2000, ZNIEFF – die französischen Inventare bemerkenswerter Naturräume) in der Nähe, und was sagt der UVP-Bericht?",
+          why: "Die Antwort lässt sich online überprüfen; ein Zögern ist ein Signal.",
+        },
+        {
+          q: "Was ist für das Ende der Lebensdauer des Standorts vorgesehen – Rückbau, Wiederherstellung –, und wer bezahlt?",
+          why: "Ohne Plan für das Ende der Lebensdauer wird ein Gebäude dieser Größe zur Last der Gemeinde.",
+        },
+      ],
+    },
+    {
+      pillar: "Lokale Auswirkungen",
+      icon: "local",
+      items: [
+        {
+          q: "Wie viele dauerhafte Arbeitsplätze gibt es am fertigen Standort – ohne die Arbeitsplätze der Bauphase?",
+          why: "Die beiden Zahlen werden oft vermischt, und die der Bauphase ist immer schmeichelhafter.",
+        },
+        {
+          q: "Welcher Lärmpegel an der Grundstücksgrenze, tags und nachts, und wie oft werden die Notstromaggregate getestet?",
+          why: "Der Lärm der Kühlanlagen ist dauerhaft, der der Probeläufe wiederkehrend – beides wird gemessen und in den Unterlagen festgehalten.",
+        },
+        {
+          q: "Welche Steuereinnahmen, für wen genau – die Gemeinde, den Gemeindeverband, das Departement?",
+          why: "Die „für die Region“ angekündigten Einnahmen kommen nicht unbedingt Ihrer Gemeinde zugute.",
+        },
+        {
+          q: "Während der Bauphase: Wie viele Lkw pro Tag, auf welchen Straßen, über wie viele Monate?",
+          why: "Die Bauphase dauert Jahre; sie ist die unmittelbarste Auswirkung für die Anwohner.",
+        },
+      ],
+    },
+    {
+      pillar: "Transparenz & Governance",
+      icon: "transparency",
+      items: [
+        {
+          q: "Wer trägt das Projekt: die eigens gegründete lokale Gesellschaft oder der Konzern dahinter – und wer steht in zehn Jahren Rede und Antwort?",
+          why: "Projekte werden oft von Projektgesellschaften getragen; der heutige Ansprechpartner kann verschwinden.",
+        },
+        {
+          q: "Welche Daten werden während des Betriebs veröffentlicht – gemessener Strom, gemessenes Wasser, gemessene Effizienz –, und in welchem Rhythmus?",
+          why: "Eine Veröffentlichungszusage lässt sich überprüfen; ein mündliches Versprechen nicht.",
+        },
+        {
+          q: "Ist ein Begleitgremium mit Mandatsträgern und Anwohnern vorgesehen, und mit welcher Rolle?",
+          why: "Der Dialog nach der Inbetriebnahme ist der wichtigste Hebel, damit Zusagen eingehalten werden.",
+        },
+        {
+          q: "Wo sind die vollständigen Unterlagen einsehbar, und wann findet die öffentliche Anhörung statt?",
+          why: "Diese Termine eröffnen Ihre Rechte – wer sie verpasst, verliert Rechtsbehelfe (siehe <a href='#droits'>Rechte und Zeitplan</a>).",
+        },
+      ],
+    },
+  ],
+  takeaway:
+    "Eine unbeantwortete Frage ist kein Misserfolg: Notieren Sie sie, datieren Sie sie, fragen Sie schriftlich nach. Genau das tut unser Raster: Was nicht öffentlich dokumentiert ist, zeigt sich im Vertrauensniveau (hoch, mittel oder niedrig), das jede Bewertung begleitet.",
+  printLabel: "Druckversion",
+  printHref: `${cheminDePage("de", "one-pager")}`,
+  pdfLabel: "PDF herunterladen (eine Seite)",
+  pdfHref: "/downloads/questions-data-center-en.pdf",
+  printTitle: "Die richtigen Fragen zu einem Rechenzentrumsprojekt",
+  printFooter: "ScoreMyDataCenter – unabhängige Beobachtungsstelle · scoremydatacenter.org · CC BY-SA 4.0",
 };

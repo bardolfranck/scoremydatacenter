@@ -156,3 +156,51 @@ export const WHATIS_NL: WhatIsDC = {
     { label: "IEA, Energy and AI, 2025", url: "https://www.iea.org/reports/energy-and-ai/executive-summary" },
   ],
 };
+
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (lot C,
+// `_held-de-site-c-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+export const WHATIS_DE: WhatIsDC = {
+  paragraphs: [
+    "Ein Rechenzentrum ist ein Industriegebäude voller Server – der Computer, die Websites, Videos, Onlinedienste und zunehmend künstliche Intelligenz betreiben. Diese Maschinen laufen Tag und Nacht, verbrauchen ununterbrochen Strom und geben Wärme ab, die abgeführt werden muss. Daher rührt ihr Bedarf an Energie und, je nach Kühltechnik, an Wasser.",
+    "Um ein Rechenzentrum zu messen, ist die richtige Einheit nicht die Fläche des Gebäudes, sondern die <strong>elektrische Leistung in Megawatt (MW)</strong> – die Strommenge, die der Standort in jedem Moment abrufen kann.",
+  ],
+  sizesTitle: "Drei sehr unterschiedliche Größen tragen denselben Namen:",
+  sizes: [
+    {
+      label: "„Klassisches“ Rechenzentrum",
+      power: "einige MW",
+      note: "Die große Mehrheit der ~300 französischen Standorte, wie eine große Fabrik an das Verteilnetz angeschlossen<sup><a href='#src-what-is-1'>1</a></sup>",
+    },
+    {
+      label: "Großprojekt",
+      power: "100 bis 200 MW",
+      note: "Der Stromverbrauch von Städten wie Le Mans oder Saint-Étienne<sup><a href='#src-what-is-1'>1</a></sup>",
+    },
+    {
+      label: "Megaprojekt",
+      power: "mehr als 400 MW",
+      note: "Rund zehn Projekte „außerhalb der Norm“ in Frankreich; der Campus IA in Fouju zielt auf 1 400 MW auf rund 90 Hektar<sup><a href='#src-what-is-1'>1</a></sup><sup><a href='#src-what-is-3'>3</a></sup>",
+    },
+  ],
+  scale: {
+    caption: "Die Flächen sind proportional zur elektrischen Leistung.",
+    items: [
+      { mw: 3, mwLabel: "einige MW", label: "klassisches Rechenzentrum" },
+      { mw: 150, mwLabel: "150 MW", label: "Großprojekt ≈ Le Mans" },
+      { mw: 1400, mwLabel: "1 400 MW", label: "Megaprojekt (Fouju)" },
+    ],
+  },
+  statsParagraph:
+    "Heute entfallen auf alle Rechenzentren zusammen rund 2 % des in Frankreich verbrauchten Stroms; RTE rechnet für 2035 mit rund 4 %<sup><a href='#src-what-is-1'>1</a></sup>. Weltweit machen sie 2024 rund 1,5 % des Stromverbrauchs aus<sup><a href='#src-what-is-4'>4</a></sup>.",
+  takeaway:
+    "Dasselbe Wort bezeichnet einen Raum mit einigen Megawatt und einen tausendmal leistungsstärkeren Campus. Bei einem Projekt lautet die erste Frage immer: Wie viele Megawatt?",
+  sourcesLabel: "Quellen:",
+  sources: [
+    { label: "RTE, „Les data centers en chiffres clés“, 2026", url: "https://www.rte-france.com/bases-electricite/consommation-electricite/essor-data-centers-france" },
+    { label: "Journal du Grand Paris, 2025", url: "https://www.lejournaldugrandparis.fr/choose-france-un-campus-dia-geant-en-seine-et-marne/" },
+    { label: "Öffentliche Konsultation Campus IA (concertation publique)", url: "https://www.concertation-campus-ia.fr/fr/comprendre-le-projet" },
+    { label: "IEA, Energy and AI, 2025", url: "https://www.iea.org/reports/energy-and-ai/executive-summary" },
+  ],
+};

@@ -1,5 +1,6 @@
 ---
 import { copie } from "../content/langues";
+import { cheminDePage } from "../config/routes";
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
 // https://scoremydatacenter.org · independent data center acceptability-risk score
@@ -11,50 +12,50 @@ import { copie } from "../content/langues";
 // formal /methodology page (the reference) and must not contradict it — hence the
 // real 5-pillar / 24-indicator structure. Doctrine (Franck 2026-07-30): transparent
 // about the METHOD's shape, opaque about the exact calibration and the corpus.
-interface Props { lang: "fr" | "en"; }
+interface Props { lang: "fr" | "en" | "de"; }
 const { lang } = Astro.props;
 
 // Real A–E scale (methodology.json grade_thresholds): A≥80 B≥65 C≥50 D≥35 E≥0.
 // Real pillars + weights. Indicator VALUES below are illustrative; names are real.
 const PILLARS = [
-  { id: "energy", label: { fr: "Énergie", en: "Energy" }, weight: 25, open: true, sub: 48, grade: "d",
-    note: { fr: "moyenne pondérée des indicateurs", en: "weighted mean of indicators" },
+  { id: "energy", label: { fr: "Énergie", en: "Energy", de: "Energie" }, weight: 25, open: true, sub: 48, grade: "d",
+    note: { fr: "moyenne pondérée des indicateurs", en: "weighted mean of indicators", de: "gewichteter Mittelwert der Indikatoren" },
     indicators: [
-      { id: "E2", label: { fr: "Capacité de raccordement au réseau", en: "Grid connection capacity" }, live: true, w: "×60 %" },
-      { id: "E1", label: { fr: "Intensité carbone du réseau", en: "Grid carbon intensity" }, val: { fr: "80 g/kWh", en: "80 g/kWh" }, w: "×10 %", note: 85 },
-      { id: "E3", label: { fr: "File d'attente de raccordement", en: "Connection queue" }, val: { fr: "18 mois", en: "18 months" }, w: "×10 %", note: 40 },
-      { id: "E4", label: { fr: "Efficacité (PUE annoncé)", en: "Efficiency (announced PUE)" }, val: { fr: "1,3", en: "1.3" }, w: "×10 %", note: 60 },
-      { id: "E5", label: { fr: "Approvisionnement réel (PPA, % EnR)", en: "Actual supply (PPA, % renewables)" }, val: { fr: "partiel", en: "partial" }, w: "×10 %", note: 55 },
+      { id: "E2", label: { fr: "Capacité de raccordement au réseau", en: "Grid connection capacity", de: "Netzanschlusskapazität" }, live: true, w: "×60 %" },
+      { id: "E1", label: { fr: "Intensité carbone du réseau", en: "Grid carbon intensity", de: "CO₂-Intensität des Netzes" }, val: { fr: "80 g/kWh", en: "80 g/kWh", de: "80 g/kWh" }, w: "×10 %", note: 85 },
+      { id: "E3", label: { fr: "File d'attente de raccordement", en: "Connection queue", de: "Warteschlange für den Netzanschluss" }, val: { fr: "18 mois", en: "18 months", de: "18 Monate" }, w: "×10 %", note: 40 },
+      { id: "E4", label: { fr: "Efficacité (PUE annoncé)", en: "Efficiency (announced PUE)", de: "Effizienz (angekündigter PUE)" }, val: { fr: "1,3", en: "1.3", de: "1,3" }, w: "×10 %", note: 60 },
+      { id: "E5", label: { fr: "Approvisionnement réel (PPA, % EnR)", en: "Actual supply (PPA, % renewables)", de: "Tatsächlicher Bezug (PPA, % EE)" }, val: { fr: "partiel", en: "partial", de: "teilweise" }, w: "×10 %", note: 55 },
     ] },
-  { id: "water", label: { fr: "Eau", en: "Water" }, weight: 20, sub: 47, grade: "d",
-    note: { fr: "moyenne des indicateurs", en: "mean of indicators" },
+  { id: "water", label: { fr: "Eau", en: "Water", de: "Wasser" }, weight: 20, sub: 47, grade: "d",
+    note: { fr: "moyenne des indicateurs", en: "mean of indicators", de: "Mittelwert der Indikatoren" },
     indicators: [
-      { id: "W1", label: { fr: "Stress hydrique de la zone", en: "Local water stress" }, val: { fr: "modéré", en: "moderate" }, w: "", note: 45 },
-      { id: "W2", label: { fr: "État de la masse d'eau", en: "Water body status" }, val: { fr: "moyen", en: "moderate" }, w: "", note: 50 },
-      { id: "W4", label: { fr: "Refroidissement + volume d'eau", en: "Cooling + water volume" }, val: { fr: "à eau", en: "water-cooled" }, w: "", note: 40 },
-      { id: "W5", label: { fr: "WUE / source d'eau (auto-déclarés)", en: "WUE / water source (self-reported)" }, val: { fr: "partiel", en: "partial" }, w: "", note: 55 },
+      { id: "W1", label: { fr: "Stress hydrique de la zone", en: "Local water stress", de: "Wasserstress im Gebiet" }, val: { fr: "modéré", en: "moderate", de: "mäßig" }, w: "", note: 45 },
+      { id: "W2", label: { fr: "État de la masse d'eau", en: "Water body status", de: "Zustand des Wasserkörpers" }, val: { fr: "moyen", en: "moderate", de: "mäßig" }, w: "", note: 50 },
+      { id: "W4", label: { fr: "Refroidissement + volume d'eau", en: "Cooling + water volume", de: "Kühlung + Wassermenge" }, val: { fr: "à eau", en: "water-cooled", de: "mit Wasser" }, w: "", note: 40 },
+      { id: "W5", label: { fr: "WUE / source d'eau (auto-déclarés)", en: "WUE / water source (self-reported)", de: "WUE / Wasserquelle (Eigenangaben)" }, val: { fr: "partiel", en: "partial", de: "teilweise" }, w: "", note: 55 },
     ] },
-  { id: "land", label: { fr: "Foncier & biodiversité", en: "Land & biodiversity" }, weight: 20, sub: 58, grade: "c",
-    note: { fr: "moyenne des indicateurs", en: "mean of indicators" },
+  { id: "land", label: { fr: "Foncier & biodiversité", en: "Land & biodiversity", de: "Fläche & Biodiversität" }, weight: 20, sub: 58, grade: "c",
+    note: { fr: "moyenne des indicateurs", en: "mean of indicators", de: "Mittelwert der Indikatoren" },
     indicators: [
-      { id: "F1", label: { fr: "Distance aux zones protégées", en: "Distance to protected areas" }, val: { fr: "8 km", en: "8 km" }, w: "", note: 60 },
-      { id: "F2", label: { fr: "Statut du sol (déjà artificialisé)", en: "Soil status (already artificialized)" }, val: { fr: "réemploi", en: "reuse" }, w: "", note: 70 },
-      { id: "F3", label: { fr: "Continuités écologiques", en: "Ecological corridors" }, val: { fr: "préservées", en: "preserved" }, w: "", note: 55 },
-      { id: "F5", label: { fr: "Mesures ERC / récupération de chaleur", en: "Avoid-reduce-offset / heat recovery" }, val: { fr: "partielles", en: "partial" }, w: "", note: 47 },
+      { id: "F1", label: { fr: "Distance aux zones protégées", en: "Distance to protected areas", de: "Entfernung zu Schutzgebieten" }, val: { fr: "8 km", en: "8 km", de: "8 km" }, w: "", note: 60 },
+      { id: "F2", label: { fr: "Statut du sol (déjà artificialisé)", en: "Soil status (already artificialized)", de: "Bodenstatus (bereits baulich genutzt)" }, val: { fr: "réemploi", en: "reuse", de: "Wiedernutzung" }, w: "", note: 70 },
+      { id: "F3", label: { fr: "Continuités écologiques", en: "Ecological corridors", de: "Ökologische Verbundachsen" }, val: { fr: "préservées", en: "preserved", de: "erhalten" }, w: "", note: 55 },
+      { id: "F5", label: { fr: "Mesures ERC / récupération de chaleur", en: "Avoid-reduce-offset / heat recovery", de: "Maßnahmen zu Vermeidung, Verminderung, Ausgleich / Wärmerückgewinnung" }, val: { fr: "partielles", en: "partial", de: "teilweise" }, w: "", note: 47 },
     ] },
-  { id: "local", label: { fr: "Impact local", en: "Local impact" }, weight: 20, sub: 60, grade: "c",
-    note: { fr: "moyenne des indicateurs", en: "mean of indicators" },
+  { id: "local", label: { fr: "Impact local", en: "Local impact", de: "Lokale Auswirkungen" }, weight: 20, sub: 60, grade: "c",
+    note: { fr: "moyenne des indicateurs", en: "mean of indicators", de: "Mittelwert der Indikatoren" },
     indicators: [
-      { id: "L1", label: { fr: "Profil socio-économique de la commune", en: "Municipality socio-economic profile" }, val: { fr: "—", en: "—" }, w: "", note: 60 },
-      { id: "L3", label: { fr: "Aléa technologique (Seveso proche)", en: "Technological hazard (nearby Seveso)" }, val: { fr: "aucun", en: "none" }, w: "", note: 68 },
-      { id: "L6", label: { fr: "Niveau de contestation observé", en: "Observed level of opposition" }, val: { fr: "faible", en: "low" }, w: "", note: 65 },
-      { id: "L7", label: { fr: "Position des élus (faits votés)", en: "Elected officials' position (voted facts)" }, val: { fr: "neutre", en: "neutral" }, w: "", note: 55 },
+      { id: "L1", label: { fr: "Profil socio-économique de la commune", en: "Municipality socio-economic profile", de: "Sozioökonomisches Profil der Gemeinde" }, val: { fr: "—", en: "—", de: "—" }, w: "", note: 60 },
+      { id: "L3", label: { fr: "Aléa technologique (Seveso proche)", en: "Technological hazard (nearby Seveso)", de: "Technologische Gefahr (Seveso-Betrieb in der Nähe)" }, val: { fr: "aucun", en: "none", de: "keine" }, w: "", note: 68 },
+      { id: "L6", label: { fr: "Niveau de contestation observé", en: "Observed level of opposition", de: "Beobachtetes Ausmaß des Widerstands" }, val: { fr: "faible", en: "low", de: "gering" }, w: "", note: 65 },
+      { id: "L7", label: { fr: "Position des élus (faits votés)", en: "Elected officials' position (voted facts)", de: "Haltung der Mandatsträger (abgestimmte Fakten)" }, val: { fr: "neutre", en: "neutral", de: "neutral" }, w: "", note: 55 },
     ] },
-  { id: "gov", label: { fr: "Transparence & gouvernance", en: "Transparency & governance" }, weight: 15, sub: 50, grade: "c",
-    note: { fr: "moyenne des indicateurs", en: "mean of indicators" },
+  { id: "gov", label: { fr: "Transparence & gouvernance", en: "Transparency & governance", de: "Transparenz & Governance" }, weight: 15, sub: 50, grade: "c",
+    note: { fr: "moyenne des indicateurs", en: "mean of indicators", de: "Mittelwert der Indikatoren" },
     indicators: [
-      { id: "T1", label: { fr: "Concertation / consentement / gouvernance", en: "Consultation / consent / governance" }, val: { fr: "partielle", en: "partial" }, w: "", note: 45 },
-      { id: "T2", label: { fr: "Transparence documentaire / dossier", en: "Documentation transparency / file" }, val: { fr: "correcte", en: "adequate" }, w: "", note: 55 },
+      { id: "T1", label: { fr: "Concertation / consentement / gouvernance", en: "Consultation / consent / governance", de: "Öffentlichkeitsbeteiligung / Zustimmung / Governance" }, val: { fr: "partielle", en: "partial", de: "teilweise" }, w: "", note: 45 },
+      { id: "T2", label: { fr: "Transparence documentaire / dossier", en: "Documentation transparency / file", de: "Transparenz der Dokumentation / Unterlagen" }, val: { fr: "correcte", en: "adequate", de: "angemessen" }, w: "", note: 55 },
     ] },
 ];
 
@@ -147,9 +148,56 @@ const T = {
     foot: "Pedagogical illustration · deliberately simple numbers on a <span class=\"mono\">zz-demo</span> fixture. The real thresholds are in the method.",
     satWords: ["free capacity", "some margin", "under strain", "saturated"],
   },
+  // ALLEMAND — EN PRÉPARATION (2026-12-01), agent natif (lot C) ; aucune page ne le sert.
+  // Gabarit : le bloc `en` (le composant n'a pas de néerlandais). Liens : en attendant les
+  // routes /de/, `cheminDePage("de", …)` mène à la page ANGLAISE de la même famille.
+  de: {
+    eyebrow: "Methode · Veranschaulichung",
+    h1: "Die Bewertung Schritt für Schritt",
+    dek: "Wie die Fakten eines Rechenzentrums zu einem Buchstaben von A bis E werden. Die Bewertung entsteht in <b>zwei Stufen</b>: Indikatoren bilden jede Säule, die Säulen bilden die Bewertung. <b>Klappen Sie eine Säule auf</b>, um ihre Bewertung zu prüfen.",
+    honest: `<b>Dies ist eine Veranschaulichung.</b> Gezeigt wird die <b>Intuition</b> der Berechnung – der Weg der Daten bis zu einem Buchstaben –, nicht ihre Tiefen. Die genauen Schwellen, das Vertrauensniveau und die Obergrenze „angekündigt ≤ belegt“ stehen in der <a href="${cheminDePage("de", "methodologie")}">vollständigen Methode</a>. Ziel: <b>verstehen, nicht nachbauen</b>. Die Zahlen sind bewusst einfach gehalten.`,
+    storeys: ["Indikatoren", "Säulen", "Bewertung A–E"],
+    storeysTail: " – <b>zwei Aggregationen</b>, die eine auf der anderen.",
+    s1h: "Der Beispielstandort", s1sub: "Ein fiktives Rechenzentrum – das Ausgangsmaterial der Berechnung.",
+    toyName: "Beispiel-Rechenzentrum",
+    facts: ["Netz · <b>Umspannwerk unter Last</b>", "CO₂ · <b>80 g/kWh</b>", "Kühlung · <b>mit Wasser</b>", "Fläche · <b>bereits bebaut</b>", "Schutzgebiet · <b>8 km</b>"],
+    s2h: "Stufe 1 – die Indikatoren bilden jede Säule",
+    s2sub: "Jede Säule fasst ihre Indikatoren zusammen. Wir klappen <b>nur eine</b> auf – Energie, die schwerste –, um zu sehen, wie ihre Bewertung entsteht. <b>Das Prinzip ist für alle fünf dasselbe</b>: Klappen Sie sie auf, wenn Sie möchten.",
+    play: "▶ Der einzige Regler der Seite – verschieben Sie die Auslastung, sehen Sie den Indikator, dann die Säule absinken, dann die Standortbewertung (Leiste unten) reagieren.",
+    sliderLabel: "Auslastung des Stromnetzes",
+    ends: ["freie Kapazität", "Umspannwerk ausgelastet →"],
+    weightWord: "Gewicht", subnote: "Teilbewertung", auditVerb: "Prüfen", foldVerb: "Einklappen",
+    indHead: "Indikatoren", combined: "Zusammengefasst", arrowTo: "Teilbewertung",
+    youMove: "(Sie)",
+    s3h: "Stufe 2 – die Säulen bilden die Standortbewertung",
+    s3sub: "Die fünf Teilbewertungen, jede mit ihrem Gewicht, ergeben zusammen einen Gesamtwert – und einen Buchstaben.",
+    contribCap: "Beitrag jeder Säule",
+    finalLabel: "Die Standortbewertung", scoreWord: "Gesamtwert",
+    philo: "Der Buchstabe ist die veröffentlichte Bewertung; der Zahlenwert liegt ihr zugrunde.",
+    hudLabel: "Standortbewertung", hudScore: "Wert", hudHint: "Regler verschieben ↑",
+    s4h: "Und was hätte ein B ergeben?",
+    s4sub: "Der Buchstabe belohnt keinen Durchschnitt: Er zählt die Säulen unter Spannung und deren Schwere.",
+    echelle: [
+      { l: "A", d: "keine ausgeprägte Schwäche bei den veröffentlichten Säulen" },
+      { l: "B", d: "solide, mit einem Schatten" },
+      { l: "C", d: "zwei deutliche Spannungen – der Fall unseres Beispiels" },
+      { l: "D", d: "mehrere Säulen im roten Bereich" },
+      { l: "E", d: "eine gravierende Spannung oder fast überall Rot" },
+    ],
+    s4note: "Ein einziges sehr schlechtes Kriterium genügt, um den Buchstaben nach unten zu ziehen: Das ist gewollt, wie beim Nutri-Score für Lebensmittel. Und die Obergrenze fällt nur bei einem von Dritten geprüften Nachweis – <b>kein Standort in Europa erreicht heute A</b>.",
+    s4faq: "Warum wir die bezifferten Schwellen nicht veröffentlichen →",
+    s4faqHref: `${cheminDePage("de", "accueil")}#faq`,
+    closeK: "Was wir hier nicht zeigen",
+    closeH: "Das ist die Intuition. Die tatsächliche Berechnung geht weiter.",
+    closeP: "Eine schwache Säule wiegt schwer, zerstört aber nicht. Sie ist nicht alles. Unter der Haube ergänzt die Methode:",
+    closeItems: ["Zwei Bewertungen: Standort (vorgegeben) & Projekt (gewählt)", "Mindestabdeckung an Indikatoren", "Vertrauensniveau pro Bewertung", "Obergrenze „angekündigt ≤ belegt“"],
+    cta: "Die vollständige Methode lesen →", ctaHref: `${cheminDePage("de", "methodologie")}`,
+    foot: "Didaktische Veranschaulichung · bewusst einfache Zahlen auf einer Fixture <span class=\"mono\">zz-demo</span>. Die tatsächlichen Schwellen stehen in der Methode.",
+    satWords: ["freie Kapazität", "ausreichende Reserve", "Umspannwerk unter Last", "Umspannwerk ausgelastet"],
+  },
 };
 const t = copie(T, lang);
-const L = (o: { fr: string; en: string }) => o[lang];
+const L = (o: { fr: string; en: string; de: string }) => o[lang];
 ---
 
 <section class="mw">

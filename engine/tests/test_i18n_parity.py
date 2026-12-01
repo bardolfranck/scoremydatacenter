@@ -192,6 +192,28 @@ def _langues_declarees() -> list[str]:
     return vivantes + [lg for lg in preparation if lg not in vivantes]
 
 
+def _tables_en_attente() -> dict[str, set[str]]:
+    """Les modules dont une langue EN PRÉPARATION n'a pas encore sa table, lus à la source.
+
+    🔴 Ajouté le 2026-12-01 avec l'allemand : la méthode, les normes et les sources sont en
+    cours d'écriture (lot C). C'est une DETTE temporaire, pas une exemption. Sans cette liste,
+    deux fautes s'offraient : exiger une table `DE` tout de suite (donc une copie de l'anglais
+    nommée allemande, que le garde de traduction compterait comme écrite) ou sauter le module
+    en silence. La liste dit lesquels ; la parité les tolère PENDANT la préparation, et la
+    mise en ligne les refuse.
+    """
+    texte = LANGUES_TS.read_text(encoding="utf-8")
+    m = re.search(r"TABLES_EN_ATTENTE[^=]*=\s*\{(.*?)\n\};", texte, re.S)
+    assert m, "TABLES_EN_ATTENTE introuvable dans langues.ts — la dette de tables ne se lit plus"
+    corps = "\n".join(
+        ligne for ligne in m.group(1).splitlines() if not ligne.strip().startswith("//")
+    )
+    return {
+        lg: {f"{mod}.ts" for mod in re.findall(r'"([\w-]+)"', mods)}
+        for lg, mods in re.findall(r"\b(\w+):\s*\[([^\]]*)\]", corps)
+    }
+
+
 def _t_keys(page: str) -> set[str]:
     """The NESTED key paths of a page's copy — `a`, `a.b`, `a.b.c`.
 
@@ -317,15 +339,31 @@ def test_les_tables_partagees_portent_les_memes_cles():
     # dérive pendant sa rédaction arrive incomplète le jour où on l'ouvre, et c'est le pire
     # moment pour s'en apercevoir.
     langues = _langues_declarees()
+    en_attente = _tables_en_attente()
     for fichier, quoi in TABLES_MODULES.items():
         texte = (CONTENU / fichier).read_text(encoding="utf-8")
         exempt = ASYMETRIES_MODULES.get(fichier, set())
+        # Une langue en préparation dont la table de ce module est EN ATTENTE (dette déclarée,
+        # temporaire) n'a pas encore de bloc ici. Le jour où la table arrive, l'entrée doit
+        # partir : une dette qui survit à son remboursement dispense le module de la parité.
+        sans_table = [lg for lg in langues if fichier in en_attente.get(lg, set())]
+        for lg in sans_table:
+            assert not re.search(rf"^const {lg.upper()}\b", texte, re.M), (
+                f"{fichier} — la table `{lg.upper()}` existe, mais TABLES_EN_ATTENTE la déclare "
+                f"encore en attente : retirez l'entrée de `langues.ts`, la parité la gardera."
+            )
+            assert re.search(rf"\b{lg}:\s*REPLI_ANGLAIS_{lg.upper()}\b", texte), (
+                f"{fichier} — la table `{lg}` est en attente, mais l'export ne nomme pas son "
+                f"repli provisoire (`{lg}: REPLI_ANGLAIS_{lg.upper()}`) : un repli muet ne se "
+                f"relit pas."
+            )
+        langues_ici = [lg for lg in langues if lg not in sans_table]
         tables = {
             lg: {k for k in chemins(bloc(texte, lg.upper())) if k.split(".")[-1] not in exempt}
-            for lg in langues
+            for lg in langues_ici
         }
-        reference, cles_ref = langues[0], tables[langues[0]]
-        for lg in langues[1:]:
+        reference, cles_ref = langues_ici[0], tables[langues_ici[0]]
+        for lg in langues_ici[1:]:
             manquantes = sorted(cles_ref - tables[lg])
             intruses = sorted(tables[lg] - cles_ref)
             assert not manquantes, (
@@ -932,14 +970,29 @@ def test_une_langue_ne_devient_vivante_que_traduite():
     """
     vivantes = _langues_vivantes()
     reference = vivantes[0]
+    en_attente = _tables_en_attente()
     for lg in vivantes[1:]:
+        # 🔴 (2026-12-01) Une langue VIVANTE n'a pas de table en attente : la dette déclarée
+        # dans `TABLES_EN_ATTENTE` bloque la mise en ligne tant qu'elle court.
+        assert not en_attente.get(lg), (
+            f"la langue {lg.upper()} est déclarée VIVANTE mais TABLES_EN_ATTENTE (langues.ts) "
+            f"lui doit encore {sorted(en_attente[lg])} : ces pages serviraient l'anglais sous "
+            f"pavillon {lg.upper()}. Écrivez les tables, ou remettez la langue en préparation."
+        )
         fautifs: list[tuple[str, int, int]] = []
         for fichier in TABLES_MODULES:
             texte = (CONTENU / fichier).read_text(encoding="utf-8")
+            # 🔴 (2026-12-01) Un module SANS table, lui, n'était pas vu du tout — l'`except` le
+            # sautait comme s'il était traduit. Il est désormais refusé : une page servie sans
+            # sa langue est le pire des « traduits ».
             try:
                 ref = _valeurs(bloc(texte, reference.upper()))
+            except AssertionError:
+                continue
+            try:
                 autre = _valeurs(bloc(texte, lg.upper()))
             except AssertionError:
+                fautifs.append((fichier, len(ref), len(ref)))
                 continue
             communes = [c for c in ref if c in autre]
             if not communes:
@@ -982,6 +1035,19 @@ def test_le_garde_de_traduction_mord_vraiment(tmp_path, monkeypatch):
     monkeypatch.setitem(globals(), "TABLES_MODULES", {"fausse-table.ts": "table fabriquée"})
     monkeypatch.setitem(globals(), "_langues_vivantes", lambda: ["fr", "xx"])
     with pytest.raises(AssertionError, match="encore identiques"):
+        test_une_langue_ne_devient_vivante_que_traduite()
+
+
+def test_une_table_en_attente_bloque_la_mise_en_ligne(monkeypatch):
+    """Contre-épreuve : une langue VIVANTE qui doit encore une table fait rougir le garde.
+
+    `TABLES_EN_ATTENTE` est une dette, pas une exemption (2026-12-01) : si elle se contentait
+    de faire sauter le module, l'allemand pourrait passer vivant avec ses trois pages de
+    référence en anglais — exactement l'exemption permanente qu'elle n'est pas.
+    """
+    monkeypatch.setitem(globals(), "_langues_vivantes", lambda: ["fr", "xx"])
+    monkeypatch.setitem(globals(), "_tables_en_attente", lambda: {"xx": {"normes.ts"}})
+    with pytest.raises(AssertionError, match="TABLES_EN_ATTENTE"):
         test_une_langue_ne_devient_vivante_que_traduite()
 
 
@@ -2057,6 +2123,17 @@ def _liens_de_chrome(langue: str) -> list[str]:
             c = debut_de_commentaire(ligne)
             lignes.append(ligne if c == -1 else ligne[:c])
         liens += re.findall(r'href:\s*"([^"]*)"', "\n".join(lignes))
+        # 🔴 (2026-12-01) Un lien peut aussi être une ROUTE DÉRIVÉE : le menu et le pied
+        # allemands n'écrivent aucune adresse, ils appellent `cheminDePage("de", "carte")`,
+        # qui rend la colonne `de` de la famille — ou l'anglais tant qu'elle manque. Le relevé
+        # ne voyait que les guillemets droits : il aurait lu ZÉRO lien allemand, et les deux
+        # gardes de liens morts seraient restés verts sur un menu qu'ils ne lisaient pas.
+        # On résout donc l'appel comme le site le résout, par la table de routes.
+        for lg, famille, suite in re.findall(
+            r'href:\s*`\$\{cheminDePage\("(\w+)",\s*"([\w-]+)"\)\}([^`]*)`', "\n".join(lignes)
+        ):
+            colonnes = _familles()[famille]
+            liens.append((colonnes.get(lg) or colonnes["en"]) + suite)
     return [h.split("?")[0] for h in liens if "#" not in h]
 
 
@@ -2090,6 +2167,15 @@ def test_le_releve_des_liens_de_navigation_voit_bien_les_deux_fichiers():
             f"{len(liens)} liens de page relevés pour « {langue} », plancher {plancher} "
             f"({familles} familles déclarées dans cette langue) : le relevé ne lit plus "
             f"nav.ts ou chrome.ts, et le garde des liens morts ne garde plus rien"
+        )
+    # Une langue EN PRÉPARATION aussi : ses liens sont des routes dérivées
+    # (`cheminDePage`), que le relevé doit résoudre — sinon il en lirait zéro et la dette de
+    # pages ci-dessous serait nulle par aveuglement, pas par mérite (2026-12-01).
+    for langue in set(_langues_declarees()) - set(_langues_vivantes()):
+        liens = _liens_de_chrome(langue)
+        assert len(liens) >= 10, (
+            f"{len(liens)} liens de page relevés pour « {langue} » (en préparation) : le "
+            f"relevé ne résout plus ses routes dérivées"
         )
     # et il doit savoir dire qu'une adresse n'existe pas
     assert _page_absente("/nl/une-page-qui-n-existe-pas/")
@@ -2347,7 +2433,10 @@ def _familles() -> dict[str, dict[str, str]]:
     morceaux = re.split(r'\bid:\s*"', region)[1:]
     for morceau in morceaux:
         ident, reste = morceau.split('"', 1)
-        chemins = dict(re.findall(r'\b(en|fr|nl):\s*"([^"]*)"', reste.split("{ id:")[0]))
+        # Les colonnes des langues DÉCLARÉES, lues à `langues.ts` : une colonne `de` posée le
+        # jour où l'allemand aura ses pages doit être vue sans rouvrir ce relevé.
+        colonnes = "|".join(_langues_declarees())
+        chemins = dict(re.findall(rf'\b({colonnes}):\s*"([^"]*)"', reste.split("{ id:")[0]))
         table[ident] = chemins
     return table
 
@@ -2371,8 +2460,14 @@ def test_la_table_de_routes_et_le_menu_disent_la_meme_chose():
     faire proposer une langue vers une adresse que rien ne sert.
     """
     familles = _familles()
+    vivantes = set(_langues_vivantes())
     for langue in _langues_declarees():
         connus = {c for f in familles.values() if (c := f.get(langue))}
+        # Une langue EN PRÉPARATION n'a pas encore ses routes : ses liens passent par
+        # `cheminDePage`, qui retombe sur l'édition de repli (l'anglais). Ces adresses-là sont
+        # dans la table par construction — c'est la colonne anglaise de la même famille.
+        if langue not in vivantes:
+            connus |= {c for f in familles.values() if (c := f.get(langue) or f.get("en"))}
         # Mêmes exemptions que la couverture : les pages de chiffres portent leur paire
         # page par page, parce que leur périmètre par défaut dépend de la langue.
         EXEMPTES = {"/figures/", "/fr/chiffres/", "/nl/kerncijfers/"}

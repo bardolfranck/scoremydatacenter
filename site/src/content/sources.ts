@@ -15,6 +15,7 @@
 // AVANT le build. Ne pas confondre les deux.
 
 import type { Langue, LangueDeclaree } from "./langues";
+import { cheminDePage } from "../config/routes";
 
 const FR = {
   title: "Sources & licences — ScoreMyDataCenter",
@@ -206,5 +207,75 @@ const NL: typeof FR = {
   backLabel: "← Terug naar de startpagina",
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (lot C,
+// `_held-de-site-c-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+// 🔴 LIENS — en attendant les routes /de/ : chaque lien interne part vers la page ANGLAISE
+// de la même famille. `cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI` tant que
+// `FAMILLES` (config/routes.ts) n'a pas de colonne `de` ; le jour où elle existe, le lien la
+// suit sans qu'on rouvre cette table. Un lecteur allemand n'atterrit jamais sur une page
+// française.
+const DE: typeof FR = {
+  title: "Quellen & Lizenzen – ScoreMyDataCenter",
+  metaDescription: "Alle Daten, die unsere Bewertungen, Profile und Indizes speisen: die Quelle, was sie speist, ihre Lizenz. Offene Methode – die öffentliche Antwort auf die Frage „Welche Daten verwenden Sie?“.",
+  tagline: "Unabhängige Beobachtungsstelle",
+  h1: "Quellen & Lizenzen",
+  intro:
+    "<p>Unsere Methode ist offen. Hier steht <strong>jede Quelle</strong>, die eine Bewertung, ein Profil oder einen Länderindex speist – was sie beiträgt und unter welcher Lizenz. Das ist die öffentliche und vollständige Antwort auf die Frage „Welche Daten verwenden Sie?“.</p>",
+  boundaryTitle: "Was wir veröffentlichen, und wo die Grenze verläuft",
+  boundaryBody:
+    "<p>Dieses Verzeichnis listet unsere Quellen auf der Ebene jeder <strong>Säule und jedes Indikators</strong>. Das ist die offene Ebene.</p><p>Die Herkunft jedes einzelnen Werts für einen bestimmten Standort (welche Quelle für welche Zahl, gemessen oder geschätzt) ist unsere <strong>operative Ebene</strong>. Zusammenstellung, Export und Aktualität in großem Umfang sind das <strong>Produkt</strong> (unsere API).</p>",
+  cols: { source: "Quelle", feeds: "Was sie speist", license: "Lizenz" },
+  groups: [
+    { title: "Identität & Lage des Standorts", rows: [
+      { source: "DCWatch (Hubblo)", url: "https://dcwatch.hubblo.org", feeds: "Einer der Ausgangspunkte des Korpus: Name, Betreiber, Koordinaten, angekündigte Leistung, Projektstatus – die unsere Pipeline anschließend neu ableitet und prüft.", license: "<strong>ODbL</strong>" },
+      { source: "Carte DCmag", url: "https://carte.dcmag.fr", feeds: "Lage und Status angekündigter Projekte (Projekt oder Standort in Betrieb), Profil für Profil abgeglichen.", license: "Öffentliche Karte" },
+      { source: "PeeringDB", url: "https://www.peeringdb.com", feeds: "Wöchentliche Prüfung des Status „in Betrieb“: angebundene Netzwerke im Gebäude.", license: "Öffentliche Daten von PeeringDB" },
+      { source: "SIRENE-Verzeichnis (INSEE)", url: "https://annuaire-entreprises.data.gouv.fr", feeds: "Identifizierung des Betreibers, wenn sie fehlt (Unternehmensregister).", license: "Licence Ouverte (französische offene Lizenz)" },
+      { source: "geo.api.gouv.fr", url: "https://geo.api.gouv.fr", feeds: "Gemeinde und Departement (aus den Koordinaten neu abgeleitet).", license: "Licence Ouverte (französische offene Lizenz)" },
+      { source: "OpenStreetMap · OpenFreeMap", url: "https://www.openstreetmap.org/copyright", feeds: "Kartenhintergrund.", license: "<strong>ODbL</strong>" },
+      { source: "Esri World Imagery", url: "https://www.esri.com", feeds: "Satellitenbild der Profile.", license: "© Esri (Namensnennung im Bild)" },
+    ]},
+    { title: "Säule Energie", rows: [
+      { source: "RTE – eCO2mix", url: "https://www.rte-france.com/eco2mix", feeds: "CO₂-Intensität des regionalen Strommixes.", license: "Licence Ouverte (französische offene Lizenz)" },
+      { source: "RTE – Caparéseau · S3REnR", url: "https://www.capareseau.fr", feeds: "Kapazität und Nähe des Netzanschlusses.", license: "Licence Ouverte (französische offene Lizenz)" },
+      { source: "RTE · ODRÉ", url: "https://odre.opendatasoft.com", feeds: "Netzengpässe und Warteschlange.", license: "Licence Ouverte (französische offene Lizenz)" },
+      { source: "ICPE-Unterlagen · Presse", feeds: "Angekündigter PUE (Eigenangabe, vorsichtig bewertet).", license: "Öffentliche Dokumente" },
+    ]},
+    { title: "Säule Wasser", rows: [
+      { source: "ZRE (Erlasse des Präfekten) · Propluvia", url: "https://propluvia.developpement-durable.gouv.fr", feeds: "Wasserstress und Beschränkungen im Gebiet.", license: "Rechtsvorschriften / Licence Ouverte (französische offene Lizenz)" },
+      { source: "Hub'Eau", url: "https://hubeau.eaufrance.fr", feeds: "Zustand des Wasserkörpers.", license: "Licence Ouverte (französische offene Lizenz)" },
+      { source: "BNPE · Hub'Eau", url: "https://bnpe.eaufrance.fr", feeds: "Entnahmedruck im Einzugsgebiet.", license: "Licence Ouverte (französische offene Lizenz)" },
+      { source: "ICPE-Unterlagen", feeds: "Kühlung und angekündigte Wassermenge.", license: "Öffentliche Dokumente" },
+    ]},
+    { title: "Säule Fläche & Biodiversität", rows: [
+      { source: "INPN · Natura 2000 · ZNIEFF", url: "https://inpn.mnhn.fr", feeds: "Überschneidung mit Schutzgebieten und Entfernung dazu.", license: "Licence Ouverte (französische offene Lizenz)" },
+      { source: "Cerema · RPG", url: "https://www.cerema.fr", feeds: "Bodenstatus (baulich genutzt, landwirtschaftlich, natürlich).", license: "Licence Ouverte (französische offene Lizenz)" },
+      { source: "SRADDET · INPN (TVB)", feeds: "Ökologische Verbundachsen (trame verte et bleue).", license: "Öffentliche regionale Daten" },
+      { source: "Genehmigungen · ICPE-Unterlagen", feeds: "Grundfläche des Projekts.", license: "Öffentliche Dokumente" },
+    ]},
+    { title: "Säule Lokale Auswirkungen", rows: [
+      { source: "INSEE", url: "https://www.insee.fr", feeds: "Sozioökonomisches Profil und Aufnahmefähigkeit der Gemeinde.", license: "Licence Ouverte (französische offene Lizenz)" },
+      { source: "Géorisques", url: "https://www.georisques.gouv.fr", feeds: "Technologische Gefahren / Seveso-Betriebe in der Umgebung.", license: "Licence Ouverte (französische offene Lizenz)" },
+      { source: "Presse · Pressemitteilungen · Gemeinderatsbeschlüsse", feeds: "Angekündigte Arbeitsplätze und Effekte, beobachteter Widerstand, Haltung der Mandatsträger – <strong>belegte Fakten, nie der neu veröffentlichte Artikel</strong>.", license: "Links + kurze Auszüge" },
+    ]},
+    { title: "Transparenz & Governance", rows: [
+      { source: "Öffentliche Anhörungen (enquêtes publiques) · Öffentlichkeitsbeteiligung", feeds: "Zustimmung und Governance des Projekts.", license: "Öffentliche Dokumente" },
+    ]},
+    { title: "Prüfung & Abdeckung außerhalb Frankreichs", rows: [
+      { source: "EED-Register / RVO (Niederlande)", feeds: "Belastbare Leistungswerte und Prüfquelle (die ersten A-Bewertungen Europas).", license: "Offenes Register" },
+      { source: "Eurostat (NUTS)", url: "https://ec.europa.eu/eurostat", feeds: "Brücke für Einkommen / Bodennutzung in Ländern außerhalb Frankreichs.", license: "Freie Weiterverwendung (Eurostat)" },
+      { source: "datacentertracker.org", url: "https://www.datacentertracker.org", feeds: "Nordamerikanische Fälle.", license: "<strong>CC BY</strong>" },
+      { source: "GDELT", url: "https://www.gdeltproject.org", feeds: "Suchnetz für Widerstand (Beobachtung, Präzisierung bei der redaktionellen Sichtung).", license: "Gemeinfrei" },
+    ]},
+  ],
+  closeP: "Eine Bewertung beruht ausschließlich auf <strong>belegten Fakten</strong>. Jeder Wert eines Profils verweist auf seine Herkunft; unter 40 % dokumentarischer Abdeckung schreiben wir „unzureichende Datenlage“, statt das Unbekannte zu bewerten.",
+  methodHref: `${cheminDePage("de", "methodologie")}`,
+  ctaMethod: "Unsere Methode ansehen →",
+  backHref: `${cheminDePage("de", "accueil")}`,
+  backLabel: "← Zurück zur Startseite",
+};
+
 /** La table servie au gabarit : `SOURCES[lang]`. */
-export const SOURCES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const SOURCES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

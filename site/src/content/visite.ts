@@ -22,6 +22,7 @@
 // un appel final. 2:13. Elle a sa PAGE DE PARTAGE par langue (`VISITE_PARTAGE`) : un lien
 // collé sur LinkedIn, X ou WhatsApp doit s'afficher avec l'affiche, pas comme un fichier .mp4.
 import type { LangueDeclaree } from "./langues";
+import { cheminDePage } from "../config/routes";
 
 const MEDIA = "https://media.scoremydatacenter.org/video/";
 
@@ -89,6 +90,23 @@ export const VISITE: Record<LangueDeclaree, {
     ldAgentName: "Hoe ScoreMyDataCenter werkt: AI-agenten lezen, een mens controleert",
     ldAgentDescription: "Verzamelagenten doorzoeken openbare registers, een leesagent ontleedt vergunningen en dossiers, een controleur weigert het onwaarschijnlijke, en een mens bewaakt de laatste poort.",
   },
+  // ALLEMAND — EN PRÉPARATION (2026-12-01), rédigé par l'agent natif ; aucune page ne le sert.
+  // Les sous-titres sont ANGLAIS et incrustés (voir l'en-tête) : la phrase le dit, pour qu'un
+  // lecteur allemand n'attende pas des sous-titres dans sa langue. Version courte dans `sub`,
+  // qui tient sous le bouton.
+  de: {
+    cta: "Der Rundgang in 2 Minuten",
+    sub: "Warum und wie wir Rechenzentren bewerten – 2:13, auf Englisch, mit englischen Untertiteln.",
+    ficheLink: "Neu hier? Der Rundgang in 2 Minuten",
+    close: "Schließen",
+    play: "Rundgang in 2 Minuten starten",
+    agentH2: "Wer die Arbeit macht: KI-Agenten lesen, ein Mensch prüft",
+    agentLead: "Tausende Standorte einzeln zu bewerten, ist für ein menschliches Team allein nicht zu leisten. So ist die Arbeit verteilt – erzählt von einem der Agenten (auf Englisch, mit eingeblendeten englischen Untertiteln).",
+    ldName: "ScoreMyDataCenter – der Rundgang in 2 Minuten",
+    ldDescription: "Warum die gesellschaftliche Akzeptanz eines Rechenzentrums beim Bürgermeister und bei den Anwohnern beginnt und wie wir sie messen: die Raster der Branche, ergänzt um die Zahlen der Region, KI-Agenten, die öffentliche Quellen lesen, und ein Mensch, der prüft – danach die Karte und die Satellitenwand der Standorte.",
+    ldAgentName: "Wie ScoreMyDataCenter arbeitet: KI-Agenten lesen, ein Mensch prüft",
+    ldAgentDescription: "Sammel-Agenten durchsuchen öffentliche Register, ein Lese-Agent wertet Genehmigungen und Unterlagen aus, ein Prüfer verwirft Unplausibles, und ein Mensch hütet das letzte Tor.",
+  },
 };
 
 // LA PAGE DE PARTAGE — une par langue, déclarée aussi dans `config/routes.ts` (famille
@@ -141,5 +159,20 @@ export const VISITE_PARTAGE: Record<LangueDeclaree, {
     copy: "Link kopiëren",
     copied: "Link gekopieerd",
     shareText: "Waarom de aanvaarding van een datacenter begint bij de burgemeester — de rondleiding van ScoreMyDataCenter in 2 minuten",
+  },
+  // ALLEMAND — EN PRÉPARATION (2026-12-01), rédigé par l'agent natif ; aucune page ne le sert.
+  // 🔴 En attendant les routes /de/, la page de partage est l'ANGLAISE (`cheminDePage`
+  // retombe sur `EDITION_DE_REPLI` tant que la famille « video » n'a pas de colonne `de`).
+  de: {
+    path: cheminDePage("de", "video"),
+    title: "Der Rundgang in 2 Minuten (Video) – ScoreMyDataCenter",
+    description: "Warum die gesellschaftliche Akzeptanz eines Rechenzentrums beim Bürgermeister und bei den Anwohnern beginnt und wie eine unabhängige Beobachtungsstelle jeden Standort anhand öffentlicher Quellen bewertet. 2:13.",
+    h1: "ScoreMyDataCenter – der Rundgang in 2 Minuten",
+    lead: "Warum die gesellschaftliche Akzeptanz eines Rechenzentrums beim Bürgermeister und bei den Anwohnern beginnt, wie wir sie anhand öffentlicher Quellen messen und was Sie damit tun können. 2:13, auf Englisch, mit eingeblendeten englischen Untertiteln.",
+    home: "Die Beobachtungsstelle entdecken",
+    shareLabel: "Dieses Video teilen",
+    copy: "Link kopieren",
+    copied: "Link kopiert",
+    shareText: "Warum die gesellschaftliche Akzeptanz eines Rechenzentrums beim Bürgermeister beginnt – der Rundgang durch ScoreMyDataCenter in 2 Minuten",
   },
 };

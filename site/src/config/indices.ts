@@ -9,7 +9,7 @@ import { COUNTRY_NAME as NOMS_MONDE } from "./flags";
 // corpus) et 51 dans flags.ts (l'anneau de la page d'accueil). Un pays suivi hors des 17
 // s'affichait donc en CODE ISO sur cette page et sur le bloc indice de l'accueil — constaté
 // sur Israël le 2026-10-02. On fusionne, stats.ts gardant la main sur ses 17 libellés.
-export const COUNTRY_NAMES: Record<string, { fr: string; en: string }> = {
+export const COUNTRY_NAMES: Record<string, { fr: string; en: string; de?: string }> = {
   ...NOMS_MONDE, ...NOMS_UE,
 };
 
@@ -25,9 +25,16 @@ export const COUNTRY_NAMES: Record<string, { fr: string; en: string }> = {
 // (Règle de rapports-SMDC, 2026-11-03. Le français et l'anglais n'en ont pas besoin ici :
 // « se trouve en France », « located in the United States » — l'article y est dans le
 // gabarit ou pas du tout.)
+// L'ALLEMAND (2026-12-01, en préparation) a le même besoin, plus fort : « liegt in {country} »
+// demande le DATIF avec son article — « in der Schweiz », « in den Niederlanden ». Les formes
+// viennent de l'agent natif (`pays.de.json`, champ `dat`) ; elles sont les mêmes que
+// `paysAcces` de documents-officiels.ts. Les pays sans article (« in Deutschland ») n'ont rien
+// à déclarer : leur forme nue est déjà la bonne.
 const NOM_EN_PHRASE: Record<string, Partial<Record<string, string>>> = {
-  US: { nl: "de Verenigde Staten" },
-  GB: { nl: "het Verenigd Koninkrijk" },
+  US: { nl: "de Verenigde Staten", de: "den Vereinigten Staaten" },
+  GB: { nl: "het Verenigd Koninkrijk", de: "dem Vereinigten Königreich" },
+  CH: { de: "der Schweiz" },
+  NL: { de: "den Niederlanden" },
 };
 
 /** Le nom d'un pays tel qu'il s'écrit DANS une phrase — sa forme nue si rien ne diffère. */

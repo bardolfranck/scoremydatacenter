@@ -28,6 +28,7 @@ CE QUE CES TESTS FIGENT, et chacun garde une chose différente :
 import json
 from pathlib import Path
 
+from engine.langues import langues_declarees
 from engine.showcase import build_showcase
 from engine.core import datacenter_paths, load_json
 from engine.validate import (DETTE_NOM_CONTREDIT_STATUT, hors_service_gate,
@@ -105,18 +106,20 @@ def test_les_trois_langues_disent_la_fermeture():
     """
     for fichier in (FICHE_TS, PORTRAIT_TS):
         source = fichier.read_text(encoding="utf-8")
-        # Les trois blocs commencent chacun à leur table de statut, dans l'ordre fr, en, nl.
+        # Les blocs commencent chacun à leur table de statut, dans l'ordre des langues
+        # DÉCLARÉES (fr, en, nl, puis de depuis le 2026-12-01) — lu à `langues.ts`.
+        langues = langues_declarees()
         debuts = [i for i, l in enumerate(source.splitlines())
                   if "status: {" in l and "decommissioned:" in l]
-        assert len(debuts) == 3, (
-            f"{fichier.name} : {len(debuts)} table(s) de statut trouvée(s) au lieu de 3 — "
-            "le découpage par langue ne tient plus, le test mentirait"
+        assert len(debuts) == len(langues), (
+            f"{fichier.name} : {len(debuts)} table(s) de statut trouvée(s) au lieu de "
+            f"{len(langues)} — le découpage par langue ne tient plus, le test mentirait"
         )
         lignes = source.splitlines()
         bornes = debuts + [len(lignes)]
         for n, (i, j) in enumerate(zip(bornes, bornes[1:])):
             tranche = "\n".join(lignes[i:j])
-            langue = ("fr", "en", "nl")[n]
+            langue = langues[n]
             for clef in CHAINES:
                 assert f"{clef}:" in tranche, (
                     f"{fichier.name} : {clef} manque au bloc « {langue} » — cette page "
@@ -366,7 +369,8 @@ def test_les_trois_langues_disent_le_retrait():
     for fichier in (FICHE_TS, PORTRAIT_TS):
         source = fichier.read_text(encoding="utf-8")
         for clef in ("retireTitre", "retireDate", "retireSansDate", "retireNote", "retireDossier"):
-            assert source.count(f"  {clef}:") == 3, f"{fichier.name} : {clef} pas dans les 3 langues"
+            assert source.count(f"  {clef}:") == len(langues_declarees()), (
+                f"{fichier.name} : {clef} pas dans chaque langue déclarée")
     bandeau = BANDEAU.read_text(encoding="utf-8")
     assert "projetRetire(statut)" in bandeau and "withdrawn_source" in bandeau
 

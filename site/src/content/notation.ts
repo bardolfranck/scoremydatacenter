@@ -15,6 +15,7 @@
 // AVANT le build. Ne pas confondre les deux.
 
 import type { Langue, LangueDeclaree } from "./langues";
+import { cheminDePage } from "../config/routes";
 
 const FR = {
   title: "Noter un data center — la méthode Nutri-Score de l'acceptabilité | ScoreMyDataCenter",
@@ -78,5 +79,34 @@ const NL: typeof FR = {
   ],
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+// 🔴 LIENS — en attendant les routes /de/ : chaque lien interne part vers la page ANGLAISE
+// de la même famille. `cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI` tant que
+// `FAMILLES` (config/routes.ts) n'a pas de colonne `de` ; le jour où elle existe, le lien la
+// suit sans qu'on rouvre cette table. Un lecteur allemand n'atterrit jamais sur une page
+// française.
+const DE: typeof FR = {
+  title: "Ein Rechenzentrum bewerten – die Nutri-Score-Methode der gesellschaftlichen Akzeptanz | ScoreMyDataCenter",
+  metaDescription: "Wie wird ein Rechenzentrum bewertet? Zwei Bewertungen von A bis E – Standort und Projekt – mit Vertrauensniveau und offener Methode. Der „Nutri-Score“ der gesellschaftlichen Akzeptanz, Projekt für Projekt.",
+  tagline: "Unabhängige Beobachtungsstelle",
+  h1: "Die Bewertung von Rechenzentren",
+  lead: "Ein Rechenzentrum zu bewerten heißt, in einem Buchstaben von <strong><span class='note-inline n-a'>A</span> bis <span class='note-inline n-e'>E</span></strong> zusammenzufassen, was Dutzende belegter Indikatoren über seinen Fußabdruck und sein Vorgehen aussagen – wie ein <strong>Nutri-Score</strong>, aber für ein Infrastrukturprojekt. Wir vergeben <strong>zwei Bewertungen</strong> pro Projekt, stets mit Angabe des Vertrauensniveaus.",
+  sections: [
+    { h2: "Die Idee des Nutri-Score",
+      corps: "<p>Ein für alle lesbares Etikett vor einer komplexen technischen Wirklichkeit. Ein Buchstabe ersetzt nicht die Unterlagen: Er erschließt sie und macht sie von Standort zu Standort vergleichbar.</p>" },
+    { h2: "Zwei Bewertungen, nicht eine",
+      corps: `<p>Eine für den <strong>Standort</strong> – den Kontext, dem das Projekt ausgesetzt ist und den es nicht gewählt hat – und eine für <strong>Projekt &amp; Verfahren</strong> – das, was der Betreiber entscheidet. Die Trennung verhindert, dass gute Unterlagen einen ungünstigen Standort aufwiegen, oder umgekehrt. Eine Bewertung ist <strong>nicht</strong> der Durchschnitt der Säulen: siehe <a href="${cheminDePage("de", "methodologie")}">die Methode</a>.</p>` },
+    { h2: "Fünf Säulen, offengelegte Gewichte",
+      corps: "<p>Energie 25 %, Wasser 20 %, Fläche und Biodiversität 20 %, Lokale Auswirkungen 20 %, Transparenz und Governance 15 %. Diese Gewichte sind öffentlich und ändern sich nicht von Standort zu Standort.</p>" },
+    { h2: "Das Vertrauensniveau gehört immer zur Bewertung",
+      corps: "<p>Unter 40 % Dokumentationsabdeckung schreiben wir „unzureichende Datenlage“ statt eines Buchstabens. <strong>Ein <span class='note-inline n-a'>A</span> wird belegt, nicht versprochen</strong>: Fehlende Daten ergeben nie eine gute Bewertung – sonst würde der am wenigsten transparente Standort am besten bewertet.</p>" },
+    { h2: "Eine reproduzierbare Methode",
+      corps: `<p>Die Berechnung stützt sich ausschließlich auf die belegten Werte in der Datei jedes Projekts, und die Methode ist offen. Wie sie Schritt für Schritt angewendet wird: <a href="${cheminDePage("de", "note-pas-a-pas")}">die Bewertung Schritt für Schritt</a>, <a href="${cheminDePage("de", "classement")}">die Rangliste</a>, <a href="${cheminDePage("de", "carte")}">die Karte</a>.</p>` },
+  ],
+};
+
 /** La table servie au gabarit : `NOTATION[lang]`. */
-export const NOTATION: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const NOTATION: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

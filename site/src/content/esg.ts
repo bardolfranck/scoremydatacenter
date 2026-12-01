@@ -27,6 +27,7 @@
 // THÉMATIQUE, et l'IEF est informatif (engine/esg.py).
 
 import type { LangueDeclaree } from "./langues";
+import { cheminDePage } from "../config/routes";
 
 /** Pilier → norme ESRS thématique. Le pilier « transparency_governance » n'y est PAS, et
  *  c'est voulu : G1 porte sur la conduite de l'ENTREPRISE, notre pilier sur ce que le PROJET
@@ -216,5 +217,68 @@ const NL: typeof FR = {
   iefSource: "bron terreinbeslag",
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+// 🔴 LIENS — en attendant les routes /de/ : chaque lien interne part vers la page ANGLAISE
+// de la même famille. `cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI` tant que
+// `FAMILLES` (config/routes.ts) n'a pas de colonne `de` ; le jour où elle existe, le lien la
+// suit sans qu'on rouvre cette table. Un lecteur allemand n'atterrit jamais sur une page
+// française.
+const DE: typeof FR = {
+  lienEsg: `${cheminDePage("de", "methodologie")}#esg`,
+  normes: {
+    E1: "Klima und Energie",
+    E3: "Wasser",
+    E4: "Biodiversität und Böden",
+    S3: "von der Tätigkeit betroffene Gemeinschaften",
+  },
+  methH2: "Die Bewertung und die ESG-Rahmenwerke",
+  methAccroche: "ESG endet oft an den Mauern des Rechenzentrums. Das Risiko nicht.",
+  methIntro: "<p>ESG-Betrachtungen eines Rechenzentrums beziehen sich fast immer auf den <strong>Betreiber</strong>: die Effizienz seiner Anlagen (PUE), den Anteil erneuerbarer Energie, seine Nachhaltigkeitsberichte. Das Risiko hängt aber auch am <strong>Ort</strong>: am Wasser des Einzugsgebiets, am Boden, auf dem gebaut wird, an der Kapazität des Stromnetzes, an der Aufnahme des Projekts durch die Menschen in der Umgebung. Genau das misst unsere Bewertung. Sie richtet sich auch an alle, die einen Standort <strong>anhand der Unterlagen, ohne Besichtigung</strong> beurteilen müssen: Investoren, Infrastrukturfonds, Berater für Nachhaltigkeitsberichterstattung, Analysten.</p>",
+  methEsrsH3: "Zuordnung zu den europäischen Berichtsstandards (ESRS)",
+  methEsrsIntro: "<p>Die CSRD-Richtlinie verpflichtet große Unternehmen zu einem Nachhaltigkeitsbericht, dessen Inhalt durch die ESRS-Standards festgelegt ist. Diese Standards wurden 2026 vereinfacht (Paket „Omnibus“; von der Kommission im Juli 2026 angenommener delegierter Rechtsakt, anwendbar ab dem Geschäftsjahr 2027). Wir nennen daher ihre <strong>Themen</strong>, nicht ihre detaillierten Anforderungen, die sich ändern. Die Tabelle zeigt, wo sich jede Säule mit einem Thema überschneidet. Es ist eine <strong>thematische Zuordnung, keine Konformität</strong>: Eine Standortbewertung ersetzt nicht die Berichterstattung eines Unternehmens, und wir bewerten keine Unternehmen.</p>",
+  methColPilier: "Unsere Säule",
+  methColNorme: "ESRS-Thema",
+  methColQuoi: "Was die Säule dazu beiträgt",
+  methApport: {
+    energy: "CO₂-Intensität des Stromnetzes und Energieeffizienz des Standorts.",
+    water: "Druck auf das Wasser des Einzugsgebiets, Entnahmen und Kühlungsart.",
+    land_biodiversity: "Zustand des Bodens vor dem Projekt (baulich genutzt, landwirtschaftlich, natürlich), Flächeninanspruchnahme, Nähe zu Schutzgebieten.",
+    local_impact: "Was das Projekt der Region und den Menschen dort antut: Nachbarschaft, Industrierisiken, Aufnahmefähigkeit.",
+  },
+  methSansNorme: "<p><strong>Transparenz &amp; Governance hat keine Entsprechung.</strong> Der Standard ESRS G1 betrifft die Unternehmensführung; unsere Säule misst, was das <strong>Projekt</strong> öffentlich macht. Eine erzwungene Zuordnung würde die Bewertung etwas aussagen lassen, das sie nicht misst.</p>",
+  methCadresH3: "Wo die Bewertung unter den anderen Rahmenwerken steht",
+  methCadres: [
+    `<strong>TNFD</strong> (<a href="${TNFD_URL}" target="_blank" rel="noopener">Taskforce on Nature-related Financial Disclosures</a>). Ihr „LEAP“-Ansatz beginnt mit <em>Locate</em>: die Vermögenswerte verorten und das, was sie mit der umgebenden Natur verbindet. Es ist der Rahmen, der unserer ortsbezogenen Lesart am nächsten kommt.`,
+    `<strong>EU-Taxonomie</strong> (<a href="${TAXO_URL}" target="_blank" rel="noopener">Verordnung (EU) 2020/852</a>). Eine nachhaltige Tätigkeit darf die anderen Umweltziele, darunter Wasser und Biodiversität, nicht erheblich beeinträchtigen (Grundsatz „DNSH“). Unsere Standortdaten können diese Analyse unterstützen; sie sagen nicht, ob ein Vermögenswert taxonomiekonform ist, und wir übernehmen keine Schwelle aus dem Text.`,
+    `<strong>SFDR</strong> (<a href="${SFDR_URL}" target="_blank" rel="noopener">Verordnung (EU) 2019/2088</a>). Finanzmarktteilnehmer veröffentlichen die wichtigsten nachteiligen Auswirkungen ihrer Investitionen. Ein Fonds, der Rechenzentren hält, muss diese Auswirkungen für jeden Vermögenswert einzeln bestimmen.`,
+    `<strong>Energieeffizienzrichtlinie, Artikel 12</strong> (<a href="${EED_URL}" target="_blank" rel="noopener">Richtlinie (EU) 2023/1791</a>). Rechenzentren ab 500 kW melden jährlich ihre Kennzahlen (Energie, Wasser, Wärme, erneuerbare Energien) an eine europäische Datenbank. Die Kommission bereitet zudem ein europäisches Label für Rechenzentren vor, das die <strong>Maschine</strong> betreffen würde (Energieeffizienz, Wasser). Wir bewerten den <strong>Ort</strong>: Beide Lesarten würden sich ergänzen.`,
+    `<strong>ISO/IEC 30134</strong> (<a href="${ISO_URL}" target="_blank" rel="noopener">Leistungskennzahlen für Rechenzentren</a>: PUE, WUE, REF …). Wir übernehmen sie unverändert, wenn ein Betreiber sie veröffentlicht.`,
+    `<strong>GHG Protocol, Scope 3</strong> (<a href="${GHG_URL}" target="_blank" rel="noopener">Wertschöpfungskette</a>). Die Emissionen eines gemieteten Rechenzentrums fallen in den Scope 3 seiner Kunden: Der Ort, an dem ihre Daten liegen, gehört zu ihrer Bilanz.`,
+  ],
+  methIdxH3: "Räumliche Indikatoren: IPH, ICE, IEF",
+  methIdxIntro: `<p>Der <a href="${GUIDE_URL}" target="_blank" rel="noopener">Guide du Data Center Durable et Acceptable</a> (Ville de Demain) schlägt drei Indizes vor, um die Einbindung eines Rechenzentrums in seine Region zu messen – dort, wo Effizienzkennzahlen an den Gebäudemauern enden. Hier steht, was wir davon anzeigen und warum. <strong>Keiner fließt in die Bewertung ein.</strong></p>`,
+  methIdx: [
+    "<strong>IPH – Index des Wasserdrucks.</strong> Er multipliziert den Wasserverbrauch des Standorts (WUE) mit einem Koeffizienten für den Druck auf die Ressource: 3 in einer ZRE (französisches Wassermangelgebiet mit verschärften Entnahmeregeln), 2 bei saisonaler Knappheit, sonst 1. <strong>Noch nicht angezeigt.</strong> Unser Wasserstress-Indikator erfasst für Frankreich den Stand der Dürreerlasse zu einem bestimmten Datum: Er sagt weder, ob der Standort in einer ZRE liegt, noch wie viele Tage im Jahr eine Einschränkung dauert. Den Koeffizienten daraus abzuleiten, hieße, ihn zu erfinden. Der WUE wird zudem fast nie veröffentlicht.",
+    "<strong>ICE – Index der energetischen Kreislaufwirtschaft.</strong> Er verbindet den Anteil der zurückgewonnenen Wärme mit der Temperatur, mit der sie geliefert wird. <strong>Nicht angezeigt</strong>: Die Liefertemperatur ist fast nie öffentlich.",
+    "<strong>IEF – Index der Flächeneffizienz.</strong> Die Leistung pro m² Flächeninanspruchnahme, verdoppelt, wenn der Standort einen bereits baulich genutzten Boden wiederverwendet. <strong>Im Profil angezeigt</strong> nur, wenn drei Fakten bekannt sind: die Leistung (gemessen oder vom Betreiber angekündigt – nie von uns geschätzt), die gesamte Fläche des Standorts (belegt) und der Zustand des Bodens. Andernfalls nichts: kein Näherungswert. Der Index begünstigt große, dichte Standorte, die Netz und Region stärker belasten; ein Grund mehr, ihn aus der Bewertung herauszuhalten.",
+  ],
+  ficheKicker: "ESG-Lesart",
+  ficheIntro: "Was wir an diesem Standort bewerten, entspricht diesen Themen des Nachhaltigkeitsberichts, den große europäische Unternehmen veröffentlichen müssen (ESRS-Standards):",
+  ficheAucun: "An diesem Standort ist noch nichts bewertet: Die Zuordnung zu den ESRS-Themen erscheint mit der Bewertung.",
+  ficheReserve: "Thematische Zuordnung, keine Konformität: Die Bewertung betrifft den Standort, nicht das Unternehmen.",
+  ficheLien: "Was ESG nicht sieht und wie wir diese Zuordnung vornehmen →",
+  iefTitre: "Index der Flächeneffizienz (IEF)",
+  iefUnite: "gewichtete kW/m²",
+  iefInfo: "Richtwert, er zählt nicht zur Bewertung.",
+  iefTip: "Index der Flächeneffizienz (IEF), vorgeschlagen vom Guide du Data Center Durable et Acceptable (Ville de Demain): Leistung pro m² Flächeninanspruchnahme, verdoppelt, wenn der Standort einen bereits baulich genutzten Boden wiederverwendet. Je höher er ist, desto kompakter und flächensparender ist das Projekt. Grenzen: Wir verwenden die angekündigte Leistung, nicht die installierte IT-Leistung, die gesamte Fläche des Standorts (einschließlich Straßen und Parkplätzen) und einen Ja/Nein-Bodenindikator statt eines Flächenanteils; der Index begünstigt zudem große, dichte Standorte, die Netz und Region stärker belasten. Richtwert, er zählt nicht zur Bewertung.",
+  iefEntrees: "{mw} MW {statut} · {ha} ha Fläche · Boden {sol}",
+  iefStatut: { measured: "gemessen", announced: "angekündigt" },
+  iefSol: { artificialized: "bereits baulich genutzt", agricultural: "landwirtschaftlich", natural_or_enaf: "natürlich" },
+  iefSource: "Quelle der Flächenangabe",
+};
+
 /** La copie de la lecture ESG : `ESG[lang]`. */
-export const ESG: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const ESG: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

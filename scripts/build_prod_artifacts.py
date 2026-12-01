@@ -472,8 +472,14 @@ def apply_developer_identity(dcs: dict) -> dict:
         if rempli:
             dc["identity"]["operator"] = registry_display_name(r["denomination"])
         activite = NAF_DEVELOPER_PUBLISH[naf]
+        # 🔴 (2026-12-01) Une langue DÉCLARÉE n'a pas forcément son libellé : l'allemand est en
+        # préparation et ce producteur ne l'émet pas encore. `activite[lg]` levait alors un
+        # KeyError qui arrêtait tout le build. La colonne absente est la dette DÉCLARÉE dans
+        # `test_langues_producteurs` (elle ne peut que baisser, et doit être nulle à la mise
+        # en ligne) ; à l'affichage, `donnee()` fait le repli nommé vers l'anglais.
         sources[dc_id] = {"source": "SIRENE", "siren": siren_id, "naf": naf,
-                          **{f"activity_{lg}": activite[lg] for lg in langues_declarees()},
+                          **{f"activity_{lg}": activite[lg] for lg in langues_declarees()
+                             if lg in activite},
                           "url": f"https://annuaire-entreprises.data.gouv.fr/entreprise/{siren_id}",
                           "checked_at": e.get("checked_at"),
                           # Le nom affiché vient du PORTEUR, pas d'un exploitant constaté : la fiche
@@ -494,8 +500,9 @@ def apply_developer_identity(dcs: dict) -> dict:
             continue
         sources[dc_id] = {"source": dev["source"].get("title") or "acte administratif",
                           "kind": "acte", "name": dev["name"],
-                          **{f"activity_{lg}": dev.get(f"activity_{lg}")
-                             or ACTIVITE_PAR_DEFAUT[lg] for lg in langues_declarees()},
+                          # Même règle qu'au-dessus : une langue sans libellé n'a pas de colonne.
+                          **{f"activity_{lg}": v for lg in langues_declarees()
+                             if (v := dev.get(f"activity_{lg}") or ACTIVITE_PAR_DEFAUT.get(lg))},
                           "url": dev["source"]["url"],
                           "checked_at": dev["source"].get("accessed")}
         if str(dc["identity"].get("operator") or "").strip().lower() in ("", "unknown", "none"):

@@ -3,6 +3,7 @@
 // https://scoremydatacenter.org · independent data center acceptability-risk score
 // "Qui sommes-nous" texts — single source for the home #about section AND the
 // dedicated /fr/qui-sommes-nous page (i18n §13: one block per language, no drift).
+import { cheminDePage } from "./routes";
 
 export const FR_ABOUT = {
   // Le chemin de la page « Méthode » dans cette langue : un slug localisé, pas un mot.
@@ -183,5 +184,66 @@ export const NL_ABOUT = {
     "Eén methode, publiek en geversioneerd",
     "Cijfers die worden uitgelegd, gedocumenteerd en betwistbaar zijn",
     "Een observatorium gebouwd om te blijven",
+  ],
+};
+
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par l'agent natif (livraison
+// `_held-de-site-2026-12-01`, clés de l'accueil) ; même forme que FR/EN/NL. Aucune page ne
+// le sert. 🔴 En attendant les routes /de/, `methodePath` mène à la méthode ANGLAISE
+// (`cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI`).
+export const DE_ABOUT = {
+  methodePath: `${cheminDePage("de", "methodologie")}`,
+  aboutTitle: "Wer wir sind",
+  aboutPhotoAlt: "Franck Bardol, Gründer von ScoreMyDataCenter",
+  aboutPhotoCaption: "Franck Bardol, Gründer von ScoreMyDataCenter",
+  aboutLinkedinUrl: "https://www.linkedin.com/in/franckbardol/",
+  ia: {
+    heading: "KI im Dienst der Methode, nicht anstelle des Menschen.",
+    sub: "Denn <strong class=\"hero-red\">einen Nutri-Score für alle Rechenzentren Europas zu berechnen, lässt sich nicht improvisieren</strong>. Eine Architektur spezialisierter Agenten verarbeitet Zehntausende von Quellen, um jedes Rechenzentrum sorgfältig zu bewerten – unter menschlicher Kontrolle.",
+    steps: [
+      { icon: "collect", title: "Sammeln", body: "Die Agenten spüren nützliche öffentliche Quellen auf: Genehmigungsunterlagen, institutionelle Daten, Dokumente der Betreiber, Karten, kommunale Entscheidungen und Presseartikel." },
+      { icon: "structure", title: "Strukturieren", body: "Sie überführen diese heterogenen Quellen in vergleichbare Daten: Leistung, Wasser, Fläche, Netz, Öffentlichkeitsbeteiligung, Transparenz, Projektstatus." },
+      { icon: "verify", title: "Prüfen", body: "Sie gleichen Informationen ab, melden Widersprüche, erkennen fehlende Daten und bewahren die Quelle jeder Tatsache." },
+      { icon: "compute", title: "Berechnen", body: "Sie wenden auf jedes Projekt dieselbe Methode an, berechnen die Bewertungen neu und prüfen, ob Schwellen, Regeln und Sicherungen eingehalten werden." },
+      { icon: "watch", title: "Beobachten", body: "Sie erkennen Veränderungen: neue Genehmigung, Rechtsbehelf, Projektänderung, Veröffentlichung einer Zahl, Entwicklung des Netzes oder des lokalen Kontexts." },
+      { icon: "publish", title: "Veröffentlichung vorbereiten", body: "Sie erstellen eine erste sachliche Zusammenfassung und melden heikle Formulierungen. Die endgültige Freigabe, die Abwägungen und die Veröffentlichung liegen in meiner Verantwortung." },
+    ],
+    humanTitle: "Menschliche Verantwortung",
+    humanBody: "Ich lege die Strategie, die Methoden, die ESG-Gewichtungen und die Veröffentlichungsregeln fest. Ich entscheide komplexe Fälle, kläre Meinungsverschiedenheiten, steuere die spezialisierten KI-Agenten und stehe für jede veröffentlichte Bewertung ein. Die Agenten schlagen vor, der Mensch entscheidet.",
+    closing: "<strong>KI ermöglicht die Arbeit im Maßstab des gesamten Korpus. Methode, Abwägungen und Verantwortung bleiben menschlich.</strong>",
+    closingCta: "Unsere Methode verstehen",
+  },
+  teamCta: "Lust mitzumachen? Beitragen auf GitHub ↗",
+  teamCtaUrl: "https://github.com/bardolfranck/scoremydatacenter",
+  aboutHeadline: "Eine unabhängige Beobachtungsstelle.",
+  aboutWhy: "Wir messen die Auswirkungen jedes Rechenzentrums, Standort für Standort, damit alle die tatsächlichen Risiken kennen, bevor sie entscheiden.",
+  founderLine: "ScoreMyDataCenter ist das Werk von <strong>Franck Bardol</strong>. An der Schnittstelle von KI-Infrastruktur, Ethik und öffentlicher Entscheidung.",
+  founderHeading: "Der Gründer",
+  aboutPledges: [
+    { icon: "verify", text: "<strong>Unabhängig</strong>: keine Finanzierung durch Betreiber, keine Interessenkonflikte." },
+    { icon: "publish", text: "<strong>Öffentlich</strong>: Methode, Quellen und Bewertungen für alle zugänglich." },
+    { icon: "human", text: "<strong>Offen</strong>: Korrekturen und Gegendarstellungen für jedes bewertete Projekt möglich." },
+  ],
+  founderFacts: [
+    { icon: "gradcap", text: "Assoziierter Professor (u. a. Universität Genf) · unabhängiger KI-Experte für die <strong>Europäische Kommission</strong>" },
+    { icon: "users", text: "Ausgezeichnet als einer der <a href=\"https://www.usinenouvelle.com/article/portraits-les-mediateurs-de-l-ia.N650229\" target=\"_blank\" rel=\"noopener\">100 französischen KI-Experten</a> · Mitwirkung am <strong>Villani-Bericht</strong> zur KI-Strategie Frankreichs" },
+    { icon: "chartup", text: "Erste Laufbahn im Investmentbanking, Leiter der quantitativen Forschung: <strong>belastbare und nachprüfbare Bewertungsmodelle zu bauen, ist sein ursprünglicher Beruf</strong>" },
+    { icon: "book", text: "Autor von <a href=\"https://www.lgdj.fr/concevoir-une-ia-responsable-9782297287678.html\" target=\"_blank\" rel=\"noopener\">„Concevoir une IA responsable — Pourquoi ce n'est jamais “juste un outil” ? Manuel d'éthique de terrain“</a> (LGDJ), <a href=\"https://www.amazon.fr/High-performance-Algorithmic-Trading-Machine-Learning/dp/9365893895\" target=\"_blank\" rel=\"noopener\">„High-Performance Algorithmic Trading using AI“</a> und <a href=\"https://www.amazon.fr/Baby-Sitters-lIA-syndrome-Reprenez-attention-ebook/dp/B0GX34RW3P\" target=\"_blank\" rel=\"noopener\">„Les Baby-Sitters de l'IA“</a>" },
+    { icon: "bank", text: "Gründer von <a href=\"https://www.meetup.com/paris-machine-learning-applications-group/\" target=\"_blank\" rel=\"noopener\">Paris Machine Learning</a> (8 500 KI-Fachleute) · mehr als 50 000 auf LinkedIn Learning geschulte Fachkräfte" },
+  ],
+  founderProfile: { url: "https://bardol.org", label: "Vollständiges Profil" },
+  expertiseKicker: "Fachwissen im Dienst der öffentlichen Debatte",
+  expertise: [
+    { icon: "users", title: "10+ Jahre", body: "in KI, Daten und quantitativer Modellierung" },
+    { icon: "bank", title: "Unternehmen & Institutionen", body: "KI-Projekte für die Banque de France, Thales, Airbus, General Electric, Bouygues Colas, SNCF, Saint-Gobain, STMicroelectronics, das Kernfusionsprojekt ITER/CEA, Vinci, GlaxoSmithKline, das Centre National d'Études Spatiales, kleine und mittlere Unternehmen …" },
+    { icon: "book", title: "Lehre & Wissensvermittlung", body: "Kurse, Vorträge, Keynotes, MOOCs auf LinkedIn Learning (50 000+ in KI geschulte Fachkräfte)" },
+    { icon: "certificate", title: "Ethik & Verantwortung", body: "Master KI und Machine Learning (Université Paris 6 – CNAM), Management (Universität Genf), Statistische Modellierung (Université Paris Nanterre) und Zertifikat in Philosophischer Ethik (Universität Genf)" },
+  ],
+  strengthsTitle: "Was ScoreMyDataCenter auszeichnet",
+  strengths: [
+    "Ein umfassender, laufend aktualisierter Korpus",
+    "Eine einheitliche, öffentliche und versionierte Methode",
+    "Erklärte, belegte und anfechtbare Bewertungen",
+    "Eine auf Dauer angelegte Beobachtungsstelle",
   ],
 };

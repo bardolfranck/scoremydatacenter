@@ -33,10 +33,20 @@ export type Langue = (typeof LANGUES_VIVANTES)[number];
 // encore celles du français : sans ce garde, ouvrir le néerlandais publierait 740 chaînes
 // françaises sur des pages néerlandaises — exactement la façon dont l'anglais a décroché,
 // mais dans l'autre sens et en une seule fois.
-// Vide depuis le 2026-11-06 : le néerlandais est servi. La liste reste déclarée — c'est
-// l'état dans lequel la LANGUE SUIVANTE s'écrira, et un garde qui ne trouve plus la
-// déclaration ne garde rien.
-export const LANGUES_EN_PREPARATION = [] as const;
+// Vide du 2026-11-06 au 2026-12-01 : le néerlandais est servi. La liste est restée déclarée
+// — c'est l'état dans lequel la langue suivante devait s'écrire, et un garde qui ne trouve
+// plus la déclaration ne garde rien.
+//
+// 🔴 L'ALLEMAND Y ENTRE LE 2026-12-01, et c'est la langue suivante. Ses tables sont
+// COMPLÈTES dès l'entrée — vingt-trois modules et trois tables de pages « Comprendre »,
+// écrits par un agent natif (livraisons `_held-de-site-2026-12-01`, `-b-` et `-c-`), pas
+// une copie du français à traduire ensuite comme l'était le néerlandais le 2026-11-02. Ce
+// qui lui manque n'est pas de la prose : ce sont ses ROUTES. Aucune page `/de/` n'existe,
+// `FAMILLES` n'a pas de colonne `de`, et chaque lien des tables allemandes part donc vers la
+// page ANGLAISE de la même famille (`cheminDePage` retombe sur `EDITION_DE_REPLI`).
+// La faire passer vivante — bâtir les pages, remplir les colonnes, l'offrir au sélecteur et
+// au hreflang — est la décision de Franck, pas une conséquence de ce câblage.
+export const LANGUES_EN_PREPARATION = ["de"] as const;
 
 /** Toutes les langues qui ont une table, servies ou non. */
 export const LANGUES_DECLAREES = [...LANGUES_VIVANTES, ...LANGUES_EN_PREPARATION] as const;
@@ -46,7 +56,10 @@ export type LangueDeclaree = (typeof LANGUES_DECLAREES)[number];
 // un ternaire binaire, juste tant qu'il n'y a que deux langues, et qui renvoie le lecteur
 // néerlandais vers l'accueil FRANÇAIS dès qu'il y en a trois. Un ternaire ne dit pas qu'il
 // ignore un cas, il en choisit un [[absence-ressemble-a-zero]].
-export const RACINE: Record<LangueDeclaree, string> = { en: "/", fr: "/fr/", nl: "/nl/" };
+// `de` est déclarée ici dès sa préparation (2026-12-01) : la racine dit où l'édition VIVRA.
+// Rien n'y répond encore — aucune page `pages/de/` — et rien n'y renvoie : les liens des
+// tables allemandes passent par `cheminDePage`, qui retombe sur l'anglais.
+export const RACINE: Record<LangueDeclaree, string> = { en: "/", fr: "/fr/", nl: "/nl/", de: "/de/" };
 
 // ──────────────────────────────────────────────────────────────────────────────────────────
 // QUELLES FICHES UNE ÉDITION COUVRE — « 151 fiches NL. point final » (Franck, 2026-11-05)
@@ -77,6 +90,36 @@ export const PAYS_DE_LA_LANGUE: Record<LangueDeclaree, readonly string[] | "tous
   // moitié du corpus belge) et ça restait son arbitrage : l'édition française couvre déjà
   // la Belgique, donc aucun lecteur ne perd sa langue — il en gagne une.
   nl: ["nl", "be"],
+  // 🔴 L'ALLEMAND COUVRIRA DES PAYS ENTIERS, décision de Franck du 2026-12-01 : l'Allemagne,
+  // l'Autriche, la Suisse et le Luxembourg — sans découpe par commune ni par canton. La
+  // Suisse entre donc TOUT ENTIÈRE, ses fiches romandes et tessinoises comprises, comme la
+  // Wallonie est entrée dans l'édition néerlandaise : l'édition française les couvre déjà,
+  // aucun lecteur ne perd sa langue. Déclaré dès la préparation ; rien n'est servi tant que
+  // `de` n'est pas vivante.
+  de: ["de", "at", "ch", "lu"],
+};
+
+// ──────────────────────────────────────────────────────────────────────────────────────────
+// LES TABLES QU'UNE LANGUE EN PRÉPARATION N'A PAS ENCORE — DETTE DÉCLARÉE, TEMPORAIRE
+// ──────────────────────────────────────────────────────────────────────────────────────────
+// 🔴 DÉCLARÉ LE 2026-12-01, avec l'allemand, et REMBOURSÉ LE MÊME JOUR. La méthode, les
+// normes et les sources passent AUSSI en allemand (Franck, 2026-12-01) : leurs tables
+// manquaient au premier câblage et sont arrivées avec le LOT C de l'agent natif (avec
+// `questions`, `understand-blocks`, `what-is-a-dc` et la table de MethodWalkthrough). Ce
+// n'est donc PAS une exemption : c'est du travail qui reste, déclaré pour qu'on sache lequel,
+// et qui BLOQUE la mise en ligne tant qu'il court — `test_une_langue_ne_devient_vivante_que_
+// traduite` refuse une langue vivante qui figure ici. Vide aujourd'hui ; la table reste
+// déclarée pour la langue suivante, comme `LANGUES_EN_PREPARATION` l'a été.
+//
+// Pourquoi une liste et pas un `de: EN` muet dans chaque module : une copie de l'anglais
+// nommée `DE` passerait le garde de traduction (elle diffère du français) tout en servant
+// de l'anglais sous pavillon allemand. Les trois modules nomment leur repli provisoire
+// (`REPLI_ANGLAIS_DE`) et les gardes de parité lisent CETTE liste. Elle ne peut que
+// raccourcir : quand une table arrive, son entrée part, et le garde refuse une entrée dont la
+// table existe déjà. Les identifiants sont ceux des familles de `config/routes.ts` — et le
+// nom de leur module dans `content/`.
+export const TABLES_EN_ATTENTE: Partial<Record<LangueDeclaree, readonly string[]>> = {
+  // de: vide depuis le lot C (2026-12-01).
 };
 
 /** L'édition de cette langue publie-t-elle la fiche `id` ? */
@@ -147,6 +190,8 @@ export const LOCALE: Record<LangueDeclaree, string> = {
   fr: "fr-FR",
   en: "en-GB",
   nl: "nl-NL",
+  // Une seule locale pour DE/AT/CH/LU : virgule décimale, point des milliers.
+  de: "de-DE",
 };
 
 // 🔴 « ET » EST UN MOT DE LA LANGUE, PAS UN SÉPARATEUR. Énumérer deux pays demande une
@@ -160,6 +205,7 @@ export const CONJONCTION_LISTE: Record<LangueDeclaree, string> = {
   fr: "et",
   en: "and",
   nl: "en",
+  de: "und",
 };
 
 /** `mots` énumérés avec la conjonction de `lang` : « a », « a et b », « a, b et c ». */
@@ -172,6 +218,7 @@ export const SEPARATEUR_DECIMAL: Record<LangueDeclaree, string> = {
   fr: ",",
   en: ".",
   nl: ",",
+  de: ",",
 };
 
 /** `s` écrit avec la virgule (ou le point) de `lang`. */
@@ -185,6 +232,7 @@ export const ESPACE_INSECABLE_AVANT_DEUX_POINTS: Record<LangueDeclaree, boolean>
   fr: true,
   en: false,
   nl: false,
+  de: false,
 };
 
 /** « : » précédé de l'espace fine quand la langue l'exige. */
@@ -196,10 +244,13 @@ export function deuxPoints(lang: LangueDeclaree): string {
 // `lang === "fr" ? "d/m/y" : "y-m-d"` : le néerlandais recevait donc la forme ISO
 // anglo-saxonne, alors qu'il écrit 06-11-2026. Même famille que le séparateur décimal —
 // une propriété de la langue, pas un cas particulier du français.
-export const MOTIF_DATE: Record<LangueDeclaree, "j/m/a" | "a-m-j" | "j-m-a"> = {
+// L'allemand écrit 01.12.2026 : un QUATRIÈME motif, et c'est exactement ce que la table
+// devait permettre — une ligne, pas un ternaire de plus.
+export const MOTIF_DATE: Record<LangueDeclaree, "j/m/a" | "a-m-j" | "j-m-a" | "j.m.a"> = {
   fr: "j/m/a",
   en: "a-m-j",
   nl: "j-m-a",
+  de: "j.m.a",
 };
 
 /** Une date ISO (`2026-11-06`) écrite dans la forme de la langue. */
@@ -209,6 +260,7 @@ export function dateCourte(lang: LangueDeclaree, iso: string | null): string {
   switch (MOTIF_DATE[lang]) {
     case "j/m/a": return `${j}/${m}/${a}`;
     case "j-m-a": return `${j}-${m}-${a}`;
+    case "j.m.a": return `${j}.${m}.${a}`;
     default: return `${a}-${m}-${j}`;
   }
 }
@@ -223,6 +275,7 @@ export const REGLE_PLURIEL: Record<LangueDeclaree, (n: number) => FormePluriel> 
   fr: (n) => (Math.abs(n) < 2 ? "un" : "autres"),
   en: (n) => (Math.abs(n) === 1 ? "un" : "autres"),
   nl: (n) => (Math.abs(n) === 1 ? "un" : "autres"),
+  de: (n) => (Math.abs(n) === 1 ? "un" : "autres"),
 };
 
 /**

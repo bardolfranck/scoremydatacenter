@@ -251,5 +251,86 @@ const NL: typeof FR = {
   locale: "nl-NL",
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+const DE: typeof FR = {
+  titre: "Amtliche Dokumente",
+  intro: "Die von Behörden veröffentlichten Dokumente zu diesem Standort, jeweils datiert und mit der veröffentlichenden Behörde verknüpft. Sie belegen Tatsachen.",
+  reference: "Az.",
+  atteste: "belegt:",
+  verifie: "Link geprüft am {date}",
+  indisponible: "Link nicht erreichbar seit {date}",
+  misEnLigne: "online gestellt am {date}",
+  accessibleDepuis: "abrufbar aus {pays}",
+  paysAcces: {
+    AT: "Österreich",
+    BE: "Belgien",
+    CH: "der Schweiz",
+    DE: "Deutschland",
+    DK: "Dänemark",
+    ES: "Spanien",
+    FI: "Finnland",
+    FR: "Frankreich",
+    GB: "dem Vereinigten Königreich",
+    IE: "Irland",
+    IL: "Israel",
+    IT: "Italien",
+    LU: "Luxemburg",
+    NL: "den Niederlanden",
+    NO: "Norwegen",
+    PL: "Polen",
+    PT: "Portugal",
+    SE: "Schweden",
+    SG: "Singapur",
+    US: "den Vereinigten Staaten",
+  } as Record<string, string>,
+  supports: {
+    project_status: "den Projektstatus",
+    developer: "den Projektträger",
+    existence: "die Existenz des Standorts",
+  },
+  types: {
+    planning_decision: "Planungsrechtliche Entscheidung",
+    appeal_decision: "Rechtsmittelentscheidung",
+    licence: "Umweltgenehmigung",
+    annual_environmental_report: "Jährlicher Umweltbericht",
+    gazette_notice: "Bekanntmachung im Amtsblatt",
+    air_permit: "Genehmigung für Luftemissionen",
+    construction_registration: "Baustellenanmeldung",
+    environmental_notice: "Umweltbekanntmachung",
+    environmental_record: "Eintrag im Umweltregister",
+    facility_registry: "Eintrag im Anlagenregister",
+    regulatory_filing: "Behördliche Meldung",
+    county_record: "Dokument des Countys",
+    municipal_record: "Kommunales Dokument",
+    state_record: "Dokument des Bundesstaats",
+    parcel_record: "Katasterauszug",
+    public_report: "Öffentlicher Bericht",
+    public_statement: "Amtliche Mitteilung",
+    enforcement_action: "Ordnungsbehördliche Maßnahme",
+    financing_decision: "Entscheidung über Finanzierung oder öffentliche Förderung",
+    labour_permit: "Arbeitszeitbewilligung",
+  },
+  memeAdresse: {
+    titre: "Gleiche Adresse, andere Tätigkeit",
+    intro: "Dokumente unter derselben Adresse, die nicht das Rechenzentrum selbst betreffen: eine andere Tätigkeit des Betreibers oder das Gebäude, in dem es untergebracht ist.",
+  },
+  vise: "betrifft:",
+  etape: "Verfahrensschritt:",
+  siteEvents: {
+    permit: "Genehmigung",
+    grid_connection: "Netzanschluss",
+    commissioning: "Inbetriebnahme",
+    works: "Bauarbeiten",
+    closure: "Betriebseinstellung",
+    accident: "Unfall oder Zwischenfall",
+    enforcement: "Verwaltungsmaßnahme",
+  },
+  datePattern: "{j}.{m}.{a}",
+  locale: "de-DE",
+};
+
 /** La copie du bloc « Documents officiels » : `DOCUMENTS_OFFICIELS[lang]`. */
-export const DOCUMENTS_OFFICIELS: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const DOCUMENTS_OFFICIELS: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

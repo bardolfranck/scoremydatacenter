@@ -21,7 +21,7 @@ import type { Langue, LangueDeclaree } from "./langues";
 // (`config/nav.ts`), et une langue nouvelle déclarera son menu au même endroit que les
 // autres. Déplacer `nav` hors de `t` demanderait de retoucher le gabarit : pas dans ce lot,
 // qui ne doit rien changer à ce qui est rendu.
-import { FR_NAV, EN_NAV, NL_NAV } from "../config/nav";
+import { FR_NAV, EN_NAV, NL_NAV, DE_NAV } from "../config/nav";
 
 const FR = {
   title: "Comprendre les data centers, sans jargon — ScoreMyDataCenter",
@@ -228,5 +228,74 @@ const NL = {
   ],
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+const DE = {
+  title: "Rechenzentren verstehen, ohne Fachjargon – ScoreMyDataCenter",
+  description:
+    "Was ein Rechenzentrum in Ihrer Nähe tatsächlich verändert: Größenordnungen, lokale Auswirkungen, die richtigen Fragen, Ihre Rechte, der Zeitplan. Klar und ohne Fachjargon.",
+  tagline: "Unabhängige Beobachtungsstelle",
+  altHref: "/understand/",
+  altLabel: "EN",
+  nav: DE_NAV,
+  pageTitle: "Rechenzentren verstehen",
+  lede:
+    "Für die Gemeinderätin, die den Anruf eines Beratungsbüros erhält, den Anwohner, der ein Schild zur öffentlichen Beteiligung entdeckt, die Journalistin, die sich neu in das Thema einarbeitet: das Wesentliche, ohne Fachjargon. Was hinter den Zahlen steckt.",
+  pendingLabel: "Text in Vorbereitung",
+  whyLabel: "Warum:",
+  takeawayLabel: "Merken Sie sich –",
+  sourcesLabel: "Quellen:",
+  seeMore: "Mehr anzeigen …",
+  seeLess: "Weniger anzeigen",
+  tocAria: "Inhaltsverzeichnis",
+  inFranceLabel: "In Frankreich –",
+  contextNotice:
+    "Dieser Leitfaden ist aus Sicht der <strong>französischen</strong> Regulierung und des französischen Marktes geschrieben – des ersten Landes, das die Beobachtungsstelle vollständig bewertet. Die Fragen in Block 3 gelten überall; Beträge, Rechte und Fristen sind französisch. Länderspezifische Fassungen folgen mit dem Ausbau der Beobachtungsstelle.",
+  blocks: [
+    {
+      id: "what-is", anchor: "quoi",
+      title: "Was ist ein Rechenzentrum?",
+      slot: "whatis",
+      tag: "Frankreich",
+    },
+    {
+      id: "why-local", anchor: "commune",
+      title: "Warum es meine Gemeinde betrifft",
+      slot: "rich",
+      tag: "Frankreich",
+    },
+    {
+      id: "questions-to-ask", anchor: "questions",
+      title: "Die richtigen Fragen",
+      body: "Die Checkliste folgt unseren Bewertungssäulen: Energie, Wasser, Fläche, lokale Auswirkungen, Transparenz.",
+      featured: true,
+      slot: "checklist",
+    },
+    {
+      id: "what-makes-good", anchor: "bon-projet",
+      title: "Was ist ein „gutes“ Projekt?",
+      slot: "rich",
+    },
+    {
+      id: "your-rights", anchor: "droits",
+      title: "Rechte und Zeitplan",
+      slot: "rich",
+      tag: "Frankreich",
+    },
+    {
+      id: "faq-block", anchor: "faq",
+      title: "Praktische Fragen",
+      slot: "rich",
+    },
+    {
+      id: "read-more", anchor: "aller-plus-loin",
+      title: "Weiterführendes",
+      slot: "rich",
+    },
+  ],
+};
+
 /** La table servie au gabarit : `COMPRENDRE[lang]`. */
-export const COMPRENDRE = { fr: FR, en: EN, nl: NL } satisfies Record<LangueDeclaree, unknown>;
+export const COMPRENDRE = { fr: FR, en: EN, nl: NL, de: DE } satisfies Record<LangueDeclaree, unknown>;

@@ -15,6 +15,7 @@
 // AVANT le build. Ne pas confondre les deux.
 
 import type { Langue, LangueDeclaree } from "./langues";
+import { cheminDePage } from "../config/routes";
 
 const FR = {
   title: "L'acceptabilité des data centers — définition, enjeux, mesure | ScoreMyDataCenter",
@@ -170,5 +171,61 @@ const NL: typeof FR = {
   ],
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+// 🔴 LIENS — en attendant les routes /de/ : chaque lien interne part vers la page ANGLAISE
+// de la même famille. `cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI` tant que
+// `FAMILLES` (config/routes.ts) n'a pas de colonne `de` ; le jour où elle existe, le lien la
+// suit sans qu'on rouvre cette table. Un lecteur allemand n'atterrit jamais sur une page
+// française.
+const DE: typeof FR = {
+  title: "Die gesellschaftliche Akzeptanz von Rechenzentren – Definition, Herausforderungen, Messung | ScoreMyDataCenter",
+  metaDescription: "Was bedeutet die gesellschaftliche Akzeptanz eines Rechenzentrums? Definition, die fünf Dimensionen (Energie, Wasser, Fläche, lokale Auswirkungen, Transparenz) und wie sie gemessen wird, Projekt für Projekt.",
+  tagline: "Unabhängige Beobachtungsstelle",
+  h1: "Die gesellschaftliche Akzeptanz von Rechenzentren",
+  lead: "Die gesellschaftliche Akzeptanz eines Rechenzentrums ist der Grad, in dem sich ein Projekt in einem Gebiet ansiedeln kann, ohne dass seine Auswirkungen – auf Energie, Wasser, Fläche und Nachbarschaft – über das hinausgehen, was die Gemeinschaft zu akzeptieren bereit ist. Sie lässt sich nicht verordnen: Sie wird <strong>gemessen</strong>, Projekt für Projekt.",
+
+  sections: [
+    { h2: "Warum sich die Frage jetzt stellt",
+      corps: "<p>Die Welle von Projekten im Zusammenhang mit künstlicher Intelligenz bündelt in wenigen Gebieten einen beispiellosen Bedarf an Strom, Kühlwasser und Fläche. Über ein Gebäude, das hundert Megawatt benötigt, wird nicht wie über ein Lagerhaus diskutiert: Es beansprucht das Stromnetz einer ganzen Region, mitunter die Wasserressourcen eines Einzugsgebiets, und es bleibt dreißig Jahre.</p><p>Die gesellschaftliche Akzeptanz ist zur Frage geworden, die darüber entscheidet, ob ein Projekt verwirklicht wird, umzieht oder ins Stocken gerät. Sie entscheidet sich selten am globalen Argument – Klima, Daten – und fast immer am Konkreten vor Ort: <em>Was ändert sich hier?</em></p>" },
+  ],
+
+  piliersH2: "Fünf Dimensionen – unsere fünf Bewertungssäulen",
+  piliers: [
+    { icone: "energy", titre: "Energie",
+      corps: "der <strong>vom Standort bezogene</strong> Strom und das, was das lokale Netz noch hergeben kann. Ein bereits ausgelastetes Umspannwerk lässt sich nicht im Handumdrehen verdoppeln: Oft bestimmt der Netzanschluss, nicht das Gebäude, den Zeitplan eines Projekts." },
+    { icone: "water", titre: "Wasser",
+      corps: "die zur Kühlung <strong>verbrauchte</strong> Menge und das, was <strong>eingeleitet</strong> wird – mit welcher Behandlung, in welches Gewässer. Ein Einzugsgebiet, das im Sommer bereits unter Druck steht, bewertet eine Entnahme anders als ein wasserreiches." },
+    { icone: "land", titre: "Fläche und Biodiversität",
+      corps: "das Gelände, auf dem sich der Standort ansiedelt. <strong>Eine landwirtschaftliche Fläche hat nicht dieselben Kosten wie eine sanierte Industriebrache</strong>: Die zweite repariert, die erste entzieht. Hinzu kommen Schutzgebiete und ökologische Verbundachsen in unmittelbarer Nachbarschaft." },
+    { icone: "local", titre: "Lokale Auswirkungen und Aufnahmefähigkeit",
+      corps: "was das Gebiet verkraften kann. <strong>Ein Gigaprojekt in einer ländlichen Gemeinde ist nicht dasselbe wie ein Rechenzentrum in der Stadt</strong>: gleiche Leistung, gleicher Lärm, aber nicht dieselbe Zahl an Einwohnern, die sie auffangen, und nicht dasselbe Umfeld, das davon profitiert." },
+    { icone: "transparency", titre: "Transparenz und Governance",
+      corps: "was der Projektträger veröffentlicht und wie er die Region einbezieht. Einsehbare Unterlagen und eine echte Öffentlichkeitsbeteiligung machen noch kein gutes Projekt, aber ihr Fehlen fällt ins Gewicht – es ist die einzige Säule, die vom <em>Vorgehen</em> statt von den Auswirkungen spricht." },
+  ],
+
+  sectionsApres: [
+    { h2: "Wie sie gemessen wird",
+      corps: `<p>Wir vergeben für jedes Projekt <strong>zwei Bewertungen von <span class='note-inline n-a'>A</span> bis <span class='note-inline n-e'>E</span></strong> – eine für den <strong>Standort</strong>, den Kontext, dem es ausgesetzt ist und den es nicht gewählt hat, eine für <strong>Projekt &amp; Verfahren</strong>, das, was der Betreiber entscheidet. Jede Bewertung wird von einem <strong>Vertrauensniveau</strong> begleitet, das angibt, auf wie vielen belegten Elementen sie beruht.</p><p>Fehlende Daten werden nie zu einem <span class='note-inline n-a'>A</span>: Unterhalb einer Abdeckungsschwelle schreiben wir „unzureichende Datenlage“ statt eines Buchstabens. Ohne diese Regel würde der am wenigsten transparente Standort am besten bewertet. Die Berechnung ist öffentlich: <a href='${cheminDePage("de", "methodologie")}'>die Methode</a> und <a href='${cheminDePage("de", "note-pas-a-pas")}'>die Bewertung Schritt für Schritt</a>.</p>` },
+    { h2: "Die Belästigungen – die andere Hälfte des Themas",
+      corps: `<p>Über die gesellschaftliche Akzeptanz entscheidet auch, was man von der Straße aus hört und sieht: das Geräusch der Lüftung, die Probeläufe der Notstromaggregate, die Kraftstofftanks, der Baustellenverkehr. Das sind keine Details der Unterlagen – es sind die ersten Einwände, die in den Umweltstellungnahmen festgehalten werden.</p><p>Wir veröffentlichen sie <strong>als Fakten, neben der Bewertung</strong>: siehe <strong><a href='${cheminDePage("de", "nuisances")}'>die Belästigungen durch Rechenzentren</a></strong>.</p>` },
+    { h2: "Normativ verankert, keine Meinung",
+      corps: `<p>Wir messen <strong>genormte</strong> Indikatoren – Energieeffizienz, Wassernutzung – im Sinne der Normenreihe <strong>ISO/IEC 30134</strong> zu Leistungskennzahlen von Rechenzentren. Wir erstellen <strong>keine</strong> Ökobilanz: Wir machen belegte Fakten vergleichbar. Siehe <a href='${cheminDePage("de", "normes")}'>die Normen und wo wir stehen</a>.</p>` },
+    { h2: "Was gesellschaftliche Akzeptanz nicht ist",
+      corps: `<p>Sie ist keine Stellungnahme für oder gegen Rechenzentren. Ein Gebiet kann ein großes Projekt unter guten Bedingungen aufnehmen, und ein kleines Projekt kann schlecht platziert sein. Wir sagen nicht, ob gebaut werden soll: Wir sagen, <strong>was dieser Ort für dieses Projekt kostet</strong> – mit demselben Raster für alle.</p><p>Siehe <a href='${cheminDePage("de", "carte")}'>die Karte der Standorte</a> und <a href='${cheminDePage("de", "classement")}'>die Rangliste</a>.</p>` },
+  ],
+
+  details: [
+    { resume: "Mehr erfahren – warum zwei Bewertungen und nicht nur eine",
+      corps: "<p>Ein Projekt vereint, was es <strong>hinnehmen muss</strong> – ein ausgelastetes Netz, ein Einzugsgebiet unter Druck, eine landwirtschaftliche Fläche – und was es <strong>wählt</strong>: seine Effizienz, seine Kühlungsart, seine Transparenz. Beides in einem einzigen Buchstaben zu verschmelzen, ließe vorbildliche Unterlagen einen schlecht gewählten Standort aufwiegen, oder umgekehrt.</p><p>Daher die Trennung: Auf die <strong>Standort</strong>bewertung hat ein Betreiber keinen Einfluss, für die <strong>Projekt</strong>bewertung trägt er die volle Verantwortung. Eine Mandatsträgerin, die zwei mögliche Standorte vergleicht, schaut auf die erste; ein Anwohner, der einen Betreiber beurteilt, auf die zweite.</p>" },
+    { resume: "Mehr erfahren – gesellschaftliche Akzeptanz aus Sicht von Investoren",
+      corps: `<p>Für Investoren, Infrastrukturfonds oder Banken trägt die gesellschaftliche Akzeptanz einen anderen Namen: Sie ist das „S“ in ESG, das soziale Risiko eines Vermögenswerts. Ein umstrittenes, verzögertes oder abgelehntes Projekt verliert an Wert, und ein Rechtsbehelf kann eine Inbetriebnahme verschieben. Nachhaltige Finanzwirtschaft verlangt, diese Risiken für jeden Vermögenswert einzeln zu bestimmen – bei einem Rechenzentrum: Standort für Standort.</p><p>Unsere Profile liefern dafür das Material: belegte ESG-Daten auf Standortebene, nach demselben Raster für alle. Sie bewerten nicht das Unternehmen, das hinter dem Projekt steht. Siehe <a href='${cheminDePage("de", "normes")}#esg'>die ESG-Rahmenwerke und wo wir stehen</a>.</p>` },
+    { resume: "Mehr erfahren – wer in Frankreich entscheidet",
+      corps: "<p>Ein Projekt dieser Größe braucht eine von der Gemeinde erteilte <strong>Baugenehmigung</strong>, oft eine von der Präfektur geprüfte <strong>Umweltgenehmigung</strong> und einen mit dem Netzbetreiber ausgehandelten <strong>Netzanschluss</strong>. Die <strong>Umweltbehörde (autorité environnementale)</strong> gibt eine öffentliche Stellungnahme zum UVP-Bericht ab, und die Öffentlichkeit wird beteiligt.</p><p>Niemand in dieser Kette erstellt eine von Standort zu Standort vergleichbare Bewertung: Jedes Dossier wird für sich allein geprüft, in seinem Departement. Genau diese Lücke füllt diese Beobachtungsstelle.</p>" },
+  ],
+};
+
 /** La table servie au gabarit : `ACCEPTABILITE[lang]`. */
-export const ACCEPTABILITE: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const ACCEPTABILITE: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

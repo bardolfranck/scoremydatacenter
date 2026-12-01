@@ -18,6 +18,7 @@
 // `astro check`), c'est `engine/tests/test_i18n_parity.py` qui mord.
 
 import type { Langue, LangueDeclaree } from "./langues";
+import { cheminDePage } from "../config/routes";
 
 const FR = {
   // 🔴 L'ATTRIBUTION ODbL EST UN TEXTE, DONC ELLE EST ICI (B-1, avis cabinet
@@ -183,5 +184,54 @@ const NL: typeof FR = {
   },
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+// 🔴 LIENS — en attendant les routes /de/ : chaque lien interne part vers la page ANGLAISE
+// de la même famille. `cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI` tant que
+// `FAMILLES` (config/routes.ts) n'a pas de colonne `de` ; le jour où elle existe, le lien la
+// suit sans qu'on rouvre cette table. Un lecteur allemand n'atterrit jamais sur une page
+// française.
+const DE: typeof FR = {
+  dcwatch: 'Enthält Informationen von <a href="https://dcwatch.hubblo.org" target="_blank" rel="noopener">DCWatch (Hubblo)</a>, ODbL',
+  baseline: "Unabhängige Beobachtungsstelle für das Akzeptanzrisiko von Rechenzentren.",
+  devise: "Die Auswirkungen eines Rechenzentrums messen. Standort für Standort.",
+  ogLocale: "de_DE",
+  search: {
+    action: `${cheminDePage("de", "classement")}`,
+    placeholder: "Gemeinde, Standort oder Betreiber suchen …",
+    aria: "Gemeinde oder bewertetes Projekt suchen",
+  },
+  footer: [
+    { heading: "Entdecken", links: [
+      { label: "Karte", href: `${cheminDePage("de", "carte")}` },
+      { label: "Rangliste", href: `${cheminDePage("de", "classement")}` },
+      { label: "Länderindizes", href: `${cheminDePage("de", "indices")}` },
+      { label: "Rechenzentren verstehen", href: `${cheminDePage("de", "comprendre")}` },
+    ] },
+    { heading: "Ressourcen", links: [
+      { label: "Methodik", href: `${cheminDePage("de", "methodologie")}` },
+      { label: "Offenes Modell", href: `${cheminDePage("de", "accueil")}#open` },
+      { label: "Berichte", href: `${cheminDePage("de", "bibliotheque")}` },
+      { label: "FAQ", href: `${cheminDePage("de", "accueil")}#faq` },
+    ] },
+    { heading: "Über uns", links: [
+      { label: "Wer wir sind", href: `${cheminDePage("de", "qui-sommes-nous")}` },
+      { label: "Kontakt", href: `${cheminDePage("de", "contact")}` },
+      { label: "Impressum", href: `${cheminDePage("de", "mentions")}` },
+    ] },
+  ],
+  apercuEdition: "Profile und Erläuterungsseiten: {pays}. Andernorts auf Englisch.",
+  consent: {
+    aria: "Einwilligung zur Reichweitenmessung",
+    text: "Reichweitenmessung: Wir verwenden Google Analytics, um Besuche zu zählen und zu verstehen, was gelesen wird. Ohne Ihre Einwilligung wird kein Cookie gesetzt.",
+    moreHref: `${cheminDePage("de", "mentions")}`,
+    more: "Mehr erfahren",
+    decline: "Ablehnen",
+    accept: "Akzeptieren",
+  },
+};
+
 /** Le chrome servi au gabarit : `CHROME[lang]`. */
-export const CHROME: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const CHROME: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

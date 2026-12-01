@@ -231,6 +231,10 @@
         "nl": {
           "type": "string",
           "minLength": 1
+        },
+        "de": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },

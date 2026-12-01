@@ -9,6 +9,7 @@
 // me the data) → Understand (can I trust it?) → Library (go deeper) → the
 // Observatory (who are you?). A node with `children` renders as a dropdown;
 // a bare link (Bibliothèque) stays flat. Order the children by importance.
+import { cheminDePage } from "./routes";
 
 export interface NavLink {
   href: string;
@@ -169,5 +170,42 @@ export const NL_NAV: NavNode[] = [
     { href: "/nl/over-ons/", label: "Over ons" },
     { href: "/nl/#open", label: "Open model" },
     { href: "/nl/#contact", label: "Contact" },
+  ]},
+];
+
+// Le menu ALLEMAND — EN PRÉPARATION (2026-12-01). Les MOTS viennent de l'agent natif
+// (livraison `_held-de-site-2026-12-01`, clé `nav` de l'accueil) ; la STRUCTURE est celle du
+// menu néerlandais, entrée pour entrée. Aucune page ne le sert tant que `de` est en
+// préparation.
+// 🔴 En attendant les routes /de/, chaque entrée mène à la page ANGLAISE de la même famille
+// (`cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI`). C'est l'inverse du choix fait
+// pour le néerlandais servi, qui RETIRE une entrée sans page plutôt que d'ouvrir l'anglais :
+// à trancher le jour de la mise en ligne, entrée par entrée, quand les pages /de/ existeront.
+export const DE_NAV: NavNode[] = [
+  { label: "Entdecken", children: [
+    { href: `${cheminDePage("de", "carte")}`, label: "Karte" },
+    { href: `${cheminDePage("de", "classement")}`, label: "Rangliste" },
+    { href: `${cheminDePage("de", "portrait-explainer")}`, label: "Standortporträt" },
+    { href: `${cheminDePage("de", "indices")}`, label: "Länderindizes" },
+  ]},
+  { label: "Verstehen", children: [
+    { href: `${cheminDePage("de", "acceptabilite")}`, label: "Gesellschaftliche Akzeptanz" },
+    { href: `${cheminDePage("de", "notation")}`, label: "Die Bewertung" },
+    { href: `${cheminDePage("de", "nuisances")}`, label: "Lärm und Belästigungen" },
+    { href: `${cheminDePage("de", "comprendre")}`, label: "Rechenzentren verstehen" },
+    { href: `${cheminDePage("de", "normes")}`, label: "Die Normen · wo wir stehen" },
+    { href: `${cheminDePage("de", "methodologie")}`, label: "Methode" },
+    { href: `${cheminDePage("de", "sources")}`, label: "Quellen & Lizenzen" },
+    { href: `${cheminDePage("de", "glossaire")}`, label: "Glossar" },
+    { href: `${cheminDePage("de", "accueil")}#faq`, label: "FAQ" },
+  ]},
+  { href: `${cheminDePage("de", "comparer")}?v=2`, label: "Vergleichen" },
+  { label: "Berichte", children: [
+    { href: `${cheminDePage("de", "bibliotheque")}`, label: "Alle Berichte" },
+  ]},
+  { label: "Die Beobachtungsstelle", children: [
+    { href: `${cheminDePage("de", "qui-sommes-nous")}`, label: "Wer wir sind" },
+    { href: `${cheminDePage("de", "accueil")}#open`, label: "Offenes Modell" },
+    { href: `${cheminDePage("de", "accueil")}#contact`, label: "Kontakt" },
   ]},
 ];

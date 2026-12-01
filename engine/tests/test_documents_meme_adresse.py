@@ -21,6 +21,7 @@ import re
 from datetime import date
 from pathlib import Path
 
+from engine.langues import langues_declarees
 from engine.artifacts import build_artifacts
 from engine.core import DATA_DIR, load_datacenters, load_json, load_methodology
 from engine.validate import _schema_errors, documents_dictionary_gate, official_documents_gate
@@ -308,7 +309,7 @@ def test_une_date_de_mise_en_ligne_se_dit_comme_telle():
     composant = (REPO / "site" / "src" / "components" / "DocumentsOfficiels.astro").read_text(encoding="utf-8")
     assert 'd.date_kind === "published_online"' in composant and "t.misEnLigne" in composant
     textes = (REPO / "site" / "src" / "content" / "documents-officiels.ts").read_text(encoding="utf-8")
-    assert textes.count("misEnLigne:") == 3, "fr, en, nl"
+    assert textes.count("misEnLigne:") == len(langues_declarees()), langues_declarees()
 
 
 def test_un_document_d_acteur_date_au_mois_garde_son_mois():

@@ -207,4 +207,72 @@ const NL: typeof FR = {
   dateSource: "Datum van de verkiezing:",
 };
 
-export const ELECTORAL: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+const DE: typeof FR = {
+  locale: "de-DE",
+  raisonDonnee: false,
+  title: "Wahlen",
+  pays: {
+    FR: {
+      lead: "Amtliche Ergebnisse der letzten Wahlen in der Gemeinde des Standorts, übernommen vom französischen Innenministerium. Sie beschreiben das Gebiet: Sie fließen weder in die Bewertung noch in einen Indikator ein.",
+      officialLabels: "",
+    },
+    NL: {
+      lead: "Amtliche Ergebnisse der letzten Wahlen in der Gemeinde (gemeente) des Standorts, übernommen aus den Dateien des Kiesraad, des niederländischen Wahlrats. Sie beschreiben das Gebiet: Sie fließen weder in die Bewertung noch in einen Indikator ein.",
+      officialLabels: "Spaltenüberschriften und Listennamen sind die der amtlichen Dateien, auf Niederländisch.",
+    },
+    US: {
+      lead: "Amtlich beglaubigte Ergebnisse der letzten Wahlen im County des Standorts, übernommen von den Wahlbehörden des Bundesstaats oder des Countys. Sie beschreiben das Gebiet: Sie fließen weder in die Bewertung noch in einen Indikator ein.",
+      officialLabels: "Namen von Kandidaten und Parteien sind die der amtlichen Dateien, auf Englisch. Bei einer Wahl ohne Zahlen ist der Grund für deren Fehlen angegeben.",
+      limite: "Der Punkt des Standorts ist ungefähr und liegt nahe einer County-Grenze: Jedes betroffene County wird veröffentlicht, ohne Addition.",
+    },
+  },
+  plusieurs: {
+    document: "Ein amtliches Dokument verortet den Standort in mehreren Gemeinden: ein Block pro Gemeinde, ohne Addition.",
+    limite: "Der Punkt des Standorts ist ungefähr und liegt nahe einer Gemeindegrenze: Jede betroffene Gemeinde wird veröffentlicht, ohne Addition.",
+  },
+  type: {
+    municipales: "Kommunalwahlen", legislatives: "Parlamentswahlen", europeennes: "Europawahlen",
+    presidentielle: "Präsidentschaftswahl", regionales: "Regionalwahlen", departementales: "Departementswahlen",
+    tweede_kamer: "Zweite Kammer (Tweede Kamer)", europees_parlement: "Europawahlen",
+    provinciale_staten: "Provinzparlamente (Provinciale Staten)", waterschap: "Wasserverbände (waterschappen)",
+    gemeenteraad: "Gemeinderat (gemeenteraad)",
+    senat: "Senat", chambre: "Repräsentantenhaus", gouverneur: "Gouverneur",
+  },
+  tour: {
+    T1: "1. Wahlgang", T2: "2. Wahlgang", unique: "einziger Wahlgang",
+    general: "Hauptwahl", special: "Nachwahl", runoff: "Stichwahl (runoff)",
+    "primaire ouverte (tour 1)": "Offene Vorwahl (1. Wahlgang)", "second tour": "Zweiter Wahlgang",
+  },
+  statut: {
+    elus_au_premier_tour: "Im 1. Wahlgang gewählt: kein zweiter Wahlgang.",
+    pas_de_scrutin: "Keine Wahl in dieser Gemeinde.",
+    pas_de_second_tour: "Kein zweiter Wahlgang in dieser Gemeinde.",
+    scrutin_non_encore_publie: "Amtliche Ergebnisse noch nicht veröffentlicht: keine Zahlen angezeigt.",
+    a_verifier: "Ergebnisse in Prüfung: keine Zahlen angezeigt.",
+    non_certifie: "Ergebnisse noch nicht beglaubigt: keine Zahlen angezeigt.",
+    certification_non_etablie: "Beglaubigung der Ergebnisse nicht festgestellt: keine Zahlen angezeigt.",
+    source_bloquee: "Die amtliche Website verweigert das automatische Auslesen: keine Zahlen angezeigt.",
+    pas_de_total_par_county_publie: "Die amtliche Quelle veröffentlicht keine Summe für dieses County: keine Zahlen angezeigt.",
+    pas_de_fichier_par_unite: "Keine amtliche Datei pro County: keine Zahlen angezeigt.",
+    source_non_lisible: "Amtliches Dokument ohne erneute Erfassung nicht lesbar: keine Zahlen angezeigt.",
+    fichier_non_ventile: "Die amtliche Datei schlüsselt die Ergebnisse nicht nach County auf: keine Zahlen angezeigt.",
+    fichier_inaccessible: "Amtliche Datei nicht zugänglich: keine Zahlen angezeigt.",
+    collecte_a_venir: "Erhebung folgt.",
+  },
+  variante: {
+    herindelingsverkiezing: "Wahl aufgrund einer Gemeindefusion (herindelingsverkiezing).",
+  },
+  plusieursWaterschappen: "Die Gemeinde wählt in mehreren Wasserverbänden: ein Block pro Verband, ohne Addition.",
+  participation: "Wahlbeteiligung",
+  resultats: "Ergebnisse",
+  source: "Quelle",
+  updated: "aktualisiert am",
+  accessed: "abgerufen am",
+  dateSource: "Wahltag:",
+};
+
+export const ELECTORAL: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
