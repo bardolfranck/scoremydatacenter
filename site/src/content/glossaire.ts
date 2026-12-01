@@ -361,7 +361,7 @@ const DE: typeof FR = {
     { term: "Colocation (Colo)", slug: "colocation", fam: "secteur",
       def: "<p>Ein Rechenzentrum, das die Server vieler Kunden beherbergt, im Gegensatz zum „eigenen“ Rechenzentrum eines einzelnen Unternehmens. Der Großteil des europäischen Bestands ist Colocation.</p>" },
     { term: "Dokumentarisches Vertrauensniveau", slug: "confiance-documentaire", fam: "territoire",
-      def: "<p>Unser Index für die Verlässlichkeit der Quellen hinter einer Bewertung. Eine Bewertung wird nie ohne ihn angezeigt; unter 40 % Abdeckung schreiben wir „unzureichende Datenlage“. Wir bewerten nicht das Unbekannte.</p>",
+      def: "<p>Unser Index für die Verlässlichkeit der Quellen hinter einer Bewertung. Eine Bewertung wird nie ohne ihn angezeigt; unter 40 % Abdeckung schreiben wir „unzureichende Datenlage“. Wir bewerten nicht das Unbekannte.</p>",
       more: { href: `${cheminDePage("de", "methodologie")}`, label: "Unsere Methode" } },
     { term: "Widerstand", slug: "contestation", fam: "territoire",
       def: "<p>Der beobachtbare öffentliche Widerstand gegen ein Projekt: Petitionen, Initiativen, Rechtsbehelfe, Moratorien. Wir erfassen die <em>Tatsache</em>, dass er besteht und dokumentiert ist – nie eine jemandem unterstellte Absicht.</p>" },

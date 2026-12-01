@@ -15,6 +15,7 @@
 // AVANT le build. Ne pas confondre les deux.
 
 import type { Langue, LangueDeclaree } from "./langues";
+import { cheminDePage } from "../config/routes";
 
 const FR = {
   title: "Méthodologie — ScoreMyDataCenter",
@@ -260,13 +261,93 @@ const NL: typeof FR = {
   backLabel: "← Terug naar de startpagina",
 };
 
-// 🔴 TABLE `DE` EN COURS D'ÉCRITURE (lot C de l'agent natif, 2026-12-01) — dette DÉCLARÉE et
-// TEMPORAIRE dans `TABLES_EN_ATTENTE` (`langues.ts`). En attendant, un repli NOMMÉ vers
-// l'anglais, jamais une copie de l'anglais baptisée `DE` : elle se ferait passer pour une
-// traduction, et `test_une_langue_ne_devient_vivante_que_traduite` la compterait comme écrite.
-// Le jour où le lot C arrive : `const DE: typeof FR = {…}`, `de: DE`, et l'entrée de
-// `TABLES_EN_ATTENTE` disparaît — le garde de parité refuse qu'elle reste.
-const REPLI_ANGLAIS_DE: typeof FR = EN;
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (lot C,
+// `_held-de-site-c-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+// 🔴 LIENS — en attendant les routes /de/ : chaque lien interne part vers la page ANGLAISE
+// de la même famille. `cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI` tant que
+// `FAMILLES` (config/routes.ts) n'a pas de colonne `de` ; le jour où elle existe, le lien la
+// suit sans qu'on rouvre cette table. Un lecteur allemand n'atterrit jamais sur une page
+// française.
+const DE: typeof FR = {
+  title: "Methodik – ScoreMyDataCenter",
+  metaDescription: "Die Bewertungsmethode: eine Bewertung A–E für den Standort, eine zweite für das Projekt, wenn dessen Unterlagen öffentlich sind, dokumentarisches Vertrauensniveau, 24 Indikatoren in 5 Säulen, an öffentlichen Referenzrahmen verankerte Schwellen. Offene, versionierte, datierte Methode.",
+  tagline: "Unabhängige Beobachtungsstelle",
+  h1: "Methodik",
+  banner: "Version <strong>{version}</strong>. Die Methode ist <strong>öffentlich, versioniert und datiert</strong> (nachweisbare Priorität); Code und Raster liegen auf <a href=\"{repo}\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
+  download: "Methodik herunterladen",
+  print: "Drucken / PDF",
+  oneSentenceH2: "Die Bewertung in einem Satz",
+  oneSentence: [
+    "<p>Jedes Projekt erhält <strong>zwei Bewertungen von A bis E</strong> – eine für den <strong>Standort</strong> (den Kontext, den das Projekt <span class=\"hl-yellow\">hinnehmen muss</span>) und eine für <strong>Projekt &amp; Verfahren</strong> (das, was der Betreiber <span class=\"hl-yellow\">wählt</span>) –, jeweils mit einem <strong>dokumentarischen Vertrauensniveau</strong>. Eine Bewertung wird nie ohne dieses angezeigt; unter 40 % Abdeckung schreiben wir „unzureichende Datenlage“. Wir bewerten nicht das Unbekannte.</p>",
+    "<p>Die Bewertung wird ausschließlich aus den belegten Werten in der Datei jedes Projekts berechnet.</p>",
+    "<p class=\"meth-nerd\">🤓 <strong>Reproduzierbare Methode</strong>: Wer das Repository klont und <code>make score</code> ausführt, erhält exakt die angezeigten Buchstaben.</p>",
+  ],
+  scaleH2: "Die Skala",
+  expertCrochet: `💡 Die Branche bewertet <strong>bereits</strong> mit Buchstaben (PI von A bis G, DCp von A bis I) – aber die <strong>Effizienz</strong> der Maschine, selbst erklärt und anonym. Wir bewerten die <strong>gesellschaftliche Akzeptanz</strong> eines realen Standorts, von außen. → <a href="${cheminDePage("de", "normes")}">Die Normen und wo wir stehen</a>.`,
+  aProvenH2: "Ein A wird belegt, nicht versprochen",
+  aProvenP: "<p>Die Skala hat eine genaue Bedeutung, konstruktionsbedingt festgeschrieben: <i class=\"gl gl-e\">E</i> – intransparent oder geprüft ungünstig · <i class=\"gl gl-d\">D</i> / <i class=\"gl gl-c\">C</i> – teilweise oder gute Versprechen · <i class=\"gl gl-b\">B</i> – vollständige, bezifferte Versprechen, vorbildliches Verfahren · <i class=\"gl gl-a\">A</i> – <strong>dem geprüften Betrieb vorbehalten</strong>. Ein ausschließlich auf Eigenangaben beruhendes Dossier, so hervorragend es auch sein mag, <strong>bleibt mathematisch unter dem <i class=\"gl gl-a\">A</i></strong>: Angekündigte Werte werden vorsichtig bewertet („angekündigt ≠ gemessen“), und nur der Nachweis hebt diese Obergrenze auf. Niemand „erhält“ ein <i class=\"gl gl-a\">A</i> – man weist es nach.</p>",
+  aProvenExTitle: "Betreiber – wie Sie Ihr <i class=\"gl gl-a\">A</i> erhalten",
+  aProvenEx: [
+    "<p>Erbringen Sie einen Nachweis <strong>Dritter</strong> für Ihre Werte im Betrieb: Kopie Ihrer an die Aufsichtsbehörde übermittelten <strong>EED-Meldung</strong>, Zertifikat eines <strong>Audits nach ISO/IEC 30134</strong> durch eine akkreditierte Stelle oder Bescheinigung einer Prüfstelle – nie eine Marketingseite. Reichen Sie ihn über den öffentlichen Korrekturkanal ein (Quelle verpflichtend, Interessenerklärung). Die Angabe wechselt dann von „angekündigt“ zu „gemessen“, die Obergrenze für Eigenangaben fällt, und die Neubewertung wird <strong>im öffentlichen Prüfprotokoll festgehalten</strong>. Sie müssen auf kein Schreiben von uns warten, keine Zahlung – der Nachweis bewirkt alles.</p>",
+    "<p>Zwei Klarstellungen, die alle schützen. Der Nachweis hebt Ihre Bewertung <strong>Projekt &amp; Verfahren</strong> – <strong>nie die des Standorts</strong>: Die Region (Wasser, Netz, Boden) ist vorgegeben, sie lässt sich nicht nachweisen. Und keine Vereinnahmung möglich: keine Zahlung, ein Nachweis <strong>Dritter</strong>, eine Bewertung, die sich nur ändert, weil sich <strong>geprüfte Fakten</strong> geändert haben.</p>",
+  ],
+  pillarsH2: "Die 5 Säulen",
+  bulletinH2: "Die Bewertung, wie ein Schulzeugnis",
+  bulletin: [
+    "<p>Ein Rechenzentrum erhält ein Zeugnis. Die fünf großen Themen – die <strong>Säulen</strong> – sind die Fächer: Energie, Wasser, Fläche &amp; Biodiversität, Lokale Auswirkungen, Transparenz &amp; Governance. In jedem Fach ergeben mehrere „Prüfungen“ – die <strong>Indikatoren</strong> – Noten.</p>",
+    "<p><strong>Stufe 1</strong>: In jeder Säule werden die Indikatoren nach ihrem internen Koeffizienten gemittelt (eine Prüfung zählt mehr als eine andere).</p>",
+    "<p><strong>Stufe 2</strong>: Die Säulenwerte werden nach den oben genannten Gewichten gemittelt. Ein Grundsatz: <strong>keine Überkreuzung</strong> – ein Indikator zählt nur in seiner Säule, nie anderswo.</p>",
+  ],
+  exampleTitle: "Beispiel (2 Säulen, Werte bereits auf 100 normiert)",
+  exampleItems: [
+    "<b>Energie</b> (Gewicht 25 %) – CO₂ 80 (Koeff. 0,6) · PUE 40 (Koeff. 0,4) → <b>80×0,6 + 40×0,4 = 64</b>",
+    "<b>Wasser</b> (Gewicht 20 %) – Stress 30 (Koeff. 0,7) · Verbrauch 50 (Koeff. 0,3) → <b>30×0,7 + 50×0,3 = 36</b>",
+    "Gesamt (renormierte Gewichte 25/45 und 20/45) → 64×0,56 + 36×0,44 ≈ <b>52</b> → Buchstabe <strong>C</strong> (Schwelle 50–64)",
+  ],
+  twoNotesH2: "Zwei Bewertungen – und keine ist der Durchschnitt der Säulen",
+  twoNotesP: "<p>Das ist die Feinheit, die überrascht. Die beiden Hauptbewertungen fassen nicht nach Säule zusammen, sondern <strong>nach Block</strong>: die <strong>Standortbewertung</strong> = die <em>vorgegebenen</em> Indikatoren (was die Region vorgibt – CO₂ des Netzes, Wasserstress, Fläche); die Bewertung <strong>Projekt &amp; Verfahren</strong> = die <em>gewählten</em> Indikatoren (Effizienz, Kühlung, Öffentlichkeitsbeteiligung, Transparenz). Die <strong>Teilbewertungen nach Säule</strong> dagegen fassen jedes Thema zusammen und verbinden dabei Vorgegebenes und Gewähltes. Die beiden Einteilungen sind orthogonal: <strong>Eine Bewertung ist nicht als Durchschnitt der angezeigten Säulen zu lesen.</strong></p>",
+  thresholdsH2: "Von der Messung zur Bewertung – zwei Arten von Schwellen",
+  thresholdsP: "<p>Jeder Indikator wandelt einen Rohwert über eine Schwelle in eine Teilbewertung von 0–100 um. Diese Schwelle wird auf zwei Arten festgelegt, und die Unterscheidung wird <strong>offengelegt</strong>, nicht verborgen:</p>",
+  thresholdFamilies: [
+    "<strong>Art A – externer Referenzrahmen.</strong> Wir verankern uns an einem bestehenden, belegten und vertretbaren Standard (ISO 30134 für die Effizienz, Wasserrahmenrichtlinie für den Zustand der Wasserkörper, WRI Aqueduct für den Wasserstress …).",
+    "<strong>Art B – offengelegtes redaktionelles Verhältnis.</strong> Wo es keine Norm gibt („Welche Größe ist zu groß?“), erfinden wir keine absolute Schwelle: Wir drücken ein <strong>kontextbezogenes Verhältnis</strong> aus (Projekt im Verhältnis zur Gemeinde, zum Einzugsgebiet) und <strong>stehen zu der redaktionellen Entscheidung</strong>.",
+  ],
+  rule: "Regel: <strong>so viel Referenzrahmen wie möglich, so wenig Redaktionelles wie möglich – und es offenlegen.</strong> Die Spalte „Referenzrahmen“ im Detail unten zeigt Indikator für Indikator, worauf die Schwelle beruht.",
+  lockedH2: "Was konstruktionsbedingt festgeschrieben ist",
+  locked: [
+    "<strong>Angekündigt ≠ gemessen</strong>: Eine vom Betreiber angegebene Zahl wird als „angekündigt“ gekennzeichnet, vorsichtig bewertet und ist nachträglich erneut überprüfbar.",
+    "<strong>Transparenzuntergrenze</strong>: Eine Angabe offenzulegen, kann die Bewertung nie verschlechtern im Vergleich dazu, sie zu verbergen.",
+    "<strong>Ethische Sperre</strong>: Die Verwundbarkeit einer Gemeinde kann die Bewertung eines Projekts nie verbessern.",
+    "<strong>Firewall „Projekt ≠ Bewertung“</strong>: Wir helfen dem Projekt, nie der Bewertung. Die öffentliche Bewertung ändert sich nur, wenn sich das <strong>reale Projekt</strong> ändert (belegte Fakten, im Prüfprotokoll festgehaltene Neubewertung) – nie, weil ein Betreiber bezahlt hat.",
+    "<strong>Governance</strong>: Jede Änderung des Rasters erfolgt über eine gekennzeichnete Version und einen begründeten, signierten Changelog-Eintrag.",
+  ],
+  statusH2: "Status, Grenzen & Kalibrierung",
+  statusP: "<p>Diese Version ist <strong>vorläufig und kann sich weiterentwickeln</strong>. Was die Bewertung <strong>nicht ist</strong>: ein statistisch validiertes Vorhersagemodell oder ein Orakel. Was sie <strong>ist</strong>: ein <strong>fachkundiges, belegtes, versioniertes und reproduzierbares Raster</strong>, das an öffentlichen Referenzrahmen verankerte Schwellen anwendet und seine redaktionellen Entscheidungen offenlegt.</p>",
+  statusItems: [
+    "<strong>Vorläufige Gewichte und Schwellen</strong>: Sie werden durch <strong>retrospektive Validierung</strong> an Fällen mit bekanntem Ausgang kalibriert (angenommene / aufgegebene Projekte), nicht a priori behauptet.",
+    "<strong>Nachvollziehbarkeit</strong>: Jede Bewertung ist datiert und an eine Methodenversion gebunden; ein „A“ bedeutet „das Beste, was heute erreichbar ist“, nicht „das Beste für immer“.",
+  ],
+  refsH2: "Referenzen & Standards",
+  references: [
+    { label: "ISO/IEC 30134 (2 PUE · 3 REF · 4 CUE) – Leistungskennzahlen für Rechenzentren", url: "https://www.iso.org/standard/63451.html" },
+    { label: "EU Code of Conduct for Data Centres (JRC)", url: "https://e3p.jrc.ec.europa.eu/communities/data-centres-code-conduct" },
+    { label: "Energieeffizienzrichtlinie (EED) 2023/1791 – Berichterstattung der Rechenzentren", url: "https://eur-lex.europa.eu/eli/dir/2023/1791/oj" },
+    { label: "WRI Aqueduct – Wasserstress des Einzugsgebiets", url: "https://www.wri.org/aqueduct" },
+    { label: "Wasserrahmenrichtlinie 2000/60/EG – Zustand der Wasserkörper", url: "https://eur-lex.europa.eu/eli/dir/2000/60/oj" },
+    { label: "ADEME Base Empreinte – Emissionsfaktoren des Netzes", url: "https://base-empreinte.ademe.fr/" },
+    { label: "RTE eCO2mix / Caparéseau – CO₂ und Kapazität des Netzes", url: "https://www.rte-france.com/eco2mix" },
+    { label: "Rahmen „Social Licence to Operate“ – gesellschaftliche Akzeptanz von Projekten", url: "https://en.wikipedia.org/wiki/Social_license" },
+  ],
+  detailsSummary: "Detail der 24 Indikatoren ansehen",
+  detailsIntro: "<p>Jeder Indikator trägt seinen <strong>Koeffizienten</strong> (Gewicht in der Säule), seine <strong>Bewertungsrichtung</strong>, die <strong>Grundlage seiner Schwelle</strong> (externer Referenzrahmen oder offengelegte redaktionelle Entscheidung) und seine <strong>Datenquelle</strong> – das ist eine Vorgabe des Schemas, keine bloße gute Praxis.</p>",
+  th: { indicator: "Indikator", block: "Block", coef: "Koeff.", direction: "Richtung", thresholdRef: "Referenzrahmen der Schwelle", source: "Quelle" },
+  blockLabel: { base: "Standort (vorgegeben)", project: "Projekt (gewählt)", process: "Verfahren" },
+  dirLabel: { lower_is_better: "niedriger = besser", higher_is_better: "höher = besser", encoded_in_scoring: "qualitativ", non_monotonic: "differenziert" },
+  backHref: `${cheminDePage("de", "accueil")}`,
+  backLabel: "← Zurück zur Startseite",
+};
 
 /** La table servie au gabarit : `METHODOLOGIE[lang]`. */
-export const METHODOLOGIE: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: REPLI_ANGLAIS_DE };
+export const METHODOLOGIE: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

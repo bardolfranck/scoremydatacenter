@@ -38,17 +38,14 @@ export type Langue = (typeof LANGUES_VIVANTES)[number];
 // plus la déclaration ne garde rien.
 //
 // 🔴 L'ALLEMAND Y ENTRE LE 2026-12-01, et c'est la langue suivante. Ses tables sont
-// COMPLÈTES dès l'entrée — vingt modules écrits par un agent natif (livraisons
-// `_held-de-site-2026-12-01` et `_held-de-site-b-2026-12-01`), pas une copie du français à
-// traduire ensuite comme l'était le néerlandais le 2026-11-02. Ce qui lui manque n'est pas
-// de la prose : ce sont ses ROUTES. Aucune page `/de/` n'existe, `FAMILLES` n'a pas de
-// colonne `de`, et chaque lien des tables allemandes part donc vers la page ANGLAISE de la
-// même famille (`cheminDePage` retombe sur `EDITION_DE_REPLI`).
+// COMPLÈTES dès l'entrée — vingt-trois modules et trois tables de pages « Comprendre »,
+// écrits par un agent natif (livraisons `_held-de-site-2026-12-01`, `-b-` et `-c-`), pas
+// une copie du français à traduire ensuite comme l'était le néerlandais le 2026-11-02. Ce
+// qui lui manque n'est pas de la prose : ce sont ses ROUTES. Aucune page `/de/` n'existe,
+// `FAMILLES` n'a pas de colonne `de`, et chaque lien des tables allemandes part donc vers la
+// page ANGLAISE de la même famille (`cheminDePage` retombe sur `EDITION_DE_REPLI`).
 // La faire passer vivante — bâtir les pages, remplir les colonnes, l'offrir au sélecteur et
 // au hreflang — est la décision de Franck, pas une conséquence de ce câblage.
-// Trois tables manquent encore — la méthode, les normes, les sources — et c'est une DETTE
-// déclarée et temporaire (lot C de l'agent natif), pas une exemption : voir
-// `TABLES_EN_ATTENTE` plus bas. Elle bloque la mise en ligne tant qu'elle court.
 export const LANGUES_EN_PREPARATION = ["de"] as const;
 
 /** Toutes les langues qui ont une table, servies ou non. */
@@ -105,12 +102,14 @@ export const PAYS_DE_LA_LANGUE: Record<LangueDeclaree, readonly string[] | "tous
 // ──────────────────────────────────────────────────────────────────────────────────────────
 // LES TABLES QU'UNE LANGUE EN PRÉPARATION N'A PAS ENCORE — DETTE DÉCLARÉE, TEMPORAIRE
 // ──────────────────────────────────────────────────────────────────────────────────────────
-// 🔴 DÉCLARÉ LE 2026-12-01, avec l'allemand. La méthode, les normes et les sources passeront
-// AUSSI en allemand (Franck, 2026-12-01) : leurs tables sont en cours d'écriture par l'agent
-// natif, dans le LOT C (avec `questions`, `understand-blocks`, `what-is-a-dc` et la table de
-// MethodWalkthrough). Ce n'est donc PAS une exemption : c'est du travail qui reste, déclaré
-// pour qu'on sache lequel, et qui BLOQUE la mise en ligne tant qu'il court —
-// `test_une_langue_ne_devient_vivante_que_traduite` refuse une langue vivante qui figure ici.
+// 🔴 DÉCLARÉ LE 2026-12-01, avec l'allemand, et REMBOURSÉ LE MÊME JOUR. La méthode, les
+// normes et les sources passent AUSSI en allemand (Franck, 2026-12-01) : leurs tables
+// manquaient au premier câblage et sont arrivées avec le LOT C de l'agent natif (avec
+// `questions`, `understand-blocks`, `what-is-a-dc` et la table de MethodWalkthrough). Ce
+// n'est donc PAS une exemption : c'est du travail qui reste, déclaré pour qu'on sache lequel,
+// et qui BLOQUE la mise en ligne tant qu'il court — `test_une_langue_ne_devient_vivante_que_
+// traduite` refuse une langue vivante qui figure ici. Vide aujourd'hui ; la table reste
+// déclarée pour la langue suivante, comme `LANGUES_EN_PREPARATION` l'a été.
 //
 // Pourquoi une liste et pas un `de: EN` muet dans chaque module : une copie de l'anglais
 // nommée `DE` passerait le garde de traduction (elle diffère du français) tout en servant
@@ -120,7 +119,7 @@ export const PAYS_DE_LA_LANGUE: Record<LangueDeclaree, readonly string[] | "tous
 // table existe déjà. Les identifiants sont ceux des familles de `config/routes.ts` — et le
 // nom de leur module dans `content/`.
 export const TABLES_EN_ATTENTE: Partial<Record<LangueDeclaree, readonly string[]>> = {
-  de: ["methodologie", "normes", "sources"],
+  // de: vide depuis le lot C (2026-12-01).
 };
 
 /** L'édition de cette langue publie-t-elle la fiche `id` ? */

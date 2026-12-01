@@ -18,6 +18,7 @@ import type { Langue, LangueDeclaree } from "./langues";
 // Les cadres ESG et la correspondance pilier → thème ESRS vivent UNE fois, dans esg.ts
 // (lus aussi par la méthode et la fiche) : on les DÉRIVE ici, on ne les recopie pas.
 import { ESG } from "./esg";
+import { cheminDePage } from "../config/routes";
 
 const FR = {
   // Le chemin de la page « Méthode » dans cette langue : un SLUG localisé, pas un mot.
@@ -270,13 +271,92 @@ const NL: typeof FR = {
   backLabel: "← Terug naar de startpagina",
 };
 
-// 🔴 TABLE `DE` EN COURS D'ÉCRITURE (lot C de l'agent natif, 2026-12-01) — dette DÉCLARÉE et
-// TEMPORAIRE dans `TABLES_EN_ATTENTE` (`langues.ts`). En attendant, un repli NOMMÉ vers
-// l'anglais, jamais une copie de l'anglais baptisée `DE` : elle se ferait passer pour une
-// traduction, et `test_une_langue_ne_devient_vivante_que_traduite` la compterait comme écrite.
-// Le jour où le lot C arrive : `const DE: typeof FR = {…}`, `de: DE`, et l'entrée de
-// `TABLES_EN_ATTENTE` disparaît — le garde de parité refuse qu'elle reste.
-const REPLI_ANGLAIS_DE: typeof FR = EN;
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (lot C,
+// `_held-de-site-c-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+// 🔴 LIENS — en attendant les routes /de/ : chaque lien interne part vers la page ANGLAISE
+// de la même famille. `cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI` tant que
+// `FAMILLES` (config/routes.ts) n'a pas de colonne `de` ; le jour où elle existe, le lien la
+// suit sans qu'on rouvre cette table. Un lecteur allemand n'atterrit jamais sur une page
+// française.
+const DE: typeof FR = {
+  methHref: `${cheminDePage("de", "methodologie")}`,
+  title: "Die Normen – wo wir stehen – ScoreMyDataCenter",
+  metaDescription: "Was die Rechenzentrumsbranche bereits misst (PUE, ISO/IEC 30134, Green Grid, ETSI), was die ESG-Rahmenwerke betrachten – und das leere Feld, das wir besetzen: die erste unabhängige Bewertung der gesellschaftlichen Akzeptanz, Standort für Standort.",
+  tagline: "Unabhängige Beobachtungsstelle",
+  h1: "Die Normen. Wo wir stehen.",
+  intro:
+    `<p>Wir betreten kein Neuland. Die Rechenzentrumsbranche misst ihre Leistung seit Jahren, mit einem genormten Vokabular und maßgeblichen Organisationen. Diese Seite kartiert <strong>das Bestehende</strong> – die offiziellen KPI, die ISO-Normen –, um im Kontrast dazu zu verorten, was wir beitragen.</p><p class="meth-nerd">🤓 Weiterführender als <a href="${cheminDePage("de", "comprendre")}">Rechenzentren verstehen</a>, vorgelagert zu unserer <a href="${cheminDePage("de", "methodologie")}">Methode</a>. Das ist die mittlere Stufe: das bestehende Spielfeld, vor unserer Bewertung.</p>`,
+
+  mapH2: "Die Landkarte der Normen",
+  mapIntro: "<p>Wer maßgeblich ist, und wofür. Das weltweite Gerüst ist <strong>ISO/IEC 30134</strong> (über den Ausschuss SC39); alles andere kreist darum.</p>",
+  mapCols: { org: "Organisation", role: "Rolle", scope: "Was sie normt" },
+  mapRows: [
+    { org: "ISO/IEC JTC1 SC39", role: "der internationale Ausschuss", scope: "die Reihe <strong>ISO/IEC 30134</strong> = die offiziellen KPI des Rechenzentrums" },
+    { org: "The Green Grid", role: "Industriekonsortium", scope: "hat den PUE <em>erfunden</em> (von der ISO übernommen), dazu CUE, WUE und den Index <strong>PI</strong>" },
+    { org: "ETSI", role: "Telekommunikationsnormung (EU)", scope: "der Index <strong>DCp</strong> (Data Center Performance), Label A→I" },
+    { org: "Cenelec", role: "europäische Übernahme", scope: "überträgt die Normen ISO 30134 nach Europa" },
+    { org: "France Datacenter · Gimélec · AGIT", role: "französische Branche", scope: "das Weißbuch der KPI (2017): Vermittlung, gegen Greenwashing" },
+    { org: "InfraNum", role: "Infrastrukturverband", scope: "Leitfaden 2025: lokale Rechenzentren, Souveränität" },
+  ],
+
+  kpiH2: "Die offiziellen Kennzahlen",
+  kpiIntro: "<p>Das Vokabular, das die ganze Branche teilt. Fast alle messen nur eine Sache: <strong>die Effizienz der Maschine</strong>.</p>",
+  kpiCols: { kpi: "Kennzahl", norm: "Norm", measure: "Was sie misst" },
+  kpiRows: [
+    { kpi: "PUE", norm: "ISO/IEC 30134-2", measure: "die gesamte Energieeffizienz der Infrastruktur. <em>Die Leitkennzahl</em>: 2,0 = Durchschnitt des französischen Bestands, 1,28 = die neuesten." },
+    { kpi: "REF", norm: "ISO/IEC 30134-3", measure: "der Anteil verbrauchter erneuerbarer Energie" },
+    { kpi: "ITEEsv", norm: "ISO/IEC 30134-4 <em>(in Arbeit)</em>", measure: "die Energieeffizienz des Serverbestands" },
+    { kpi: "CUE", norm: "Green Grid", measure: "der CO₂-Ausstoß pro Einheit IT-Energie" },
+    { kpi: "WUE", norm: "Green Grid", measure: "das verbrauchte <strong>Wasser</strong> pro Energieeinheit – aber auf Seiten der Maschine, nicht der Region" },
+    { kpi: "ERF · COP · CER", norm: "ISO SC39 <em>(in Arbeit)</em>", measure: "Wärmerückgewinnung, Kühleffizienz" },
+  ],
+
+  lettersH2: "Bewertungen mit Buchstaben gibt es bereits – aber sie messen nicht dasselbe",
+  lettersP: [
+    "<p>Die Branche hat <strong>bereits</strong> Bewertungen mit Buchstaben. Der <strong>PI</strong> (Performance Indicator, The Green Grid) stuft ein Rechenzentrum von <i class=\"gl gl-a\">A</i> bis <strong>G</strong> ein; der <strong>DCp</strong> (ETSI RGS/OEU-0011) von <strong>A bis I</strong> – wie das Energielabel eines Kühlschranks.</p>",
+    "<p><strong>Aber</strong> diese Buchstaben messen die <strong>Energieeffizienz der Infrastruktur</strong> (PUE, Abwärme, Erneuerbare); sie werden vom Betreiber <strong>selbst erklärt</strong>, für eine <strong>anonyme</strong> Maschine. Niemand vergibt einen Buchstaben für die <strong>gesellschaftliche Akzeptanz</strong> – Wasser, Boden, Region, Governance – eines <strong>benannten, realen</strong> Standorts, von <strong>außen</strong>.</p>",
+    "<p>Dasselbe Alphabet, eine grundlegend andere Dimension. Genau diese Lücke füllen wir.</p>",
+  ],
+
+  situateH2: "Wo wir stehen",
+  situateP: `<p>Unsere Säule Energie spricht <strong>genau</strong> die genormte Sprache der Branche – wir <em>stützen</em> uns auf die Normen, wir umgehen sie nicht. Das <a href="${cheminDePage("de", "methodologie")}"><i class="gl gl-a">A</i> wird</a> im Übrigen durch ein akkreditiertes Audit nach <strong>ISO/IEC 30134</strong> belegt.</p>`,
+  alignCols: { ours: "Unser Indikator", theirs: "Entsprechende offizielle KPI" },
+  alignRows: [
+    { ours: "Energie · <strong>PUE</strong> (Eigenangabe, vorsichtig bewertet)", theirs: "PUE – <strong>ISO/IEC 30134-2</strong>" },
+    { ours: "Energie · tatsächlicher Bezug (PPA, % EE)", theirs: "REF – <strong>ISO/IEC 30134-3</strong>" },
+    { ours: "Energie · CO₂-Intensität (RTE eCO2mix)", theirs: "nahe <strong>CUE</strong> (Green Grid)" },
+    { ours: "Wasser · WUE / tatsächliche Wasserquelle", theirs: "<strong>WUE</strong> (Green Grid)" },
+    { ours: "Fläche · Wärmerückgewinnung", theirs: "nahe <strong>ERF</strong>" },
+  ],
+  beyondP: "<p>Und hier liegt der Unterschied, konstruktionsbedingt. Die offiziellen KPI sind <strong>alle</strong> Effizienzkennzahlen der Infrastruktur. <strong>Keine</strong> misst, was wir in <strong>vier unserer fünf Säulen</strong> bewerten:</p><ul><li><strong>Wasser – der Wasserstress der Region</strong> (nicht der Verbrauch der Maschine, sondern der Druck auf die lokale Ressource)</li><li><strong>Fläche &amp; Biodiversität</strong> – baulich genutzter Boden, Schutzgebiete, ökologische Verbundachsen</li><li><strong>Lokale Auswirkungen</strong> – Aufnahmefähigkeit der Gemeinde, Seveso-Gefahr, beobachteter Widerstand, Haltung der Mandatsträger</li><li><strong>Transparenz &amp; Governance</strong> – Öffentlichkeitsbeteiligung, Zustimmung, öffentliche Anhörung</li></ul><p>Die Branche optimiert die <strong>Maschine</strong>. Wir bewerten ihre <strong>gesellschaftliche Akzeptanz in der Region</strong>.</p>",
+
+  etatH2: "Was der Staat seinerseits prüft",
+  etatIntro: "<p>Die KPI der Branche enden an der Maschine – die Verwaltung dagegen betrachtet bereits die Region. In der Île-de-France, wo die staatliche Zulassung (agrément) <strong>ab 5 000 m²</strong> Geschossfläche <strong>verpflichtend</strong> ist, hat die Regionalpräfektur am 1. Juni 2026 ein <a href=\"https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/fiche_repere_relative_aux_demandes_agrement_des_centres_de_donnees_juin_2026.pdf\">Merkblatt (fiche repère)</a> veröffentlicht, das schwarz auf weiß sagt, was sie in einem Antrag für ein Rechenzentrum prüft. Die Liste deckt sich fast Zeile für Zeile mit unseren Säulen.</p>",
+  etatCols: { theirs: "Was der Staat in der Île-de-France prüft", ours: "Unser Indikator" },
+  etatRows: [
+    { theirs: "<strong>Ansiedlung in bestehenden Gewerbegebieten</strong> und auf Brachen – keine Stadterweiterung, wenn es eine bereits urbanisierte Alternative gibt <em>(SDRIF, regulatorische Leitlinien 126, 102 und 85; ZAN-Pfad)</em>", ours: "Fläche · Bodenstatus (baulich genutzt / landwirtschaftlich / natürlich)" },
+    { theirs: "<strong>Ab 40 MW Anschlussleistung erhöhte Aufmerksamkeit</strong> in Gebieten mit hoher Netzauslastung, um die Fähigkeit des Netzes, andere lokale Bedarfe zu decken, nicht zu beeinträchtigen", ours: "Energie · Anschlusskapazität und Warteschlange des Netzes" },
+    { theirs: "<strong>20 % des verbrauchten Stroms als Wärme zurückgewonnen</strong> – empfohlenes Niveau im Kern des Ballungsraums, von der Projektplanung an zu berücksichtigen", ours: "Energie · Anschließbarkeit an ein Wärmenetz · angekündigte Rückgewinnung" },
+    { theirs: "<strong>Besondere Wachsamkeit in den ZRE (französische Wassermangelgebiete mit verschärften Entnahmeregeln)</strong> – Grundwasserleiter Albien, Champigny und Beauce, die Mauldre, ein Teil des Vexin, die Beuvronne, die Thérouanne und La Bassée – und Begrenzung der Entnahmen durch die Wahl der Kühlung", ours: "Wasser · Wasserstress des Einzugsgebiets · Kühlung und angekündigte Menge" },
+    { theirs: "<strong>Stellungnahme der aufnehmenden Gebietskörperschaften</strong> – erwartete Zusagen zu Beschäftigung, Ausbildung und öffentlichen Einrichtungen", ours: "Lokale Auswirkungen · Profil der Gemeinde · Haltung der Mandatsträger" },
+    { theirs: "<strong>PUE, WUE, ISO 14001 und ISO 50001</strong> – sowie der <em>European Code of Conduct for Data Centres</em> – zur Begründung der angekündigten Leistungswerte", ours: "Energie · PUE · Wasser · WUE (siehe Tabelle oben)" },
+  ],
+  etatNote: "<p><strong>Was das für uns ändert – und was nicht.</strong> Diese Kriterien sind weder Bewertungsschwellen noch nationales Recht: Es sind die Punkte, die eine Regionalpräfektur Antrag für Antrag für <em>eine</em> Zulassung prüft. Sie ergeben keinen Buchstaben, keinen Vergleich zwischen Standorten, und nichts davon wird in einer Form veröffentlicht, die man gegenüberstellen könnte.</p><p>Genau dort verläuft die Grenze. Der Staat prüft <strong>im Einzelfall und hinter verschlossenen Türen</strong>; wir messen dieselben Dimensionen <strong>von außen, nach demselben Raster, für den gesamten Korpus</strong> – und veröffentlichen sie. Wir bewerten, was der Staat bereits betrachtet: Das ist das beste Argument gegen die Vorstellung, diese Dimensionen seien unsere Erfindung.</p>",
+
+  esgH2: "Die ESG-Rahmenwerke und wo wir stehen",
+  esgIntro: `<p>Nachhaltige Finanzwirtschaft und Nachhaltigkeitsberichterstattung betrachten auch Rechenzentren: die ESG-Kriterien (Umwelt, Soziales, Unternehmensführung) der Investoren, den Nachhaltigkeitsbericht, den die CSRD-Richtlinie großen Unternehmen vorschreibt. Ihre Betrachtungen beziehen sich fast immer auf den <strong>Betreiber</strong> – die Effizienz seiner Anlagen, seinen Strom, seine Zusagen. Das Risiko hängt aber auch am <strong>Ort</strong>. Vier unserer fünf Säulen überschneiden sich mit einem Thema der europäischen Berichtsstandards (ESRS, 2026 vereinfacht): ${ESG.de.normes.E1}, ${ESG.de.normes.E3}, ${ESG.de.normes.E4}, ${ESG.de.normes.S3}. Es ist eine thematische Zuordnung, keine Konformität: Wir veröffentlichen ESG-Daten auf Standortebene, und wir bewerten keine Unternehmen.</p>`,
+  esgCadresIntro: "<p>Die maßgeblichen Rahmenwerke und was unsere ortsbezogene Lesart ihnen beiträgt:</p>",
+  esgCadres: ESG.de.methCadres,
+  esgNote: `<p>Die Zuordnung Säule für Säule und die räumlichen Indikatoren des Guide du Data Center Durable et Acceptable werden in <a href="${cheminDePage("de", "methodologie")}#esg">der Methode</a> erläutert.</p>`,
+
+  closeP: "Die Branche schreibt die Regeln in ihre Weißbücher. Wir veröffentlichen die Bewertung – öffentlich, Standort für Standort – und wir zitieren ihre Normen, um unangreifbar zu sein, nicht um uns adeln zu lassen.",
+
+  ctaMethod: "Unsere Methode ansehen →",
+  backHref: `${cheminDePage("de", "accueil")}`,
+  backLabel: "← Zurück zur Startseite",
+};
 
 /** La table servie au gabarit : `NORMES[lang]`. */
-export const NORMES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: REPLI_ANGLAIS_DE };
+export const NORMES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

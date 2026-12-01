@@ -42,19 +42,20 @@ export const derivedCount = (key: string): number | null => {
 // 2026-11-06 : un appelant qui indexait par `lang` typé fr|en|nl se faisait refuser par
 // TypeScript pour une clé qui existe. Un type qui mentend sur sa propre donnée pousse les
 // appelants à recopier la table ailleurs — c'est exactement ce qui est arrivé.
-// `de` (2026-12-01) : le NOMINATIF de l'agent natif (`pays.de.json`), article compris pour
-// les pays qui le prennent (« die Schweiz », « die Niederlande ») — la forme d'une liste et
-// d'un libellé. Le DATIF d'une phrase (« in der Schweiz ») vit dans `config/indices.ts`
-// (`NOM_EN_PHRASE`) et dans `paysAcces` (documents-officiels.ts).
+// `de` (2026-12-01) : la forme NUE, sans article (« Schweiz », « Niederlande », « Vereinigtes
+// Königreich », « Vereinigte Staaten ») — celle d'un nom seul à côté d'un drapeau, dans une
+// liste ou un filtre. Dans une PHRASE, on passe par le datif de l'agent natif
+// (`pays.de.json`, « in der Schweiz ») : `NOM_EN_PHRASE` dans `config/indices.ts`, et
+// `paysAcces` dans documents-officiels.ts.
 export const COUNTRY_NAMES: Record<string, { fr: string; en: string; nl: string; de?: string }> = {
-  US: { fr: "États-Unis", en: "United States", nl: "Verenigde Staten", de: "die Vereinigten Staaten" }, IL: { fr: "Israël", en: "Israel", nl: "Israël", de: "Israel" },
+  US: { fr: "États-Unis", en: "United States", nl: "Verenigde Staten", de: "Vereinigte Staaten" }, IL: { fr: "Israël", en: "Israel", nl: "Israël", de: "Israel" },
   AT: { fr: "Autriche", en: "Austria", nl: "Oostenrijk", de: "Österreich" }, BE: { fr: "Belgique", en: "Belgium", nl: "België", de: "Belgien" },
-  CH: { fr: "Suisse", en: "Switzerland", nl: "Zwitserland", de: "die Schweiz" }, DE: { fr: "Allemagne", en: "Germany", nl: "Duitsland", de: "Deutschland" },
+  CH: { fr: "Suisse", en: "Switzerland", nl: "Zwitserland", de: "Schweiz" }, DE: { fr: "Allemagne", en: "Germany", nl: "Duitsland", de: "Deutschland" },
   DK: { fr: "Danemark", en: "Denmark", nl: "Denemarken", de: "Dänemark" }, ES: { fr: "Espagne", en: "Spain", nl: "Spanje", de: "Spanien" },
   FI: { fr: "Finlande", en: "Finland", nl: "Finland", de: "Finnland" }, FR: { fr: "France", en: "France", nl: "Frankrijk", de: "Frankreich" },
-  GB: { fr: "Royaume-Uni", en: "United Kingdom", nl: "Verenigd Koninkrijk", de: "das Vereinigte Königreich" }, IE: { fr: "Irlande", en: "Ireland", nl: "Ierland", de: "Irland" },
+  GB: { fr: "Royaume-Uni", en: "United Kingdom", nl: "Verenigd Koninkrijk", de: "Vereinigtes Königreich" }, IE: { fr: "Irlande", en: "Ireland", nl: "Ierland", de: "Irland" },
   IT: { fr: "Italie", en: "Italy", nl: "Italië", de: "Italien" }, LU: { fr: "Luxembourg", en: "Luxembourg", nl: "Luxemburg", de: "Luxemburg" },
-  NL: { fr: "Pays-Bas", en: "Netherlands", nl: "Nederland", de: "die Niederlande" }, NO: { fr: "Norvège", en: "Norway", nl: "Noorwegen", de: "Norwegen" },
+  NL: { fr: "Pays-Bas", en: "Netherlands", nl: "Nederland", de: "Niederlande" }, NO: { fr: "Norvège", en: "Norway", nl: "Noorwegen", de: "Norwegen" },
   PL: { fr: "Pologne", en: "Poland", nl: "Polen", de: "Polen" }, PT: { fr: "Portugal", en: "Portugal", nl: "Portugal", de: "Portugal" },
   SE: { fr: "Suède", en: "Sweden", nl: "Zweden", de: "Schweden" },
   SG: { fr: "Singapour", en: "Singapore", nl: "Singapore", de: "Singapur" },
@@ -111,10 +112,10 @@ const FORMES: Record<Lang, { pourcent: string; locale: string }> = {
   // de milliers est le POINT et la décimale la virgule — « 1.234 » s'y lit mille deux cent
   // trente-quatre. C'est `nl-NL` qui porte cette règle, pas nous.
   nl: { pourcent: "{v}%", locale: "nl-NL" },
-  // Allemand (2026-12-01, en préparation) : virgule décimale et point des milliers (`de-DE`),
-  // et pas d'espace avant le `%` — consigne du câblage ; la typographie DIN 5008 en met une,
-  // c'est à trancher par le relecteur natif avant la mise en ligne.
-  de: { pourcent: "{v}%", locale: "de-DE" },
+  // Allemand (2026-12-01, en préparation) : virgule décimale (`de-DE`), et une espace
+  // INSÉCABLE (U+00A0) avant le `%` — « 50 % », la règle DIN 5008. Insécable, pour que le
+  // signe ne parte jamais seul à la ligne.
+  de: { pourcent: "{v}\u00a0%", locale: "de-DE" },
 };
 export const fmtPct = (pct: number, lang: Lang): string => {
   const v = pct > 0 && pct < 1 ? "<1" : String(Math.round(pct));

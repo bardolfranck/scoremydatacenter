@@ -1167,7 +1167,7 @@ const DE: typeof FR = {
   operatorScoreExplain: "Die Hebel, die der Betreiber <span class='term'>wählt</span>: Energieeffizienz, Kühlung, Arbeitsplätze, Öffentlichkeitsbeteiligung, Transparenz.",
   confidenceTitle: "Dokumentarisches Vertrauensniveau",
   confidenceExplain:
-    "Eine Bewertung wird nie ohne es angezeigt. Unter 40 % Abdeckung schreiben wir „unzureichende Datenlage“. Wir bewerten nicht das Unbekannte.",
+    "Eine Bewertung wird nie ohne es angezeigt. Unter 40 % Abdeckung schreiben wir „unzureichende Datenlage“. Wir bewerten nicht das Unbekannte.",
   weightsAria: "Gewichte der Säulen",
   weightsCaption: "Gewicht der Säule in der Gesamtbewertung",
   weightsNote: "Öffentliche, versionierte und datierte Methodik – nachweisbare Priorität.",

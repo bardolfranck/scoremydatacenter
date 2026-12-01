@@ -9,6 +9,7 @@
 //    CFE/exemptions claim
 //  - Légifrance URL for art. L.123-9 corrected (delivered id was a 404)
 // Block 5 carries the lawyer-review flag (appeal deadlines) tracked in PLAN.
+import { cheminDePage } from "../config/routes";
 
 export interface RichPoint {
   icon?: "energy" | "water" | "land" | "local" | "transparency" | "noise" | "tax";
@@ -658,5 +659,214 @@ export const RICH_NL: Record<string, RichBlock> = {
     ],
     closing:
       "En om projecten met elkaar te vergelijken: onze <a href='/nl/kaart/'>kaart</a>, onze <a href='/nl/ranglijst/'>ranglijst</a> en de <a href='/nl/#method'>volledige methode</a> — daarvoor bestaat deze site.",
+  },
+};
+
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (lot C,
+// `_held-de-site-c-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+// 🔴 LIENS — en attendant les routes /de/ : chaque lien interne part vers la page ANGLAISE
+// de la même famille. `cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI` tant que
+// `FAMILLES` (config/routes.ts) n'a pas de colonne `de` ; le jour où elle existe, le lien la
+// suit sans qu'on rouvre cette table. Un lecteur allemand n'atterrit jamais sur une page
+// française.
+export const RICH_DE: Record<string, RichBlock> = {
+  "why-local": {
+    intro:
+      "Ein Rechenzentrum belegt nicht nur ein Grundstück: Es hängt sich an die Netze der Gemeinde – Wasser, Strom, Straßen – und an ihren Haushalt. Fünf konkrete Punkte.",
+    points: [
+      {
+        icon: "energy",
+        lead: "Der Strom.",
+        body: "Die großen Projekte der letzten Zeit beantragen 100 bis 200 MW, so viel wie der Stromverbrauch von Städten wie Le Mans oder Saint-Étienne<sup><a href='#src-why-local-1'>1</a></sup>. Diese Leistung läuft über das lokale Netz: Umspannwerke, Leitungen, Bauarbeiten.",
+      },
+      {
+        icon: "water",
+        lead: "Das Wasser.",
+        body: "Manche Kühltechniken verbrauchen sehr wenig Wasser, andere viel: Die Rechenzentren von Amazon haben 2025 weltweit rund 9,5 Milliarden Liter entnommen – die erste Jahreszahl, die das Unternehmen veröffentlicht hat<sup><a href='#src-why-local-2'>2</a></sup>. Das Gesetz nimmt das Thema ernst: Seit Mai 2026 kann eine Baugenehmigung wegen „struktureller Spannungen bei der Wasserressource“ verweigert werden (Gesetz Nr. 2026-403 vom 26. Mai 2026, Art. 35)<sup><a href='#src-why-local-3'>3</a></sup>.",
+      },
+      {
+        icon: "noise",
+        lead: "Der Lärm.",
+        body: `Die Kühlung läuft Tag und Nacht, und die Notstromaggregate werden regelmäßig getestet. Die zulässigen Pegel werden in den Genehmigungen des Standorts festgelegt – sie stehen geschrieben, lassen sich also überprüfen. Geregelt ist im Übrigen nicht ein Abstand, sondern wie stark der Lärm beim Nachbarn ansteigt: <a href='${cheminDePage("de", "nuisances")}'>wie der Lärm eines Projekts gemessen wird und in welcher Entfernung man ruhig leben kann</a>.`,
+      },
+      {
+        icon: "land",
+        lead: "Fläche und Arbeitsplätze.",
+        body: "Ein Megaprojekt kann Dutzende Hektar belegen – rund 90 beim Campus IA in Fouju<sup><a href='#src-why-local-4'>4</a></sup>. Auf vergleichbarer Fläche beschäftigt ein Logistikzentrum typischerweise 300 bis 400 Personen, ein Rechenzentrum etwa 15 bis 20<sup><a href='#src-why-local-5'>5</a></sup>.",
+      },
+      {
+        icon: "tax",
+        lead: "Die Steuern.",
+        body: "Der Standort zahlt kommunale Steuern (unter anderem taxe foncière und cotisation foncière des entreprises), die auf Gemeinde, Gemeindeverband und weitere Gebietskörperschaften verteilt werden – mit möglichen Befreiungen in den ersten Jahren<sup><a href='#src-why-local-6'>6</a></sup>. Daher die Frage: Welche Einnahmen, für wen, ab wann?",
+      },
+    ],
+    takeaway:
+      "Keine dieser Auswirkungen ist an sich gut oder schlecht: Alles hängt vom Projekt, vom Ort und von dem ab, was in den Unterlagen steht. Genau das lehren die folgenden Blöcke zu lesen.",
+    sources: [
+      { label: "RTE, „Les data centers en chiffres clés“, 2026", url: "https://www.rte-france.com/bases-electricite/consommation-electricite/essor-data-centers-france" },
+      { label: "Data Center Dynamics, 2026 (Wasser AWS)", url: "https://www.datacenterdynamics.com/en/news/amazon-data-centers-used-25bn-gallons-of-water-in-2025/" },
+      { label: "Gossement Avocats, Gesetz Nr. 2026-403, Art. 35", url: "https://www.gossement-avocats.com/blog/centres-de-donnees-data-centers-ce-que-change-la-loi-de-simplification-de-la-vie-economique/" },
+      { label: "Öffentliche Konsultation Campus IA (concertation publique)", url: "https://www.concertation-campus-ia.fr/fr/comprendre-le-projet" },
+      { label: "AFP / Connaissance des énergies, Juni 2026 (Arbeitsplätze)", url: "https://www.connaissancedesenergies.org/afp/data-centers-en-ile-de-france-des-installations-energivores-mais-avares-en-emplois-260601" },
+      { label: "service-public.fr (CFE, Befreiungen)", url: "https://entreprendre.service-public.fr/vosdroits/F23547" },
+    ],
+  },
+
+  "what-makes-good": {
+    intro:
+      "Es gibt keinen „guten“ oder „schlechten Betreiber“, den man am Ruf erkennen könnte. Es gibt <strong>Projektentscheidungen</strong>, die sich in den Unterlagen ablesen lassen – oder deren Fehlen auffällt. Hier sind sechs davon, und wo man sie überprüft.",
+    points: [
+      {
+        lead: "Früh ankündigen.",
+        body: "Das Projekt wird vor Einreichung des Bauantrags öffentlich vorgestellt, nicht auf einem Aushang entdeckt. Wo überprüfen: das Datum der ersten öffentlichen Mitteilung im Vergleich zum Datum der Einreichung.",
+      },
+      {
+        lead: "Die Zusagen zum Wasser schriftlich festhalten.",
+        body: "Kühltechnik und Jahresverbrauch stehen in den Genehmigungsunterlagen, nicht nur in der Broschüre. Wo überprüfen: die in der Präfektur oder im Rathaus einsehbaren Unterlagen.",
+      },
+      {
+        lead: "Die Wärmenutzung vertraglich regeln.",
+        body: "Der Unterschied liegt zwischen einer Grundsatzstudie und einem unterzeichneten Vertrag mit einem Wärmenetz, einem Schwimmbad, Gewächshäusern. Wo überprüfen: fragen, ob ein Vertrag besteht, und mit wem.",
+      },
+      {
+        lead: "Das Gelände wählen, das die Region am wenigsten kostet.",
+        body: "Brache oder bereits baulich genutztes Gelände statt landwirtschaftlicher Flächen oder Naturräume. Wo überprüfen: die Art des Geländes, im UVP-Bericht.",
+      },
+      {
+        lead: "Sich verpflichten, die Betriebsdaten zu veröffentlichen.",
+        body: "Strom- und Wasserverbrauch, gemessene Effizienz. Wo überprüfen: was die Unterlagen öffentlich zu machen versprechen, und in welchem Rhythmus.",
+      },
+      {
+        lead: "Schriftlich festgehaltene lokale Vorteile aushandeln.",
+        body: "Vereinbarungen, Fonds, Ausbauten: Was unterzeichnet ist, verpflichtet; was in einer Versammlung erwähnt wird, nicht.",
+      },
+    ],
+    inFrance:
+      "Das Gesetz stützt zwei dieser Hebel: Es verpflichtet dazu, die Nutzung der erzeugten Wärme zu prüfen (code de l'énergie, Art. L.236-2, eingeführt durch das Gesetz vom 30. April 2025), und es sieht eine Leistungserklärung für Rechenzentren vor (code de l'énergie, Art. L.236-1)<sup><a href='#src-what-makes-good-1'>1</a></sup>.",
+    takeaway:
+      "Ein „gutes“ Projekt ist kein Projekt ohne Auswirkungen: Es ist ein Projekt, dessen Auswirkungen schriftlich festgehalten, beziffert und überprüfbar sind. Genau das bewertet unser Raster: was das Projekt wählt, nicht nur, was es hinnehmen muss.",
+    sources: [
+      { label: "Gossement Avocats, 2026 (code de l'énergie, Art. L.236-1 und L.236-2; Gesetz Nr. 2025-391 vom 30. April 2025)", url: "https://www.gossement-avocats.com/blog/centres-de-donnees-data-centers-ce-que-change-la-loi-de-simplification-de-la-vie-economique/" },
+    ],
+  },
+
+  "your-rights": {
+    intro:
+      "Ein Rechenzentrum erhält nicht eine Genehmigung, sondern mehrere: eine Baugenehmigung und meist eine Umweltgenehmigung – das ICPE-Regime (französische Kategorie genehmigungs- oder anmeldepflichtiger umweltrelevanter Anlagen), das Industrieanlagen regelt<sup><a href='#src-your-rights-1'>1</a></sup>. Jede hat ihren Zeitplan, und jede eröffnet der Öffentlichkeit Rechte.",
+    points: [
+      {
+        lead: "Vor der Einreichung: das Dialogverfahren.",
+        body: "Ein vorgelagertes Dialogverfahren (concertation préalable), mitunter mit einem von der CNDP (der französischen Nationalen Kommission für öffentliche Debatten) benannten Garanten, kann im Vorfeld stattfinden. Achtung: Seit einem Dekret vom 3. März 2026 gehören Rechenzentren nicht mehr zu den Projekten, bei denen die CNDP zwingend befasst werden muss<sup><a href='#src-your-rights-2'>2</a></sup> – ob ein Dialogverfahren stattfindet, hängt also vom Projektträger oder vom Staat ab. Findet es statt, ist das der Moment, in dem sich das Projekt noch am stärksten verändern lässt.",
+      },
+      {
+        lead: "Während der Prüfung: die öffentliche Anhörung (enquête publique).",
+        body: "Bei Projekten, die einer Umweltprüfung unterliegen, dauert sie mindestens 30 Tage (code de l'environnement, Art. L.123-9)<sup><a href='#src-your-rights-3'>3</a></sup>. Jede Person – ob Einwohner der Gemeinde oder nicht – kann schriftliche Stellungnahmen einreichen, im Rathaus oder online. Sie werden zu den Unterlagen genommen, und der Untersuchungsbeauftragte (commissaire enquêteur) antwortet darauf in seinem Bericht.",
+      },
+      {
+        lead: "Sonderfall seit Mai 2026.",
+        body: "Ein Rechenzentrum kann per Dekret als „Projekt von herausragendem nationalem Interesse“ eingestuft werden: Die Baugenehmigung wird dann vom Präfekten geprüft, nicht vom Bürgermeister. Auch in diesem Fall kann die Genehmigung wegen „struktureller Spannungen bei der Wasserressource“ verweigert werden (Gesetz Nr. 2026-403 vom 26. Mai 2026, Art. 35)<sup><a href='#src-your-rights-1'>1</a></sup>.",
+      },
+      {
+        lead: "Nach der Genehmigung: die Rechtsbehelfe.",
+        body: "Die Fristen sind kurz, und sie lassen sich nicht nachholen: zwei Monate gegen eine Baugenehmigung ab dem ersten Tag ihres Aushangs auf dem Grundstück, ebenfalls zwei Monate für Dritte gegen eine Umweltgenehmigung ab der letzten erfüllten Formalität – Aushang im Rathaus oder Veröffentlichung auf der Website der Präfektur (Art. R. 181-50)<sup><a href='#src-your-rights-4'>4</a></sup>. Ein gerichtlicher Rechtsbehelf muss zudem binnen fünfzehn Tagen dem Urheber der Entscheidung und dem Begünstigten zugestellt werden, andernfalls ist er unzulässig (Art. R. 181-51).",
+      },
+      {
+        lead: "Sobald der Standort in Betrieb ist: die Beschwerde.",
+        body: "Nach Ablauf der Fristen ist die Genehmigung bestandskräftig – ihre AUFLAGEN sind es aber nicht. Jede beeinträchtigte Person kann ab der Inbetriebnahme beim Präfekten eine Beschwerde einreichen, um „die Unzulänglichkeit oder Unangemessenheit der Auflagen“ anzufechten: Lärm der Kältemaschinen, Probeläufe der Notstromaggregate, Einleitungen, Wasserentnahmen. Der Präfekt hat zwei Monate für eine begründete Antwort, sein Schweigen gilt als Ablehnung, und hält er die Beschwerde für begründet, ordnet er ergänzende Auflagen an (Art. R. 181-52)<sup><a href='#src-your-rights-5'>5</a></sup>. Das ist der einzige Hebel, der bleibt, wenn sich die Beeinträchtigung erst im Betrieb zeigt – und der am wenigsten bekannte.",
+      },
+      {
+        lead: "Die Falle für Käufer.",
+        body: "Wer eine Immobilie in der Nähe einer klassifizierten Anlage NACH dem Aushang ihrer Genehmigung kauft oder mietet, kann diese Genehmigung nicht mehr anfechten: Das Gesetz erklärt dies für unzulässig (Art. L. 514-6, III des code de l'environnement)<sup><a href='#src-your-rights-6'>6</a></sup>. Vor einer Unterschrift in der Nähe eines Gewerbegebiets lohnt es sich daher, im Rathaus und in der Präfektur zu erfragen, welche Genehmigungen dort bereits ausgehängt sind. Die Beschwerde zu den Auflagen bleibt dagegen offen.",
+      },
+    ],
+    takeaway:
+      "Der Zeitplan entscheidet alles: Dieselbe Frage kann im Dialogverfahren das Projekt verändern; nach der Genehmigung gestellt, ändert sie nichts mehr. Deshalb lohnt es sich, früh dabei zu sein – mit der <a href='#questions'>Checkliste aus Block 3</a>.",
+    sources: [
+      { label: "Gossement Avocats, Gesetz Nr. 2026-403, 2026", url: "https://www.gossement-avocats.com/blog/centres-de-donnees-data-centers-ce-que-change-la-loi-de-simplification-de-la-vie-economique/" },
+      { label: "Actu-Environnement, Dekret vom 3. März 2026 (CNDP)", url: "https://www.actu-environnement.com/ae/news/cndp-projets-saisine-decret-data-centers-eolien-mer-raccordement-lignes-electrique-sous-marines-47625.php4" },
+      { label: "Code de l'environnement, Art. L.123-9", url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033038541" },
+      { label: "Code de l'environnement, Art. R. 181-50 – Rechtsbehelfsfrist für Dritte, zwei Monate (Dekret Nr. 2024-423 vom 10. Mai 2024)", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
+      { label: "Code de l'environnement, Art. R. 181-52 – Beschwerde beim Präfekten ab der Inbetriebnahme", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
+      { label: "Code de l'environnement, Art. L. 514-6, III – Unzulässigkeit für Dritte, die sich nach dem Aushang ansiedeln", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000006176598" },
+    ],
+  },
+
+  "faq-block": {
+    qas: [
+      {
+        q: "Werden in meiner Nähe Rechenzentren gebaut?",
+        a: `Wir veröffentlichen eine Bewertung für jeden bekannten Standort und jedes bekannte Projekt, mit Quellen. <a href='${cheminDePage("de", "carte")}'>Suchen Sie Ihre Gemeinde auf der Karte</a> oder <a href='${cheminDePage("de", "classement")}'>sehen Sie die Rangliste durch</a>: Das Profil eines Projekts zeigt, was über seine Leistung, sein Wasser, seinen Boden und seine Nachbarschaft bekannt ist – und was nicht. Ein Projekt, das in unseren Daten fehlt, ist nicht unbedingt nicht vorhanden: Es wurde noch nicht öffentlich gemacht, oder wir haben es noch nicht gesehen.`,
+      },
+      {
+        q: "Warum sind Menschen gegen Rechenzentren?",
+        a: `Selten aus Prinzip. Was in Unterlagen und Mobilisierungen immer wieder auftaucht, betrifft vier konkrete Dinge: den <b>Strom</b>, der einem bereits ausgelasteten Netz entnommen wird, das Kühl<b>wasser</b> in Gebieten, in denen es knapp ist, den <b>Boden</b>, der für ein Gebäude mit wenigen Arbeitsplätzen baulich in Anspruch genommen wird, und den ununterbrochenen <b>Lärm</b> für die nächsten Anwohner. Hinzu kommt ein Gefühl der Asymmetrie: Die Ressource ist lokal, die Wertschöpfung geht anderswohin. Genau das misst die Bewertung, Säule für Säule – siehe <a href='${cheminDePage("de", "nuisances")}'>die Belästigungen</a> für das, was man von der Straße aus erlebt.`,
+      },
+      {
+        q: "Warum stimmen Mandatsträger diesen Projekten zu?",
+        a: "Weil ein Rechenzentrum kommunale Steuereinnahmen, Bauarbeiten und mitunter ein Wärmenetz oder einen Glasfaseranschluss bringt. Die Beschäftigung ist dagegen nach Abschluss der Bauphase gering – es ist ein Gebäude voller Maschinen, keine Fabrik. Die eigentliche Frage lautet also nicht „dafür oder dagegen“, sondern was die Gemeinde im Gegenzug erhält und was sie in die Genehmigung schreibt: Zusagen, die dort nicht stehen, sind nicht durchsetzbar.",
+      },
+      {
+        q: "Was sollte man fragen, wenn sich ein Rechenzentrum ansiedeln will?",
+        a: "Zuerst drei Zahlen, schriftlich: die <b>Leistung</b> in Megawatt, den vorgesehenen <b>Wasserverbrauch</b> und die Kühlungsart, die <b>Entfernung zu den nächsten Wohnhäusern</b>. Dann drei Zusagen: die Nutzung der Abwärme, den Zeitplan der Antragstellung und was nach Inbetriebnahme <b>veröffentlicht</b> wird. Die <a href='#questions'>Checkliste aus Block 3</a> passt auf eine Seite, und <a href='#droits'>Rechte und Zeitplan</a> sagt, wann jede Frage noch Gewicht hat.",
+      },
+      {
+        q: "In meiner Nähe ist gerade ein Aushang zu einer öffentlichen Anhörung erschienen.",
+        a: "Notieren Sie das Enddatum: Die Anhörung dauert mindestens 30 Tage (siehe <a href='#droits'>Rechte und Zeitplan</a>). Sie können eine schriftliche Stellungnahme einreichen, im Rathaus oder online, auch wenn Sie nicht in der Gemeinde wohnen. Eine präzise, sachliche Stellungnahme wiegt mehr als eine grundsätzliche Petition: Stützen Sie sich auf die <a href='#questions'>Checkliste aus Block 3</a>.",
+      },
+      {
+        q: "Ich bin Mandatsträger, ein Beratungsbüro hat mich gerade wegen eines Projekts angerufen.",
+        a: "Nichts zwingt Sie, spontan zu reagieren. Fordern Sie die Unterlagen schriftlich an, mit drei Zahlen: der Leistung in Megawatt, dem vorgesehenen Wasserverbrauch, dem Zeitplan der Antragstellung. Die <a href='#questions'>Checkliste aus Block 3</a> passt auf eine Seite – bringen Sie sie zur Sitzung mit.",
+      },
+      {
+        q: "Das Projekt ist bereits genehmigt. Ist es zu spät?",
+        a: "Um die Genehmigung selbst anzufechten, ja, nach Ablauf von zwei Monaten (siehe <a href='#droits'>Rechte und Zeitplan</a>). Aber die bestandskräftige Genehmigung schreibt ihre <b>Auflagen</b> nicht fest: Ab der Inbetriebnahme kann jede Person beim Präfekten eine Beschwerde einreichen, um deren Unzulänglichkeit anzufechten – Lärm, Einleitungen, Wasserentnahmen –, und der Präfekt muss binnen zwei Monaten begründet antworten (Art. R. 181-52). Bleiben außerdem das Begleitgremium und die regelmäßige Veröffentlichung der in den Unterlagen versprochenen Betriebsdaten.",
+      },
+      {
+        q: "Wen kontaktiert man konkret?",
+        a: "Das Rathaus oder den Gemeindeverband für die Bauleitplanung; die Präfektur für die Unterlagen der Umweltgenehmigung; den Untersuchungsbeauftragten während der öffentlichen Anhörung; und die bereits aktiven Initiativen in Ihrer Nähe (siehe <a href='#aller-plus-loin'>Weiterführendes</a>).",
+      },
+      {
+        q: "Wie erfahre ich, was es in meiner Umgebung bereits gibt?",
+        a: "Öffentliche Karten verzeichnen bestehende Standorte und Projekte – siehe <a href='#aller-plus-loin'>Weiterführendes</a>.",
+      },
+      {
+        q: "Wo kann man die Daten eines Projekts einsehen?",
+        a: "Jedes Profil eines Rechenzentrums zeigt die Bewertung an, und jeder Indikator verweist per anklickbarem Link auf seine öffentliche Quelle (offene Daten von RTE, INSEE, Stellungnahmen der Umweltbehörde, Gerichtsentscheidungen …): Alles lässt sich erneut überprüfen. Amtliche Dokumente werden zusätzlich als archivierte Kopie gesichert, damit sie dauerhaft einsehbar bleiben; Presseartikel werden verlinkt, nie kopiert. Weder die Bewertung noch ihre Begründung sind jemals kostenpflichtig.",
+      },
+    ],
+  },
+
+  "read-more": {
+    intro: "Zur Vertiefung offene und kostenlose Ressourcen – dieselben, die wir verwenden.",
+    linkGroups: [
+      {
+        title: "Karten und Verzeichnisse",
+        links: [
+          { name: "DCWatch (Hubblo)", desc: "digitales Gemeingut zum Fußabdruck von Rechenzentren (PUE, WUE, CUE, Fläche, Wasser), herunterladbare ODbL-Daten – Karte: datacenters.hubblo.org", url: "https://dcwatch.hubblo.org" },
+          { name: "Le nuage était sous nos pieds", desc: "partizipative Karte der Standorte, Projekte und Mobilisierungen in Frankreich, betrieben von einem Kollektiv aus Marseille", url: "https://lenuageetaitsousnospieds.org" },
+          { name: "Data Center Watch", desc: "Beobachtung des Widerstands gegen Projekte in den Vereinigten Staaten", url: "https://www.datacenterwatch.org" },
+        ],
+      },
+      {
+        title: "Referenzzahlen",
+        links: [
+          { name: "RTE, „Les data centers en chiffres clés“", desc: "die offizielle französische Übersicht – Leistungen, Netzanschlüsse, Prognosen (2026 aktualisiert)", url: "https://www.rte-france.com/bases-electricite/consommation-electricite/essor-data-centers-france" },
+          { name: "ADEME, „Prospective des consommations des data centers 2024-2060“", desc: "die langfristigen französischen Szenarien", url: "https://librairie.ademe.fr/energies/8910-prospective-d-evolution-des-consommations-des-data-centers-a-court-moyen-et-long-terme-de-2024-a-2060.html" },
+          { name: "IEA, „Energy and AI“", desc: "Rechenzentren im weltweiten Stromsystem (2025, auf Englisch)", url: "https://www.iea.org/reports/energy-and-ai" },
+        ],
+      },
+      {
+        title: "Ihre Rechte verstehen",
+        links: [
+          { name: "CNDP – debatpublic.fr", desc: "die Beteiligung der Öffentlichkeit, eine Anleitung", url: "https://www.debatpublic.fr" },
+          { name: "Géorisques", desc: "die klassifizierten Anlagen (ICPE) in Ihrer Umgebung finden", url: "https://www.georisques.gouv.fr" },
+          { name: "Gossement Avocats (Blog)", desc: "aktuelle juristische Analysen zum Recht der Rechenzentren", url: "https://www.gossement-avocats.com/blog/" },
+        ],
+      },
+    ],
+    closing:
+      `Und um Projekte miteinander zu vergleichen: unsere <a href='${cheminDePage("de", "carte")}'>Karte</a>, unsere <a href='${cheminDePage("de", "classement")}'>Rangliste</a> und die <a href='${cheminDePage("de", "accueil")}#method'>vollständige Methode</a> – genau darum geht es auf dieser Website.`,
   },
 };
