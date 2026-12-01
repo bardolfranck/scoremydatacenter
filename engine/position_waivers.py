@@ -30,8 +30,13 @@ point posé sur le bâtiment — la trancher avant documenterait un artefact).
 confirmed_campus sur les adresses publiées par l'opérateur (newsroom a87723db). Le point partagé
 de PAR8-11 reste imprécis (250 m du bâtiment) : tranché comme campus, PAS comme position.
 
+2026-12-01 : −2 paires, tranchées par codeur-site (doublons délégués par Franck, dossiers newsroom
+_held-doublons-dossiers-2026-12-01) : fr-celeste-marylin / fr-marilyn-celeste = FUSION (absorbée,
+retraits.json) ; fr-celeste-armor / fr-etix-everywhere-nantes-1 = co-occupation (confirmed_colocation,
+PeeringDB 12314 / 3587 / 3592), newsroom cbd51a0b.
+
 Quelques-unes, vérifiées à la main, ressemblent très fort à la même fiche deux fois :
-  fr-celeste-marylin / fr-marilyn-celeste · fr-colt-paris-sw / fr-colt-paris-sw-dh10
+  fr-colt-paris-sw / fr-colt-paris-sw-dh10
   de-net-build-datacenter-saarwellingen / de-net-build-gmbh
 Elles sont publiques aujourd'hui — `publication.status = "draft"` est servi en prod.
 """
@@ -52,10 +57,6 @@ POSITION_WAIVERS: dict[tuple[str, str], str] = {
      'ch-infomaniak-diii'): '2026-10-02 — même opérateur, jamais tranchée',
     ('fr-agarik-atos-4',
      'fr-agarik-atos-5'): '2026-10-02 — même opérateur, jamais tranchée',
-    ('fr-celeste-armor',
-     'fr-etix-everywhere-nantes-1'): '2026-10-02 — opérateurs différents, jamais tranchée',
-    ('fr-celeste-marylin',
-     'fr-marilyn-celeste'): '2026-10-02 — même opérateur, jamais tranchée',
     ('fr-colt-paris-sw',
      'fr-colt-paris-sw-dh10'): '2026-10-02 — même opérateur, jamais tranchée',
     ('fr-colt-villebon-par-2',
