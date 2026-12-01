@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+// https://scoremydatacenter.org · independent data center acceptability-risk score
+//
+// « Dans l'actualité » (Franck 2026-12-01) : les articles de presse qui citent CE site, retenus
+// par le gate du fil actu, sur le portrait (les 3 derniers) et sur la fiche technique (tous).
+// Le titre de l'article et son éditeur sont des DONNÉES (headline_i18n, publisher) ; ce module
+// ne porte que l'habillage. Rien de ce bloc n'entre dans la note.
+//
+// ⚠ NL et DE : rédaction provisoire de codeur-site, à relire par l'agent natif avant la mise en
+// ligne du DE (le NL, lui, est servi : relecture native demandée le 2026-12-01).
+
+import type { LangueDeclaree } from "./langues";
+
+const FR = {
+  titre: "Dans l'actualité",
+  intro: "Les articles de presse qui citent ce site, retenus par notre fil d'actualité. Ils renvoient à l'article chez son éditeur et ne comptent pas dans la note.",
+  introPortrait: "Les dernières nouvelles de ce site, dans la presse. Elles ne comptent pas dans la note.",
+  incident: "Incident",
+  incidentTitre: "Incident d'exploitation signalé par l'article (incendie, panne, fuite, accident)",
+  toutes: "Toutes les nouvelles de ce site, sur la fiche technique",
+  datePattern: "{j}/{m}/{a}",
+};
+
+const EN: typeof FR = {
+  titre: "In the news",
+  intro: "Press articles that mention this site, selected by our news feed. Each links to the article on its publisher's site; none of them counts in the grade.",
+  introPortrait: "The latest news about this site, from the press. It does not count in the grade.",
+  incident: "Incident",
+  incidentTitre: "Operational incident reported by the article (fire, outage, leak, accident)",
+  toutes: "All news about this site, on the technical sheet",
+  datePattern: "{a}-{m}-{j}",
+};
+
+const NL: typeof FR = {
+  titre: "In het nieuws",
+  intro: "Persartikelen die deze locatie noemen, geselecteerd door onze nieuwsfeed. Elk artikel linkt naar de uitgever; geen ervan telt mee in het cijfer.",
+  introPortrait: "Het laatste nieuws over deze locatie, uit de pers. Het telt niet mee in het cijfer.",
+  incident: "Incident",
+  incidentTitre: "Bedrijfsincident gemeld door het artikel (brand, storing, lek, ongeval)",
+  toutes: "Al het nieuws over deze locatie, op de technische fiche",
+  datePattern: "{j}-{m}-{a}",
+};
+
+const DE: typeof FR = {
+  titre: "In den Nachrichten",
+  intro: "Presseartikel, die diesen Standort nennen, ausgewählt von unserem Nachrichtenfeed. Jeder Artikel verlinkt auf den Verlag; keiner fließt in die Bewertung ein.",
+  introPortrait: "Die neuesten Nachrichten zu diesem Standort aus der Presse. Sie fließen nicht in die Bewertung ein.",
+  incident: "Vorfall",
+  incidentTitre: "Vom Artikel gemeldeter Betriebsvorfall (Brand, Ausfall, Leck, Unfall)",
+  toutes: "Alle Nachrichten zu diesem Standort, im technischen Datenblatt",
+  datePattern: "{j}.{m}.{a}",
+};
+
+/** L'habillage du bloc « Dans l'actualité » : `ACTUALITES[lang]`. */
+export const ACTUALITES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

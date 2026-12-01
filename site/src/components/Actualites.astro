@@ -1,0 +1,67 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+// https://scoremydatacenter.org · independent data center acceptability-risk score
+//
+// « Dans l'actualité » (Franck 2026-12-01) : les signaux de suivi rendus visibles. La donnée
+// vient de `public/data/actu/par-fiche.json`, produit par la lane actu (newsroom) : seuls les
+// articles qui ont passé le gate (approved ∧ publishable), avec l'URL de l'ARTICLE chez son
+// éditeur, joints à la fiche par `linked_dc` ou par un rattachement de la moisson. Ce composant
+// re-filtre quand même ce qu'il sert (verrou de second niveau, comme la page Actu) : une URL
+// d'agrégateur ou une page d'accueil n'est jamais un lien d'article. Hors note.
+//
+// `mode` : "portrait" → les 3 plus récents + renvoi vers la fiche ; "fiche" → tous.
+import { ACTUALITES } from "../content/actualites";
+import type { LangueDeclaree } from "../content/langues";
+import { donnee } from "../content/langues";
+import parFiche from "../../public/data/actu/par-fiche.json";
+
+interface Props { dcId: string; lang: LangueDeclaree; mode: "portrait" | "fiche"; ficheHref?: string }
+const { dcId, lang, mode, ficheHref } = Astro.props as Props;
+const t = ACTUALITES[lang];
+
+const AGREGATEURS = ["news.google.com"];
+const estUnArticle = (u: unknown): u is string => {
+  if (typeof u !== "string") return false;
+  try {
+    const url = new URL(u);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return false;
+    if (AGREGATEURS.some((h) => url.hostname === h || url.hostname.endsWith(`.${h}`))) return false;
+    return url.pathname.replace(/\/+$/, "") !== "";   // une page d'accueil n'est pas un article
+  } catch { return false; }
+};
+
+const tous: any[] = (((parFiche as any).fiches ?? {})[dcId] ?? [])
+  .filter((a: any) => estUnArticle(a.url) && /^\d{4}-\d{2}-\d{2}$/.test(String(a.date)))
+  .sort((a: any, b: any) => String(b.date).localeCompare(String(a.date)));
+const items = mode === "portrait" ? tous.slice(0, 3) : tous;
+
+const fmt = (iso: string) => {
+  const [a, m, j] = iso.split("-");
+  return t.datePattern.replace("{a}", a).replace("{m}", m).replace("{j}", j);
+};
+// Le titre est une DONNÉE : la règle de repli commune (`donnee`, langue → en → fr), jamais une
+// traduction faite ici ni un repli recopié.
+const titre = (a: any) => (typeof a.headline === "string" ? a.headline : donnee(a.headline, lang));
+---
+{items.length > 0 && (
+  <section class={`actu-site actu-site-${mode}`} aria-labelledby={`actu-site-${mode}`}>
+    <h2 id={`actu-site-${mode}`} class="fiche-docs-kicker">{t.titre}</h2>
+    <p class="fiche-docs-intro">{mode === "portrait" ? t.introPortrait : t.intro}</p>
+    <ul class="actu-site-list">
+      {items.map((a: any) => (
+        <li>
+          <span class="actu-site-date">{fmt(a.date)}</span>
+          {a.evenement === "incident" && (
+            <span class="actu-site-incident" title={t.incidentTitre}>{t.incident}</span>
+          )}
+          <a href={a.url} target="_blank" rel="noopener">{/* i18n:donnee */ titre(a)}</a>
+          <span class="actu-site-editeur">{/* i18n:donnee */ a.publisher}</span>
+        </li>
+      ))}
+    </ul>
+    {mode === "portrait" && ficheHref && tous.length > items.length && (
+      <p class="actu-site-plus"><a href={ficheHref}>{t.toutes} →</a></p>
+    )}
+  </section>
+)}

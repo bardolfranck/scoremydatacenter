@@ -44,6 +44,7 @@ import linkedinLogo from "@phosphor-icons/core/assets/regular/linkedin-logo.svg?
 import xLogo from "@phosphor-icons/core/assets/regular/x-logo.svg?raw";
 import { COMMUN } from "../content/commun";
 import VoletElectoral from "./VoletElectoral.astro";
+import Actualites from "./Actualites.astro";
 
 interface Props {
   dc: any;
@@ -441,6 +442,9 @@ const seoTitle = [
     )}
 
     <VoletElectoral dcId={dc.id} lang={lang} />
+
+    {/* « Dans l'actualité » (Franck 2026-12-01) : les 3 dernières nouvelles du site, hors note. */}
+    <Actualites dcId={dc.id} lang={lang} mode="portrait" ficheHref={ficheHref} />
 
     <div class="pt-actions">
       <p class="pt-cross">↔ <a href={ficheHref}>{t.technicalSheet}</a> — {t.technicalSheetSub}</p>
