@@ -260,5 +260,13 @@ const NL: typeof FR = {
   backLabel: "← Terug naar de startpagina",
 };
 
+// 🔴 TABLE `DE` EN COURS D'ÉCRITURE (lot C de l'agent natif, 2026-12-01) — dette DÉCLARÉE et
+// TEMPORAIRE dans `TABLES_EN_ATTENTE` (`langues.ts`). En attendant, un repli NOMMÉ vers
+// l'anglais, jamais une copie de l'anglais baptisée `DE` : elle se ferait passer pour une
+// traduction, et `test_une_langue_ne_devient_vivante_que_traduite` la compterait comme écrite.
+// Le jour où le lot C arrive : `const DE: typeof FR = {…}`, `de: DE`, et l'entrée de
+// `TABLES_EN_ATTENTE` disparaît — le garde de parité refuse qu'elle reste.
+const REPLI_ANGLAIS_DE: typeof FR = EN;
+
 /** La table servie au gabarit : `METHODOLOGIE[lang]`. */
-export const METHODOLOGIE: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const METHODOLOGIE: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: REPLI_ANGLAIS_DE };

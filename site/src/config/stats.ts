@@ -7,7 +7,7 @@
 // place where institutions appear, resolved per country), bonus/friction
 // editorial pairing. i18n §13: FR and EN live side by side, never drift.
 import statsData from "../../public/data/stats.json";
-import type { LangueDeclaree } from "../content/langues";
+import { donnee, type LangueDeclaree } from "../content/langues";
 
 // 🔴 La liste des langues ne se réécrit pas ici : `content/langues.ts` la déclare une fois.
 // Elle était recopiée dans 36 fichiers le 2026-11-02 — autant d'endroits où ajouter une
@@ -42,18 +42,22 @@ export const derivedCount = (key: string): number | null => {
 // 2026-11-06 : un appelant qui indexait par `lang` typé fr|en|nl se faisait refuser par
 // TypeScript pour une clé qui existe. Un type qui mentend sur sa propre donnée pousse les
 // appelants à recopier la table ailleurs — c'est exactement ce qui est arrivé.
-export const COUNTRY_NAMES: Record<string, { fr: string; en: string; nl: string }> = {
-  US: { fr: "États-Unis", en: "United States", nl: "Verenigde Staten" }, IL: { fr: "Israël", en: "Israel", nl: "Israël" },
-  AT: { fr: "Autriche", en: "Austria", nl: "Oostenrijk" }, BE: { fr: "Belgique", en: "Belgium", nl: "België" },
-  CH: { fr: "Suisse", en: "Switzerland", nl: "Zwitserland" }, DE: { fr: "Allemagne", en: "Germany", nl: "Duitsland" },
-  DK: { fr: "Danemark", en: "Denmark", nl: "Denemarken" }, ES: { fr: "Espagne", en: "Spain", nl: "Spanje" },
-  FI: { fr: "Finlande", en: "Finland", nl: "Finland" }, FR: { fr: "France", en: "France", nl: "Frankrijk" },
-  GB: { fr: "Royaume-Uni", en: "United Kingdom", nl: "Verenigd Koninkrijk" }, IE: { fr: "Irlande", en: "Ireland", nl: "Ierland" },
-  IT: { fr: "Italie", en: "Italy", nl: "Italië" }, LU: { fr: "Luxembourg", en: "Luxembourg", nl: "Luxemburg" },
-  NL: { fr: "Pays-Bas", en: "Netherlands", nl: "Nederland" }, NO: { fr: "Norvège", en: "Norway", nl: "Noorwegen" },
-  PL: { fr: "Pologne", en: "Poland", nl: "Polen" }, PT: { fr: "Portugal", en: "Portugal", nl: "Portugal" },
-  SE: { fr: "Suède", en: "Sweden", nl: "Zweden" },
-  SG: { fr: "Singapour", en: "Singapore", nl: "Singapore" },
+// `de` (2026-12-01) : le NOMINATIF de l'agent natif (`pays.de.json`), article compris pour
+// les pays qui le prennent (« die Schweiz », « die Niederlande ») — la forme d'une liste et
+// d'un libellé. Le DATIF d'une phrase (« in der Schweiz ») vit dans `config/indices.ts`
+// (`NOM_EN_PHRASE`) et dans `paysAcces` (documents-officiels.ts).
+export const COUNTRY_NAMES: Record<string, { fr: string; en: string; nl: string; de?: string }> = {
+  US: { fr: "États-Unis", en: "United States", nl: "Verenigde Staten", de: "die Vereinigten Staaten" }, IL: { fr: "Israël", en: "Israel", nl: "Israël", de: "Israel" },
+  AT: { fr: "Autriche", en: "Austria", nl: "Oostenrijk", de: "Österreich" }, BE: { fr: "Belgique", en: "Belgium", nl: "België", de: "Belgien" },
+  CH: { fr: "Suisse", en: "Switzerland", nl: "Zwitserland", de: "die Schweiz" }, DE: { fr: "Allemagne", en: "Germany", nl: "Duitsland", de: "Deutschland" },
+  DK: { fr: "Danemark", en: "Denmark", nl: "Denemarken", de: "Dänemark" }, ES: { fr: "Espagne", en: "Spain", nl: "Spanje", de: "Spanien" },
+  FI: { fr: "Finlande", en: "Finland", nl: "Finland", de: "Finnland" }, FR: { fr: "France", en: "France", nl: "Frankrijk", de: "Frankreich" },
+  GB: { fr: "Royaume-Uni", en: "United Kingdom", nl: "Verenigd Koninkrijk", de: "das Vereinigte Königreich" }, IE: { fr: "Irlande", en: "Ireland", nl: "Ierland", de: "Irland" },
+  IT: { fr: "Italie", en: "Italy", nl: "Italië", de: "Italien" }, LU: { fr: "Luxembourg", en: "Luxembourg", nl: "Luxemburg", de: "Luxemburg" },
+  NL: { fr: "Pays-Bas", en: "Netherlands", nl: "Nederland", de: "die Niederlande" }, NO: { fr: "Norvège", en: "Norway", nl: "Noorwegen", de: "Norwegen" },
+  PL: { fr: "Pologne", en: "Poland", nl: "Polen", de: "Polen" }, PT: { fr: "Portugal", en: "Portugal", nl: "Portugal", de: "Portugal" },
+  SE: { fr: "Suède", en: "Sweden", nl: "Zweden", de: "Schweden" },
+  SG: { fr: "Singapour", en: "Singapore", nl: "Singapore", de: "Singapur" },
 };
 
 export const REGION_NAMES: Record<string, string> = {
@@ -74,7 +78,9 @@ export const EUROPE_ISO: string[] = (STATS as any).scopes?.europe ?? [];
 /** Les périmètres qui ne sont pas des pays : un libellé par langue, comme COUNTRY_NAMES.
  *  « Monde » était en ternaire dans la fonction — un mot dans une expression, donc un mot
  *  qu'une langue nouvelle ne trouve pas. */
-const PERIMETRES: Record<string, Record<Lang, string>> = {
+// `de` n'y est pas (2026-12-01) : le mot n'a pas été livré par l'agent natif, et il ne
+// s'invente pas au câblage. Le repli vers l'anglais est NOMMÉ dans `perimeterLabel`.
+const PERIMETRES: Record<string, Partial<Record<Lang, string>> & { en: string }> = {
   monde: { fr: "Monde", en: "World", nl: "Wereld" },
 };
 
@@ -82,7 +88,9 @@ export function perimeterLabel(key: string, lang: Lang): string {
   if (key === "europe") return "Europe";
   // Agrégat « tout le corpus » (Franck, 2026-10-16). Publié seulement quand il DIFFÈRE de
   // l'Europe : sinon le sélecteur proposerait deux fois les mêmes chiffres sous deux noms.
-  if (key === "monde") return PERIMETRES[key][lang];
+  // Repli DÉCLARÉ vers l'anglais pour une langue sans ce mot (l'allemand en préparation) :
+  // celui de `donnee()`, la règle unique, pas une copie locale.
+  if (key === "monde") return donnee(PERIMETRES[key], lang) as string;
   return COUNTRY_NAMES[key]?.[lang] ?? key;
 }
 
@@ -103,6 +111,10 @@ const FORMES: Record<Lang, { pourcent: string; locale: string }> = {
   // de milliers est le POINT et la décimale la virgule — « 1.234 » s'y lit mille deux cent
   // trente-quatre. C'est `nl-NL` qui porte cette règle, pas nous.
   nl: { pourcent: "{v}%", locale: "nl-NL" },
+  // Allemand (2026-12-01, en préparation) : virgule décimale et point des milliers (`de-DE`),
+  // et pas d'espace avant le `%` — consigne du câblage ; la typographie DIN 5008 en met une,
+  // c'est à trancher par le relecteur natif avant la mise en ligne.
+  de: { pourcent: "{v}%", locale: "de-DE" },
 };
 export const fmtPct = (pct: number, lang: Lang): string => {
   const v = pct > 0 && pct < 1 ? "<1" : String(Math.round(pct));

@@ -26,7 +26,12 @@ import importlib
 import re
 from pathlib import Path
 
-from engine.langues import langues_declarees, pays_de_la_langue, racine_de_la_langue
+from engine.langues import (
+    langues_declarees,
+    langues_vivantes,
+    pays_de_la_langue,
+    racine_de_la_langue,
+)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 PAGES = REPO_ROOT / "site" / "src" / "pages"
@@ -66,6 +71,18 @@ def _routes_du_corpus(lang: str) -> list[Path]:
     )
 
 
+def _edition_pas_encore_batie(lang: str) -> bool:
+    """Une langue EN PRÉPARATION dont aucune page n'existe encore (l'allemand, 2026-12-01).
+
+    Son périmètre est déclaré, mais elle n'a pas d'édition : aucun dossier `pages/<racine>/`,
+    donc aucune route qui puisse globber le corpus. Ce n'est pas un relevé aveugle — c'est
+    l'état DÉCLARÉ d'une langue qui s'écrit. Une langue VIVANTE n'y a jamais droit, et dès
+    que le premier fichier `pages/de/` existe, les deux gardes ci-dessous s'appliquent.
+    """
+    racine = racine_de_la_langue()[lang].strip("/")
+    return lang not in langues_vivantes() and bool(racine) and not (PAGES / racine).is_dir()
+
+
 def test_le_perimetre_est_declare_pour_chaque_langue():
     table = pays_de_la_langue()
     for lang in langues_declarees():
@@ -86,7 +103,7 @@ def test_la_route_dune_edition_de_pays_lit_son_perimetre():
     """
     table = pays_de_la_langue()
     for lang in langues_declarees():
-        if table[lang] == "tous":
+        if table[lang] == "tous" or _edition_pas_encore_batie(lang):
             continue
         routes = _routes_du_corpus(lang)
         assert routes, (
@@ -106,7 +123,8 @@ def test_la_route_dune_edition_de_pays_lit_son_perimetre():
 
 def test_le_garde_de_perimetre_mord_vraiment():
     """La route d'avant, privée de son filtre, doit faire crier le garde."""
-    de_pays = [lg for lg in langues_declarees() if pays_de_la_langue()[lg] != "tous"]
+    de_pays = [lg for lg in langues_declarees()
+               if pays_de_la_langue()[lg] != "tous" and not _edition_pas_encore_batie(lg)]
     assert de_pays, "aucune édition de pays déclarée : le test précédent ne prouve rien"
     for lang in de_pays:
         routes = _routes_du_corpus(lang)

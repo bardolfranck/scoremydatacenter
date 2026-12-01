@@ -54,6 +54,27 @@ CODE_DE_LANGUE = re.compile(r"^[a-z]{2}$")
 # dispense d'un défaut réel [[exemption-nest-pas-obligation]].
 DETTES: dict[str, str] = {}
 
+# 🔴 LA DETTE DE LA LANGUE EN PRÉPARATION, comptée PAR LANGUE (2026-12-01). L'allemand est
+# entré déclaré avec ses tables de SITE complètes — vingt modules écrits par un agent natif.
+# Ce qu'il n'a pas encore, ce sont les libellés que nos PRODUCTEURS écrivent dans la donnée :
+# statuts du comparateur, pastilles de documentation, phrases citables, plages provisoires,
+# activités NAF, légende de la carte de contexte. Ils ne s'inventent pas au câblage — c'est
+# de la prose, elle revient à un traducteur natif. En attendant, la colonne est ABSENTE (le
+# producteur ne la fabrique pas) et `donnee()` fait à l'affichage le repli NOMMÉ vers
+# l'anglais.
+# Ce nombre ne peut que baisser, et une langue VIVANTE n'y a pas droit : la mettre en ligne
+# avec une dette ici, c'est servir l'anglais sous pavillon allemand depuis la donnée — la
+# faute même que ce fichier a été écrit pour attraper. Même discipline que
+# `DETTE_PAGES_EN_PREPARATION` [[cliquet-nest-pas-verrou]].
+DETTE_PRODUCTEURS_EN_PREPARATION: dict[str, int] = {"de": 25}
+
+
+def langues_dues_par_la_donnee() -> set[str]:
+    """Les langues que la donnée doit DÉJÀ porter : les déclarées, moins celles en préparation
+    dont la dette de producteurs court encore. Les autres gardes de langue de la donnée
+    (pastilles, statuts) lisent cette fonction, pas leur propre liste."""
+    return {lg for lg in langues_declarees() if not DETTE_PRODUCTEURS_EN_PREPARATION.get(lg)}
+
 
 def _dicts_par_langue(fichier) -> list[tuple[int, set[str]]]:
     """(ligne, clés) de chaque littéral par-langue du fichier."""
@@ -131,7 +152,21 @@ def test_un_producteur_emet_chaque_langue_declaree():
     ligne plutôt qu'après.
     """
     attendues = set(langues_declarees())
+    vivantes = set(langues_vivantes())
     fautes = []
+    # Ce qui manque dans une langue EN PRÉPARATION se compte contre sa dette déclarée ; ce
+    # qui manque dans une langue vivante est une faute, toujours.
+    en_attente = {lg: 0 for lg in attendues - vivantes}
+
+    def _impute(adresse: str, manquantes: set[str], message: str) -> None:
+        if adresse in DETTES:
+            return
+        dues = {lg for lg in manquantes if lg not in en_attente}
+        for lg in manquantes - dues:
+            en_attente[lg] += 1
+        if dues:
+            fautes.append(message)
+
     for fichier in _sources_productrices():
         # Relatif quand le fichier est du dépôt, absolu sinon : une contre-épreuve
         # fabrique son producteur ailleurs, et un garde n'a pas le droit de tomber sur
@@ -144,9 +179,7 @@ def test_un_producteur_emet_chaque_langue_declaree():
         for ligne, cles in _dicts_par_langue(fichier):
             if manquantes := attendues - cles:
                 adresse = f"{rel}:{ligne}"
-                if adresse in DETTES:
-                    continue
-                fautes.append(
+                _impute(adresse, manquantes,
                     f"  {adresse} — porte {', '.join(sorted(cles))}, il manque "
                     f"{', '.join(sorted(manquantes))}"
                 )
@@ -154,9 +187,7 @@ def test_un_producteur_emet_chaque_langue_declaree():
         for ligne, racine, langues in _paires_suffixe(fichier):
             if manquantes := attendues - langues:
                 adresse = f"{rel}:{ligne}"
-                if adresse in DETTES:
-                    continue
-                fautes.append(
+                _impute(adresse, manquantes,
                     f"  {adresse} — `{racine}_*` porte {', '.join(sorted(langues))}, il "
                     f"manque {', '.join(f'{racine}_{lg}' for lg in sorted(manquantes))}"
                 )
@@ -167,6 +198,37 @@ def test_un_producteur_emet_chaque_langue_declaree():
         "servira une autre langue, sans erreur et sans blanc. Ajoutez la colonne, ou "
         "déclarez la dette dans DETTES avec sa raison."
     )
+    for lg, n in sorted(en_attente.items()):
+        dette = DETTE_PRODUCTEURS_EN_PREPARATION.get(lg, 0)
+        assert n <= dette, (
+            f"{n} champ(s) par-langue produit(s) sans `{lg}`, langue en préparation dont la "
+            f"dette déclarée est {dette} : un producteur vient d'ajouter un libellé sans sa "
+            f"colonne `{lg}`. Ajoutez-la — ou, si c'est de la prose qui attend son traducteur, "
+            f"relevez la dette en le disant."
+        )
+        if n < dette:
+            pytest.fail(
+                f"bonne nouvelle, et le cliquet doit suivre : plus que {n} champ(s) sans `{lg}` "
+                f"(déclaré : {dette}). Abaissez DETTE_PRODUCTEURS_EN_PREPARATION[{lg!r}] à {n}."
+            )
+
+
+def test_une_langue_vivante_n_a_pas_de_dette_de_producteurs():
+    """La dette des producteurs n'existe que pour une langue EN PRÉPARATION.
+
+    Passer `de` dans `LANGUES_VIVANTES` avec des libellés de donnée encore absents servirait
+    l'anglais, depuis la donnée, sur des pages allemandes — sans erreur et sans blanc.
+    """
+    vivantes_endettees = {
+        lg: n for lg, n in DETTE_PRODUCTEURS_EN_PREPARATION.items()
+        if n and lg in langues_vivantes()
+    }
+    assert not vivantes_endettees, (
+        f"langue(s) VIVANTE(S) avec une dette de producteurs : {vivantes_endettees}. Écrivez "
+        f"les libellés de la donnée avant la mise en ligne, ou remettez la langue en préparation."
+    )
+    inconnues = sorted(set(DETTE_PRODUCTEURS_EN_PREPARATION) - set(langues_declarees()))
+    assert not inconnues, f"dette déclarée pour une langue que `langues.ts` ne déclare pas : {inconnues}"
 
 
 def test_le_releve_de_champs_par_langue_voit_ce_qu_il_doit_voir():
@@ -219,6 +281,16 @@ def test_le_garde_des_producteurs_mord_vraiment(monkeypatch, tmp_path):
         test_un_producteur_emet_chaque_langue_declaree()
 
     monkeypatch.setitem(globals(), "DETTES", {f"{faux}:1": "éprouvette"})
+    test_un_producteur_emet_chaque_langue_declaree()
+
+    # La dette d'une langue EN PRÉPARATION se compte — elle ne se tait pas d'elle-même :
+    # au-dessus de son plafond le garde rougit, à son plafond il passe.
+    monkeypatch.setitem(globals(), "DETTES", {})
+    monkeypatch.setitem(globals(), "langues_vivantes", lambda: ["fr", "en"])
+    monkeypatch.setitem(globals(), "DETTE_PRODUCTEURS_EN_PREPARATION", {"nl": 0})
+    with pytest.raises(AssertionError, match="dette déclarée est 0"):
+        test_un_producteur_emet_chaque_langue_declaree()
+    monkeypatch.setitem(globals(), "DETTE_PRODUCTEURS_EN_PREPARATION", {"nl": 1})
     test_un_producteur_emet_chaque_langue_declaree()
 
 
@@ -327,7 +399,9 @@ def test_les_libelles_de_statut_collent_a_l_enum_du_schema():
     import importlib
 
     codes = _enum_project_status()
-    attendues = set(langues_declarees())
+    # Les libellés du comparateur SONT des champs de producteur : une langue en préparation
+    # dont la dette court (l'allemand, 2026-12-01) y est comptée, pas exigée ici.
+    attendues = langues_dues_par_la_donnee()
 
     comparateur = importlib.import_module("scripts.build_comparator")
     statuts = getattr(comparateur, "STATUTS", None)

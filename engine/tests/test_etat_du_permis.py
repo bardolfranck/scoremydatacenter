@@ -13,6 +13,7 @@ import json
 import re
 from pathlib import Path
 
+from engine.langues import langues_declarees
 from engine.artifacts import build_artifacts
 from engine.core import DATA_DIR, load_datacenters, load_json, load_methodology
 from engine.scoring import score_datacenter
@@ -61,7 +62,7 @@ def test_l_etat_du_permis_n_entre_pas_dans_la_note():
 def test_chaque_etat_a_son_libelle_date_dans_chaque_langue():
     texte = FICHE.read_text(encoding="utf-8")
     blocs = re.findall(r"permitState: \{(.*?)\n  \},", texte, re.S)
-    assert len(blocs) == 3, "un bloc permitState par langue (fr, en, nl)"
+    assert len(blocs) == len(langues_declarees()), f"un bloc permitState par langue {langues_declarees()}"
     for bloc in blocs:
         for kind in TYPES:
             ligne = re.search(rf'{kind}: "([^"]+)"', bloc)

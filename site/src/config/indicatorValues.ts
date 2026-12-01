@@ -318,7 +318,12 @@ const GENTILES: Record<string, { fr: string; en: string }> = {
  *  recopiée telle quelle : la corriger changerait ce qui est affiché, et ce lot ne doit rien
  *  changer. À trancher à part.
  */
-const PHRASES: Record<LangueDeclaree, { ici: string; part: string }> = {
+// `Partial` depuis le 2026-12-01 : l'allemand est DÉCLARÉ (en préparation) sans ses mots
+// d'habitant — ni ici, ni dans FACTEUR_DOMINANT, ni dans GENTILES. Le type le dit au lieu de
+// mentir : pas de mots dans cette langue = pas de phrase (voir `phraseFacteurDominant`),
+// jamais l'anglais au milieu d'une page allemande. Les unités suivent la même règle : une
+// langue absente de UNITES rend la notation d'origine.
+const PHRASES: Partial<Record<LangueDeclaree, { ici: string; part: string }>> = {
   fr: { ici: "Ce qui pèse le plus ici : {facteur}.", part: "{base} Premier facteur pour {pct} % des sites {gentile} que nous avons notés." },
   en: { ici: "What weighs most here: {facteur}.", part: "{base} Leading factor for {pct}% of the {gentile} sites we have graded." },
   // Néerlandais : pas d'espace avant le `%`, comme l'anglais. Et les gentilés-adjectifs

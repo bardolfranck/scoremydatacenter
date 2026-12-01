@@ -216,7 +216,10 @@ def _libelles(statut: str | None) -> dict[str, str]:
             f"comparator: statut de projet inconnu « {statut} » — il n'est ni dans l'enum du "
             f"schéma ni dans STATUTS. Ajoutez-le aux deux, ou corrigez la fiche."
         )
-    return {f"statut_{lg}": libelles[lg] for lg in langues_declarees()}
+    # Une langue DÉCLARÉE sans libellé (l'allemand en préparation, 2026-12-01) n'a pas de
+    # colonne : c'est une dette déclarée dans `test_langues_producteurs`, pas un code brut
+    # ni une copie de l'anglais. `libelles[lg]` levait un KeyError qui arrêtait le build.
+    return {f"statut_{lg}": libelles[lg] for lg in langues_declarees() if lg in libelles}
 
 
 def _fiches() -> list[dict]:

@@ -17,6 +17,7 @@
 import type { Langue, LangueDeclaree } from "./langues";
 // Thèmes ESRS : une seule source, esg.ts (lue aussi par la méthode, la fiche et les normes).
 import { ESG } from "./esg";
+import { cheminDePage } from "../config/routes";
 
 const FR = {
   title: "Glossaire des data centers — ScoreMyDataCenter",
@@ -327,5 +328,113 @@ const NL: typeof FR = {
   ],
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+// 🔴 LIENS — en attendant les routes /de/ : chaque lien interne part vers la page ANGLAISE
+// de la même famille. `cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI` tant que
+// `FAMILLES` (config/routes.ts) n'a pas de colonne `de` ; le jour où elle existe, le lien la
+// suit sans qu'on rouvre cette table. Un lecteur allemand n'atterrit jamais sur une page
+// française.
+const DE: typeof FR = {
+  title: "Glossar der Rechenzentren – ScoreMyDataCenter",
+  metaDescription: "Das Vokabular der Rechenzentren einfach erklärt: PUE, ISO 30134, Wasserstress, Flächenverbrauch, gesellschaftliche Akzeptanz, Widerstand … Die Begriffe der Branche und die unserer räumlichen Perspektive.",
+  tagline: "Unabhängige Beobachtungsstelle",
+  h1: "Glossar",
+  intro:
+    "<p>Die Begriffe, die man braucht, um ein Rechenzentrum zu verstehen. Die der <strong>Branche</strong> (was sie bereits misst) und die unserer <strong>räumlichen Perspektive</strong> (was nur wir zusammenführen). Jede Definition ist kurz; technische Begriffe verweisen auf die Seite, die sie näher erläutert.</p>",
+  legendAria: "Begriffsgruppen",
+  fam: { filiere: "🏭 Branche", territoire: "🌍 Region", secteur: "📖 Sektor", durable: "📊 Nachhaltige Finanzwirtschaft" },
+  dir: { lower: "↓ niedriger = besser", higher: "↑ höher = besser" },
+  backHref: `${cheminDePage("de", "accueil")}`,
+  backLabel: "← Zurück zur Startseite",
+  entries: [
+    { term: "Gesellschaftliche Akzeptanz", slug: "acceptabilite", fam: "territoire",
+      def: "<p>Die Fähigkeit eines Projekts, sich ohne größere Konflikte in seine Region einzufügen – Wasser, Boden, Anwohner, Governance. Genau das bewerten wir, von A bis E. Die Branche misst die Effizienz der Maschine; wir messen ihre gesellschaftliche Akzeptanz.</p>",
+      more: { href: `${cheminDePage("de", "methodologie")}`, label: "Unsere Methode" } },
+    { term: "Flächenverbrauch (artificialisation des sols)", slug: "artificialisation", fam: "territoire",
+      def: "<p>Die Umwandlung eines natürlichen oder landwirtschaftlichen Bodens in eine versiegelte Fläche (Gebäude, Parkplatz, Straße). Ein Rechenzentrum auf unberührtem Boden wiegt in der Flächenbewertung schwerer als ein Projekt auf einer bereits baulich genutzten Brache.</p>" },
+    { term: "Abwärme", slug: "chaleur-fatale", fam: "filiere",
+      def: "<p>Die von den Servern abgegebene Wärme. Verloren, wenn sie abgeführt wird, genutzt, wenn sie zur Beheizung von Gebäuden oder Wärmenetzen zurückgewonnen wird. Die Branche verfolgt sie über den Indikator ERF.</p>",
+      more: { href: `${cheminDePage("de", "normes")}`, label: "Die Normen" } },
+    { term: "Colocation (Colo)", slug: "colocation", fam: "secteur",
+      def: "<p>Ein Rechenzentrum, das die Server vieler Kunden beherbergt, im Gegensatz zum „eigenen“ Rechenzentrum eines einzelnen Unternehmens. Der Großteil des europäischen Bestands ist Colocation.</p>" },
+    { term: "Dokumentarisches Vertrauensniveau", slug: "confiance-documentaire", fam: "territoire",
+      def: "<p>Unser Index für die Verlässlichkeit der Quellen hinter einer Bewertung. Eine Bewertung wird nie ohne ihn angezeigt; unter 40 % Abdeckung schreiben wir „unzureichende Datenlage“. Wir bewerten nicht das Unbekannte.</p>",
+      more: { href: `${cheminDePage("de", "methodologie")}`, label: "Unsere Methode" } },
+    { term: "Widerstand", slug: "contestation", fam: "territoire",
+      def: "<p>Der beobachtbare öffentliche Widerstand gegen ein Projekt: Petitionen, Initiativen, Rechtsbehelfe, Moratorien. Wir erfassen die <em>Tatsache</em>, dass er besteht und dokumentiert ist – nie eine jemandem unterstellte Absicht.</p>" },
+    { term: "DCp", slug: "dcp", fam: "filiere",
+      def: "<p>Data Center Performance (ETSI-Norm). Ein Label von <strong>A bis I</strong>, wie das Energielabel eines Kühlschranks – aber es bewertet die Effizienz der Maschine, nicht die gesellschaftliche Akzeptanz des Standorts.</p>",
+      more: { href: `${cheminDePage("de", "normes")}`, label: "Die Normen" } },
+    { term: "ENAF", slug: "enaf", fam: "territoire",
+      def: "<p>Espaces Naturels, Agricoles et Forestiers (natürliche, landwirtschaftliche und forstwirtschaftliche Flächen, französischer Begriff). Es sind die Böden, die der Flächenverbrauch beansprucht; ihr Erhalt ist ein öffentliches Ziel in Frankreich („Netto-Null-Flächenverbrauch“).</p>" },
+    { term: "Öffentliche Anhörung (enquête publique)", slug: "enquete-publique", fam: "territoire",
+      def: "<p>Das französische Verfahren, in dem die Anwohner vor der Genehmigung zu einem Projekt befragt werden. Ob sie stattfindet, ihre Qualität und ihre Folgen fließen in die Säule Governance ein.</p>" },
+    { term: "Hyperscaler", slug: "hyperscaler", fam: "secteur",
+      def: "<p>Ein Betreiber sehr großer Rechenzentren, meist die Cloud- und Digitalkonzerne. Ihre Standorte bündeln elektrische Leistungen in der Größenordnung einer Stadt.</p>" },
+    { term: "ICPE", slug: "icpe", fam: "territoire",
+      def: "<p>Installation Classée pour la Protection de l'Environnement (französische Kategorie genehmigungs- oder anmeldepflichtiger umweltrelevanter Anlagen). Das Genehmigungsregime, das große Rechenzentren in Frankreich regelt; seine Unterlagen sind eine öffentliche Quelle ersten Ranges.</p>" },
+    { term: "ISO/IEC 30134", slug: "iso-30134", fam: "filiere",
+      def: "<p>Die internationale Normenreihe, die die offiziellen Kennzahlen des Rechenzentrums definiert (PUE, REF …). Sie ist die maßgebliche Sprache – auf sie stützen wir unsere Säule Energie.</p>",
+      more: { href: `${cheminDePage("de", "normes")}`, label: "Die Normen" } },
+    { term: "Moratorium", slug: "moratoire", fam: "territoire",
+      def: "<p>Die vorübergehende Aussetzung von Projekten, beschlossen von einer Gebietskörperschaft, um einen Rahmen zu schaffen. Ein starkes Signal lokaler Spannungen rund um die Ansiedlung von Rechenzentren.</p>" },
+    { term: "Natura 2000 · ZNIEFF", slug: "natura-2000", fam: "territoire",
+      def: "<p>Geschützte Naturgebiete (Natura 2000) oder wegen ihres ökologischen Werts erfasste Gebiete (ZNIEFF, französisches Inventar). Die Nähe eines Projekts zu diesen Gebieten fließt in die Bewertung Fläche &amp; Biodiversität ein.</p>" },
+    { term: "PPA", slug: "ppa", fam: "filiere",
+      def: "<p>Power Purchase Agreement: ein Vertrag über den direkten Strombezug, oft aus erneuerbaren Quellen, zwischen einem Betreiber und einem Erzeuger. Ein echter Hebel – aber angekündigt ≠ gemessen, solange er nicht belegt ist.</p>",
+      more: { href: `${cheminDePage("de", "normes")}`, label: "Die Normen" } },
+    { term: "PUE", slug: "pue", fam: "filiere", dir: "lower",
+      def: "<p>Power Usage Effectiveness: die Energieeffizienz der Infrastruktur. Nahe 1 = sehr effizient; 2,0 = der Durchschnitt des französischen Bestands; 1,28 = die neuesten Standorte. Die Leitkennzahl der Branche (Norm ISO/IEC 30134-2).</p>",
+      more: { href: `${cheminDePage("de", "normes")}`, label: "Die Normen" } },
+    { term: "REF", slug: "ref", fam: "filiere", dir: "higher",
+      def: "<p>Renewable Energy Factor (Norm ISO/IEC 30134-3): der Anteil erneuerbarer Energie am Verbrauch des Rechenzentrums, zwischen 0 und 1.</p>",
+      more: { href: `${cheminDePage("de", "normes")}`, label: "Die Normen" } },
+    { term: "Standortbewertung · Projektbewertung", slug: "score-site-projet", fam: "territoire",
+      def: "<p>Unsere zwei Bewertungen. Die <strong>Standortbewertung</strong> beurteilt den Kontext, den das Projekt <em>hinnehmen muss</em> (Wasser, Netz, Boden); die Bewertung <strong>Projekt &amp; Verfahren</strong> beurteilt, was der Betreiber <em>wählt</em>. Ein Nachweis hebt die zweite, nie die erste.</p>",
+      more: { href: `${cheminDePage("de", "methodologie")}`, label: "Unsere Methode" } },
+    { term: "Seveso", slug: "seveso", fam: "territoire",
+      def: "<p>Die Einstufung von Betrieben mit Risiko schwerer Industrieunfälle (Störfallbetriebe). Ein Seveso-Betrieb in der Umgebung eines Projekts relativiert dessen Bewertung der lokalen Auswirkungen.</p>" },
+    { term: "Wasserstress", slug: "stress-hydrique", fam: "territoire",
+      def: "<p>Der Druck auf die Wasserressourcen einer Region. Nicht zu verwechseln mit dem Wasserverbrauch der Maschine (dem WUE): Wir messen den <em>Druck auf die lokale Ressource</em>, nicht nur den Bedarf des Standorts.</p>" },
+    { term: "Tier (Uptime)", slug: "tier", fam: "secteur",
+      def: "<p>Eine Klassifizierung (I bis IV) der Zuverlässigkeit und Redundanz eines Rechenzentrums. Sie sagt etwas über die Betriebssicherheit aus, nicht über die Umweltauswirkungen.</p>" },
+    { term: "TVB", slug: "tvb", fam: "territoire",
+      def: "<p>Trame Verte et Bleue (französischer Biotopverbund): das Netz ökologischer Verbindungen (Korridore, Biodiversitätsreservoire), das ein Bauvorhaben nicht unterbrechen darf.</p>" },
+    { term: "WUE", slug: "wue", fam: "filiere", dir: "lower",
+      def: "<p>Water Usage Effectiveness: das vom Rechenzentrum verbrauchte Wasser pro Einheit IT-Energie. Eine Kennzahl auf Seiten der Maschine – die wir um den Wasserstress der Region ergänzen.</p>",
+      more: { href: `${cheminDePage("de", "normes")}`, label: "Die Normen" } },
+    { term: "ZRE", slug: "zre", fam: "territoire",
+      def: "<p>Zone de Répartition des Eaux (französisches Wassermangelgebiet mit verschärften Entnahmeregeln): ein Gebiet, in dem die Wasserressource bereits chronisch defizitär ist und strengeren Verteilungsregeln unterliegt. Ein Projekt, das sich dort ansiedelt, startet mit einem Nachteil in der Säule Wasser.</p>" },
+    { term: "CSRD", slug: "csrd", fam: "durable",
+      def: "<p>EU-Richtlinie, die große Unternehmen zu einem jährlichen, geprüften Nachhaltigkeitsbericht verpflichtet, gleichrangig mit ihrem Jahresabschluss; sein Inhalt wird durch die ESRS-Standards festgelegt. Ein Unternehmen, das seine Daten in einem Rechenzentrum unterbringt, muss diesen Standort unter Umständen beurteilen: Unsere Profile liefern dafür das belegte Material.</p>",
+      more: { href: `${cheminDePage("de", "normes")}#esg`, label: "Die ESG-Rahmenwerke" } },
+    { term: "Doppelte Wesentlichkeit", slug: "double-materialite", fam: "durable",
+      def: "<p>Das Prinzip der CSRD: Ein Unternehmen berichtet sowohl über die Risiken, denen es ausgesetzt ist, als auch über die Auswirkungen, die es verursacht. Bei einem Rechenzentrum lassen sich beide Richtungen am Standort ablesen: was der Ort dem Projekt auferlegt (knappes Wasser, ausgelastetes Netz) und was das Projekt dem Ort auferlegt (verbrauchter Boden, Last für die Gemeinde).</p>" },
+    { term: "Due Diligence (Vorabprüfung)", slug: "due-diligence", fam: "durable",
+      def: "<p>Die Prüfung eines Vermögenswerts vor Kauf oder Finanzierung. Bei einem Rechenzentrum wird ihr räumlicher Teil – Wasser, Böden, Netz, Verfahren, Widerstand – anhand der Unterlagen und öffentlicher Quellen durchgeführt, ohne Besichtigung; Besichtigung und technisches Gebäudeaudit sind eine andere Aufgabe.</p>" },
+    { term: "ESG", slug: "esg", fam: "durable",
+      def: "<p>Umwelt, Soziales, Unternehmensführung: die drei Gruppen von Kriterien, mit denen Investoren und Unternehmen ihre Risiken und Auswirkungen über den Jahresabschluss hinaus beurteilen. Auf ein Rechenzentrum angewandt, betreffen sie meist den Betreiber (Effizienz, Strom). Wir veröffentlichen die andere Hälfte: ESG-Daten auf Standortebene – das Wasser des Einzugsgebiets, den Boden, das Netz, die lokale Aufnahme.</p>",
+      more: { href: `${cheminDePage("de", "normes")}#esg`, label: "Die ESG-Rahmenwerke" } },
+    { term: "ESRS", slug: "esrs", fam: "durable",
+      def: `<p>European Sustainability Reporting Standards: die Standards, die den Inhalt des CSRD-Berichts festlegen, 2026 vereinfacht. Vier unserer fünf Säulen überschneiden sich mit einem ihrer Themen – ${ESG.de.normes.E1}, ${ESG.de.normes.E3}, ${ESG.de.normes.E4}, ${ESG.de.normes.S3}. Es handelt sich um eine thematische Zuordnung, nicht um Konformität.</p>`,
+      more: { href: `${cheminDePage("de", "methodologie")}#esg`, label: "Die Zuordnung" } },
+    { term: "EU-Taxonomie (DNSH)", slug: "taxonomie", fam: "durable",
+      def: "<p>Die EU-Verordnung, die „nachhaltige“ Wirtschaftstätigkeiten definiert. Eine ihrer Bedingungen, „keine erhebliche Beeinträchtigung“ (DNSH), betrifft insbesondere Wasser und Biodiversität. Unsere Standortdaten können diese Analyse unterstützen; sie sagen nicht, ob ein Vermögenswert taxonomiekonform ist.</p>" },
+    { term: "CSR", slug: "rse", fam: "durable",
+      def: "<p>Unternehmerische Gesellschaftsverantwortung (CSR): die Art, wie ein Unternehmen seine sozialen und ökologischen Auswirkungen in seine Strategie einbezieht. Der CSR-Teil eines Hosting-Anbieters beschreibt dessen Zusagen; das Profil eines Standorts beschreibt, was der Ort vorgibt, unabhängig vom Betreiber.</p>" },
+    { term: "Scope 3", slug: "scope-3", fam: "durable",
+      def: "<p>In der CO₂-Bilanz eines Unternehmens (GHG Protocol) die indirekten Emissionen seiner Wertschöpfungskette. Die Emissionen eines gemieteten Rechenzentrums fallen in den Scope 3 seiner Kunden: Der Ort, an dem ihre Daten liegen, gehört zu ihrer Bilanz.</p>" },
+    { term: "SFDR", slug: "sfdr", fam: "durable",
+      def: "<p>EU-Verordnung über nachhaltigkeitsbezogene Offenlegungspflichten im Finanzdienstleistungssektor: Vermögensverwalter und Investoren veröffentlichen die wichtigsten nachteiligen Auswirkungen ihrer Anlagen. Für einen Fonds, der Rechenzentren hält oder finanziert, werden diese Auswirkungen für jeden Vermögenswert einzeln bestimmt – also Standort für Standort.</p>",
+      more: { href: `${cheminDePage("de", "normes")}#esg`, label: "Die ESG-Rahmenwerke" } },
+    { term: "TNFD", slug: "tnfd", fam: "durable",
+      def: "<p>Taskforce on Nature-related Financial Disclosures: der Berichtsrahmen für naturbezogene Risiken. Sein Ansatz beginnt mit der Verortung der Vermögenswerte („Locate“). Er ist der Rahmen, der unserer ortsbezogenen Lesart am nächsten kommt.</p>",
+      more: { href: `${cheminDePage("de", "normes")}#esg`, label: "Die ESG-Rahmenwerke" } },
+  ],
+};
+
 /** La table servie au gabarit : `GLOSSAIRE[lang]`. */
-export const GLOSSAIRE: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const GLOSSAIRE: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

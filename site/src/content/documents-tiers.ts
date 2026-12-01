@@ -83,5 +83,32 @@ const NL: typeof FR = {
   datePattern: "{j}-{m}-{a}",
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+const DE: typeof FR = {
+  titre: "Stellungnahmen und Rechtsbehelfe Dritter",
+  intro: "Von einer identifizierten Organisation in einem amtlichen Verfahren eingereicht (Rechtsbehelf, öffentliches Beteiligungsverfahren, Dialogverfahren). Es handelt sich um ihre Argumente, verknüpft mit ihrer Quelle: Wir beurteilen nicht, wer recht hat.",
+  nonPublie: "vom Verfasser nicht veröffentlicht – zitiert in einem",
+  documentOfficiel: "amtlichen Dokument",
+  verifie: "Link geprüft am {date}",
+  indisponible: "Link nicht erreichbar seit {date}",
+  accessibleDepuis: "abrufbar aus {pays}",
+  roles: {
+    association: "Verein",
+    local_authority: "Gebietskörperschaft",
+    expert_firm: "Gutachterbüro",
+  },
+  types: {
+    court_filing: "Rechtsbehelf",
+    inquiry_contribution: "Stellungnahme im öffentlichen Beteiligungsverfahren",
+    consultation_contribution: "Beitrag zum Dialogverfahren",
+    expert_report: "Gegengutachten",
+    hearing_submission: "Eingabe bei einer öffentlichen Anhörung",
+  },
+  datePattern: "{j}.{m}.{a}",
+};
+
 /** La copie du bloc « Contributions et recours de tiers » : `DOCUMENTS_TIERS[lang]`. */
-export const DOCUMENTS_TIERS: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const DOCUMENTS_TIERS: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

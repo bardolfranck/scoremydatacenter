@@ -15,6 +15,7 @@ import re
 from datetime import date
 from pathlib import Path
 
+from engine.langues import langues_declarees
 from engine.artifacts import build_artifacts
 from engine.core import DATA_DIR, load_datacenters, load_json, load_methodology
 from engine.validate import (HERITAGE_DICTIONNAIRE_MAX, _schema_errors, documents_dictionary_gate,
@@ -314,12 +315,13 @@ def test_un_lien_geobloque_se_sert_avec_son_pays():
 
 def test_chaque_pays_du_corpus_a_sa_forme_accessible_depuis_dans_chaque_langue():
     """« accessible depuis l'Irlande / les Pays-Bas / Singapour » : l'article dépend du pays,
-    il ne se devine pas. Une seule table (documents-officiels.ts), mêmes pays dans les 3 langues."""
+    il ne se devine pas. Une seule table (documents-officiels.ts), mêmes pays dans CHAQUE langue
+    déclarée — lues à `langues.ts`, pas comptées ici (l'allemand est entré le 2026-12-01)."""
     texte = (REPO / "site" / "src" / "content" / "documents-officiels.ts").read_text(encoding="utf-8")
     blocs = re.findall(r"^  paysAcces: \{(.*?)^  \}", texte, re.S | re.M)
-    assert len(blocs) == 3
+    assert len(blocs) == len(langues_declarees())
     jeux = [set(re.findall(r"^    ([A-Z]{2}):", b, re.M)) for b in blocs]
-    assert jeux[0] == jeux[1] == jeux[2]
+    assert all(j == jeux[0] for j in jeux)
     corpus = {"AT", "BE", "CH", "DE", "DK", "ES", "FI", "FR", "GB", "IE", "IL", "IT", "LU", "NL",
               "NO", "PL", "PT", "SE", "SG", "US"}
     assert corpus <= jeux[0], f"manque : {corpus - jeux[0]}"

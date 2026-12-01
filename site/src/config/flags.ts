@@ -51,22 +51,25 @@ export const FLAG_SVG: Record<string, string> = {
   UA: '<rect width="30" height="10" fill="#0057B7"/><rect width="30" height="10" y="10" fill="#FFD700"/>',
 };
 
-export const COUNTRY_NAME: Record<string, { fr: string; en: string }> = {
-  IS: { fr: "Islande", en: "Iceland" },
-  IL: { fr: "Israël", en: "Israel" },
-  US: { fr: "États-Unis", en: "United States" },
+// `de` (2026-12-01, en préparation) : le nominatif livré par l'agent natif (`pays.de.json`).
+// Le Maroc, la Tunisie et l'Algérie n'y étaient pas : pas de nom allemand inventé ici — le
+// lecteur verra le code ISO, comme pour toute langue sans le nom, jusqu'à la livraison.
+export const COUNTRY_NAME: Record<string, { fr: string; en: string; de?: string }> = {
+  IS: { fr: "Islande", en: "Iceland", de: "Island" },
+  IL: { fr: "Israël", en: "Israel", de: "Israel" },
+  US: { fr: "États-Unis", en: "United States", de: "die Vereinigten Staaten" },
   MA: { fr: "Maroc", en: "Morocco" },
   TN: { fr: "Tunisie", en: "Tunisia" },
   DZ: { fr: "Algérie", en: "Algeria" },
-  FR: { fr: "France", en: "France" }, DE: { fr: "Allemagne", en: "Germany" },
-  IT: { fr: "Italie", en: "Italy" }, BE: { fr: "Belgique", en: "Belgium" },
-  NL: { fr: "Pays-Bas", en: "Netherlands" }, ES: { fr: "Espagne", en: "Spain" },
-  PT: { fr: "Portugal", en: "Portugal" }, AT: { fr: "Autriche", en: "Austria" },
-  PL: { fr: "Pologne", en: "Poland" }, LU: { fr: "Luxembourg", en: "Luxembourg" },
-  IE: { fr: "Irlande", en: "Ireland" }, CH: { fr: "Suisse", en: "Switzerland" },
-  DK: { fr: "Danemark", en: "Denmark" }, SE: { fr: "Suède", en: "Sweden" },
-  NO: { fr: "Norvège", en: "Norway" }, FI: { fr: "Finlande", en: "Finland" },
-  GB: { fr: "Royaume-Uni", en: "United Kingdom" },
+  FR: { fr: "France", en: "France", de: "Frankreich" }, DE: { fr: "Allemagne", en: "Germany", de: "Deutschland" },
+  IT: { fr: "Italie", en: "Italy", de: "Italien" }, BE: { fr: "Belgique", en: "Belgium", de: "Belgien" },
+  NL: { fr: "Pays-Bas", en: "Netherlands", de: "die Niederlande" }, ES: { fr: "Espagne", en: "Spain", de: "Spanien" },
+  PT: { fr: "Portugal", en: "Portugal", de: "Portugal" }, AT: { fr: "Autriche", en: "Austria", de: "Österreich" },
+  PL: { fr: "Pologne", en: "Poland", de: "Polen" }, LU: { fr: "Luxembourg", en: "Luxembourg", de: "Luxemburg" },
+  IE: { fr: "Irlande", en: "Ireland", de: "Irland" }, CH: { fr: "Suisse", en: "Switzerland", de: "die Schweiz" },
+  DK: { fr: "Danemark", en: "Denmark", de: "Dänemark" }, SE: { fr: "Suède", en: "Sweden", de: "Schweden" },
+  NO: { fr: "Norvège", en: "Norway", de: "Norwegen" }, FI: { fr: "Finlande", en: "Finland", de: "Finnland" },
+  GB: { fr: "Royaume-Uni", en: "United Kingdom", de: "das Vereinigte Königreich" },
 };
 
 /** A 30×20 rounded flag, or null when the country has no flag yet (→ ISO chip fallback). */

@@ -32,39 +32,54 @@ export type StadeProjet =
   | "withdrawn"
   | "unknown";
 
+// `de` (2026-12-01) : l'allemand EN PRÉPARATION, rédigé par l'agent natif (livraison
+// `_held-de-site-b-2026-12-01`), une valeur à côté de chaque `nl`. Rien ne le sert tant que
+// `de` n'est pas vivante ; `questionsPour` le compose déjà, puisqu'il suit les langues
+// DÉCLARÉES. `AFFUTAGE.quand` reste du code : seul `ajout` se traduit.
 /** Une question par indicateur du bloc projet/process. Aucune pour le bloc base. */
-export const QUESTIONS: Record<string, { fr: string; en: string; nl?: string }> = {
+export const QUESTIONS: Record<string, { fr: string; en: string; nl?: string; de?: string }> = {
   E4: { fr: "Quel PUE est annoncé, et calculé sur quelle base ?",
-        en: "What PUE is announced, and measured how?", nl: "Welke PUE wordt aangekondigd, en op welke basis berekend?" },
+        en: "What PUE is announced, and measured how?", nl: "Welke PUE wordt aangekondigd, en op welke basis berekend?",
+        de: "Welcher PUE wird angekündigt, und auf welcher Grundlage wird er berechnet?" },
   E7: { fr: "La chaleur produite sera-t-elle récupérée, par qui, et dès quelle phase ?",
-        en: "Will the waste heat be recovered, by whom, and from which phase?", nl: "Wordt de restwarmte teruggewonnen, door wie, en vanaf welke fase?" },
+        en: "Will the waste heat be recovered, by whom, and from which phase?", nl: "Wordt de restwarmte teruggewonnen, door wie, en vanaf welke fase?",
+        de: "Wird die erzeugte Abwärme genutzt, von wem und ab welcher Phase?" },
   W4: { fr: "Quelle technologie de refroidissement, et quel volume d'eau par an ?",
-        en: "Which cooling technology, and how much water a year?", nl: "Welke koeltechnologie, en welk watervolume per jaar?" },
+        en: "Which cooling technology, and how much water a year?", nl: "Welke koeltechnologie, en welk watervolume per jaar?",
+        de: "Welche Kühltechnik, und welche Wassermenge pro Jahr?" },
   F4: { fr: "Quelle surface au sol, et sur quelles parcelles ?",
-        en: "What ground footprint, and on which parcels?", nl: "Welk grondoppervlak, en op welke percelen?" },
+        en: "What ground footprint, and on which parcels?", nl: "Welk grondoppervlak, en op welke percelen?",
+        de: "Welche Grundfläche, und auf welchen Flurstücken?" },
   F5: { fr: "Quelles mesures d'évitement, de réduction et de compensation ?",
-        en: "Which avoidance, reduction and offset measures?", nl: "Welke maatregelen om te vermijden, te verminderen en te compenseren?" },
+        en: "Which avoidance, reduction and offset measures?", nl: "Welke maatregelen om te vermijden, te verminderen en te compenseren?",
+        de: "Welche Maßnahmen zur Vermeidung, Verminderung und zum Ausgleich?" },
   F6: { fr: "Le terrain est-il déjà désigné à l'urbanisation dans un document supra-communal ?",
-        en: "Is the land already designated for development in a supra-municipal plan?", nl: "Is de grond al voor verstedelijking aangewezen in een bovengemeentelijk plan?" },
+        en: "Is the land already designated for development in a supra-municipal plan?", nl: "Is de grond al voor verstedelijking aangewezen in een bovengemeentelijk plan?",
+        de: "Ist das Gelände in einem überörtlichen Plan bereits für eine Bebauung vorgesehen?" },
   F7: { fr: "Le document d'urbanisme doit-il être modifié pour ce projet ?",
-        en: "Does the planning document have to be changed for this project?", nl: "Moet het ruimtelijke plan voor dit project worden gewijzigd?" },
+        en: "Does the planning document have to be changed for this project?", nl: "Moet het ruimtelijke plan voor dit project worden gewijzigd?",
+        de: "Muss der Bauleitplan für dieses Projekt geändert werden?" },
   L4: { fr: "Combien d'emplois permanents après le chantier, et de quelle qualification ?",
-        en: "How many permanent jobs after construction, and of what skill level?", nl: "Hoeveel vaste banen na de bouw, en op welk kwalificatieniveau?" },
+        en: "How many permanent jobs after construction, and of what skill level?", nl: "Hoeveel vaste banen na de bouw, en op welk kwalificatieniveau?",
+        de: "Wie viele dauerhafte Arbeitsplätze nach der Bauphase, und mit welcher Qualifikation?" },
   L5: { fr: "Quelles recettes fiscales pour la commune, sur quelle durée, avec quels abattements ?",
-        en: "What tax revenue for the municipality, over what period, with what abatements?", nl: "Welke belastinginkomsten voor de gemeente, over welke periode, met welke kortingen?" },
+        en: "What tax revenue for the municipality, over what period, with what abatements?", nl: "Welke belastinginkomsten voor de gemeente, over welke periode, met welke kortingen?",
+        de: "Welche Steuereinnahmen für die Gemeinde, über welchen Zeitraum, mit welchen Ermäßigungen?" },
   T1: { fr: "Quelle concertation est prévue, à quelle date, et qui y répond ?",
-        en: "What consultation is planned, on what date, and who answers it?", nl: "Welk overleg is gepland, op welke datum, en wie beantwoordt het?" },
+        en: "What consultation is planned, on what date, and who answers it?", nl: "Welk overleg is gepland, op welke datum, en wie beantwoordt het?",
+        de: "Welche Öffentlichkeitsbeteiligung ist vorgesehen, zu welchem Termin, und wer antwortet darauf?" },
   T2: { fr: "Le dossier complet est-il consultable, où, et jusqu'à quand ?",
-        en: "Is the full file open to consultation, where, and until when?", nl: "Is het volledige dossier in te zien, waar, en tot wanneer?" },
+        en: "Is the full file open to consultation, where, and until when?", nl: "Is het volledige dossier in te zien, waar, en tot wanneer?",
+        de: "Sind die vollständigen Unterlagen einsehbar, wo und bis wann?" },
 };
 
 /**
  * L'amorce dit D'OÙ VIENT le trou, et les deux ne se lisent pas pareil : « non collecté »
  * peut être notre lecture incomplète, « absent » est un fait vérifié sur un dossier lu.
  */
-export const AMORCES: Record<EtatIndicateur, { fr: string; en: string; nl?: string }> = {
-  not_collected: { fr: "À demander", en: "To ask for", nl: "Te vragen" },
-  missing: { fr: "Absent du dossier lu", en: "Absent from the file we read", nl: "Ontbreekt in het geraadpleegde dossier" },
+export const AMORCES: Record<EtatIndicateur, { fr: string; en: string; nl?: string; de?: string }> = {
+  not_collected: { fr: "À demander", en: "To ask for", nl: "Te vragen", de: "Zu erfragen" },
+  missing: { fr: "Absent du dossier lu", en: "Absent from the file we read", nl: "Ontbreekt in het geraadpleegde dossier", de: "In den gelesenen Unterlagen nicht enthalten" },
 };
 
 /**
@@ -72,26 +87,30 @@ export const AMORCES: Record<EtatIndicateur, { fr: string; en: string; nl?: stri
  * même question posée après l'autorisation ne s'obtient plus de la même façon, et parfois
  * ne s'obtient plus du tout.
  */
-export const VERBES: Record<StadeProjet, { fr: string; en: string; nl?: string }> = {
+export const VERBES: Record<StadeProjet, { fr: string; en: string; nl?: string; de?: string }> = {
   announced: {
     fr: "à demander maintenant, avant le dépôt du dossier",
     en: "to ask now, before the application is filed",
     nl: "nu te vragen, vóór de indiening van het dossier",
+    de: "jetzt zu erfragen, vor Einreichung des Antrags",
   },
   permitting: {
     fr: "à verser à l'enquête — une observation écrite entre au dossier et appelle une réponse",
     en: "to put to the inquiry — a written observation enters the file and requires an answer",
     nl: "in te brengen tijdens de inspraak — een schriftelijke opmerking komt in het dossier en vraagt om een antwoord",
+    de: "im Beteiligungsverfahren einzubringen – eine schriftliche Stellungnahme wird Teil der Unterlagen und erfordert eine Antwort",
   },
   under_construction: {
     fr: "à exiger au titre des prescriptions : l'autorisation est délivrée, le chantier a commencé",
     en: "to demand under the operating conditions: the permit is granted, work has begun",
     nl: "te eisen via de voorschriften: de vergunning is verleend, de bouw is begonnen",
+    de: "im Rahmen der Auflagen einzufordern: Die Genehmigung ist erteilt, die Bauarbeiten haben begonnen",
   },
   operational: {
     fr: "à réclamer auprès de l'autorité — le site fonctionne, seules les prescriptions sont encore opposables",
     en: "to claim from the authority — the site is running, only its operating conditions still bite",
     nl: "op te eisen bij de autoriteit — de site draait, alleen de voorschriften zijn nog afdwingbaar",
+    de: "bei der Behörde einzufordern – der Standort ist in Betrieb, nur die Auflagen sind noch durchsetzbar",
   },
   // 2026-11-11 : projet REFUSÉ OU RETIRÉ. Plus aucune procédure ouverte : la question ne
   // s'adresse plus à ce dossier, mais au suivant — un projet abandonné revient souvent,
@@ -100,6 +119,7 @@ export const VERBES: Record<StadeProjet, { fr: string; en: string; nl?: string }
     fr: "à reposer si le projet revient — il a été refusé ou retiré, et un nouveau dossier repartirait de zéro",
     en: "to raise again if the project returns — it was refused or withdrawn, and a new application would start from scratch",
     nl: "opnieuw te stellen als het project terugkomt — het is geweigerd of ingetrokken, en een nieuw dossier begint dan opnieuw",
+    de: "erneut zu stellen, falls das Projekt zurückkehrt – es wurde abgelehnt oder zurückgezogen, und ein neuer Antrag finge bei null an",
   },
   // 🔴 Le stade n'est pas établi : on ne dit donc NI « le site fonctionne » NI « le chantier
   // a commencé ». On dit à qui demander, et quoi.
@@ -107,6 +127,7 @@ export const VERBES: Record<StadeProjet, { fr: string; en: string; nl?: string }
     fr: "à demander à l'autorité — rien de public ne dit où en est ce site, et c'est la première chose à faire établir",
     en: "to ask the authority — no public source says where this site stands, and that is the first thing to have established",
     nl: "te vragen aan de autoriteit — geen publieke bron zegt waar deze site staat, en dat is het eerste om te laten vaststellen",
+    de: "bei der Behörde zu erfragen – keine öffentliche Quelle sagt, wo dieser Standort steht, und das ist als Erstes klären zu lassen",
   },
 };
 
@@ -118,36 +139,36 @@ export const VERBES: Record<StadeProjet, { fr: string; en: string; nl?: string }
 const AFFUTAGE: Array<{
   question: string;
   quand: (v: Record<string, unknown>) => boolean;
-  ajout: { fr: string; en: string; nl?: string };
+  ajout: { fr: string; en: string; nl?: string; de?: string };
 }> = [
   {
     question: "W4",
     quand: (v) => v.W1 === "high" || v.W1 === "extremely_high",
-    ajout: { fr: "dans un bassin déjà en tension", en: "in a basin already under stress", nl: "in een stroomgebied dat al onder druk staat", },
+    ajout: { fr: "dans un bassin déjà en tension", en: "in a basin already under stress", nl: "in een stroomgebied dat al onder druk staat", de: "in einem bereits belasteten Einzugsgebiet", },
   },
   {
     question: "W4",
     quand: (v) => v.W2 === "bad" || v.W2 === "poor",
-    ajout: { fr: "vers un cours d'eau déjà dégradé", en: "into an already impaired watercourse", nl: "naar een al aangetaste waterloop", },
+    ajout: { fr: "vers un cours d'eau déjà dégradé", en: "into an already impaired watercourse", nl: "naar een al aangetaste waterloop", de: "in ein bereits beeinträchtigtes Gewässer", },
   },
   {
     question: "F4",
     quand: (v) => v.F2 === "agricultural" || v.F2 === "natural",
-    ajout: { fr: "sur un sol qui n'est pas artificialisé", en: "on land that is not already developed", nl: "op grond die nog niet verhard is", },
+    ajout: { fr: "sur un sol qui n'est pas artificialisé", en: "on land that is not already developed", nl: "op grond die nog niet verhard is", de: "auf einem Boden, der noch nicht baulich genutzt ist", },
   },
   {
     question: "L5",
     quand: (v) => typeof v.L2 === "number" && (v.L2 as number) >= 5,
     ajout: { fr: "pour une commune que le projet dépasse largement",
-             en: "for a municipality the project dwarfs", nl: "voor een gemeente waar het project veel te groot voor is", },
+             en: "for a municipality the project dwarfs", nl: "voor een gemeente waar het project veel te groot voor is", de: "für eine Gemeinde, für die das Projekt weit überdimensioniert ist", },
   },
 ];
 
 export interface QuestionDerivee {
   id: string;
-  amorce: { fr: string; en: string; nl?: string };
-  texte: { fr: string; en: string; nl?: string };
-  verbe: { fr: string; en: string; nl?: string };
+  amorce: { fr: string; en: string; nl?: string; de?: string };
+  texte: { fr: string; en: string; nl?: string; de?: string };
+  verbe: { fr: string; en: string; nl?: string; de?: string };
 }
 
 /**

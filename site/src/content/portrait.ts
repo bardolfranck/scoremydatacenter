@@ -195,5 +195,65 @@ const NL: typeof FR = {
   sourcesOn: "Indicatoren, waarden en bronnen:",
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+const DE: typeof FR = {
+  tagline: "Unabhängige Beobachtungsstelle",
+  kicker: "Standortporträt",
+  seoAngle: "Lärm, Wasser, Gelände",
+  metaDescription: "{name}, {place}: der Dauerlärm, das Wasser, das Gelände und was das Projekt für die Gemeinde verändert. Was noch in die Genehmigung geschrieben werden muss, und bis wann.",
+  status: { announced: "angekündigt", permitting: "im Genehmigungsverfahren", under_construction: "im Bau", operational: "in Betrieb", decommissioned: "außer Betrieb", withdrawn: "abgelehnt oder zurückgezogen", unknown: "nicht festgestellt" },
+  horsServiceTitre: "Standort außer Betrieb genommen",
+  horsServiceAnnee: "Dieser Standort wurde {annee} außer Betrieb genommen.",
+  horsServiceSansAnnee: "Dieser Standort wurde außer Betrieb genommen.",
+  horsServiceNote: "Seine Bewertung bleibt als Archiv erhalten: Sie beschreibt den Zustand des Standorts bei der Schließung, nicht seinen heutigen Zustand.",
+  horsServiceDossier: "Unterlagen zur Schließung ansehen",
+  retireTitre: "Projekt abgelehnt oder zurückgezogen",
+  retireDate: "Dieses Projekt wurde am {date} abgelehnt oder zurückgezogen.",
+  retireSansDate: "Dieses Projekt wurde abgelehnt oder zurückgezogen.",
+  retireNote: "Seine Bewertung bleibt als Archiv erhalten: Sie bewertet das Projekt so, wie es vorgeschlagen wurde, nicht einen bestehenden Standort.",
+  retireDossier: "Entscheidung ansehen",
+  siteGrade: "Standortbewertung",
+  probable: "voraussichtliche Bewertung",
+  probableWindow: "voraussichtliche Bewertung · Zeitfenster {w}",
+  definitive: "endgültige Bewertung",
+  leadHelp: "Diese Seite sagt dasselbe wie das technische Profil, aber in der Reihenfolge einer anstehenden Entscheidung: was ins Gewicht fällt, was fehlt und was noch eingefordert werden kann, solange es möglich ist.",
+  photoAlt: "Kommentierte Luftaufnahme von {name}: Fläche, Gewässer und Entfernungen",
+  photoHint: "Zum Vergrößern darüberfahren · für das ganze Bild klicken",
+  photoOpen: "Luftaufnahme groß öffnen",
+  pillarsTitle: "Die fünf Säulen der Bewertung",
+  ofMeasures: "{n} von {total} Messungen",
+  pillarsNote: "Eine Säule ohne Buchstaben stützt sich auf zu wenige Messungen, um einen zu rechtfertigen. Wir veröffentlichen die Anzahl statt eines nicht vertretbaren Buchstabens.",
+  decisiveTitle: "Die entscheidenden Punkte",
+  streetTitle: "Was man von der Straße aus erlebt",
+  noiseTitle: "Der Lärm – dauerhaft, tags und nachts",
+  noiseBody: "Die Kühlung läuft ununterbrochen, und die Notstromaggregate werden regelmäßig getestet. Geregelt ist nicht ein Abstand, sondern wie stark der Lärm beim Nachbarn ansteigt.",
+  noiseDistance: "Das nächste erfasste Wohnhaus liegt {m} m vom Bezugspunkt entfernt. Das ist eine Luftlinie, niemals eine Lärmmessung: Das Schallgutachten in den Unterlagen ist einzufordern; erst dieses legt die verbindlichen Werte fest.",
+  noiseNoDistance: "Für diesen Standort liegen uns weder der Abstand zum nächsten Wohnhaus noch ein Schallgutachten vor. Beides ist erhältlich: Das Gutachten ist Teil der Unterlagen.",
+  fuelTitle: "Die Notstromaggregate und ihr Kraftstoff",
+  fuelBody: "Ein Standort dieser Art hält Notstromaggregate und die Tanks vor, die sie versorgen. Sie werden getestet, man riecht sie, und sie unterliegen einer eigenen Regulierung. Ihre Anzahl, ihr Kraftstoff und die gelagerte Menge stehen in den Unterlagen, sofern es sie gibt.",
+  healthDisclaimer: "Wir messen keine gesundheitlichen Auswirkungen und behaupten auch nicht, dies zu tun. Wir veröffentlichen, was in den Unterlagen steht – und was dort nicht steht.",
+  unknownTitle: "Was wir nicht gemessen haben",
+  unknownNone: "Alle Basismessungen dieses Standorts liegen vor.",
+  verifiedAbsent: "in den gelesenen Unterlagen nachweislich nicht enthalten",
+  notCollected: "von uns noch nicht erhoben",
+  unknownNote: "Diese Lücken sind unsere, nicht die des Projektträgers: Sie zeigen, wo unsere Messung endet, und sie wirken sich nicht nachteilig auf den Standort aus.",
+  procedureTitle: "Stand des Verfahrens",
+  writeInTitle: "In die Genehmigung aufnehmen lassen",
+  writeInNote: "Zusagen, die nicht im Genehmigungsbescheid stehen, sind nicht durchsetzbar: Was nicht geschrieben steht, kann später nicht eingefordert werden.",
+  technicalSheet: "Technisches Profil des Projekts",
+  technicalSheetSub: "die Indikatoren einzeln, ihre Werte und ihre Quellen",
+  print: "Drucken",
+  share: "Teilen",
+  shareMail: "Per E-Mail",
+  copyLink: "Link kopieren",
+  signal: "Fehler melden",
+  signalSubject: "Korrektur oder Antwort – Standortporträt",
+  howToRead: "So lesen Sie dieses Porträt. Der Buchstabe fasst fünf Säulen zusammen – Energie, Wasser, Fläche, lokale Auswirkungen, Transparenz. Jede Tatsache stammt aus einer öffentlichen Quelle, die im technischen Profil zitiert wird.",
+  sourcesOn: "Indikatoren, Werte und Quellen:",
+};
+
 /** La table servie au gabarit : `PORTRAIT[lang]`. */
-export const PORTRAIT: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const PORTRAIT: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

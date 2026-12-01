@@ -109,5 +109,41 @@ const NL: typeof FR = {
   datePattern: "{j}-{m}-{a}",
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+const DE: typeof FR = {
+  titre: "Dokumente der Projektbeteiligten",
+  intro: "Veröffentlicht vom Betreiber, vom Projektträger oder von ihren Dienstleistern. Es handelt sich um ihre Angaben, verknüpft mit ihrer Quelle.",
+  sansDate: "undatiert",
+  documente: "dokumentiert:",
+  verifie: "Link geprüft am {date}",
+  indisponible: "Link nicht erreichbar seit {date}",
+  accessibleDepuis: "abrufbar aus {pays}",
+  roles: {
+    operator: "Betreiber",
+    developer: "Projektträger",
+    architect: "Architekturbüro",
+    engineering_firm: "Ingenieurbüro",
+    contractor: "Bauunternehmen",
+  },
+  types: {
+    project_page: "Projektseite",
+    press_release: "Pressemitteilung",
+    report: "Bericht",
+    presentation: "Präsentation",
+    case_study: "Fallstudie",
+    datasheet: "Technisches Datenblatt",
+  },
+  supports: {
+    project_status: "den Projektstatus",
+    developer: "den Projektträger",
+    existence: "die Existenz des Standorts",
+    operator: "den Betreiber",
+  },
+  datePattern: "{j}.{m}.{a}",
+};
+
 /** La copie du bloc « Documents des acteurs du projet » : `DOCUMENTS_ACTEURS[lang]`. */
-export const DOCUMENTS_ACTEURS: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const DOCUMENTS_ACTEURS: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

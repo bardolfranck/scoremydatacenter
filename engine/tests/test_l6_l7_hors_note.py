@@ -13,6 +13,7 @@ comptait pas. Décision Franck : la fiche dit « Hors note », les faits vont da
 """
 import re
 
+from engine.langues import langues_declarees
 from engine.core import REPO_ROOT
 from engine.indices import CONTESTATION_EXCLUDED
 from engine.plage_bands import CONTESTATION_ADJACENT
@@ -40,7 +41,9 @@ def test_l_etat_affiche_passe_par_hors_note():
 def test_hors_note_est_dit_dans_les_trois_langues_sans_le_mot_zero():
     texte = TEXTES.read_text(encoding="utf-8")
     libelles = re.findall(r'^\s*hors_note:\s*"([^"]+)"', texte, re.M)
-    assert len(libelles) == 6, f"attendu 3 libellés + 3 infobulles, trouvé {len(libelles)}"
+    n = len(langues_declarees())
+    assert len(libelles) == 2 * n, f"attendu {n} libellés + {n} infobulles, trouvé {len(libelles)}"
     for l in libelles:
-        assert not re.search(r"\bz[ée]ro\b|\bnul\b", l, re.I), l
-    assert texte.count("{horsNote}") == 3
+        # « null » : le zéro allemand (2026-12-01), même faute que « zéro » en français.
+        assert not re.search(r"\bz[ée]ro\b|\bnul\b|\bnull\b", l, re.I), l
+    assert texte.count("{horsNote}") == n

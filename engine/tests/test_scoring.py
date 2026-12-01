@@ -142,7 +142,12 @@ def test_documentation_accompanies_every_grade(methodology, alpha):
     stricte sur un ensemble de langues est une liste à deux endroits de plus ; on exige donc
     la PRÉSENCE de chaque langue déclarée, et le droit d'en porter une nouvelle.
     """
-    langues = _langues_declarees()
+    # Les langues DUES par la donnée : les déclarées, moins une langue en préparation dont la
+    # dette de producteurs court encore (l'allemand, 2026-12-01 — ses pastilles attendent leur
+    # traducteur). Une seule source pour cette règle : `test_langues_producteurs`.
+    from engine.tests.test_langues_producteurs import langues_dues_par_la_donnee
+
+    langues = _langues_declarees() & langues_dues_par_la_donnee()
     r = score_datacenter(alpha, methodology)
     for badge in ("site", "project_process"):
         doc = r["grades"][badge]["documentation"]

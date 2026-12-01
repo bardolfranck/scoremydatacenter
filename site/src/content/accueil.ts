@@ -17,15 +17,16 @@
 import type { Langue, LangueDeclaree } from "./langues";
 // `nav` n'est pas de la copie : c'est la structure du menu, que le gabarit lit dans `t`. La
 // source reste unique (`config/nav.ts`) ; une langue nouvelle y déclarera son menu.
-import { FR_NAV, EN_NAV, NL_NAV } from "../config/nav";
+import { FR_NAV, EN_NAV, NL_NAV, DE_NAV } from "../config/nav";
 // 🔴 La table ÉTEND `config/about.ts` par un spread (`...FR_ABOUT`) : une partie de la copie
 // de l'accueil vit donc là-bas, et le garde de parité ne l'a jamais vue — un spread n'a pas
 // de clés à relever. C'est un second endroit à remplir pour une langue nouvelle, et il est
 // désormais nommé ici.
-import { FR_ABOUT, EN_ABOUT, NL_ABOUT } from "../config/about";
+import { FR_ABOUT, EN_ABOUT, NL_ABOUT, DE_ABOUT } from "../config/about";
 // Les chiffres de « pourquoi maintenant » sont CALCULÉS au build : la table porte les
 // gabarits de phrase, le helper plus bas les remplit.
 import { STATS, statView, fmtInt, type Lang } from "../config/stats";
+import { cheminDePage } from "../config/routes";
 
 const FR = {
   // ── Les BANDEAUX de l'accueil. Ces quatre composants ne reçoivent que `lang` : ils
@@ -991,8 +992,324 @@ const NL: typeof FR = {
   contactCta: "Contact",
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+// 🔴 LIENS — en attendant les routes /de/ : chaque lien interne part vers la page ANGLAISE
+// de la même famille. `cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI` tant que
+// `FAMILLES` (config/routes.ts) n'a pas de colonne `de` ; le jour où elle existe, le lien la
+// suit sans qu'on rouvre cette table. Un lecteur allemand n'atterrit jamais sur une page
+// française.
+const DE: typeof FR = {
+  blocs: {
+    actu: { heading: "Aktuelles aus der Branche", seeAll: "Alle Nachrichten ansehen →", href: `${cheminDePage("de", "actu")}`, projet: "Projekt", locale: "de-DE" },
+    projets: { heading: "Neu entdeckte Projekte", seeAll: "Zur Beobachtungsliste →", href: `${cheminDePage("de", "carte")}`, veille: "erfasst (noch nicht bewertet)", carte: `${cheminDePage("de", "carte")}` },
+    pays: { label: "beobachtete Länder", aria: "{n} beobachtete Länder: {pays}" },
+    mur: { fiche: "/dc" },
+  },
+
+  chemins: {
+    fiche: "/dc",
+    classement: `${cheminDePage("de", "classement")}`,
+    carte: `${cheminDePage("de", "carte")}`,
+    indices: `${cheminDePage("de", "indices")}`,
+    indicesPays: `${cheminDePage("de", "indices")}?pays=`,
+    methodologie: `${cheminDePage("de", "methodologie")}`,
+    bibliotheque: `${cheminDePage("de", "bibliotheque")}`,
+  },
+  formes: { locale: "de-DE", decimale: "," },
+  indices: {
+    h2: "Die Rangliste der Länder",
+    lead: "Dieser Index fasst die Bewertungen von STANDORTEN zusammen (den räumlichen Kontext: Netz, Wasser, Fläche, Risiken). Er bewertet weder die Betreiber noch das Vorgehen bei den Projekten.",
+    reserve: "A vorbehalten · ",
+    plus: "Karte und die {n} Länder ansehen",
+  },
+  powerUnknown: "Leistung nicht angegeben",
+
+  title: "ScoreMyDataCenter – die öffentliche Bewertung der gesellschaftlichen Akzeptanz von Rechenzentren",
+  description:
+    "Die gesellschaftliche Akzeptanz von Rechenzentren: bewertet, belegt, öffentlich. Eine Bewertung A–E pro Standort, mit Quellen, Vertrauensniveau und offener Methode.",
+  altHref: "/",
+  altLabel: "EN",
+  tagline: "Unabhängige Beobachtungsstelle",
+  nav: DE_NAV,
+  heroEyebrow: "Unabhängige & öffentliche Beobachtungsstelle",
+  heroTitle: "Ein Rechenzentrum entsteht nicht mehr irgendwo.<br><span class='hero-red'>Messen wir sein Risiko.</span>",
+  heroLede:
+    "Rechenzentren verändern unsere Regionen. Wasser, Energie, Fläche, lokale Auswirkungen, Transparenz: ScoreMyDataCenter bewertet öffentlich die gesellschaftliche Akzeptanz jedes Projekts, nach einer offenen Methode und auf Grundlage belegter Fakten.",
+  heroStandards:
+    "Wir sind unabhängig. Wir wenden die Standards der Branche an – <strong>PUE</strong> (ISO/IEC&nbsp;30134), Energie, CO₂ – und messen dann, was sie ausblenden: <strong>Wasser, Boden, Region</strong>. So entsteht ein Nutri-Score für {n} reale Standorte.",
+  heroChecks: [
+    "Die Bewertung ist <strong>kostenlos</strong>",
+    "Die Methode ist <strong>öffentlich</strong> (v0.1.0 eingefroren)",
+    "Die Quellen sind <strong>überprüfbar</strong>",
+  ],
+  corpus: {
+    aria: "Der Korpus auf einen Blick",
+    label: "Der Korpus auf einen Blick",
+    noted: "bewertete Projekte",
+    countries: "abgedeckte Länder",
+    stress: "Standorte in Gebieten mit hohem Wasserstress oder Wasserkrise",
+    watch: "„erfasste“ Projekte (Widerstand, Moratorien)",
+    scaleNote: "<strong>Eine Bewertung A–E für den Standort</strong> – was der Ort vorgibt: Wasser, Netz, Fläche, Nachbarschaft. Und eine <strong>zweite Bewertung, Projekt &amp; Verfahren</strong>, für das, was der Projektträger ankündigt und dokumentiert: Sie lässt sich nur berechnen, wenn die Projektunterlagen öffentlich sind, was selten bleibt. Immer mit ihrem dokumentarischen Vertrauensniveau angezeigt.",
+  },
+  manifesto: {
+    aria: "Unser Manifest",
+    line1: "Eine Kritikerin bewertet einen Film ohne Zustimmung des Studios. Ein Journalist veröffentlicht seine Recherche ohne Zustimmung derer, die sie stört. ScoreMyDataCenter steht in dieser Tradition: der Freiheit der Kritik und dem Beitrag zur Debatte von allgemeinem Interesse.",
+    contractLead: "Unsere Gegenleistung:",
+    contract: "eine öffentliche Methode, belegte Fakten, maßvolle Worte und ein dauerhaftes Recht auf Korrektur und Gegendarstellung.",
+    link: "Lesen, warum",
+  },
+  mattersTitle: "Warum es wichtig ist",
+  mattersSub: "Ein Rechenzentrum ist nicht nur ein IT-Gebäude: Es ist ein Projekt, das lebenswichtige Ressourcen beansprucht und eine Region bindet.",
+  matters: [
+    { icon: "water", title: "Wasserressourcen", body: "<strong>{stress} von {mesures} Standorten</strong> liegen in Gebieten mit hohem Wasserstress oder Wasserkrise. Wasser fällt in den Bewertungen des Korpus stark ins Gewicht.", href: `${cheminDePage("de", "carte")}`, link: "Karte ansehen" },
+    { icon: "energy", title: "Stromnetz", body: "Ausgelastete Netze bremsen Netzanschlüsse und verschlechtern die Bewertungen. Standortentscheidungen mit weitreichenden Folgen.", href: `${cheminDePage("de", "carte")}`, link: "Karte ansehen" },
+    { icon: "land", title: "Regionen & Biodiversität", body: "Flächenverbrauch, Böden, Biodiversität: lokale Auswirkungen, die ebenso zählen wie die Megawatt.", href: `${cheminDePage("de", "comprendre")}`, link: "Die Zusammenhänge verstehen" },
+    { icon: "transparency", title: "Transparenz", body: "<strong>{noPower} von {total} Projekten</strong> geben ihre Leistung nicht an. Wir bewerten anhand öffentlicher Dokumente – Intransparenz zahlt sich nie aus.", href: `${cheminDePage("de", "methodologie")}`, link: "Die Methode verstehen" },
+  ],
+  principlesTitle: "Unsere Methode in 4 Grundsätzen",
+  exploreTitle: "Die Bewertungen erkunden",
+  exploreSub: "Suchen. Vergleichen. Verstehen.",
+  exploreMapLabel: "Karte der Projekte",
+  exploreRankLabel: "Rangliste – Position in der Verteilung",
+  exploreRankMore: "Vollständige Rangliste ansehen",
+  exploreLatestLabel: "Die leistungsstärksten erfassten Standorte",
+  exploreLatestMore: "Alle Standorte ansehen",
+  searchPlaceholder: "Standort, Betreiber oder Land suchen …",
+  library: {
+    title: "Intelligence Library – die Analyse über den Bewertungen",
+    coverTitle: "State of Data Center Acceptability in Europe",
+    lede: "Die Website sagt, wie viel. Unsere Analysen sagen, wohin es geht und was es bedeutet.",
+    items: ["Trends nach Land und in Europa", "Risiken nach Thema – Wasser, Energie, Fläche, Transparenz", "Benchmarks der Betreiber"],
+    cta: "Die Analysen entdecken",
+  },
+  whoTitle: "Für wen? Zum Handeln.",
+  whoSub: "Ein gemeinsamer Zugang, unterschiedliche Nutzungen – jedes Profil hat seinen Einstieg.",
+  who: [
+    { name: "Bürgerinnen und Bürger", line: "Das Projekt in Ihrer Nähe, klar dargestellt – die Karte.", href: `${cheminDePage("de", "carte")}` },
+    { name: "Journalisten", line: "Belegte, zitierfähige Fakten, mit ihren Archiven.", href: `${cheminDePage("de", "classement")}` },
+    { name: "Mandatsträger", line: "Ihre Gemeinde vergleichen, die Debatte vorbereiten.", href: `${cheminDePage("de", "classement")}` },
+    { name: "NGOs", line: "Widerstand und Moratorien – die Beobachtungsebene.", href: `${cheminDePage("de", "carte")}?veille=tout` },
+    { name: "Forschende", line: "Die Methode, die Daten – alles lässt sich nachrechnen.", href: `${cheminDePage("de", "methodologie")}` },
+    { name: "Betreiber", line: "Korrigieren, antworten – und das reale Projekt verbessern.", href: `${cheminDePage("de", "contact")}` },
+  ],
+  heroScaleLabel: "Die Akzeptanzskala",
+  ctaScores: "Bewertungen ansehen",
+  mapOpen: "Karte öffnen",
+  mapReserved: "· A vorbehalten",
+  viewFiche: "Profil ansehen →",
+  ctaMethod: "Methode lesen",
+  panelAria: "Beispiel eines Bewertungsprofils",
+  siteScore: "Standort",
+  operatorScore: "Betreiber",
+  insufficient: "unzureichende Datenlage",
+  confidence: { high: "Vertrauensniveau: hoch", medium: "Vertrauensniveau: mittel", low: "Vertrauensniveau: niedrig" },
+  fixtureNote:
+    "Fiktive Testdaten, gezeigt für das Format – die ersten realen französischen Profile sind in Vorbereitung.",
+  whyNowAria: "Warum jetzt",
+  whyNow: {
+    // L'édition allemande couvre DE+AT+CH+LU (décision du 2026-12-01) : ses chiffres
+    // d'accueil sont ceux de l'EUROPE, pas ceux du seul périmètre « DE ».
+    perimetre: "europe" as string,
+    repli: "europe" as string | null,
+    stats: [
+    { genre: "vue", id: "grid_saturated", figure: "{big} an ausgelastetem Umspannwerk",
+      attribution: "Die Zahlen zum Bestand · {src} · n = {n}", url: "/figures/#reseau-sature" },
+    { genre: "vue", id: "pue_published", figure: "{big} veröffentlichen ihren PUE",
+      attribution: "Die Zahlen zum Bestand · Angaben der Betreiber · n = {n}", url: "/figures/#pue-publie" },
+    { genre: "vue", id: "water_stress_high", figure: "{big} in Gebieten mit hohem Wasserstress",
+      attribution: "Die Zahlen zum Bestand · {src} · n = {n}", url: "/figures/#stress-hydrique" },
+    ],
+  },
+  whyNowPunch: "Das heißeste Thema der KI hat keinen unabhängigen Schiedsrichter. <b>Wir sind es.</b>",
+  missionLine:
+    "Wir messen die Auswirkungen jedes Rechenzentrums, Standort für Standort, damit alle die tatsächlichen Risiken kennen, bevor sie entscheiden.",
+  whyTitle: "Warum diese Beobachtungsstelle",
+  whyMotto: "Wir bitten nicht um Erlaubnis, unsere Bewertungen zu veröffentlichen. Wir verpflichten uns auf die Methode.",
+  whyLede: "Ein Rechenzentrum mit 900 MW wird in Ihrer Nähe angekündigt. Wo können Sie klar nachlesen, was es taugt? Welche lokalen Auswirkungen es hat?",
+  whyBody:
+    "Die vorhandenen Karten reihen technische Merkmale auf; die Beobachtungsstellen für Konflikte zählen Auseinandersetzungen. Niemand legt Projekt für Projekt die Wirklichkeit jedes Dossiers offen: eine Bewertung, Quellen, eine Methode, die alle prüfen und nachvollziehen können. Diese Lücke schließt ScoreMyDataCenter: <span class='hl-red'>die erste unabhängige, öffentliche und belastbare Bewertung der gesellschaftlichen Akzeptanz</span> – eine sachliche, belegte und methodische Bewertung, veröffentlicht als Beitrag zur Debatte von allgemeinem Interesse. Und eine Skala, die verpflichtet: <b>Ein <i class='gl gl-a'>A</i> wird im Betrieb belegt, nicht versprochen</b> – Versprechen, auch hervorragende, enden bei <i class='gl gl-b'>B</i>; nur der geprüfte Nachweis ergibt ein <i class='gl gl-a'>A</i>. Unsere Aufgabe: <b>alle Rechenzentren zu bewerten</b> – methodisch, öffentlich, ein Dossier nach dem anderen.",
+  ...DE_ABOUT,
+  principlesAria: "Grundsätze",
+  principles: [
+    { title: "Öffentliche Methode", body: "Offenes, versioniertes, zitierfähiges Bewertungsraster. Jede Bewertung kann von allen nachvollzogen werden." },
+    { title: "Nachvollziehbare Daten", body: "Jeder Wert verweist auf seine Quelle. Angekündigtes wird nie mit Gemessenem vermengt." },
+    { title: "Korrektur und Gegendarstellung des Betreibers", body: "Erscheint eine Angabe unzutreffend? Sie kann mit Quelle gemeldet werden. Nach Prüfung wird das Profil korrigiert und die Änderung datiert. Der Betreiber kann zudem eine Antwort übermitteln, die in einem eigenen Bereich veröffentlicht wird." },
+    { title: "Unabhängigkeit", body: "Bewertete Einrichtungen bezahlen nie für ihre Bewertung. Kein Einfluss, weder dafür noch dagegen: Die Bewertung folgt der Methode." },
+  ],
+  scoresTitle: "Zuletzt bewertete Projekte",
+  scoresLede:
+    "Eine zitierfähige Seite pro Projekt: zwei Bewertungen, fünf Teilbewertungen nach Säule, dokumentarisches Vertrauensniveau, Quellen und vollständiger Verlauf.",
+  demo: {
+    kicker: "Die Bewertung, im Entstehen",
+    caption: "Realer Fall: {name} – die fünf Säulen, die Standortbewertung, dann der Buchstabe. Öffentliche Methode, belegte Daten.",
+    sr: "Animation: Das Profil von {name} wird bewertet – die fünf Teilbewertungen der Säulen erscheinen, die Standortbewertung füllt sich, dann wird der Buchstabe gestempelt.",
+    replay: "Erneut abspielen",
+    why: "Warum dieser Standort? Seine Bewertung ({score}/100) liegt am nächsten am Median der {n} Standorte des Korpus: Er ist der gewöhnlichste Standort Europas, weder Vorzeigeobjekt noch Lehrbuchfall. Die Auswahlregel ist mechanisch und veröffentlicht.",
+  },
+  status: { announced: "Angekündigt", permitting: "Im Genehmigungsverfahren", under_construction: "Im Bau", operational: "In Betrieb", decommissioned: "Außer Betrieb", withdrawn: "Abgelehnt oder zurückgezogen", unknown: "Status nicht festgestellt" },
+  fixtureTag: "Fiktive Testdaten",
+  pillarShort: {
+    energy: "Energie",
+    water: "Wasser",
+    land_biodiversity: "Fläche",
+    local_impact: "Lokal",
+    transparency_governance: "Transp.",
+  },
+  repoUrl: "https://github.com/bardolfranck/scoremydatacenter",
+  methodTitle: "Eine Methode, zwei Bewertungen, immer mit Vertrauensniveau.",
+  methodLede:
+    "24 Indikatoren in 5 Säulen, getrennt nach dem, was das Projekt <span class='term'>hinnehmen muss</span>, und dem, was der Betreiber <span class='term'>wählt</span>. Das Raster, seine Gewichte und Schwellen sind <a href='https://github.com/bardolfranck/scoremydatacenter/tree/main/data/methodology'>öffentlich und herunterladbar</a>.",
+  methodPedago: "Die Bewertung Schritt für Schritt verstehen",
+  siteScoreExplain: "Der Kontext, den das Projekt <span class='term'>hinnehmen muss</span>: CO₂-Intensität des Stromnetzes, Wasserstress, Fläche, lokales Gefüge und Wirtschaft der Gemeinde.",
+  operatorScoreExplain: "Die Hebel, die der Betreiber <span class='term'>wählt</span>: Energieeffizienz, Kühlung, Arbeitsplätze, Öffentlichkeitsbeteiligung, Transparenz.",
+  confidenceTitle: "Dokumentarisches Vertrauensniveau",
+  confidenceExplain:
+    "Eine Bewertung wird nie ohne es angezeigt. Unter 40 % Abdeckung schreiben wir „unzureichende Datenlage“. Wir bewerten nicht das Unbekannte.",
+  weightsAria: "Gewichte der Säulen",
+  weightsCaption: "Gewicht der Säule in der Gesamtbewertung",
+  weightsNote: "Öffentliche, versionierte und datierte Methodik – nachweisbare Priorität.",
+  openTitle: "Wir legen die Wahrheit offen.",
+  openLede: "Die Ebene, die das Urteil hervorbringt, ist offen: Methode, Daten und Rechenmodell, von allen überprüfbar.",
+  openCta: "Code auf GitHub ansehen",
+  openCols: [
+    {
+      title: "Offene Methode, Daten und Rechenmodell",
+      body: "Rechenmodell <span class='lic' tabindex='0'>AGPL<span class='info-tip'>Der Code des Rechenmodells ist frei: Wer ihn verbessert, muss seine Verbesserungen wieder teilen.</span></span>, veröffentlichte Daten <span class='lic' tabindex='0'>ODbL<span class='info-tip'>Offene Datenbank: frei wiederverwendbar, sofern die Quelle genannt und unter gleichen Bedingungen geteilt wird.</span></span>, Methodik <span class='lic' tabindex='0'>CC BY-SA<span class='info-tip'>Freie Inhalte: wiederverwendbar unter Nennung des Urhebers und Weitergabe unter gleichen Bedingungen.</span></span>. Der Code ist <a href='https://github.com/bardolfranck/scoremydatacenter'>öffentlich auf GitHub</a>: Jede Bewertung kann von allen sorgfältig nachgerechnet werden.",
+    },
+    {
+      title: "Wir helfen dem Projekt, nie der Bewertung",
+      body: "Bewertete Einrichtungen bezahlen nie für ihre öffentliche Bewertung. Ein Betreiber kann sein Projekt analysieren lassen; aber die Bewertung ändert sich nur, wenn sich das reale Projekt ändert – nie, weil er bezahlt hat. „Er zahlt, die Bewertung steigt“ ist strukturell ausgeschlossen.",
+    },
+    {
+      title: "Öffentliches Prüfprotokoll",
+      body: "Jede Bewertung, Überarbeitung und Korrektur ist datiert, versioniert und begründet. Eine Bewertung ändert sich nie stillschweigend.",
+    },
+    {
+      title: "Geregelte Beiträge",
+      body: "Datenkorrekturen sind kostenlos und werden geprüft. Damit niemand eine Bewertung manipuliert, sind unsere Erkennungsregeln im Grundsatz öffentlich; ihre bezifferten Schwellen bleiben dagegen vertraulich – sie offenzulegen hieße, eine Anleitung zum Durchschlüpfen zu liefern.",
+    },
+  ],
+  redline: "Unsere Verpflichtung: Die Bewertung eines Projekts und ihre Begründung sind <b>öffentlich und kostenlos, für immer</b>.",
+  faqTitle: "Häufige Fragen",
+  faq: [
+    {
+      q: "In meiner Nähe wird ein Projekt angekündigt. Wo fange ich an?",
+      a: `Beim Zeitplan, denn er entscheidet alles: Dieselbe Frage kann im Dialogverfahren das Projekt verändern; nach der Genehmigung gestellt, ändert sie nichts mehr. Die Rechtsbehelfsfristen betragen in Frankreich <b>zwei Monate</b> – bei einer Baugenehmigung ab dem ersten Tag des Aushangs, bei einer Umweltgenehmigung ab der letzten erfüllten Formalität. Und wenn der Standort bereits in Betrieb ist, bleibt die Beschwerde beim Präfekten zu den <i>Auflagen</i> (Lärm, Einleitungen, Wasser). Der gesamte Ablauf, Schritt für Schritt, steht mit den Gesetzestexten unter <a href='${cheminDePage("de", "comprendre")}#rights'>Rechte und Zeitplan</a>.`,
+    },
+    {
+      q: "Der Nutri-Score für Rechenzentren. Wie wird ein Rechenzentrum bewertet?",
+      a: "Jedes Projekt erhält zwei Bewertungen <i class='gl gl-a'>A</i>–<i class='gl gl-e'>E</i> – eine für den Standort, eine für den Betreiber – auf Grundlage von 24 Indikatoren in 5 Säulen (Energie, Wasser, Fläche, lokale Auswirkungen, Transparenz). Ein Zahlenwert wird berechnet und dann in einen Buchstaben übersetzt, genau wie beim bekannten Nutri-Score für Lebensmittel; daneben zeigt ein Vertrauensniveau, ob die Bewertung auf soliden oder dünnen Daten beruht.",
+    },
+    {
+      q: "Was unterscheidet ein mit A bewertetes Rechenzentrum von einem mit B bewerteten?",
+      a: "Die Zahl der Säulen unter Spannung und deren Schwere. <b>A</b>: keine ausgeprägte Schwäche bei den veröffentlichten Säulen des Profils. <b>B</b>: solide, mit einem Schatten. <b>C</b>: zwei deutliche Spannungen. <b>D</b> und <b>E</b>: mehrere Säulen im roten Bereich oder eine einzelne gravierende Spannung. Wie beim Nutri-Score für Lebensmittel fasst der Buchstabe mehrere Kriterien auf einmal zusammen – und ein einziges sehr schlechtes Kriterium genügt, um ihn nach unten zu ziehen. Ein wichtiger Hinweis: Die Obergrenze fällt nur bei einem von Dritten geprüften Nachweis, und <b>kein Standort in Europa erreicht heute A</b>.",
+    },
+    {
+      q: "Warum veröffentlichen Sie die bezifferten Schwellen der Bewertung nicht?",
+      a: "Damit die Bewertung nicht manipulierbar ist. Wir veröffentlichen das Raster, die Gewichte der 5 Säulen, die Quellen jedes Indikators und in jedem Profil den Faktor, der die Bewertung am stärksten beeinflusst – also was zählt und in welche Richtung. Wir veröffentlichen nicht die genaue Lage der Schwellen: Damit könnte ein Projektträger auf den Buchstaben hinarbeiten statt auf die Wirklichkeit vor Ort. Die Methode ist überprüfbar, das Rezept nicht optimierbar.",
+    },
+    {
+      q: "Was bedeuten die beiden Bewertungen „Standort“ und „Projekt“?",
+      a: "Die Standortbewertung beurteilt, was das Projekt hinnehmen muss – Region, Wasser, Netz, Fläche –, unabhängig davon, wer es trägt. Die Projektbewertung beurteilt, was das Projekt wählt – Effizienz, Öffentlichkeitsbeteiligung, Transparenz, Zusagen. Wir trennen das Gelände von den Entscheidungen.",
+    },
+    {
+      q: "Kann ich das Projekt in meiner Nähe bewerten lassen?",
+      a: "Ja. Schlagen Sie es über die <a href='#contact'>Kontaktseite</a> vor: Wir priorisieren die am besten dokumentierten und am stärksten diskutierten Dossiers. Zur Unabhängigkeit: Wir bewerten nie im Auftrag einer Partei, weder dafür noch dagegen – die Bewertung folgt der Methode, nicht der anfragenden Person.",
+    },
+    {
+      q: "Woher stammen die Daten?",
+      a: "Aus öffentlichen Quellen: Stromnetz, Wasser, Fläche, INSEE, Register, Lokalpresse. Jeder angezeigte Wert verweist auf seine Quelle, und die Methode ist offen: Alle können die Berechnung nachvollziehen.",
+    },
+    {
+      q: "Wie ordnen Sie die Dokumente eines Profils?",
+      a: "Danach, wer sie veröffentlicht, nie danach, was sie sagen. <b>Amtliche Dokumente</b>: die Akte einer Behörde (Genehmigungen, Erlasse, Stellungnahmen, Gerichtsentscheidungen). <b>Dokumente der Projektbeteiligten</b>: was der Betreiber oder der Projektträger veröffentlicht. <b>Stellungnahmen und Rechtsbehelfe Dritter</b>: begründete Einwände, unter vier Bedingungen – eingereicht in einem amtlichen Verfahren (Rechtsbehelf, öffentliches Beteiligungsverfahren, Dialogverfahren), von einer identifizierten Organisation (Verein, Gebietskörperschaft, Gutachterbüro), beim Verfasser oder im amtlichen Register verlinkt (andernfalls das Dokument, das sie erfasst) und nie in die Bewertung eingerechnet. Wir beurteilen nicht, wer recht hat: Wir zeigen beide Seiten, auf dieselbe Weise, mit ihrer Quelle. Eine Pressemitteilung, eine Petition oder ein Flugblatt werden nicht aufgenommen.",
+    },
+    {
+      q: "Warum haben amerikanische Projekte (noch) keine Bewertung?",
+      a: "Weil die Tiefe den Daten folgt. Eine Bewertung erfordert Land für Land kalibrierte Schwellen (Stromnetz, Wasser, Fläche, Register, Verfahren) und einen funktionierenden Kanal für Korrektur und Gegendarstellung – das ist heute in Europa der Fall. In den Vereinigten Staaten veröffentlichen wir zunächst die Beobachtungsebene: Widerstand aus der Bevölkerung ✋🏼 und Moratorien ⏸️ – belegte Fakten, nie eine Bewertung. Die ersten amerikanischen Bewertungen kommen, wenn Daten und Kalibrierung so weit sind, nicht vorher: Wir bewerten nicht das Unbekannte.",
+    },
+    {
+      q: "Kann ein Betreiber bezahlen, um seine Bewertung zu verbessern?",
+      a: "Nein, niemals. Bewertete Einrichtungen bezahlen nicht für ihre Bewertung. Die Bewertung eines Projekts und ihre Begründung sind öffentlich und kostenlos, für immer.",
+    },
+    {
+      q: "Können Ihre Daten für ein ESG- oder CSRD-Reporting verwendet werden?",
+      a: `Ja, als Material, nicht als Konformitätsnachweis. Die Nachhaltigkeitsberichterstattung (CSRD) und die nachhaltige Finanzwirtschaft (SFDR, EU-Taxonomie) verlangen zunehmend, Vermögenswerte einzeln zu beurteilen: Wasser, Böden, Biodiversität, betroffene Gemeinschaften. Für ein Rechenzentrum bündeln unsere Profile diese Daten auf Standortebene, mit ihren öffentlichen Quellen und einem Vertrauensniveau. Sie unterstützen einen Bericht, sie ersetzen ihn nicht. Siehe <a href='${cheminDePage("de", "normes")}#esg'>die ESG-Rahmenwerke und wo wir stehen</a>.`,
+    },
+    {
+      q: "Bewerten Sie Unternehmen?",
+      a: "Nein. Wir bewerten Standorte und die Projekte, die sich dort ansiedeln, einzeln – nie ein Unternehmen oder einen Konzern als solchen, und wir veröffentlichen keine Rangliste von Unternehmen. Die Projektbewertung beurteilt die für dieses konkrete Projekt getroffenen Entscheidungen, nicht das Unternehmen, das es trägt. Die Bewertung jedes Standorts und ihre Begründung sind öffentlich und kostenlos.",
+    },
+    {
+      q: "Warum hat (noch) kein Rechenzentrum die Bewertung <i class='gl gl-a'>A</i>?",
+      a: "Weil ein <i class='gl gl-a'>A</i> belegt wird, nicht versprochen: Es ist Werten vorbehalten, die im Betrieb geprüft wurden. Ein Dossier, das ausschließlich auf Eigenangaben beruht, endet – auch wenn es hervorragend ist – bei <i class='gl gl-b'>B</i> – „angekündigt ≠ gemessen“. Ein Betreiber erhält sein <i class='gl gl-a'>A</i>, indem er über den öffentlichen Korrekturkanal einen Nachweis Dritter erbringt (EED-Meldung an die Aufsichtsbehörde, Audit nach ISO/IEC 30134 durch eine akkreditierte Stelle – nie eine Marketingseite): Die Angabe wechselt dann von „angekündigt“ zu „gemessen“, die Obergrenze fällt, und die Neubewertung wird im Prüfprotokoll festgehalten. Das <i class='gl gl-a'>A</i> lässt sich weder kaufen noch erklären: Es wird nachgewiesen. Und der Nachweis hebt die Bewertung Projekt & Verfahren – nie die des Standorts: Die Region ist vorgegeben, sie lässt sich nicht nachweisen.",
+    },
+    {
+      q: "Warum wir veröffentlichen, ohne um Erlaubnis zu bitten",
+      a: "Eine Kritikerin bewertet einen Film ohne Zustimmung des Studios. Ein Journalist veröffentlicht seine Recherche ohne Zustimmung derer, die sie stört. ScoreMyDataCenter steht in dieser Tradition: der Freiheit der Kritik und dem Beitrag zur Debatte von allgemeinem Interesse. Die Bewertung fällt unter die Freiheit der Kritik; ihre Belastbarkeit hängt von der Transparenz der Methode, der Qualität der Quellen und dem Maß der Worte ab. Wir bitten nicht um Erlaubnis, eine unabhängige Bewertung zu veröffentlichen. Im Gegenzug verpflichten wir uns auf eine öffentliche Methode, belegte Fakten, maßvolle Worte und ein dauerhaftes Recht auf Korrektur und Gegendarstellung.",
+    },
+    {
+      q: "Und wenn eine Angabe unzutreffend ist oder der Betreiber nicht einverstanden ist?",
+      a: "Zwei getrennte Instrumente: die sachliche Korrektur – jede Angabe wird bei Nachweis korrigiert, die Änderung wird datiert, und wenn die Berechnung betroffen ist, wird die Bewertung bei unveränderter Methodenversion neu berechnet – und die Antwort des Betreibers, veröffentlicht in einem eigenen Bereich, klar zugeordnet und datiert. Die Veröffentlichung einer Antwort ändert die Bewertung nicht automatisch: Diese ändert sich nur, wenn neue oder korrigierte Fakten das Ergebnis der Methode verändern.",
+    },
+    {
+      q: "Kann ein Betreiber die Entfernung seines Profils verlangen?",
+      a: "Eine falsche Angabe wird bei Nachweis korrigiert, und der Betreiber kann eine Antwort übermitteln, die neben der Bewertung veröffentlicht wird. Eine belegte und methodische Bewertung wird aber nicht auf Verlangen entfernt: Sie zu entfernen, weil sie missfällt, liefe darauf hinaus, sie indirekt zu verkaufen. Die Bewertung bleibt; die Gegenrede kommt hinzu.",
+    },
+    {
+      q: "Ist die Bewertung ein endgültiges Urteil?",
+      a: "Nein: Sie ist eine Bewertung des Akzeptanzrisikos mit einem Vertrauensniveau, und sie kann sich mit dem Projekt ändern. Der Zahlenwert wird veröffentlicht, um die Berechnung transparent zu machen, maßgeblich ist aber der Buchstabe <i class='gl gl-a'>A</i>–<i class='gl gl-e'>E</i> – die Bewertung wendet ein fachkundiges, belegtes und versioniertes Raster an; sie beansprucht nicht die Genauigkeit eines Orakels.",
+    },
+    {
+      q: "Ändert sich die Bewertung mit dem technischen Fortschritt? Ist ein heute gut bewertetes Rechenzentrum es auch in zehn Jahren noch?",
+      a: "Ja, und das ist gewollt. Eine Bewertung ändert sich aus zwei Gründen: Das Projekt entwickelt sich (neue Daten), oder der Maßstab entwickelt sich mit dem Stand der Technik. Unsere Schwellen orientieren sich an Normen, die mit der Zeit strenger werden (ISO, europäische Regulierung): Ein <i class='gl gl-a'>A</i> bedeutet immer „das Beste, was heute erreichbar ist“, nicht „das Beste von 2026“. Andernfalls landeten mit fortschreitender Technik alle bei <i class='gl gl-a'>A</i> – genau deshalb wurde das EU-Energielabel 2021 neu skaliert, als fast alle Geräte A+++ erreicht hatten. Jede Bewertung ist daher datiert und an eine Methodenversion gebunden: Ein 2026 hervorragendes Rechenzentrum kann nach den Maßstäben von 2036 „mittelmäßig“ sein – und genau das ist die Aufgabe der Bewertung: Fortschritt zu belohnen und anzuzeigen, was veraltet.",
+    },
+    {
+      q: "Wer sind die Akteure der Rechenzentrumsbranche?",
+      a: "Mehrere Gruppen, die sich bei einem Projekt oft überschneiden. <b>Entwickler und Erschließungsgesellschaften</b>: Sie finden das Grundstück, holen Genehmigungen und Netzanschluss ein und verkaufen oder vermieten dann. <b>Colocation-Betreiber</b>: Sie betreiben Rechenzentren und vermieten darin Fläche, Energie und Konnektivität an ihre Kunden. <b>Hyperscaler</b>: die Cloud-Riesen, die ihre eigenen Campusse bauen und betreiben. <b>KI-Neoclouds</b>: spezialisierte Anbieter, die Rechenleistung für künstliche Intelligenz vermieten. <b>Energieversorger und Netzbetreiber</b>: Sie erzeugen und liefern den Strom und schließen den Standort an (in Frankreich RTE für die Übertragung, Enedis für die Verteilung). <b>Bauunternehmen und Ausrüster</b>: Sie bauen und liefern Kühlung, Notstromversorgung, Server. <b>Gebietskörperschaften und Staat</b>: In Frankreich legt die Gemeinde oder der Gemeindeverband die Bauleitplanung fest und erteilt in der Regel die Baugenehmigung; der Präfekt prüft die Umweltgenehmigung. <b>Investoren und Immobiliengesellschaften</b>: Fonds und Immobilienunternehmen, die die Gebäude finanzieren oder besitzen.",
+    },
+    {
+      q: "Wie unterscheidet man die Akteure der Branche: Entwickler oder Betreiber?",
+      a: "Der Entwickler bereitet Grundstück und Gebäude vor (Fläche, Genehmigung, Netzanschluss) und verkauft oder vermietet es dann; der Betreiber lässt darin die Server laufen und verkauft das Hosting an Kunden. Der Vergleich: Bauträger und Hotelier – der eine baut das Hotel, der andere betreibt es. Gibt es beides zugleich? Ja, es ist sogar das vorherrschende Modell der Großen: Data4, Equinix, Digital Realty entwickeln und betreiben ihre Campusse. Reine Entwickler sind eher Neueinsteiger aus der Immobilienbranche: H&DC, Prologis, Goodman, Segro, Altarea – sie kommen aus der Logistik oder der Projektentwicklung. Ein von einem Entwickler angekündigter Standort ist daher seinem Wesen nach ein Immobilienprojekt, kein Rechenzentrum in Betrieb.",
+    },
+    {
+      q: "Wer spricht mit der Gemeinde, und wer nie?",
+      a: "Fünf Rollen – und vor allem: wer mit der Region spricht und wer nie. <b>Der Entwickler</b> (oder die Erschließungsgesellschaft) stellt das Vorhaben auf – Fläche, Genehmigung, Netzanschluss –, baut und verkauft oder vermietet dann. Er kommt zu Beginn zum Bürgermeister; oft verschwindet er, sobald die Genehmigung erteilt ist. <b>Der Eigentümer</b> hält die Gebäude (eine Immobiliengesellschaft, ein Fonds): Er spricht vor Ort mit niemandem, kassiert aber. <b>Der Betreiber</b> vermarktet – er vermietet Räume, Energie und Konnektivität an Kunden: Sein Name steht auf dem Profil, und er ist der Ansprechpartner der Region, sobald der Standort in Betrieb ist. <b>Der technische Betreiber</b> führt das Gebäude im Alltag (Kühlung, Strom, Wartung), oft ein für die Öffentlichkeit unsichtbarer Subunternehmer – aber er steuert den Lärm und die Notstromaggregate, also das, was die Anwohner stört. <b>Der Endkunde</b> mietet die Räume oder die Leistung (eine Bank, ein Hyperscaler, eine Neocloud, die weiterverkauft): Er spricht nie mit der Gemeinde, und sein Name ist selten öffentlich. Bei den Großen sind die ersten drei Rollen oft dasselbe Unternehmen – Data4, Equinix, Digital Realty entwickeln und betreiben ihre Campusse; bei den Neueinsteigern aus der Immobilienbranche sind sie getrennt. <b>Was das für Mandatsträger bedeutet:</b> Wer die Arbeitsplätze und die genutzte Abwärme verspricht, ist nicht derjenige, der sie liefern wird, und wer tatsächlich verbraucht, sitzt fast nie mit im Saal.",
+    },
+    {
+      q: "Welche Schritte durchläuft ein Rechenzentrumsprojekt, von der Ankündigung bis zur Inbetriebnahme?",
+      a: `In Frankreich, vereinfacht: 1) die Ankündigung und mitunter ein vorgelagertes Dialogverfahren (concertation préalable); 2) die Einreichung der Anträge – Baugenehmigung und meist Umweltgenehmigung nach dem Recht der klassifizierten Anlagen (ICPE); 3) die Prüfung: Stellungnahme der Umweltbehörde (autorité environnementale), dann öffentliche Anhörung (enquête publique); 4) die Entscheidung: Baugenehmigung durch den Bürgermeister (in bestimmten Fällen durch den Präfekten), Umweltgenehmigung per Erlass des Präfekten; 5) die Rechtsbehelfsfristen; 6) die Bauarbeiten, oft in Phasen; 7) die Inbetriebnahme, dann die Kontrollen während des Betriebs. Die Schritte können sich überschneiden, und ein Projekt kann bei jedem von ihnen enden. Die Rechte der Öffentlichkeit in jedem Schritt: <a href='${cheminDePage("de", "comprendre")}#rights'>Rechte und Zeitplan</a>.`,
+    },
+    {
+      q: "Was ist ein „Moratorium“ für Rechenzentren? Stoppt es ein Projekt?",
+      a: "Der Begriff deckt sehr unterschiedliche Dinge ab. Ein politischer Wunsch oder Beschluss, der eine Pause fordert, hat für sich genommen keine rechtliche Wirkung auf eine bereits erteilte Genehmigung. Es gibt dagegen ein rechtliches Instrument: den <b>sursis à statuer</b> (französische Zurückstellung der Entscheidung über einen Bauantrag). Wenn ein kommunaler Bebauungsplan (plan local d'urbanisme) aufgestellt oder überarbeitet wird, kann die Gemeinde ihre Antwort auf einen Bauantrag um höchstens zwei Jahre zurückstellen (code de l'urbanisme, Art. L.424-1). Eine allgemeine landesweite Pause setzte dagegen ein Gesetz oder eine Verordnung voraus. Auf dieser Website wird ein Moratorium als belegte Tatsache ausgewiesen, nie als Bewertung.",
+    },
+    {
+      q: "Wer kann eine Baustelle stoppen? Was kann das Verwaltungsgericht entscheiden?",
+      a: "Mehrere Wege, mit unterschiedlicher Wirkung. <b>Das Verwaltungsgericht</b>: Ein Rechtsbehelf gegen eine Baugenehmigung oder eine Genehmigung stoppt die Arbeiten nicht von selbst. Um sie rasch auszusetzen, braucht es ein <b>référé-suspension</b> (französisches Eilverfahren zur Aussetzung einer Verwaltungsentscheidung), das nur bei Dringlichkeit und ernsthaften Zweifeln an der Rechtmäßigkeit gewährt wird (code de justice administrative, Art. L.521-1). In der Hauptsache kann das Gericht die Genehmigung aufheben oder dem Projektträger eine Frist zur Behebung eines heilbaren Mangels setzen (code de l'urbanisme, Art. L.600-5-1). Diese Entscheidungen können grundsätzlich in der Berufung und dann vor dem Conseil d'État angefochten werden. <b>Der Bürgermeister oder der Präfekt</b>: Sie können die Einstellung von Arbeiten anordnen, die ohne Genehmigung oder abweichend davon ausgeführt werden (code de l'urbanisme, Art. L.480-2); bei einer klassifizierten Anlage kann der Präfekt den Betreiber förmlich abmahnen und dann den Betrieb aussetzen (code de l'environnement, Art. L.171-8). <b>Der Projektträger</b> schließlich kann aus finanziellen, technischen oder kommerziellen Gründen pausieren oder aufgeben.",
+    },
+    {
+      q: "Kann ein ausgesetztes Projekt oder eines unter Moratorium wieder anlaufen?",
+      a: "Ja, in mehreren Fällen: Der sursis à statuer endet (an seinem Ende muss sich die Gemeinde innerhalb von zwei Monaten äußern, wenn der Antragsteller seinen Antrag bestätigt); eine Aussetzung wird vom Gericht aufgehoben; die Genehmigung wird nachträglich geheilt; eine Aufhebung wird in der Berufung aufgehoben; oder der Projektträger reicht einen neuen Antrag ein. Umgekehrt erlischt eine Baugenehmigung: in der Regel, wenn die Arbeiten nicht innerhalb von drei Jahren beginnen oder länger als ein Jahr unterbrochen werden; diese Frist kann zweimal um ein Jahr verlängert werden (code de l'urbanisme, Art. R.424-17 und R.424-21). Ein stillstehendes Projekt ist also nicht zwingend ein aufgegebenes – deshalb entfernen wir es nie ohne Quelle.",
+    },
+    {
+      q: "Was bedeutet „angekündigt“ in einem Profil?",
+      a: "Dass das Rechenzentrum noch nicht in Betrieb ist: Projekt öffentlich gemacht, im Genehmigungsverfahren oder im Bau. Solange es nicht in Betrieb ist, erhält es keine endgültige Bewertung, sondern eine vorläufige Spanne, berechnet aus dem, was die Region vorgibt.",
+    },
+    {
+      q: "Wer sind Sie, und wie bleiben Sie unabhängig?",
+      a: "Eine unabhängige Beobachtungsstelle, gegründet von Franck Bardol. Die Methode ist offen, bewertete Einrichtungen bezahlen nicht, und unsere Arbeitsweise ist im Abschnitt <a href='#open'>Offenes Modell</a> beschrieben.",
+    },
+  ],
+  contactTitle: "Ein Projekt vorschlagen oder die Beobachtungsstelle kontaktieren.",
+  contactCta: "Kontakt",
+};
+
 /** La table servie au gabarit : `ACCUEIL[lang]`. */
-export const ACCUEIL: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const ACCUEIL: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
 
 /**
  * Les trois chiffres de « pourquoi maintenant », remplis — `chiffresAccueil(lang)`.

@@ -15,6 +15,7 @@
 // AVANT le build. Ne pas confondre les deux.
 
 import type { Langue, LangueDeclaree } from "./langues";
+import { cheminDeFiche, cheminDePage, cheminDePortrait } from "../config/routes";
 
 const FR = {
   title: "Le portrait du site — ScoreMyDataCenter",
@@ -247,5 +248,87 @@ const NL: typeof FR = {
   ],
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+// 🔴 LIENS — en attendant les routes /de/ : chaque lien interne part vers la page ANGLAISE
+// de la même famille. `cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI` tant que
+// `FAMILLES` (config/routes.ts) n'a pas de colonne `de` ; le jour où elle existe, le lien la
+// suit sans qu'on rouvre cette table. Un lecteur allemand n'atterrit jamais sur une page
+// française.
+const DE: typeof FR = {
+  title: "Das Standortporträt – ScoreMyDataCenter",
+  metaDescription: "Jedes Rechenzentrum hat bei uns zwei Seiten: das technische Profil und das Standortporträt. Dieselben Fakten, zwei Leserschaften – die Analystin und der Anwohner.",
+  tagline: "Unabhängige Beobachtungsstelle",
+  h1: "Das Standortporträt",
+  lead: "Jeder bewertete Standort hat bei uns <strong>zwei Seiten</strong>. Dieselben Fakten, dieselben Quellen – das Porträt ergänzt nur, in Frankreich, die amtlichen Wahlergebnisse der Gemeinde –, aber zwei Leserschaften, die weder dieselbe Zeit noch dieselbe Frage haben. Wer beide vermengt, verliert eine davon.",
+
+  twoTitle: "Zwei Seiten, zwei Leserschaften",
+  portraitFor: "Das Standortporträt",
+  portraitWho: "Für alle, die nebenan wohnen, im Gemeinderat sitzen oder über das Thema berichten.",
+  portraitBullets: [
+    "Was die Bewertung <strong>am stärksten beeinflusst</strong>, in drei Punkten",
+    "Wo das Verfahren steht und <strong>bis wann</strong> man noch handeln kann",
+    "Was noch einzufordern ist, <strong>und bei wem</strong>",
+    "Gemacht, um ausgedruckt und auf den Tisch gelegt zu werden",
+  ],
+  sheetFor: "Das technische Profil",
+  sheetWho: "Für alle, die Indikatoren lesen: Betreiber, Analysten, Versicherer, Ingenieurbüros.",
+  sheetBullets: [
+    "Die <strong>sechsundzwanzig Indikatoren</strong>, einzeln",
+    "Jeder Wert mit <strong>Quelle und Datum</strong>",
+    "Der Status jeder Messung: gemessen, angekündigt, in den Unterlagen nicht enthalten",
+    "Vergleichbare Standorte, nach demselben Raster bewertet",
+  ],
+  demoPortraitHref: `${cheminDePortrait("de", "fr-campus-ia-fouju")}`,
+  demoPortraitLabel: "Ein Porträt ansehen: Campus IA Fouju →",
+  demoSheetHref: `${cheminDeFiche("de", "fr-campus-ia-fouju")}`,
+  demoSheetLabel: "Das Profil desselben Standorts →",
+  notSimplified: "Das Porträt ist keine vereinfachte Fassung des Profils. Es lässt nichts weg: Es ordnet anders, und es geht bis zu der Frage, die das Profil nicht stellt – „Und was tue ich jetzt?“.",
+
+  addsTitle: "Was das Porträt ergänzt",
+  adds: [
+    {
+      icon: "measure",
+      title: "Die entscheidenden Punkte",
+      body: "Drei, nicht sechsundzwanzig. Ausgewählt durch die Berechnung, nicht durch uns: zuerst der Faktor, den das Rechenmodell als dominierend ausweist, dann das, was das <strong>Gebiet vorgibt</strong>, vor dem, was der <strong>Projektträger ankündigt</strong>. Der Unterschied zählt: Das eine ist nicht verhandelbar, das andere schon.",
+    },
+    {
+      icon: "transparency",
+      title: "Wo das Verfahren steht, und bis wann",
+      body: "Die Rechtsbehelfsfrist, das Fenster für Stellungnahmen, der Beschwerdeweg nach Inbetriebnahme – gelesen <strong>im Gesetzestext des betreffenden Landes oder Bundesstaats</strong>, nie in einem Kommentar. Wenn wir ihn nicht gelesen haben, sagen wir es und geben an, was man stattdessen erfragen sollte.",
+    },
+    {
+      icon: "local",
+      title: "Was noch einzufordern ist",
+      body: "Jede Frage ergibt sich aus einem Indikator, zu dem die Unterlagen keine Angabe machen, und sie richtet sich nach dem Stand des Verfahrens: „vor der Antragstellung zu erfragen“, „im Beteiligungsverfahren einzubringen“, „in die Genehmigung aufnehmen zu lassen“, „im Rahmen der Auflagen einzufordern“. Eine Frage ohne ihr Verb ist ein bloßer Wunsch.",
+    },
+  ],
+
+  refuseTitle: "Was es nicht tut",
+  refuse: [
+    "<strong>Keine Aussage zur Gesundheit.</strong> Wir messen keine gesundheitlichen Auswirkungen und behaupten auch nicht, dies zu tun. Wir veröffentlichen, was in den Unterlagen steht – und was dort nicht steht.",
+    "<strong>Kein von Hand geschriebener Satz.</strong> Alles, was Sie in einem Porträt lesen, ist aus denselben Daten abgeleitet wie das Profil. Ein Satz, der im Einzelfall formuliert wird, wäre eine Behauptung, die niemand überprüfen könnte – und sie wäre hervorgehoben, also würde man ihr glauben.",
+    "<strong>Kein Buchstabe, den das Profil zurückhält.</strong> Wenn die Bewertung eines Standorts oder einer Säule nicht veröffentlichungsfähig ist, erscheint sie auch hier nicht. Beide Seiten sagen dasselbe – oder sie sagen nichts.",
+  ],
+
+  madeTitle: "Wie es entsteht",
+  madeBody: `Porträt und Profil lesen <strong>dasselbe Artefakt</strong>, erzeugt durch dieselbe Berechnung. Nichts wird doppelt erfasst, also kann nichts auseinanderlaufen. Die Fragen stammen aus einer Tabelle „Indikator × Status × Verfahrensstand“; das Verfahren aus einem Dossier, in dem jede Aussage ihren Gesetzesartikel, einen Link zum Text und das Datum trägt, an dem wir ihn gelesen haben. Wenn eine Rechtsordnung nicht gelesen ist, erfindet das Porträt sie nicht: Es sagt, was ohne sie wahr bleibt. <a href="${cheminDePage("de", "methodologie")}">Die Methode</a> und <a href="${cheminDePage("de", "note-pas-a-pas")}">die Bewertung Schritt für Schritt</a> erläutern die Berechnung.`,
+
+  findTitle: "Das Porträt eines Standorts finden",
+  findBody: "Es gibt keine Liste der Porträts: Es gibt eines pro bewertetem Standort, und man erreicht es über den Standort. Gehen Sie vom Ort aus oder von der Bewertung.",
+  mapHref: `${cheminDePage("de", "carte")}`,
+  mapLabel: "Auf der Karte suchen →",
+  rankHref: `${cheminDePage("de", "classement")}`,
+  rankLabel: "Die Rangliste durchsehen →",
+  examplesIntro: "Drei Beispiele, drei unterschiedliche Situationen:",
+  examples: [
+    { href: `${cheminDePortrait("de", "fr-campus-ia-fouju")}`, name: "Campus IA Fouju", why: "Projekt im Genehmigungsverfahren in Seine-et-Marne: Das Fenster für Stellungnahmen ist offen, und das französische Verfahren ist vollständig gelesen." },
+    { href: "/dc/us-stamp-data-center/portrait/", name: "STAMP Data Center (New York)", why: "angekündigtes Projekt in den Vereinigten Staaten: verpflichtende Anhörung der Wirtschaftsförderungsagentur, SEQRA-Prüfung, Rechtsbehelf innerhalb von vier Monaten." },
+    { href: "/dc/us-microsoft-hoffman-estates-campus/portrait/", name: "Hoffman Estates (Illinois)", why: "ein Bundesstaat, dessen Gesetz wir noch nicht gelesen haben: Das Porträt sagt, was wahr bleibt, und was man stattdessen erfragen sollte." },
+  ],
+};
+
 /** La table servie au gabarit : `PORTRAIT_EXPLAINER[lang]`. */
-export const PORTRAIT_EXPLAINER: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const PORTRAIT_EXPLAINER: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

@@ -72,5 +72,25 @@ const NL: typeof FR = {
   error: "Versturen is mislukt. Probeer het opnieuw, of schrijf ons: contact@scoremydatacenter.org",
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+const DE: typeof FR = {
+  kicker: "Ihre Meinung",
+  title: "Ist unsere Arbeit für Sie nützlich? Sagen Sie es uns. Fehlt etwas? Sagen Sie es uns auch.",
+  usefulLabel: "Was ist für Sie an ScoreMyDataCenter nützlich?",
+  usefulHint: "Die Karte, eine Bewertung, die Methode, ein Bericht … in Ihren eigenen Worten.",
+  missingLabel: "Und was fehlt Ihnen?",
+  missingHint: "optional",
+  nameLabel: "Ihr Name und Ihre Funktion",
+  namePlaceholder: "Z. B.: Anna Schmidt, Gemeinderätin",
+  consentLabel: "Ich bin einverstanden, dass dieses Feedback mit meinem Namen und meiner Funktion veröffentlicht wird.",
+  consentNote: "Ohne dieses Häkchen erreicht uns Ihre Nachricht trotzdem – sie bleibt privat.",
+  submit: "Senden",
+  thanks: "Vielen Dank! Ihre Meinung ist bei uns angekommen – wir lesen alles.",
+  error: "Das Senden ist fehlgeschlagen. Versuchen Sie es erneut, oder schreiben Sie uns: contact@scoremydatacenter.org",
+};
+
 /** La copie du bandeau d'avis : `FEEDBACK[lang]`. */
-export const FEEDBACK: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const FEEDBACK: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

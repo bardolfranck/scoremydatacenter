@@ -69,5 +69,18 @@ const NL: typeof FR = {
   interrogation: "?",
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+const DE: typeof FR = {
+  place: "Rechenzentrum in {municipality}",
+  placeNear: "Rechenzentrum bei {reference_place} ({municipality})",
+  near: "bei",
+  placeFallback: "Rechenzentrum",
+  colon: ": ",
+  interrogation: "?",
+};
+
 /** Les chaînes partagées : `COMMUN[lang]`. */
-export const COMMUN: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const COMMUN: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

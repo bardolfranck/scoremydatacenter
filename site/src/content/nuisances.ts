@@ -15,6 +15,7 @@
 // AVANT le build. Ne pas confondre les deux.
 
 import type { Langue, LangueDeclaree } from "./langues";
+import { cheminDePage } from "../config/routes";
 
 // Les deux URL citées par la prose, UNE fois : chaque page en portait sa copie. Ce sont des
 // adresses, pas des mots — elles ne se traduisent pas, et les deux langues citent les mêmes
@@ -307,8 +308,100 @@ const NL: typeof FR = {
   ],
 };
 
+// ── ALLEMAND — EN PRÉPARATION (2026-12-01). Rédigé par un agent natif (livraison
+// `_held-de-site*-2026-12-01`), câblé ici dans la structure du néerlandais. AUCUNE page ne
+// le sert : `de` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la décision de
+// Franck.
+// 🔴 LIENS — en attendant les routes /de/ : chaque lien interne part vers la page ANGLAISE
+// de la même famille. `cheminDePage("de", …)` retombe sur `EDITION_DE_REPLI` tant que
+// `FAMILLES` (config/routes.ts) n'a pas de colonne `de` ; le jour où elle existe, le lien la
+// suit sans qu'on rouvre cette table. Un lecteur allemand n'atterrit jamais sur une page
+// française.
+const DE: typeof FR = {
+  title: "Der Lärm eines Rechenzentrums – wie viel, in welcher Entfernung, was geschrieben steht",
+  metaDescription: "Der Lärm eines Rechenzentrums: Dauerkühlung, Probeläufe von Notstromaggregaten, Kraftstofftanks, entnommenes Wasser. Wie viel, in welcher Entfernung und was die Umweltstellungnahmen tatsächlich dokumentieren.",
+  tagline: "Unabhängige Beobachtungsstelle",
+  h1: "Die Belästigungen durch Rechenzentren",
+  lead: `Über ein Rechenzentrum wird oft anhand seiner Gesamtbilanz diskutiert – Strom, Klima. Was man von der Straße aus erlebt, ist konkreter: ununterbrochener <strong>Lärm</strong>, <strong>Notstromaggregate</strong> im Probelauf, <strong>Kraftstofftanks</strong>, <strong>Wasser</strong>, das entnommen und wieder eingeleitet wird. In den 41 von uns ausgewerteten Stellungnahmen der <a href="${AE}" target="_blank" rel="noopener">französischen Umweltbehörde (autorité environnementale)</a> werden die Notstromaggregate am häufigsten genannt, vor den Kraftstofftanks und dem Lärm.`,
+
+  questionsH2: "Die Fragen, die uns gestellt werden",
+  questions: [
+    {
+      q: "In welcher Entfernung von einem Rechenzentrum kann man ruhig leben?",
+      r: `<p>Es gibt <strong>keinen gesetzlichen Mindestabstand</strong> zwischen einem Rechenzentrum und Wohnhäusern. Geregelt wird nicht die Entfernung, sondern die <strong>Pegelerhöhung</strong>: wie stark der Lärm beim Nachbarn ansteigt, wenn die Anlage in Betrieb ist. Die französische Verordnung (arrêté) vom 23. Januar 1997 lässt in der Regel <strong>+5&nbsp;dB(A) tagsüber und +3&nbsp;dB(A) nachts</strong> zu.</p>
+<p>Die Folge ist kontraintuitiv: <strong>Dieselbe Maschine wirkt nicht überall gleich</strong>. Eine ländliche Gegend, in der der Pegel nachts auf 30&nbsp;dB(A) sinkt, lässt fast keinen Spielraum, während ein Industriegebiet ihn aufnimmt. Zwei Häuser in gleicher Entfernung von zwei identischen Standorten erleben also nicht dasselbe.</p>
+<p>Deshalb veröffentlichen wir in jedem Profil die <strong>Entfernung zu den nächsten Wohnhäusern</strong>, sofern sie uns vorliegt: Sie ist der einzige Parameter, den niemand nachträglich korrigieren kann, und sie ist zusammen mit den übrigen Unterlagen zu lesen. <a href='${cheminDePage("de", "carte")}'>Suchen Sie den Standort in Ihrer Nähe auf der Karte</a>.</p>` },
+    {
+      q: "Ist es gesundheitlich riskant, in der Nähe eines Rechenzentrums zu leben?",
+      r: `<p>Wir sind keine Gesundheitsbehörde, und <strong>wir messen keine gesundheitlichen Auswirkungen</strong> – sie zu behaupten oder zu bestreiten, wäre gleichermaßen unredlich. Was wir sagen können, beruht auf den Fakten in den Unterlagen.</p>
+<p>Was in den von uns ausgewerteten Stellungnahmen der Umweltbehörde am häufigsten vorkommt: die <strong>Notstromaggregate</strong>, die <strong>Kraftstofftanks</strong> und der <strong>Lärm</strong>. Der nächtliche Lärm ist das beständigste Thema, weil er ununterbrochen ist und keine Pause kennt – das unterscheidet ein Rechenzentrum von einer Baustelle oder einer Straße.</p>
+<p>Wir veröffentlichen diese Elemente <strong>neben der Bewertung, nie in ihr</strong>, und wir sagen, worauf sie beruhen. Wann sich diese Fragen in einem Verfahren stellen, erfahren Sie unter <a href='${cheminDePage("de", "comprendre")}#rights'>Rechte und Zeitplan</a>.</p>` },
+  ],
+
+  mesure: {
+    avec: `Unser Korpus umfasst <strong>{sites} Standorte</strong>. Eine Messung der <strong>Entfernung zu den nächsten Wohnhäusern</strong> liegt für <strong>{habitations}</strong> von ihnen vor – der einzige Expositionsindikator, den wir selbst berechnen, überall auf dieselbe Weise.`,
+    sans: `Die <strong>Entfernung zu den nächsten Wohnhäusern</strong> ist der einzige Expositionsindikator, den wir selbst berechnen, überall auf dieselbe Weise; wir veröffentlichen sie in jedem Profil, für das sie uns vorliegt.`,
+  },
+  locale: "de-DE",
+  sections: [
+    { icone: "noise", h2: "Der Lärm, die alltägliche Belästigung",
+      corps: `<p>Ein Rechenzentrum steht nie still: Es führt ununterbrochen die Wärme seiner Maschinen ab. Der Lärm kommt also nicht vom Gebäude, sondern von dem, was darauf und darum herum steht – <strong>Ventilatoren, Rückkühler, Kältemaschinen</strong> –, und er ist <strong>ununterbrochen, tags und nachts</strong>. Das unterscheidet ihn von einer Baustelle oder einer Straße: Es gibt keine ruhigen Phasen.</p>
+<p>Drei Dinge zählen mehr als der reine Pegel:</p>
+<ul>
+<li><strong>Der Abstand zum Hintergrundgeräusch</strong>, nicht der absolute Dezibelwert. Das französische Recht der klassifizierten Anlagen (ICPE) arbeitet mit der „Emergenz“, der Pegelerhöhung: Die Verordnung vom 23. Januar 1997 lässt beim Nachbarn in der Regel <strong>+5 dB(A) tagsüber und +3 dB(A) nachts</strong> zu, mit einer Obergrenze an der Grundstücksgrenze von etwa 70 dB(A) tagsüber und 60 dB(A) nachts. Unmittelbare Folge: Eine ländliche Gegend, in der der Pegel nachts auf 30 dB(A) sinkt, lässt fast keinen Spielraum, während dieselbe Maschine in einem Gewerbegebiet untergeht. <strong>Dieselbe Anlage ist nicht überall akzeptabel.</strong></li>
+<li><strong>Die Entfernung zu den nächsten Wohnhäusern.</strong> Sie ist der einzige Parameter, den niemand nachträglich korrigieren kann, und deshalb messen wir ihn Standort für Standort.</li>
+<li><strong>Die Tonhaltigkeit.</strong> Ein Pfeifen oder Brummen auf einer ausgeprägten Frequenz fällt bei gleichem Pegel viel stärker auf als ein diffuses Rauschen; die Regulierung behandelt es deshalb gesondert.</li>
+</ul>
+<p>Die Kühltechnik verändert die Lage: Ein luftgekühlter Standort setzt auf große Ventilatorenreihen, die <strong>gerade bei Hitzewellen schneller laufen</strong> – wenn die Fenster offen stehen. Ein adiabatisch oder mit Wasser gekühlter Standort ist leiser, verbraucht aber Wasser. Flüssigkeitskühlung direkt an den Chips reduziert die Ventilatoren weiter. <strong>Es gibt keine Wahl ohne Kehrseite</strong>: Lärm, Wasser und Strom werden gegeneinander abgewogen.</p>` },
+
+    { icone: "engine", h2: "Die Notstromaggregate: warum sie eine Belästigung sind",
+      corps: `<p>Diese Motoren erzeugen im Normalbetrieb nichts. Sie sind dafür da, dass der Standort einen Netzausfall übersteht – und ein Rechenzentrum dimensioniert seinen Bestand so, dass er <strong>die gesamte</strong> Last trägt, Kühlung inklusive, mit Redundanz. Der Größenordnung nach hat ein Standort mit mehreren Dutzend Megawatt also <strong>mehrere Dutzend Motoren</strong> von der Größe eines Schiffsmotors. Das ist ein Notkraftwerk am Stadtrand.</p>
+<p>Die Nachbarschaft hört sie nicht bei Stromausfällen, die selten sind. Sie hört sie bei den <strong>regelmäßigen Probeläufen</strong>, die vorgeschrieben sind, damit sie sicher anspringen: typischerweise ein Probelauf pro Monat und Maschine, dazu einmal jährlich ein längerer Lastlauf. Ein Standort mit dreißig Motoren hat also <strong>sehr regelmäßig</strong> Probeläufe, und das ist in den Unterlagen, die wir lesen, mit Abstand der häufigste Anlass für Spannungen.</p>
+<p>Ab wann ist es „viel“? Zwei Anhaltspunkte statt einer Zahl: die <strong>Gesamtleistung</strong> der Aggregate – oberhalb einer bestimmten thermischen Schwelle fällt die Anlage unter ein strengeres Genehmigungsregime für klassifizierte Anlagen (ICPE) – und das <strong>Verhältnis dieser Leistung zur Größe der Gemeinde</strong>. Dieses zweite Verhältnis erklärt, warum dasselbe Projekt in einem Industriegebiet geräuschlos durchgeht und anderswo blockiert wird.</p>` },
+
+    { icone: "fuel", h2: "Die Kraftstofftanks: erst die Menge, dann der Stoff",
+      corps: `<p>Wer Aggregate hat, braucht Vorräte: Die Motoren müssen mehrere Stunden, manchmal mehrere Tage ohne Lieferung laufen können. Die Unterlagen geben daher ein <strong>Lagervolumen</strong> an, und dieses Volumen erfassen wir.</p>
+<p>Der angegebene Kraftstoff variiert: Manche Stellungnahmen nennen hydriertes Pflanzenöl, andere Heizöl oder Diesel.</p>
+<p>Und? Der Stoff zählt weniger als drei Dinge:</p>
+<ul>
+<li><strong>Die gelagerte Menge.</strong> Sie bestimmt das Risiko: Einige Kubikmeter und mehrere hundert werden nicht gleich gehandhabt, und es sind Mengenschwellen – nicht die Art des Produkts –, die die strengsten Pflichten auslösen.</li>
+<li><strong>Die Rückhaltung.</strong> Doppelwandige Tanks, Auffangbecken, die sowohl den Kraftstoff als auch das Löschwasser eines Brandes zurückhalten können: Hier entscheidet sich das Wesentliche. Ein nicht zurückgehaltener Austritt in der Nähe einer Trinkwasserfassung oder eines Gewässers ist das Szenario, das die Prüfbehörden beunruhigt.</li>
+<li><strong>Was bei den Probeläufen aus dem Auspuff kommt.</strong> Stickoxide und Feinstaub, auf Dachhöhe, während der Arbeitszeiten.</li>
+</ul>
+<p>Was ist also vorbildlich? <strong>Weniger Volumen, besser zurückgehalten</strong>, und ein emissionsärmerer Kraftstoff. Hydriertes Pflanzenöl senkt die Emissionen deutlich und ist nicht fossilen Ursprungs – aber es brennt und wird in denselben Tanks gelagert: Es verbessert die Bilanz, es beseitigt nicht das Risiko.</p>` },
+
+    { icone: "water", h2: "Das Wasser: die Menge, aber auch die Einleitung",
+      corps: `<p>Mit Wasser zu kühlen kostet viel weniger Strom als mit Luft – es ist dieselbe Abwägung wie oben, von der anderen Seite betrachtet. Zwei Fragen stellen sich dann: <strong>wie viel</strong> entnommen wird und <strong>aus welcher Ressource</strong>. Eine bescheidene Menge aus einem Einzugsgebiet, das im Sommer bereits unter Druck steht, wiegt schwerer als eine große Menge anderswo.</p>
+<p>Die Einleitung ist die vergessene Hälfte des Themas: Das Wasser fließt <strong>wärmer</strong> zurück, salzhaltiger und gegen Kalkablagerungen und Legionellen behandelt. Die Frage für eine Gemeinde lautet also nicht nur „wie viel“, sondern „<strong>wohin, mit welcher Temperatur, mit welcher Behandlung</strong>“.</p>` },
+
+    { icone: "energy", h2: "Der Strom: die unsichtbare Belastung",
+      corps: `<p>Man hört und riecht ihn nicht, aber oft gibt er den Ausschlag. Ein Netzanschluss mit hoher Leistung belegt Netzkapazität, die anderen Nutzungen in der Region – Industrie, Wohnen, Verkehr – über Jahre fehlen wird, und die Warteschlange dafür zählt in Jahren. Er erklärt auch, warum die Zahl der Aggregate so groß ist: Je leistungsstärker der Standort, desto umfangreicher seine Notstromversorgung.</p>` },
+
+    { icone: "hidden", h2: "Das „Verborgene“",
+      corps: `<p>Ein Betreiber präsentiert sich über seine Energieeffizienz. Seine Notstromaggregate, seine Tanks oder die Schallprognose, die die Umweltbehörde von ihm verlangt, stellt er selten heraus. <strong>Der Abstand zwischen einer Werbebroschüre und dem Inhalt einer Umweltprüfungsunterlage ist für sich genommen eine Information</strong> – und das Material dieser Seite.</p>` },
+
+    { icone: "hazard", h2: "Wenn der Standort selbst ein Risiko darstellt",
+      corps: `<p>Manche Projekte lagern vor Ort große Mengen Kraftstoff, Lithium-Ionen-Batterien oder sogar Wasserstoff. Der Standort <strong>trägt</strong> dann eine Gefahr, statt ihr nur ausgesetzt zu sein – das ist keine Belästigung mehr, sondern ein Risiko, und es wird in der Sicherheitsanalyse (étude de dangers) behandelt. Wir veröffentlichen diese Elemente <strong>zur Information, neben der Bewertung</strong>, solange die Abdeckung es nicht erlaubt, sie zu bewerten, ohne den Vergleich zwischen Standorten zu verzerren.</p>` },
+
+    { icone: "measure", h2: "Wo unsere Messung steht",
+      corps: `<p>{mesure} Die Einzelheiten zu den Belästigungen stammen dagegen aus den <strong>41 ausgewerteten Umweltstellungnahmen</strong>: aus Projekten, die eine Umweltprüfung durchlaufen haben, <strong>nicht aus dem gesamten Bestand</strong>. Diese Fakten werden <strong>neben der Bewertung veröffentlicht, nicht in ihr</strong>.</p>
+<p>Siehe <a href='${cheminDePage("de", "acceptabilite")}'>die gesellschaftliche Akzeptanz von Rechenzentren</a>, <a href='${cheminDePage("de", "carte")}'>die Karte der Standorte</a> und <a href='${cheminDePage("de", "methodologie")}'>die Methode</a>.</p>` },
+  ],
+
+  details: [
+    { resume: "Mehr erfahren – was ist die Stellungnahme der französischen Umweltbehörde wert?",
+      corps: `<p>Für Projekte dieser Größe muss der Projektträger einen <strong>UVP-Bericht (étude d'impact)</strong> vorlegen. Eine von der genehmigenden Stelle getrennte Behörde prüft ihn und gibt eine <strong>öffentliche Stellungnahme</strong> ab: die <a href="${AE}" target="_blank" rel="noopener">Umweltbehörde (autorité environnementale)</a>, in den Regionen meist eine <a href="${MRAE}" target="_blank" rel="noopener">regionale Umweltbehörde (MRAe)</a>.</p>
+<p>Was diese Stellungnahme <strong>ist</strong>: eine fachliche Prüfung der <em>Qualität der Unterlagen</em> und der Art, wie das Projekt die Umwelt berücksichtigt, mit Empfehlungen. Was sie <strong>nicht ist</strong>: eine Genehmigung oder eine Ablehnung. Die Stellungnahme entscheidet nicht über das Projekt.</p>
+<p>Dennoch ist sie kein Beiwerk. Der Projektträger muss <strong>schriftlich darauf antworten</strong>, und Stellungnahme wie Antwort werden <strong>den öffentlich ausgelegten Unterlagen beigefügt</strong>; die genehmigende Behörde muss ihre Entscheidung mit Blick auf diese Elemente begründen. In der Praxis zwingt eine Stellungnahme, die eine Lücke benennt, zur Ergänzung der Unterlagen und dient Mandatsträgern und Anwohnern während der Beteiligung als Grundlage. <strong>Sie ist das nützlichste Dokument, das man lesen kann, bevor man sich eine Meinung zu einem Projekt bildet</strong> – und unser Ausgangsmaterial.</p>` },
+
+    { resume: "Mehr erfahren – wie der Lärm eines Projekts beurteilt wird",
+      corps: `<p>Vor Baubeginn misst ein Akustiker das <strong>vorhandene Hintergrundgeräusch</strong>, tagsüber und nachts, an den nächstgelegenen Wohnhäusern. Anschließend modelliert er den Standort im Betrieb und vergleicht: Beurteilt wird der <strong>Abstand</strong> zwischen beiden, nicht der Pegel der Maschine. Daraus folgen Zusagen – Schallschutzwände, Einhausungen, nachts gedrosselte Ventilatoren, eingeschränkte Probeläufe am Abend –, und eine <strong>Kontrollmessung nach Inbetriebnahme</strong> wird in der Regel verlangt.</p>
+<p>Zwei klassische Schwachstellen, die beim Lesen der Stellungnahmen sichtbar werden: ein außerhalb der Saison oder an einem ungünstig gewählten Tag gemessenes Hintergrundgeräusch, das den verfügbaren Spielraum vergrößert; und eine Modellierung bei Nennleistung der Lüftung, obwohl die tatsächlichen Spitzen bei Hitzewellen auftreten. Daher der Wert der <strong>Messungen nach Inbetriebnahme</strong> und der Entfernung zu den Wohnhäusern: Über sie wird zumindest nicht nachverhandelt.</p>` },
+  ],
+};
+
 /** La table servie au gabarit : `NUISANCES[lang]`. */
-export const NUISANCES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL };
+export const NUISANCES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
 
 /**
  * La table avec sa phrase de mesure remplie — `nuisances(lang, sites, habitations)`.
