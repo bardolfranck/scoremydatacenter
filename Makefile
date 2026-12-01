@@ -423,7 +423,7 @@ collect-projects:
 # à produire un fichier vide, et elles disent ce qu'elles font.
 actu-latest:
 	@if [ -d "$(NEWSROOM)" ]; then \
-	  $(COLLECT).veille.actu --regen-latest --newsroom $(NEWSROOM) --public-data site/public/data; \
+	  $(COLLECT).veille.actu --regen-latest --regen-par-fiche --newsroom $(NEWSROOM) --public-data site/public/data; \
 	else \
 	  mkdir -p site/public/data/actu; \
 	  printf '{"generated_at": null, "items": []}\n' > site/public/data/actu/latest.json; \
