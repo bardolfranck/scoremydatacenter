@@ -423,12 +423,18 @@ collect-projects:
 # à produire un fichier vide, et elles disent ce qu'elles font.
 actu-latest:
 	@if [ -d "$(NEWSROOM)" ]; then \
-	  $(COLLECT).veille.actu --regen-latest --newsroom $(NEWSROOM) --public-data site/public/data; \
+	  $(COLLECT).veille.actu --regen-latest --regen-par-fiche --newsroom $(NEWSROOM) --public-data site/public/data; \
 	else \
 	  mkdir -p site/public/data/actu; \
 	  printf '{"generated_at": null, "items": []}\n' > site/public/data/actu/latest.json; \
 	  echo "actu-latest: pas de newsroom, latest.json vide emis (clone public / CI)"; \
 	fi
+	@# « Dans l'actualité » (Franck 2026-12-01) : la fiche et le portrait importent par-fiche.json au
+	@# build. Tant que la lane actu ne le produit pas (ou sans newsroom), on émet un fichier VIDE :
+	@# le bloc ne s'affiche alors nulle part, jamais un bloc vide ni un build cassé.
+	@test -f site/public/data/actu/par-fiche.json || \
+	  { mkdir -p site/public/data/actu; printf '{"generated_at": null, "fiches": {}}\n' > site/public/data/actu/par-fiche.json; \
+	    echo "actu-latest: par-fiche.json vide emis"; }
 
 # Weekly status proof (Franck 2026-09-17): PeeringDB → label model → newsroom sidecar
 # calibration/status-proof/status_check.json. The next `make prod-artifacts` puts « statut

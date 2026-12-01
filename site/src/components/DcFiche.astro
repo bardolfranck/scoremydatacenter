@@ -28,6 +28,7 @@ import DossierEnvironnemental from "./DossierEnvironnemental.astro";
 import DocumentsOfficiels from "./DocumentsOfficiels.astro";
 import DocumentsActeurs from "./DocumentsActeurs.astro";
 import DocumentsTiers from "./DocumentsTiers.astro";
+import Actualites from "./Actualites.astro";
 import LettresEnPastille from "./LettresEnPastille.astro";
 import { ESG, ESRS_PAR_PILIER } from "../content/esg";
 import methodologyData from "../../public/data/methodology.json";
@@ -1033,6 +1034,10 @@ const seoDesc = seoLead
       {dc.third_party_documents && (
         <DocumentsTiers documents={dc.third_party_documents} lang={lang} />
       )}
+
+      {/* « Dans l'actualité » (Franck 2026-12-01) : les articles qui citent ce site, retenus par
+          le gate du fil actu — tous ici, les 3 derniers sur le portrait. Hors note. */}
+      <Actualites dcId={dc.id} lang={lang} mode="fiche" />
 
       {/* Lecture ESG — une correspondance THÉMATIQUE, hors note, après le dossier et avant
           le tableau des indicateurs (même place que tout ce qui se lit À CÔTÉ de la note). */}

@@ -1347,6 +1347,16 @@ sup a { color: var(--accent); font-weight: 750; }
 /* Contributions et recours de tiers (2026-11-30) : DÉCLARATIONS aussi, même gabarit que les
    acteurs (les deux camps présentés pareil) ; la procédure et l'attestation sur leur ligne. */
 .fiche-docs-tiers { border-style: dashed; background: transparent; }
+/* « Dans l'actualité » (2026-12-01) : liste sobre, la date d'abord, une pastille pour l'incident. */
+.actu-site { margin: 1.5rem 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--wash, #f6f5f0); }
+.actu-site-fiche { margin: 0 32px 6px; }
+.actu-site-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+.actu-site-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.6rem; }
+.actu-site-date { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; }
+.actu-site-editeur { font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.actu-site-list a { overflow-wrap: anywhere; }
+.actu-site-incident { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; padding: 0.05rem 0.45rem; border-radius: 999px; border: 1px solid currentColor; color: var(--ink); }
+.actu-site-plus { margin: 0.6rem 0 0; font-size: 0.9rem; }
 .fiche-docs-proc, .fiche-docs-atteste { flex-basis: 100%; font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
 .fiche-docs-sous { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
 .fiche-docs-sous-titre { margin: 0 0 4px; font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); }
