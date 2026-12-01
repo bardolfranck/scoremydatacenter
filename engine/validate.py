@@ -95,6 +95,7 @@ GEO_WAIVERS = {
     # fr-cloudhq / fr-digital-realty / fr-gazel-energie : CORRIGÉES 2026-09-29 (vrai site localisé,
     # détecteur 2-oracles + test bâtiment passés) — sorties des dérogations.
     "fr-microsoft": "2026-09-29 — Petit-Landau : greenfield agricole ~36 ha le long du Rhin, site réel non localisé (permis suspendus MRAe) ; coordonnée au niveau commune, indicateurs de point en not_collected ; déblocage = plan cadastral du dossier d'enquête",
+    "fr-nexeren-05-reventin-vaugris": "2026-12-01 — point = adresse publiée par l'exploitant (242 route du Barrage, nexeren.com/nos-datacenters/rvs/), géocodée AU NUMÉRO (Géoplateforme 0,95), recalage 993 m depuis un lead DCmag (newsroom 0076e4c7) ; hors bâtiment (26 m d'un bureau, 41 m d'un bâtiment industriel, aucun bâtiment OSM identifié comme le DC) et à 143 m du centre GeoNames d'une petite commune : PAS une géo fabriquée. Sortie = bâtiment du DC identifié (plan, cadastre ou OSM)",
     "ch-green-datacenter-zurich-metro": "2026-09-29 — périmètre EU, correction à cadrer",
     "ch-stack-infrastucture-zur01": "2026-09-29 — périmètre EU, correction à cadrer",
     "ch-stack-infrastucture-zurl1": "2026-09-29 — périmètre EU, correction à cadrer",
