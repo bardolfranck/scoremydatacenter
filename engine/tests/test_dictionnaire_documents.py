@@ -323,7 +323,7 @@ def test_chaque_pays_du_corpus_a_sa_forme_accessible_depuis_dans_chaque_langue()
     jeux = [set(re.findall(r"^    ([A-Z]{2}):", b, re.M)) for b in blocs]
     assert all(j == jeux[0] for j in jeux)
     corpus = {"AT", "BE", "CH", "DE", "DK", "ES", "FI", "FR", "GB", "IE", "IL", "IT", "LU", "NL",
-              "NO", "PL", "PT", "SE", "SG", "US"}
+              "NO", "PL", "PT", "SE", "SG", "US", "CA", "NZ"}
     assert corpus <= jeux[0], f"manque : {corpus - jeux[0]}"
 
 

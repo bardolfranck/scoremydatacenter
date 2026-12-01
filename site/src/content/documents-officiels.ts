@@ -28,6 +28,7 @@ const FR = {
   paysAcces: {
     AT: "l'Autriche",
     BE: "la Belgique",
+    CA: "le Canada",
     CH: "la Suisse",
     DE: "l'Allemagne",
     DK: "le Danemark",
@@ -41,6 +42,7 @@ const FR = {
     LU: "le Luxembourg",
     NL: "les Pays-Bas",
     NO: "la Norvège",
+    NZ: "la Nouvelle-Zélande",
     PL: "la Pologne",
     PT: "le Portugal",
     SE: "la Suède",
@@ -109,6 +111,7 @@ const EN: typeof FR = {
   paysAcces: {
     AT: "Austria",
     BE: "Belgium",
+    CA: "Canada",
     CH: "Switzerland",
     DE: "Germany",
     DK: "Denmark",
@@ -122,6 +125,7 @@ const EN: typeof FR = {
     LU: "Luxembourg",
     NL: "the Netherlands",
     NO: "Norway",
+    NZ: "New Zealand",
     PL: "Poland",
     PT: "Portugal",
     SE: "Sweden",
@@ -186,6 +190,7 @@ const NL: typeof FR = {
   paysAcces: {
     AT: "Oostenrijk",
     BE: "België",
+    CA: "Canada",
     CH: "Zwitserland",
     DE: "Duitsland",
     DK: "Denemarken",
@@ -199,6 +204,7 @@ const NL: typeof FR = {
     LU: "Luxemburg",
     NL: "Nederland",
     NO: "Noorwegen",
+    NZ: "Nieuw-Zeeland",
     PL: "Polen",
     PT: "Portugal",
     SE: "Zweden",
@@ -267,6 +273,7 @@ const DE: typeof FR = {
   paysAcces: {
     AT: "Österreich",
     BE: "Belgien",
+    CA: "Kanada",
     CH: "der Schweiz",
     DE: "Deutschland",
     DK: "Dänemark",
@@ -280,6 +287,7 @@ const DE: typeof FR = {
     LU: "Luxemburg",
     NL: "den Niederlanden",
     NO: "Norwegen",
+    NZ: "Neuseeland",
     PL: "Polen",
     PT: "Portugal",
     SE: "Schweden",
