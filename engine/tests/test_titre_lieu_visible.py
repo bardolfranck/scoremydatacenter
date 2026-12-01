@@ -60,7 +60,13 @@ def _visible() -> int:
 # us-crane-clean-energy-center-three-mile-island-unit-1-restart (relance d'une centrale) et
 # us-ozaukee-county-distribution-interconnection-project-lighthouse (raccordement électrique).
 # La cohorte ne s'élargit pas : elle perd deux ids qui n'ont plus de page.
+# 2026-12-01 : 12 → 14, décision Franck. Le Canada entre au corpus (120 fiches PeeringDB) et
+# deux noms d'annuaire dépassent la largeur servie : « Equinix TR6 - Toronto, Brampton (formerly
+# Q9 Brampton 1/2/3) » et « … TR7 … (formerly Q9 Brampton 4/5) ». Le nom n'est pas réécrit
+# (pas de saisie manuelle) : le titre le raccourcit, la page le porte en entier.
 COHORTE_NOM_RACCOURCI = {
+    "ca-equinix-tr6-toronto-brampton-formerly-q9-brampton-1-2-3",
+    "ca-equinix-tr7-toronto-brampton-formerly-q9-brampton-4-5",
     "fr-bnp-paribas-centre-de-traitement-informatique-cti-marne-nord",
     "fr-maconnais-beaujolais-agglomeration-mba-et-datavest-capital",
     "fr-sm5-sm6-sm7-credit-mutuel-euro-information-verlinghem",
