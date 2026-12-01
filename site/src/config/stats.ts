@@ -59,6 +59,8 @@ export const COUNTRY_NAMES: Record<string, { fr: string; en: string; nl: string;
   PL: { fr: "Pologne", en: "Poland", nl: "Polen", de: "Polen" }, PT: { fr: "Portugal", en: "Portugal", nl: "Portugal", de: "Portugal" },
   SE: { fr: "Suède", en: "Sweden", nl: "Zweden", de: "Schweden" },
   SG: { fr: "Singapour", en: "Singapore", nl: "Singapore", de: "Singapur" },
+  CA: { fr: "Canada", en: "Canada", nl: "Canada", de: "Kanada" },
+  NZ: { fr: "Nouvelle-Zélande", en: "New Zealand", nl: "Nieuw-Zeeland", de: "Neuseeland" },
 };
 
 export const REGION_NAMES: Record<string, string> = {

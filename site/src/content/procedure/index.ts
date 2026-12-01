@@ -95,6 +95,11 @@ export const PROCEDURE: Record<string, ProcedureCountry | null> = {
   //      URA written permission, et l'appel au Minister for National Development) n'a pas
   //      été lue au TEXTE, donc elle n'est pas déclarée. Trou déclaré, pas omis.
   SG: null,
+  // CA et NZ (2026-12-01) : même trou déclaré que SG. Hors socle européen, et la procédure
+  // nationale (CA : lois provinciales d'aménagement ; NZ : Resource Management Act) n'a pas
+  // été lue au TEXTE, donc rien n'est déclaré.
+  CA: null,
+  NZ: null,
 };
 
 /** Pays dont le bloc national complète le socle européen plutôt que de s'y substituer. */
