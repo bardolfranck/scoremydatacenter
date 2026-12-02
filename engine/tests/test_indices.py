@@ -32,18 +32,19 @@ def _dc(dc_id, country, status="operational", power=10.0, verified=False,
     }
 
 
-def _result(score, conf=0.6):
-    return {"grades": {"site": {"grade": "?", "score": score,
+def _result(score, conf=0.6, grade="?"):
+    return {"grades": {"site": {"grade": grade, "score": score,
                                 "documentation": {"score": conf}}},
             "confidence": {"level": "medium", "score": conf}}
 
 
-def _country(cc, scores, verified=False, confs=None):
+def _country(cc, scores, verified=False, confs=None, site_a=False):
     dcs, results = {}, {}
     for i, sc in enumerate(scores):
         did = f"{cc.lower()}-{i:02d}"
         dcs[did] = _dc(did, cc, verified=verified and i == 0)
-        results[did] = _result(sc, (confs or [0.6] * len(scores))[i])
+        results[did] = _result(sc, (confs or [0.6] * len(scores))[i],
+                               grade="A" if site_a and i == 0 else "?")
     return dcs, results
 
 
@@ -55,10 +56,21 @@ def test_gate_reserve_a25_inside_aggregation():
     assert e["grade"] == "B" and e["reserved_from"] == "A"
     assert e["score"] >= 80  # the real score is kept
 
-    # with one third-party verification in the country, the A stands
+    # one third-party verification but NO site graded A: still reserved (Franck
+    # 2026-12-03 — the Swiss case: a country is never graded above all its sites)
     dcs2, results2 = _country("YY", [85, 90, 82, 88, 84], verified=True)
     e2 = build_indices(dcs2, METHODOLOGY, results2)["countries"]["YY"]
-    assert e2["grade"] == "A" and e2["reserved_from"] is None
+    assert e2["grade"] == "B" and e2["reserved_from"] == "A"
+
+    # a site graded A AND a third-party verification: the A stands
+    dcs3, results3 = _country("QQ", [85, 90, 82, 88, 84], verified=True, site_a=True)
+    e3 = build_indices(dcs3, METHODOLOGY, results3)["countries"]["QQ"]
+    assert e3["grade"] == "A" and e3["reserved_from"] is None
+
+    # a site graded A but no verification anywhere: reserved (the old rule holds)
+    dcs4, results4 = _country("WW", [85, 90, 82, 88, 84], site_a=True)
+    e4 = build_indices(dcs4, METHODOLOGY, results4)["countries"]["WW"]
+    assert e4["grade"] == "B" and e4["reserved_from"] == "A"
 
 
 def test_rule1_grade_never_without_documentation():
