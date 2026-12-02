@@ -333,8 +333,9 @@ const { variant, labels } = Astro.props;
         A: "#0b7a4b", B: "#6fa032", C: "#dfa918", D: "#cf6a1c", E: "#bf3b21", X: "#8fa0b3",
       };
       const isNA = (g: string) => g === "insufficient_data" || g === "en_attente";
-      const donutMarkers: Record<number, any> = {};
-      let donutOn: Record<number, any> = {};
+      // Clé = « source:cluster_id » — un cluster_id n'est unique qu'À L'INTÉRIEUR d'une source.
+      const donutMarkers: Record<string, any> = {};
+      let donutOn: Record<string, any> = {};
       let sitesHidden = false;
 
       const clusterCounts = Object.fromEntries(
@@ -344,16 +345,29 @@ const { variant, labels } = Astro.props;
             : ["==", ["get", "grade_site"], g], 1, 0]]]),
       );
 
+      // 🔴 UNE SOURCE PAR PAYS (Franck 2026-12-03) : un regroupement ne franchit JAMAIS une
+      // frontière. Avec une seule source, les sites de Toronto et Montréal fondaient dans la
+      // pastille du nord-est des États-Unis : un lecteur canadien ne voyait pas son pays sur
+      // la carte. Le regroupement reste géométrique À L'INTÉRIEUR d'un pays.
+      const parPays: Record<string, any[]> = {};
+      for (const f of geo.features as any[]) (parPays[f.properties?.country || "XX"] ??= []).push(f);
+      const SOURCES = Object.keys(parPays).sort().map((c) => `sites-${c}`);
+      const COUCHE = (src: string) => `dot-${src}`;
+      const COUCHES = SOURCES.map(COUCHE);
+
       const mountSites = () => {
-        map.addSource("sites", {
-          type: "geojson", data: geo,
+        for (const src of SOURCES) mountPays(src, parPays[src.slice(6)]);
+      };
+      const mountPays = (src: string, features: any[]) => {
+        map.addSource(src, {
+          type: "geojson", data: { type: "FeatureCollection", features },
           cluster: true, clusterRadius: 46, clusterMaxZoom: 11,
           clusterProperties: clusterCounts,
         });
         // Individual (unclustered) sites: colour = the public site letter, radius = the
         // coarse power tier (keeps "taille = puissance" once you zoom past the clusters).
         map.addLayer({
-          id: "site-dot", type: "circle", source: "sites",
+          id: COUCHE(src), type: "circle", source: src,
           filter: ["!", ["has", "point_count"]],
           paint: {
             // Un projet en PLAGE porte la couleur de sa note PROBABLE, mais en ANNEAU CREUX :
@@ -380,7 +394,7 @@ const { variant, labels } = Astro.props;
 
       // One HTML donut marker per on-screen cluster (the classic maplibre recipe): a ring
       // whose arcs are the REAL A→E share, the total at centre. Click → expand.
-      const donutEl = (props: any): HTMLElement => {
+      const donutEl = (props: any, src: string): HTMLElement => {
         const counts = RING.map((g) => props[g] || 0);
         const total = props.point_count as number;
         const r = total >= 60 ? 25 : total >= 15 ? 20 : 16;
@@ -405,7 +419,7 @@ const { variant, labels } = Astro.props;
         node.title = RING.filter((_, i) => counts[i] > 0)
           .map((g) => `${g === "X" ? "n/d" : g} : ${counts[RING.indexOf(g)]}`).join("   ");
         node.addEventListener("click", () => {
-          (map.getSource("sites") as any).getClusterExpansionZoom(props.cluster_id).then((z: number) => {
+          (map.getSource(src) as any).getClusterExpansionZoom(props.cluster_id).then((z: number) => {
             map.easeTo({ center: props._lngLat, zoom: Math.min(z + 0.4, 15), duration: 600 });
           });
         });
@@ -413,18 +427,21 @@ const { variant, labels } = Astro.props;
       };
 
       const updateDonuts = () => {
-        if (sitesHidden || !map.getSource("sites")) return;
-        const newOn: Record<number, any> = {};
-        for (const f of map.querySourceFeatures("sites") as any[]) {
-          if (!f.properties.cluster) continue;
-          const id = f.properties.cluster_id;
-          let m = donutMarkers[id];
-          if (!m) {
-            const props = { ...f.properties, _lngLat: f.geometry.coordinates };
-            m = donutMarkers[id] = new maplibregl.Marker({ element: donutEl(props) }).setLngLat(f.geometry.coordinates);
+        if (sitesHidden) return;
+        const newOn: Record<string, any> = {};
+        for (const src of SOURCES) {
+          if (!map.getSource(src)) continue;
+          for (const f of map.querySourceFeatures(src) as any[]) {
+            if (!f.properties.cluster) continue;
+            const id = `${src}:${f.properties.cluster_id}`;
+            let m = donutMarkers[id];
+            if (!m) {
+              const props = { ...f.properties, _lngLat: f.geometry.coordinates };
+              m = donutMarkers[id] = new maplibregl.Marker({ element: donutEl(props, src) }).setLngLat(f.geometry.coordinates);
+            }
+            newOn[id] = m;
+            if (!donutOn[id]) m.addTo(map);
           }
-          newOn[id] = m;
-          if (!donutOn[id]) m.addTo(map);
         }
         for (const id in donutOn) if (!newOn[id]) donutOn[id].remove();
         donutOn = newOn;
@@ -433,19 +450,23 @@ const { variant, labels } = Astro.props;
       // Watch kind-filter hides the graded corpus: dots (layer) + donuts (markers).
       toggleClusteredSites = (visible: boolean) => {
         sitesHidden = !visible;
-        if (map.getLayer("site-dot")) map.setLayoutProperty("site-dot", "visibility", visible ? "visible" : "none");
+        for (const c of COUCHES) if (map.getLayer(c)) map.setLayoutProperty(c, "visibility", visible ? "visible" : "none");
         if (visible) updateDonuts();
         else { for (const id in donutOn) donutOn[id].remove(); donutOn = {}; }
       };
 
       const startClusters = () => {
         mountSites();
-        map.on("click", "site-dot", (e: any) => {
-          ouvrirInfobulle(e.features[0].geometry.coordinates, e.features[0].properties);
+        for (const c of COUCHES) {
+          map.on("click", c, (e: any) => {
+            ouvrirInfobulle(e.features[0].geometry.coordinates, e.features[0].properties);
+          });
+          map.on("mouseenter", c, () => { map.getCanvas().style.cursor = "pointer"; });
+          map.on("mouseleave", c, () => { map.getCanvas().style.cursor = ""; });
+        }
+        map.on("data", (e: any) => {
+          if (typeof e.sourceId === "string" && e.sourceId.startsWith("sites-") && (map.getSource(e.sourceId) as any)?.loaded()) updateDonuts();
         });
-        map.on("mouseenter", "site-dot", () => { map.getCanvas().style.cursor = "pointer"; });
-        map.on("mouseleave", "site-dot", () => { map.getCanvas().style.cursor = ""; });
-        map.on("data", (e: any) => { if (e.sourceId === "sites" && (map.getSource("sites") as any)?.loaded()) updateDonuts(); });
         map.on("move", updateDonuts);
         map.on("moveend", updateDonuts);
 
