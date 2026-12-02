@@ -10,6 +10,12 @@ The five laws, encoded:
 3. The A-25 reserve lives INSIDE the aggregation: score >= 80 with no
    third-party verification anywhere in the country -> grade B,
    reserved_from "A", real score kept. Never a display-time patch.
+   🔴 AND no country A while none of its SITES carries a published A
+   (Franck 2026-12-03). One verified site used to lift the reserve for the
+   whole country: Switzerland went A on 2026-11-16 because ONE fiche
+   (Infomaniak D4, itself B 79.1) got third-party pieces, while its 56 other
+   sites were weakly documented and the corpus had 0 site graded A. A
+   country cannot be graded better than every one of its sites.
 4. equal_weight is the default; mw_weighted is emitted ONLY where local MW
    labels exist (>= 5 sites with known MW), always NEXT TO equal_weight;
    sensitivity_delta stays null until the run-1 estimator exists.
@@ -149,7 +155,8 @@ def build_indices(datacenters: dict[str, dict], methodology: dict,
         score = round(sum(scores) / n, 1)
         grade = _grade_for(score, thresholds)
         reserved_from = None
-        if grade == "A" and not _country_has_verification(c_sites):
+        site_a = any(r["grades"]["site"].get("grade") == "A" for _, r in published)
+        if grade == "A" and not (_country_has_verification(c_sites) and site_a):
             # Law 3 — the A-25 reserve INSIDE the aggregation, never at display.
             grade, reserved_from = "B", "A"
 
