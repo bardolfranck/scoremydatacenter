@@ -163,9 +163,9 @@ export const CH: ProcedureCountry = {
     },
     GE: {
       authority: {
-        fr: "le département cantonal pour l'autorisation de construire, puis la chambre administrative",
-        en: "the cantonal department for the building permit, then the administrative chamber",
-        nl: "het kantonnale departement voor de bouwvergunning, daarna de administratieve kamer",
+        fr: "le département cantonal pour l'autorisation de construire, puis le Tribunal administratif de première instance (TAPI), puis la chambre administrative de la Cour de justice",
+        en: "the cantonal department for the building permit, then the Administrative Court of First Instance (TAPI), then the administrative chamber of the Court of Justice",
+        nl: "het kantonnale departement voor de bouwvergunning, daarna de administratieve rechtbank van eerste aanleg (TAPI), daarna de administratieve kamer van de Cour de justice",
         de: "das kantonale Departement für die Baubewilligung, dann die chambre administrative (Verwaltungskammer)",
       },
       windows: {},
@@ -255,23 +255,23 @@ export const CH: ProcedureCountry = {
     },
     BS: {
       authority: {
-        fr: "le département cantonal pour l'autorisation de construire, puis le tribunal administratif",
-        en: "the cantonal department for the building permit, then the administrative court",
-        nl: "het kantonnale departement voor de bouwvergunning, daarna de bestuursrechter",
+        fr: "le département cantonal pour l'autorisation de construire, puis la commission de recours en matière de construction (Baurekurskommission), puis le tribunal administratif",
+        en: "the cantonal department for the building permit, then the building appeals commission (Baurekurskommission), then the administrative court",
+        nl: "het kantonnale departement voor de bouwvergunning, daarna de beroepscommissie voor bouwzaken (Baurekurskommission), daarna de bestuursrechter",
         de: "das kantonale Departement für die Baubewilligung, dann das Verwaltungsgericht",
       },
       windows: {},
       deadlines: [
         {
           text: {
-            fr: "Dix jours pour ANNONCER le recours par écrit au tribunal administratif, puis trente jours au plus pour en déposer les motifs. Manquer le premier délai ferme le second.",
-            en: "Ten days to DECLARE the appeal in writing to the administrative court, then at most thirty days to file its grounds. Missing the first closes the second.",
-            nl: "Tien dagen om het beroep schriftelijk AAN TE KONDIGEN bij de bestuursrechter, daarna hoogstens dertig dagen om de gronden in te dienen. De eerste termijn missen sluit de tweede af.",
+            fr: "Dix jours pour ANNONCER le recours par écrit à la commission de recours en matière de construction (Baurekurskommission), puis trente jours au plus pour en déposer les motifs. Manquer le premier délai ferme le second.",
+            en: "Ten days to DECLARE the appeal in writing to the building appeals commission (Baurekurskommission), then at most thirty days to file its grounds. Missing the first closes the second.",
+            nl: "Tien dagen om het beroep schriftelijk AAN TE KONDIGEN bij de beroepscommissie voor bouwzaken (Baurekurskommission), daarna hoogstens dertig dagen om de gronden in te dienen. De eerste termijn missen sluit de tweede af.",
             de: "Zehn Tage, um den Rekurs schriftlich beim Verwaltungsgericht ANZUMELDEN, dann höchstens dreißig Tage, um die Begründung einzureichen. Wer die erste Frist verpasst, verliert die zweite.",
           },
-          cite: "Gesetz über die Verfassungs- und Verwaltungsrechtspflege (SG 270.100), § 16",
-          url: "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/270.100",
-          verified: "2026-10-23",
+          cite: "Bau- und Planungsgesetz (SG 730.100), § 92 Abs. 1 ; Organisationsgesetz (SG 153.100), § 46",
+          url: "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/153.100",
+          verified: "2026-12-03",
         },
       ],
       documents: [],
@@ -287,14 +287,14 @@ export const CH: ProcedureCountry = {
       deadlines: [
         {
           text: {
-            fr: "Dix jours — le délai le plus court du corpus suisse — à compter de la remise de la décision.",
-            en: "Ten days — the shortest in the Swiss corpus — from service of the decision.",
-            nl: "Tien dagen — de kortste termijn van het Zwitserse corpus — te rekenen vanaf de afgifte van de beslissing.",
+            fr: "Dix jours à compter de la remise de la décision, comme à Bâle-Ville et Bâle-Campagne ; mais à Soleure le recours doit être motivé dans ces dix jours.",
+            en: "Ten days from service of the decision, as in Basel-Stadt and Basel-Landschaft; but in Solothurn the appeal must state its grounds within those ten days.",
+            nl: "Tien dagen te rekenen vanaf de afgifte van de beslissing, zoals in Basel-Stadt en Basel-Landschaft; maar in Solothurn moet het beroep binnen die tien dagen gemotiveerd worden.",
             de: "Zehn Tage – die kürzeste Frist im Schweizer Korpus – ab Zustellung des Entscheids.",
           },
-          cite: "Gesetz über den Rechtsschutz in Verwaltungssachen (BGS 124.11), § 32 Abs. 1",
-          url: "https://bgs.so.ch/app/de/texts_of_law/124.11",
-          verified: "2026-10-23",
+          cite: "Kantonale Bauverordnung (BGS 711.61), § 2 Abs. 6 ; Gesetz über den Rechtsschutz in Verwaltungssachen (BGS 124.11), §§ 32-33",
+          url: "https://bgs.so.ch/app/de/texts_of_law/711.61",
+          verified: "2026-12-03",
         },
       ],
       documents: [],

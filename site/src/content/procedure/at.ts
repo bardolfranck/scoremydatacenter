@@ -21,9 +21,9 @@ export const AT: ProcedureCountry = {
   },
   national: {
     authority: {
-      fr: "l'autorité du Land ou la commune selon le Baurecht applicable, puis le tribunal administratif du Land",
-      en: "the Land authority or the municipality under the applicable Baurecht, then the Land's administrative court",
-      nl: "de autoriteit van het Land of de gemeente naargelang het toepasselijke Baurecht, daarna de bestuursrechter van het Land",
+      fr: "le maire (ou le magistrat des villes statutaires), puis, selon le Land, un appel au conseil municipal, et enfin le tribunal administratif du Land",
+      en: "the mayor (or the magistrate in statutory cities), then, depending on the Land, an appeal to the municipal council, and finally the Land's administrative court",
+      nl: "de burgemeester (of de magistraat in statutaire steden), daarna, naargelang het Land, een beroep bij de gemeenteraad, en ten slotte de bestuursrechter van het Land",
       de: "die Landesbehörde oder die Gemeinde nach dem anwendbaren Baurecht, dann das Landesverwaltungsgericht",
     },
     windows: {},

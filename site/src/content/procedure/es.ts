@@ -30,14 +30,14 @@ export const ES: ProcedureCountry = {
     deadlines: [
       {
         text: {
-          fr: "Deux mois pour former un recours contentieux-administratif contre une décision expresse, à compter du lendemain de sa notification ou de sa publication. Si l'administration n'a pas répondu, le délai est de six mois.",
-          en: "Two months to bring a contentious-administrative appeal against an express decision, from the day after it is notified or published. Where the authority stayed silent, the period is six months.",
-          nl: "Twee maanden om tegen een uitdrukkelijk besluit bestuursrechtelijk beroep (recurso contencioso-administrativo) in te stellen, te rekenen vanaf de dag na de kennisgeving of de publicatie. Heeft de overheid niet geantwoord, dan is de termijn zes maanden.",
+          fr: "Deux mois pour former un recours contentieux-administratif contre une décision expresse, à compter du lendemain de sa notification ou de sa publication. Si l'administration n'a pas répondu, aucun délai ne court tant qu'elle n'a pas statué (Tribunal constitutionnel, STC 52/2014).",
+          en: "Two months to bring a contentious-administrative appeal against an express decision, from the day after it is notified or published. Where the authority stayed silent, no deadline runs until it has ruled (Constitutional Court, STC 52/2014).",
+          nl: "Twee maanden om tegen een uitdrukkelijk besluit bestuursrechtelijk beroep (recurso contencioso-administrativo) in te stellen, te rekenen vanaf de dag na de kennisgeving of de publicatie. Heeft de overheid niet geantwoord, dan loopt er geen termijn zolang ze geen beslissing heeft genomen (Constitutioneel Hof, STC 52/2014).",
           de: "Zwei Monate für eine verwaltungsgerichtliche Klage (recurso contencioso-administrativo) gegen eine ausdrückliche Entscheidung, ab dem Tag nach ihrer Zustellung oder Veröffentlichung. Hat die Verwaltung nicht geantwortet, beträgt die Frist sechs Monate.",
         },
-        cite: "Ley 29/1998, art. 46.1",
-        url: "https://www.boe.es/buscar/act.php?id=BOE-A-1998-16718&tn=1&p=20210730#a46",
-        verified: "2026-10-23",
+        cite: "Ley 29/1998, art. 46.1 ; STC 52/2014, FJ 5",
+        url: "https://hj.tribunalconstitucional.es/es/Resolucion/Show/23903",
+        verified: "2026-12-03",
       },
     ],
     documents: [],
