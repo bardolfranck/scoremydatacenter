@@ -95,14 +95,14 @@ export const FR: ProcedureCountry = {
     documents: [
       {
         text: {
-          fr: "Le dossier d'enquête — étude d'impact, étude acoustique, avis de l'autorité environnementale — est consultable en mairie et en ligne pendant toute l'enquête.",
-          en: "The inquiry file — impact assessment, acoustic study, environmental authority opinion — is open at the town hall and online for the whole inquiry.",
-          nl: "Het inspraakdossier — milieueffectrapport, akoestisch onderzoek, advies van de milieuautoriteit — is in het gemeentehuis en online in te zien zolang de inspraak loopt.",
+          fr: "Le dossier d'enquête — dont l'étude d'impact et l'avis de l'autorité environnementale — est en ligne pendant toute l'enquête, et consultable sur papier dans les lieux fixés à son ouverture.",
+          en: "The inquiry file — including the impact assessment and the environmental authority's opinion — is online throughout the inquiry, and can be consulted on paper at the places set when it opens.",
+          nl: "Het inspraakdossier — waaronder het milieueffectrapport en het advies van de milieuautoriteit — staat zolang de inspraak loopt online, en is op papier in te zien op de plaatsen die bij de opening worden vastgesteld.",
           de: "Die Unterlagen der enquête publique (öffentliches Beteiligungsverfahren) – UVP-Bericht (étude d'impact), Lärmgutachten, Stellungnahme der Umweltbehörde (autorité environnementale; unabhängig, entscheidet nicht) – können während der gesamten Dauer des Verfahrens im Rathaus (mairie) und online eingesehen werden.",
         },
-        cite: "Code de l'environnement, art. L. 123-9",
-        url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033038541",
-        verified: "2026-10-22",
+        cite: "Code de l'environnement, art. L. 123-12",
+        url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033038526",
+        verified: "2026-12-03",
       },
     ],
   },
