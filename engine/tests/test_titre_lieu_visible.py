@@ -65,6 +65,8 @@ def _visible() -> int:
 # Q9 Brampton 1/2/3) » et « … TR7 … (formerly Q9 Brampton 4/5) ». Le nom n'est pas réécrit
 # (pas de saisie manuelle) : le titre le raccourcit, la page le porte en entier.
 COHORTE_NOM_RACCOURCI = {
+    # AU (2026-12-03) : même cas que les Equinix canadiens (« formerly … »), nom PeeringDB long.
+    "au-equinix-me4-melbourne-derrimut-formerly-metronode-melbourne-2",
     "ca-equinix-tr6-toronto-brampton-formerly-q9-brampton-1-2-3",
     "ca-equinix-tr7-toronto-brampton-formerly-q9-brampton-4-5",
     "fr-bnp-paribas-centre-de-traitement-informatique-cti-marne-nord",
