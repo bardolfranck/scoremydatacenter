@@ -225,7 +225,7 @@ export const MENTIONS_DE = {
       html: [
         "<p>Das Projekt ist von Grund auf offen („wir legen die Wahrheit offen“):</p>",
         "<ul><li>Berechnungsmodul und Parser: <strong>AGPL-3.0</strong>.</li><li>Daten: <strong>Lizenz je nach Quelle</strong> – OpenStreetMap und DCWatch (Hubblo) unter ODbL, institutionelle Daten unter Licence Ouverte oder eigener Lizenz; jeder angezeigte Wert nennt seine Quelle.</li><li>Methodik und redaktionelle Inhalte: <strong>CC BY-SA 4.0</strong>.</li></ul>",
-        "<p>Code und Daten sind auf <a href=\"https://github.com/bardolfranck/scoremydatacenter\" target=\"_blank\" rel=\"noopener\">GitHub</a> öffentlich. Zitierte Presseartikel werden nie wiedergegeben: Veröffentlicht werden nur der Link, eine archivierte Kopie und die entnommene Tatsache.</p>",
+        "<p>Code und Daten sind auf <a href=\"https://github.com/bardolfranck/scoremydatacenter\" target=\"_blank\" rel=\"noopener\">GitHub</a> öffentlich. Zitierte Presseartikel werden nie wiedergegeben: Veröffentlicht werden nur der Link, sein Datum und die entnommene Tatsache, dazu ein Link auf ein öffentliches Archiv, wenn die Seite verschwunden ist. Unsere eigene archivierte Kopie bleibt intern.</p>",
       ],
     },
     {

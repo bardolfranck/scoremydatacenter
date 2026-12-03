@@ -211,7 +211,7 @@ export const RICH_FR: Record<string, RichBlock> = {
       },
       {
         q: "Où consulter les données d'un projet ?",
-        a: "Chaque fiche de data center affiche la note, et chaque indicateur renvoie à sa source publique par un lien cliquable (données ouvertes RTE, INSEE, avis d'autorité environnementale, décisions de justice…) : tout est revérifiable. Les documents officiels sont doublés d'une copie archivée pour rester consultables dans le temps ; les articles de presse sont liés, jamais recopiés. Ni la note ni sa justification ne sont jamais payantes.",
+        a: "Chaque fiche de data center affiche la note, et chaque indicateur renvoie à sa source publique par un lien cliquable (données ouvertes RTE, INSEE, avis d'autorité environnementale, décisions de justice…) : tout est revérifiable. Chaque source est publiée par son lien et sa date ; notre copie archivée reste interne. Les articles de presse sont liés, jamais recopiés. Ni la note ni sa justification ne sont jamais payantes.",
       },
     ],
   },
@@ -418,7 +418,7 @@ export const RICH_EN: Record<string, RichBlock> = {
       },
       {
         q: "Where can I consult a project's data?",
-        a: "Every data-center page shows the score, and each indicator links to its public source (open data from RTE, INSEE, environmental-authority opinions, court decisions…): all of it is re-checkable. Official documents are mirrored by an archived copy so they stay reachable over time; press articles are linked, never reproduced. Neither the score nor its justification is ever behind a paywall.",
+        a: "Every data-center page shows the score, and each indicator links to its public source (open data from RTE, INSEE, environmental-authority opinions, court decisions…): all of it is re-checkable. Each source is published as its link and its date; our archived copy stays internal. Press articles are linked, never reproduced. Neither the score nor its justification is ever behind a paywall.",
       },
     ],
   },
@@ -624,7 +624,7 @@ export const RICH_NL: Record<string, RichBlock> = {
       },
       {
         q: "Waar raadpleeg ik de gegevens van een project?",
-        a: "Elke datacenterfiche toont het cijfer, en elke indicator verwijst met een klikbare link naar zijn publieke bron (open data van RTE, INSEE, adviezen van de milieuautoriteit, rechterlijke uitspraken…): alles is na te rekenen. Officiële documenten krijgen een gearchiveerde kopie zodat ze beschikbaar blijven; persartikelen worden gelinkt, nooit overgenomen. Noch het cijfer, noch zijn motivering zit ooit achter een betaalmuur.",
+        a: "Elke datacenterfiche toont het cijfer, en elke indicator verwijst met een klikbare link naar zijn publieke bron (open data van RTE, INSEE, adviezen van de milieuautoriteit, rechterlijke uitspraken…): alles is na te rekenen. Elke bron wordt gepubliceerd met haar link en datum; onze gearchiveerde kopie blijft intern. Persartikelen worden gelinkt, nooit overgenomen. Noch het cijfer, noch zijn motivering zit ooit achter een betaalmuur.",
       },
     ],
   },
@@ -833,7 +833,7 @@ export const RICH_DE: Record<string, RichBlock> = {
       },
       {
         q: "Wo kann man die Daten eines Projekts einsehen?",
-        a: "Jedes Profil eines Rechenzentrums zeigt die Bewertung an, und jeder Indikator verweist per anklickbarem Link auf seine öffentliche Quelle (offene Daten von RTE, INSEE, Stellungnahmen der Umweltbehörde, Gerichtsentscheidungen …): Alles lässt sich erneut überprüfen. Amtliche Dokumente werden zusätzlich als archivierte Kopie gesichert, damit sie dauerhaft einsehbar bleiben; Presseartikel werden verlinkt, nie kopiert. Weder die Bewertung noch ihre Begründung sind jemals kostenpflichtig.",
+        a: "Jedes Profil eines Rechenzentrums zeigt die Bewertung an, und jeder Indikator verweist per anklickbarem Link auf seine öffentliche Quelle (offene Daten von RTE, INSEE, Stellungnahmen der Umweltbehörde, Gerichtsentscheidungen …): Alles lässt sich erneut überprüfen. Jede Quelle wird mit ihrem Link und ihrem Datum veröffentlicht; unsere archivierte Kopie bleibt intern. Presseartikel werden verlinkt, nie kopiert. Weder die Bewertung noch ihre Begründung sind jemals kostenpflichtig.",
       },
     ],
   },
