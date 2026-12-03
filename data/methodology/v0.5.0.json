@@ -8,7 +8,8 @@
       "label": {
         "fr": "Énergie",
         "en": "Energy",
-        "nl": "Energie"
+        "nl": "Energie",
+        "de": "Energie"
       },
       "weight": 0.25
     },
@@ -17,7 +18,8 @@
       "label": {
         "fr": "Eau",
         "en": "Water",
-        "nl": "Water"
+        "nl": "Water",
+        "de": "Wasser"
       },
       "weight": 0.2
     },
@@ -26,7 +28,8 @@
       "label": {
         "fr": "Foncier & biodiversité",
         "en": "Land & biodiversity",
-        "nl": "Bodem & biodiversiteit"
+        "nl": "Bodem & biodiversiteit",
+        "de": "Fläche & Biodiversität"
       },
       "weight": 0.2
     },
@@ -35,7 +38,8 @@
       "label": {
         "fr": "Impact local",
         "en": "Local impact",
-        "nl": "Lokale impact"
+        "nl": "Lokale impact",
+        "de": "Lokale Auswirkungen"
       },
       "weight": 0.2
     },
@@ -44,7 +48,8 @@
       "label": {
         "fr": "Transparence & gouvernance",
         "en": "Transparency & governance",
-        "nl": "Transparantie & governance"
+        "nl": "Transparantie & governance",
+        "de": "Transparenz & Governance"
       },
       "weight": 0.15
     }
@@ -55,12 +60,14 @@
       "label": {
         "fr": "Intensité carbone du réseau local",
         "en": "Local grid carbon intensity",
-        "nl": "Koolstofintensiteit van het lokale net"
+        "nl": "Koolstofintensiteit van het lokale net",
+        "de": "CO₂-Intensität des lokalen Netzes"
       },
       "description": {
         "fr": "La quantité de CO₂ émise pour produire l'électricité que consommera le site, selon le réseau régional.",
         "en": "How much CO₂ is emitted to produce the electricity the site will consume, based on the regional grid.",
-        "nl": "Hoeveel CO₂ wordt uitgestoten om de elektriciteit te produceren die de site zal verbruiken, volgens het regionale net."
+        "nl": "Hoeveel CO₂ wordt uitgestoten om de elektriciteit te produceren die de site zal verbruiken, volgens het regionale net.",
+        "de": "Die Menge an CO₂, die bei der Erzeugung des Stroms ausgestoßen wird, den der Standort verbrauchen wird, je nach regionalem Netz."
       },
       "pillar": "energy",
       "weight_in_pillar": 0.12,
@@ -107,12 +114,14 @@
       "label": {
         "fr": "Capacité / proximité de raccordement",
         "en": "Grid connection capacity / proximity",
-        "nl": "Aansluitcapaciteit / -nabijheid"
+        "nl": "Aansluitcapaciteit / -nabijheid",
+        "de": "Kapazität / Nähe des Netzanschlusses"
       },
       "description": {
         "fr": "La facilité à raccorder le site au réseau électrique : capacité disponible et distance au poste le plus proche.",
         "en": "How easily the site can be connected to the power grid: available capacity and distance to the nearest substation.",
-        "nl": "Hoe makkelijk de site op het elektriciteitsnet kan worden aangesloten: beschikbare capaciteit en afstand tot het dichtstbijzijnde onderstation."
+        "nl": "Hoe makkelijk de site op het elektriciteitsnet kan worden aangesloten: beschikbare capaciteit en afstand tot het dichtstbijzijnde onderstation.",
+        "de": "Wie leicht sich der Standort an das Stromnetz anschließen lässt: verfügbare Kapazität und Entfernung zum nächstgelegenen Umspannwerk."
       },
       "pillar": "energy",
       "weight_in_pillar": 0.28,
@@ -146,12 +155,14 @@
       "label": {
         "fr": "Congestion / file d'attente réseau",
         "en": "Grid congestion / connection queue",
-        "nl": "Netcongestie / wachtrij"
+        "nl": "Netcongestie / wachtrij",
+        "de": "Netzengpässe / Warteschlange für den Netzanschluss"
       },
       "description": {
         "fr": "L'encombrement du réseau électrique local : plus il est saturé, plus le raccordement pèse sur les autres usages.",
         "en": "How congested the local grid is: the more saturated, the more the connection competes with other users.",
-        "nl": "Hoe vol het lokale elektriciteitsnet zit: hoe verzadigder, hoe meer de aansluiting concurreert met de andere gebruikers."
+        "nl": "Hoe vol het lokale elektriciteitsnet zit: hoe verzadigder, hoe meer de aansluiting concurreert met de andere gebruikers.",
+        "de": "Die Auslastung des lokalen Stromnetzes: Je stärker es ausgelastet ist, desto mehr belastet der Anschluss die anderen Nutzungen."
       },
       "pillar": "energy",
       "weight_in_pillar": 0.16,
@@ -184,12 +195,14 @@
       "label": {
         "fr": "PUE (efficacité énergétique annoncée)",
         "en": "PUE (announced energy efficiency)",
-        "nl": "PUE (aangekondigde energie-efficiëntie)"
+        "nl": "PUE (aangekondigde energie-efficiëntie)",
+        "de": "PUE (angekündigte Energieeffizienz)"
       },
       "description": {
         "fr": "L'efficacité énergétique annoncée : l'électricité totale consommée rapportée à celle qui sert vraiment aux calculs. Plus c'est proche de 1, mieux c'est.",
         "en": "The announced energy efficiency: total electricity used versus what actually powers computing. Closer to 1 is better.",
-        "nl": "De aangekondigde energie-efficiëntie: alle verbruikte elektriciteit afgezet tegen wat werkelijk de berekeningen voedt. Hoe dichter bij 1, hoe beter."
+        "nl": "De aangekondigde energie-efficiëntie: alle verbruikte elektriciteit afgezet tegen wat werkelijk de berekeningen voedt. Hoe dichter bij 1, hoe beter.",
+        "de": "Die angekündigte Energieeffizienz: der gesamte Stromverbrauch im Verhältnis zu dem Strom, der tatsächlich für die Rechenleistung genutzt wird. Je näher an 1, desto besser."
       },
       "pillar": "energy",
       "weight_in_pillar": 0.13,
@@ -235,12 +248,14 @@
       "label": {
         "fr": "Approvisionnement réel (PPA, % EnR)",
         "en": "Actual supply (PPA, % renewables)",
-        "nl": "Reële levering (PPA, % hernieuwbaar)"
+        "nl": "Reële levering (PPA, % hernieuwbaar)",
+        "de": "Tatsächlicher Bezug (PPA, % EE)"
       },
       "description": {
         "fr": "La part d'électricité réellement d'origine renouvelable, via des contrats d'achat vérifiables (et non de simples déclarations).",
         "en": "The share of electricity genuinely from renewables, through verifiable purchase contracts (not mere claims).",
-        "nl": "Het aandeel elektriciteit dat werkelijk van hernieuwbare oorsprong is, via verifieerbare afnamecontracten (niet louter verklaringen)."
+        "nl": "Het aandeel elektriciteit dat werkelijk van hernieuwbare oorsprong is, via verifieerbare afnamecontracten (niet louter verklaringen).",
+        "de": "Der Anteil des Stroms, der tatsächlich aus erneuerbaren Quellen stammt, mittels überprüfbarer Strombezugsverträge (und nicht bloßer Erklärungen)."
       },
       "pillar": "energy",
       "weight_in_pillar": 0.07,
@@ -269,12 +284,14 @@
       "label": {
         "fr": "Raccordabilité à un réseau de chaleur",
         "en": "Heat-network connectability",
-        "nl": "Aansluitbaarheid op een warmtenet"
+        "nl": "Aansluitbaarheid op een warmtenet",
+        "de": "Anschließbarkeit an ein Wärmenetz"
       },
       "description": {
         "fr": "Possibilité pour le site de valoriser sa chaleur fatale via un réseau de chaleur urbain : distance au réseau le plus proche et présence d'une obligation de raccordement (périmètre de développement prioritaire). Répond à la doctrine de l'autorité environnementale (récupération de la chaleur fatale, loi du 15/11/2021).",
         "en": "Whether the site can valorise its waste heat via a district-heating network: distance to the nearest network and presence of a connection obligation (priority development perimeter).",
-        "nl": "Of de site zijn restwarmte via een stedelijk warmtenet kan benutten: afstand tot het dichtstbijzijnde net en aanwezigheid van een aansluitplicht (prioritaire ontwikkelingszone)."
+        "nl": "Of de site zijn restwarmte via een stedelijk warmtenet kan benutten: afstand tot het dichtstbijzijnde net en aanwezigheid van een aansluitplicht (prioritaire ontwikkelingszone).",
+        "de": "Möglichkeit für den Standort, seine Abwärme über ein städtisches Wärmenetz zu nutzen: Entfernung zum nächstgelegenen Netz und Bestehen einer Anschlusspflicht (périmètre de développement prioritaire). Entspricht der Leitlinie der französischen Umweltbehörde (autorité environnementale; unabhängig, entscheidet nicht) – Rückgewinnung der Abwärme, Gesetz vom 15.11.2021."
       },
       "pillar": "energy",
       "weight_in_pillar": 0.14,
@@ -308,12 +325,14 @@
       "label": {
         "fr": "Récupération de la chaleur fatale — engagement",
         "en": "Waste-heat recovery — commitment",
-        "nl": "Terugwinning van restwarmte — toezegging"
+        "nl": "Terugwinning van restwarmte — toezegging",
+        "de": "Rückgewinnung der Abwärme – Zusage"
       },
       "description": {
         "fr": "Degré d'engagement de l'opérateur à valoriser la chaleur fatale du site (réalisé / contrat signé / étude / intention / aucun). Distingue l'intention non concrétisée de l'engagement réel, conformément aux avis de l'autorité environnementale.",
         "en": "Operator commitment level to valorise the site's waste heat (delivered / signed contract / study / intention / none).",
-        "nl": "De mate waarin de exploitant zich verbindt om de restwarmte van de site te benutten (gerealiseerd / getekend contract / studie / voornemen / geen)."
+        "nl": "De mate waarin de exploitant zich verbindt om de restwarmte van de site te benutten (gerealiseerd / getekend contract / studie / voornemen / geen).",
+        "de": "Grad der Zusage des Betreibers, die Abwärme des Standorts zu nutzen (umgesetzt / Vertrag unterzeichnet / Studie / Absicht / keine). Unterscheidet die nicht umgesetzte Absicht von der tatsächlichen Zusage, im Einklang mit den Stellungnahmen der Umweltbehörde (autorité environnementale; unabhängig, entscheidet nicht)."
       },
       "pillar": "energy",
       "weight_in_pillar": 0.1,
@@ -349,12 +368,14 @@
       "label": {
         "fr": "Stress hydrique de la zone",
         "en": "Local water stress",
-        "nl": "Waterstress van de zone"
+        "nl": "Waterstress van de zone",
+        "de": "Wasserstress im Gebiet"
       },
       "description": {
         "fr": "La tension sur l'eau dans la zone : dans une région déjà en manque, prélever pèse plus lourd.",
         "en": "Water tension in the area: in an already water-scarce region, withdrawals weigh more heavily.",
-        "nl": "De druk op het water in de zone: in een regio die al tekortkomt, weegt een onttrekking zwaarder."
+        "nl": "De druk op het water in de zone: in een regio die al tekortkomt, weegt een onttrekking zwaarder.",
+        "de": "Der Druck auf die Wasserressourcen im Gebiet: In einer Region, in der bereits Mangel herrscht, wiegt eine Entnahme schwerer."
       },
       "pillar": "water",
       "weight_in_pillar": 0.3,
@@ -391,12 +412,14 @@
       "label": {
         "fr": "État de la masse d'eau",
         "en": "Water body status",
-        "nl": "Toestand van het waterlichaam"
+        "nl": "Toestand van het waterlichaam",
+        "de": "Zustand des Wasserkörpers"
       },
       "description": {
         "fr": "La santé écologique de la rivière ou de la nappe concernée, selon la classification européenne (de « très bon » à « mauvais »).",
         "en": "The ecological health of the affected river or aquifer, per the EU classification (from 'high' to 'bad').",
-        "nl": "De ecologische gezondheid van de betrokken rivier of grondwaterlaag, volgens de Europese classificatie (van ‘zeer goed’ tot ‘slecht’)."
+        "nl": "De ecologische gezondheid van de betrokken rivier of grondwaterlaag, volgens de Europese classificatie (van ‘zeer goed’ tot ‘slecht’).",
+        "de": "Der ökologische Zustand des betroffenen Flusses oder Grundwasserkörpers nach der europäischen Einstufung (von „sehr gut“ bis „schlecht“)."
       },
       "pillar": "water",
       "weight_in_pillar": 0.2,
@@ -431,12 +454,14 @@
       "label": {
         "fr": "Pression de prélèvement du bassin",
         "en": "Basin withdrawal pressure",
-        "nl": "Onttrekkingsdruk op het stroomgebied"
+        "nl": "Onttrekkingsdruk op het stroomgebied",
+        "de": "Entnahmedruck im Einzugsgebiet"
       },
       "description": {
         "fr": "L'intensité des prélèvements d'eau déjà en cours sur le bassin : un bassin très sollicité supporte mal un nouvel usage.",
         "en": "How intensively water is already withdrawn from the basin: a heavily-tapped basin ill affords a new user.",
-        "nl": "Hoe intensief er al water aan het stroomgebied wordt onttrokken: een zwaar aangesproken stroomgebied verdraagt moeilijk een nieuwe gebruiker."
+        "nl": "Hoe intensief er al water aan het stroomgebied wordt onttrokken: een zwaar aangesproken stroomgebied verdraagt moeilijk een nieuwe gebruiker.",
+        "de": "Die Intensität der bereits laufenden Wasserentnahmen im Einzugsgebiet: Ein stark beanspruchtes Einzugsgebiet verkraftet eine neue Nutzung schlecht."
       },
       "pillar": "water",
       "weight_in_pillar": 0.2,
@@ -470,12 +495,14 @@
       "label": {
         "fr": "Refroidissement + volume d'eau annoncé",
         "en": "Cooling technology + announced water volume",
-        "nl": "Koeling + aangekondigd watervolume"
+        "nl": "Koeling + aangekondigd watervolume",
+        "de": "Kühlung + angekündigte Wassermenge"
       },
       "description": {
         "fr": "La technologie de refroidissement choisie et le volume d'eau qu'elle consommera, tels qu'annoncés par l'opérateur.",
         "en": "The cooling technology chosen and the water volume it will consume, as announced by the operator.",
-        "nl": "De gekozen koeltechnologie en het watervolume dat ze zal verbruiken, zoals aangekondigd door de exploitant."
+        "nl": "De gekozen koeltechnologie en het watervolume dat ze zal verbruiken, zoals aangekondigd door de exploitant.",
+        "de": "Die gewählte Kühltechnik und die Wassermenge, die sie verbrauchen wird, wie vom Betreiber angekündigt."
       },
       "pillar": "water",
       "weight_in_pillar": 0.2,
@@ -508,12 +535,14 @@
       "label": {
         "fr": "WUE constaté / source d'eau (auto-déclarés)",
         "en": "Observed WUE / water source (self-reported)",
-        "nl": "Vastgestelde WUE / waterbron (zelfgerapporteerd)"
+        "nl": "Vastgestelde WUE / waterbron (zelfgerapporteerd)",
+        "de": "Festgestellter WUE / Wasserquelle (Eigenangaben)"
       },
       "description": {
         "fr": "L'eau réellement consommée par unité de calcul, et d'où elle vient (potable, recyclée…) — chiffres constatés mais produits par l'opérateur, donc invérifiables sans source tierce. Plus c'est bas, mieux c'est.",
         "en": "The water actually used per unit of computing, and where it comes from (drinking, recycled…) — observed figures, but operator-produced and unverifiable without a third-party source. Lower is better.",
-        "nl": "Het werkelijk verbruikte water per rekeneenheid, en waar het vandaan komt (drinkwater, hergebruikt…) — vastgestelde getallen, maar door de exploitant geproduceerd en zonder derde bron niet te verifiëren. Hoe lager, hoe beter."
+        "nl": "Het werkelijk verbruikte water per rekeneenheid, en waar het vandaan komt (drinkwater, hergebruikt…) — vastgestelde getallen, maar door de exploitant geproduceerd en zonder derde bron niet te verifiëren. Hoe lager, hoe beter.",
+        "de": "Das tatsächlich verbrauchte Wasser je Recheneinheit und seine Herkunft (Trinkwasser, wiederaufbereitetes Wasser …) – festgestellte Zahlen, die jedoch vom Betreiber stammen und daher ohne Quelle Dritter nicht überprüfbar sind. Je niedriger, desto besser."
       },
       "pillar": "water",
       "weight_in_pillar": 0.1,
@@ -558,12 +587,14 @@
       "label": {
         "fr": "Recouvrement / distance zones protégées",
         "en": "Overlap / distance to protected areas",
-        "nl": "Overlap / afstand beschermde gebieden"
+        "nl": "Overlap / afstand beschermde gebieden",
+        "de": "Überschneidung mit / Entfernung zu Schutzgebieten"
       },
       "description": {
         "fr": "La proximité du projet avec des espaces naturels protégés (Natura 2000, ZNIEFF…).",
         "en": "How close the project is to protected natural areas (Natura 2000, nature reserves…).",
-        "nl": "Hoe dicht het project bij beschermde natuurgebieden ligt (Natura 2000, ZNIEFF…)."
+        "nl": "Hoe dicht het project bij beschermde natuurgebieden ligt (Natura 2000, ZNIEFF…).",
+        "de": "Die Nähe des Projekts zu geschützten Naturgebieten (Natura 2000, ZNIEFF in Frankreich …)."
       },
       "pillar": "land_biodiversity",
       "weight_in_pillar": 0.2,
@@ -598,12 +629,14 @@
       "label": {
         "fr": "Statut du sol (artificialisé / ENAF / agricole)",
         "en": "Soil status (artificialized / natural / agricultural)",
-        "nl": "Status van de grond (verhard / natuur / landbouw)"
+        "nl": "Status van de grond (verhard / natuur / landbouw)",
+        "de": "Bodenstatus (baulich genutzt / natürlich, ENAF / landwirtschaftlich)"
       },
       "description": {
         "fr": "Ce qu'était le terrain avant : déjà bétonné (friche), naturel, ou agricole — bétonner de la terre agricole ou naturelle pèse le plus.",
         "en": "What the land was before: already built (brownfield), natural, or farmland — sealing farmland or nature weighs most.",
-        "nl": "Wat het terrein eerst was: al bebouwd (brownfield), natuur of landbouwgrond — natuur of landbouwgrond verharden weegt het zwaarst."
+        "nl": "Wat het terrein eerst was: al bebouwd (brownfield), natuur of landbouwgrond — natuur of landbouwgrond verharden weegt het zwaarst.",
+        "de": "Was das Gelände vorher war: bereits betoniert (Brachfläche), natürlich oder landwirtschaftlich – landwirtschaftliche oder natürliche Böden zu betonieren, wiegt am schwersten."
       },
       "pillar": "land_biodiversity",
       "weight_in_pillar": 0.35,
@@ -639,12 +672,14 @@
       "label": {
         "fr": "Continuités écologiques",
         "en": "Ecological corridors",
-        "nl": "Ecologische verbindingen"
+        "nl": "Ecologische verbindingen",
+        "de": "Ökologische Verbundachsen"
       },
       "description": {
         "fr": "Si le projet coupe un corridor que la faune emprunte pour se déplacer, tel que l'inventorie le réseau écologique du pays (trame verte et bleue en France, corridors de l'OFEV en Suisse…).",
         "en": "Whether the project severs a wildlife corridor, as mapped by the country's ecological network (green-and-blue network in France, FOEN corridors in Switzerland…).",
-        "nl": "Of het project een corridor doorsnijdt die dieren gebruiken om zich te verplaatsen, zoals het ecologische netwerk van het land die in kaart brengt (groenblauwe dooradering in Frankrijk, BAFU-corridors in Zwitserland…)."
+        "nl": "Of het project een corridor doorsnijdt die dieren gebruiken om zich te verplaatsen, zoals het ecologische netwerk van het land die in kaart brengt (groenblauwe dooradering in Frankrijk, BAFU-corridors in Zwitserland…).",
+        "de": "Ob das Projekt einen Korridor durchschneidet, den die Tierwelt nutzt, um sich fortzubewegen, wie ihn das ökologische Netz des Landes erfasst (trame verte et bleue – französischer Biotopverbund – in Frankreich, Korridore des BAFU in der Schweiz …)."
       },
       "pillar": "land_biodiversity",
       "weight_in_pillar": 0.2,
@@ -678,12 +713,14 @@
       "label": {
         "fr": "Surface au sol du site",
         "en": "Site ground footprint",
-        "nl": "Grondoppervlak van de site"
+        "nl": "Grondoppervlak van de site",
+        "de": "Flächeninanspruchnahme des Standorts"
       },
       "description": {
         "fr": "L'emprise au sol du SITE en hectares — le terrain mobilisé par le projet (bâtiments, voiries, parkings, poste électrique, bassins), pas la seule empreinte des bâtiments : plus elle est étendue, plus l'impact foncier est fort.",
         "en": "The SITE's ground footprint in hectares — the land the project takes up (buildings, roads, parking, substation, retention basins), not the building print alone: the larger, the greater the land impact.",
-        "nl": "Het terreinbeslag van de SITE in hectaren — de grond die het project inneemt (gebouwen, wegen, parkeerterreinen, onderstation, bekkens), niet alleen de voetafdruk van de gebouwen: hoe uitgestrekter, hoe groter de impact op de grond."
+        "nl": "Het terreinbeslag van de SITE in hectaren — de grond die het project inneemt (gebouwen, wegen, parkeerterreinen, onderstation, bekkens), niet alleen de voetafdruk van de gebouwen: hoe uitgestrekter, hoe groter de impact op de grond.",
+        "de": "Die Flächeninanspruchnahme des STANDORTS in Hektar – das vom Projekt beanspruchte Gelände (Gebäude, Verkehrsflächen, Parkplätze, Umspannwerk, Becken), nicht nur die Grundfläche der Gebäude: Je größer sie ist, desto stärker die Auswirkung auf die Fläche."
       },
       "pillar": "land_biodiversity",
       "weight_in_pillar": 0.15,
@@ -729,12 +766,14 @@
       "label": {
         "fr": "Mesures ERC (éviter-réduire-compenser)",
         "en": "Avoid-reduce-offset (ERC) measures",
-        "nl": "ERC-maatregelen (vermijden-verminderen-compenseren)"
+        "nl": "ERC-maatregelen (vermijden-verminderen-compenseren)",
+        "de": "ERC-Maßnahmen (Vermeidung, Verminderung, Ausgleich)"
       },
       "description": {
         "fr": "Les mesures prises pour éviter, réduire ou compenser les atteintes à l'artificialisation et à la biodiversité. (La récupération de chaleur fatale a été déplacée en E6/E7, pilier Énergie.)",
         "en": "Measures to avoid, reduce or offset harm to soil artificialisation and biodiversity. (Heat recovery moved to E6/E7, Energy pillar.)",
-        "nl": "De maatregelen om schade aan bodem en biodiversiteit te vermijden, te verminderen of te compenseren. (Warmteterugwinning is verplaatst naar E6/E7, pijler Energie.)"
+        "nl": "De maatregelen om schade aan bodem en biodiversiteit te vermijden, te verminderen of te compenseren. (Warmteterugwinning is verplaatst naar E6/E7, pijler Energie.)",
+        "de": "Die getroffenen Maßnahmen, um Beeinträchtigungen durch Flächenverbrauch und Beeinträchtigungen der Biodiversität zu vermeiden, zu vermindern oder auszugleichen. (Die Rückgewinnung der Abwärme wurde nach E6/E7, Säule Energie, verschoben.)"
       },
       "pillar": "land_biodiversity",
       "weight_in_pillar": 0.1,
@@ -768,12 +807,14 @@
       "label": {
         "fr": "Désignation à l'urbanisation dans un plan supra-communal",
         "en": "Designated for urbanisation in a supra-municipal plan",
-        "nl": "Aangewezen voor verstedelijking in een bovengemeentelijk plan"
+        "nl": "Aangewezen voor verstedelijking in een bovengemeentelijk plan",
+        "de": "Ausweisung als Siedlungsbereich in einem überörtlichen Plan"
       },
       "description": {
         "fr": "Le terrain est-il inscrit comme secteur d'urbanisation dans un document de planification au-dessus de la commune ? Fait de contexte, publié tel quel : il n'améliore ni n'aggrave la note.",
         "en": "Is the site designated for urbanisation in a planning document above the municipality? A contextual fact, published as such: it neither improves nor worsens the grade.",
-        "nl": "Staat het terrein als verstedelijkingszone in een planningsdocument boven de gemeente? Contextueel feit, als zodanig gepubliceerd: het verbetert noch verslechtert het cijfer."
+        "nl": "Staat het terrein als verstedelijkingszone in een planningsdocument boven de gemeente? Contextueel feit, als zodanig gepubliceerd: het verbetert noch verslechtert het cijfer.",
+        "de": "Ist das Gelände in einem Planungsdokument oberhalb der Gemeindeebene als Siedlungsbereich ausgewiesen? Kontextangabe, unverändert veröffentlicht: Sie verbessert die Bewertung nicht und verschlechtert sie nicht."
       },
       "pillar": "land_biodiversity",
       "weight_in_pillar": 0,
@@ -800,12 +841,14 @@
       "label": {
         "fr": "Procédure de mise en compatibilité du document d'urbanisme en cours",
         "en": "Planning-document compatibility procedure under way",
-        "nl": "Procedure tot aanpassing van het ruimtelijke plan loopt"
+        "nl": "Procedure tot aanpassing van het ruimtelijke plan loopt",
+        "de": "Laufendes Verfahren zur Anpassung des Bauleitplans"
       },
       "description": {
         "fr": "Une procédure est-elle engagée pour rendre le document d'urbanisme compatible avec le projet ? Fait de contexte : on suit l'instrument, pas l'intention — le statut du sol ne changera que le jour où la procédure aboutit.",
         "en": "Is a procedure under way to make the planning document compatible with the project? A contextual fact: we follow the instrument, not the intention — the land status only changes the day the procedure completes.",
-        "nl": "Loopt er een procedure om het ruimtelijke plan met het project in overeenstemming te brengen? Contextueel feit: we volgen het instrument, niet de intentie — de status van de grond verandert pas op de dag dat de procedure rond is."
+        "nl": "Loopt er een procedure om het ruimtelijke plan met het project in overeenstemming te brengen? Contextueel feit: we volgen het instrument, niet de intentie — de status van de grond verandert pas op de dag dat de procedure rond is.",
+        "de": "Wurde ein Verfahren eingeleitet, um den Bauleitplan mit dem Projekt in Einklang zu bringen? Kontextangabe: Wir folgen dem Instrument, nicht der Absicht – der Bodenstatus ändert sich erst an dem Tag, an dem das Verfahren abgeschlossen ist."
       },
       "pillar": "land_biodiversity",
       "weight_in_pillar": 0,
@@ -833,12 +876,14 @@
       "label": {
         "fr": "Profil socio-économique de la commune",
         "en": "Municipality socio-economic profile",
-        "nl": "Sociaal-economisch profiel van de gemeente"
+        "nl": "Sociaal-economisch profiel van de gemeente",
+        "de": "Sozioökonomisches Profil der Gemeinde"
       },
       "description": {
         "fr": "Le profil social de la commune d'accueil. Garde-fou : un projet ne doit jamais améliorer sa note en s'installant dans une commune vulnérable.",
         "en": "The host town's social profile. A safeguard: a project must never improve its grade by locating in a vulnerable town.",
-        "nl": "Het sociale profiel van de ontvangende gemeente. Waarborg: een project mag zijn cijfer nooit verbeteren door zich in een kwetsbare gemeente te vestigen."
+        "nl": "Het sociale profiel van de ontvangende gemeente. Waarborg: een project mag zijn cijfer nooit verbeteren door zich in een kwetsbare gemeente te vestigen.",
+        "de": "Das soziale Profil der Standortgemeinde. Schutzvorkehrung: Ein Projekt darf seine Bewertung nie dadurch verbessern, dass es sich in einer verwundbaren Gemeinde ansiedelt."
       },
       "pillar": "local_impact",
       "weight_in_pillar": 0.15,
@@ -880,12 +925,14 @@
       "label": {
         "fr": "Capacité d'absorption (taille du projet vs bassin de population)",
         "en": "Absorption capacity (project size vs surrounding population)",
-        "nl": "Absorptievermogen (project versus omliggende bevolking)"
+        "nl": "Absorptievermogen (project versus omliggende bevolking)",
+        "de": "Aufnahmefähigkeit (Projektgröße im Verhältnis zur Bevölkerung im Einzugsbereich)"
       },
       "description": {
         "fr": "La taille du projet rapportée à la population de son bassin (dans un rayon de 50 km) : un très gros projet au regard de la population qui l'entoure pèse davantage.",
         "en": "The project's size relative to the population of its 50 km basin: a very large project relative to the surrounding population weighs more heavily.",
-        "nl": "De omvang van het project afgezet tegen de bevolking binnen een straal van 50 km: een zeer groot project ten opzichte van de omringende bevolking weegt zwaarder."
+        "nl": "De omvang van het project afgezet tegen de bevolking binnen een straal van 50 km: een zeer groot project ten opzichte van de omringende bevolking weegt zwaarder.",
+        "de": "Die Größe des Projekts im Verhältnis zur Bevölkerung seines Einzugsbereichs (im Umkreis von 50 km): Ein sehr großes Projekt im Verhältnis zur umliegenden Bevölkerung wiegt schwerer."
       },
       "pillar": "local_impact",
       "weight_in_pillar": 0.15,
@@ -914,12 +961,14 @@
       "label": {
         "fr": "Aléa technologique / Seveso environnant",
         "en": "Technological hazard / nearby Seveso sites",
-        "nl": "Technologisch risico / Seveso in de omgeving"
+        "nl": "Technologisch risico / Seveso in de omgeving",
+        "de": "Technologische Gefahr / Seveso-Betriebe in der Umgebung"
       },
       "description": {
         "fr": "La présence de sites industriels dangereux (Seveso) à proximité, qui ajoutent un risque au voisinage.",
         "en": "The presence of hazardous industrial sites (Seveso) nearby, adding risk to the surroundings.",
-        "nl": "De aanwezigheid van gevaarlijke industriële sites (Seveso) in de buurt, die risico aan de omgeving toevoegen."
+        "nl": "De aanwezigheid van gevaarlijke industriële sites (Seveso) in de buurt, die risico aan de omgeving toevoegen.",
+        "de": "Das Vorhandensein gefährlicher Industriebetriebe (Seveso, Störfallbetriebe) in der Nähe, die das Risiko für die Umgebung erhöhen."
       },
       "pillar": "local_impact",
       "weight_in_pillar": 0.1,
@@ -951,12 +1000,14 @@
       "label": {
         "fr": "Emplois annoncés",
         "en": "Announced jobs",
-        "nl": "Aangekondigde banen"
+        "nl": "Aangekondigde banen",
+        "de": "Angekündigte Arbeitsplätze"
       },
       "description": {
         "fr": "Le nombre d'emplois permanents annoncés, rapporté à la taille du projet. Plus il y en a, mieux c'est. Depuis la v0.5.0 (2026-11-16) : fait PUBLIÉ quand il existe, NON NOTÉ — l'indicateur est presque toujours vide (1 à 2 fiches sur 3 383) et son absence ne dit rien du projet.",
         "en": "The number of permanent jobs announced, relative to project size. More is better. Since v0.5.0 (2026-11-16): a fact PUBLISHED when it exists, NOT GRADED — the indicator is almost always empty (1 to 2 sites out of 3,383) and its absence says nothing about the project.",
-        "nl": "Het aantal aangekondigde vaste banen, afgezet tegen de omvang van het project. Hoe meer, hoe beter. Sinds v0.5.0 (2026-11-16): een feit dat GEPUBLICEERD wordt als het bestaat, NIET BEOORDEELD — de indicator is bijna altijd leeg (1 à 2 sites op 3.383) en de afwezigheid ervan zegt niets over het project."
+        "nl": "Het aantal aangekondigde vaste banen, afgezet tegen de omvang van het project. Hoe meer, hoe beter. Sinds v0.5.0 (2026-11-16): een feit dat GEPUBLICEERD wordt als het bestaat, NIET BEOORDEELD — de indicator is bijna altijd leeg (1 à 2 sites op 3.383) en de afwezigheid ervan zegt niets over het project.",
+        "de": "Die Zahl der angekündigten dauerhaften Arbeitsplätze im Verhältnis zur Projektgröße. Je mehr, desto besser. Seit v0.5.0 (2026-11-16): VERÖFFENTLICHT, wenn vorhanden, NICHT BEWERTET – der Indikator ist fast immer leer (1 bis 2 Profile von 3.383), und sein Fehlen sagt nichts über das Projekt aus."
       },
       "pillar": "local_impact",
       "weight_in_pillar": 0,
@@ -988,12 +1039,14 @@
       "label": {
         "fr": "Retombées fiscales annoncées",
         "en": "Announced tax revenue",
-        "nl": "Aangekondigde belastingopbrengsten"
+        "nl": "Aangekondigde belastingopbrengsten",
+        "de": "Angekündigte Steuereinnahmen"
       },
       "description": {
         "fr": "Les recettes fiscales que le projet apporterait à la commune, telles qu'annoncées. Depuis la v0.5.0 (2026-11-16) : fait PUBLIÉ quand il existe, NON NOTÉ — l'indicateur est presque toujours vide (1 à 2 fiches sur 3 383) et son absence ne dit rien du projet.",
         "en": "The tax revenue the project would bring to the town, as announced. Since v0.5.0 (2026-11-16): a fact PUBLISHED when it exists, NOT GRADED — the indicator is almost always empty (1 to 2 sites out of 3,383) and its absence says nothing about the project.",
-        "nl": "De belastinginkomsten die het project de gemeente zou opleveren, zoals aangekondigd. Sinds v0.5.0 (2026-11-16): een feit dat GEPUBLICEERD wordt als het bestaat, NIET BEOORDEELD — de indicator is bijna altijd leeg (1 à 2 sites op 3.383) en de afwezigheid ervan zegt niets over het project."
+        "nl": "De belastinginkomsten die het project de gemeente zou opleveren, zoals aangekondigd. Sinds v0.5.0 (2026-11-16): een feit dat GEPUBLICEERD wordt als het bestaat, NIET BEOORDEELD — de indicator is bijna altijd leeg (1 à 2 sites op 3.383) en de afwezigheid ervan zegt niets over het project.",
+        "de": "Die Steuereinnahmen, die das Projekt der Gemeinde einbringen würde, wie angekündigt. Seit v0.5.0 (2026-11-16): VERÖFFENTLICHT, wenn vorhanden, NICHT BEWERTET – der Indikator ist fast immer leer (1 bis 2 Profile von 3.383), und sein Fehlen sagt nichts über das Projekt aus."
       },
       "pillar": "local_impact",
       "weight_in_pillar": 0,
@@ -1028,12 +1081,14 @@
       "label": {
         "fr": "Niveau de contestation observé",
         "en": "Observed level of opposition",
-        "nl": "Waargenomen verzet"
+        "nl": "Waargenomen verzet",
+        "de": "Beobachtetes Ausmaß des Widerstands"
       },
       "description": {
         "fr": "L'ampleur de l'opposition constatée : recours, pétitions, mobilisations relayées par la presse.",
         "en": "The scale of observed opposition: appeals, petitions, mobilizations reported by the press.",
-        "nl": "De omvang van het vastgestelde verzet: beroepen, petities, mobilisaties waarover de pers bericht."
+        "nl": "De omvang van het vastgestelde verzet: beroepen, petities, mobilisaties waarover de pers bericht.",
+        "de": "Das Ausmaß des festgestellten Widerstands: Rechtsbehelfe, Petitionen, Mobilisierungen, über die die Presse berichtet."
       },
       "pillar": "local_impact",
       "weight_in_pillar": 0.2,
@@ -1068,12 +1123,14 @@
       "label": {
         "fr": "Position des élus (faits votés uniquement)",
         "en": "Elected officials' position (voted facts only)",
-        "nl": "Standpunt van de bestuurders (alleen gestemde feiten)"
+        "nl": "Standpunt van de bestuurders (alleen gestemde feiten)",
+        "de": "Haltung der Mandatsträger (nur abgestimmte Fakten)"
       },
       "description": {
         "fr": "La position des élus telle qu'exprimée par des votes officiels uniquement (délibérations), sans aucun jugement de personne.",
         "en": "Elected officials' position as expressed by official votes only (council decisions), with no personal judgment.",
-        "nl": "Het standpunt van de gekozen bestuurders zoals uitgedrukt in officiële stemmingen alleen (raadsbesluiten), zonder enig oordeel over personen."
+        "nl": "Het standpunt van de gekozen bestuurders zoals uitgedrukt in officiële stemmingen alleen (raadsbesluiten), zonder enig oordeel over personen.",
+        "de": "Die Haltung der Mandatsträger, wie sie ausschließlich in offiziellen Abstimmungen (Ratsbeschlüssen) zum Ausdruck kommt, ohne jedes Urteil über Personen."
       },
       "pillar": "local_impact",
       "weight_in_pillar": 0.15,
@@ -1107,12 +1164,14 @@
       "label": {
         "fr": "Concertation / consentement / gouvernance (proxies procéduraux)",
         "en": "Consultation / consent / governance (procedural proxies)",
-        "nl": "Overleg / instemming / governance (procedurele proxy’s)"
+        "nl": "Overleg / instemming / governance (procedurele proxy’s)",
+        "de": "Öffentlichkeitsbeteiligung / Zustimmung / Governance (verfahrensbezogene Proxy-Indikatoren)"
       },
       "description": {
         "fr": "La qualité du processus démocratique : enquête publique tenue, avis de l'autorité environnementale, recours, saisine de la CNDP.",
         "en": "The quality of the democratic process: public inquiry held, environmental authority opinion, appeals, CNDP referral.",
-        "nl": "De kwaliteit van het democratische proces: gehouden inspraak, advies van de milieuautoriteit, beroepen, aanhangigmaking bij de CNDP."
+        "nl": "De kwaliteit van het democratische proces: gehouden inspraak, advies van de milieuautoriteit, beroepen, aanhangigmaking bij de CNDP.",
+        "de": "Die Qualität des demokratischen Prozesses: durchgeführtes öffentliches Beteiligungsverfahren, Stellungnahme der Umweltbehörde (autorité environnementale; unabhängig, entscheidet nicht), Rechtsbehelfe, Befassung der CNDP (französische Nationale Kommission für öffentliche Debatten)."
       },
       "pillar": "transparency_governance",
       "weight_in_pillar": 0.6,
@@ -1171,12 +1230,14 @@
       "label": {
         "fr": "Transparence documentaire / disponibilité du dossier",
         "en": "Documentation transparency / file availability",
-        "nl": "Documentaire transparantie / beschikbaarheid van het dossier"
+        "nl": "Documentaire transparantie / beschikbaarheid van het dossier",
+        "de": "Transparenz der Dokumentation / Verfügbarkeit der Unterlagen"
       },
       "description": {
         "fr": "À quel point le dossier du projet est réellement accessible au public : études, chiffres et engagements publiés.",
         "en": "How genuinely accessible the project's file is to the public: published studies, figures and commitments.",
-        "nl": "Hoe werkelijk toegankelijk het projectdossier voor het publiek is: gepubliceerde studies, getallen en toezeggingen."
+        "nl": "Hoe werkelijk toegankelijk het projectdossier voor het publiek is: gepubliceerde studies, getallen en toezeggingen.",
+        "de": "Wie weit die Projektunterlagen der Öffentlichkeit tatsächlich zugänglich sind: veröffentlichte Studien, Zahlen und Zusagen."
       },
       "pillar": "transparency_governance",
       "weight_in_pillar": 0.4,
