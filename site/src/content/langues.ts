@@ -21,7 +21,13 @@
 // hreflang — mais SEULEMENT là où `FAMILLES` porte une colonne `nl`. Les six pages qui ne
 // sont pas écrites en néerlandais ne l'offrent pas, et c'est la table de routes qui le
 // dit, pas une exception.
-export const LANGUES_VIVANTES = ["fr", "en", "nl"] as const;
+//
+// 🔴 L'ALLEMAND EST PASSÉ VIVANT LE 2026-12-03, sur décision de Franck (« go ouvre /de/
+// maintenant »). Ce qui l'a permis : tables complètes écrites par un agent natif, relecture
+// native L6 appliquée (#441, #443), portillon d'édition (`editionOuverte`) déjà câblé — la
+// bascule ouvre toutes les routes `/de/` d'un coup — et les synthèses des 391 fiches
+// CH/DE/AT/LU post-éditées (lot `_held-de-postedit-sonnet-2026-12-03`, contrôle natif 29/30).
+export const LANGUES_VIVANTES = ["fr", "en", "nl", "de"] as const;
 export type Langue = (typeof LANGUES_VIVANTES)[number];
 
 // Les langues EN PRÉPARATION : leurs tables existent, leurs clés sont gardées comme celles
@@ -46,7 +52,9 @@ export type Langue = (typeof LANGUES_VIVANTES)[number];
 // page ANGLAISE de la même famille (`cheminDePage` retombe sur `EDITION_DE_REPLI`).
 // La faire passer vivante — bâtir les pages, remplir les colonnes, l'offrir au sélecteur et
 // au hreflang — est la décision de Franck, pas une conséquence de ce câblage.
-export const LANGUES_EN_PREPARATION = ["de"] as const;
+// Vide depuis le 2026-12-03 : l'allemand est servi. La liste reste déclarée, pour la langue
+// suivante (italien, calendrier de traduction de janvier).
+export const LANGUES_EN_PREPARATION = [] as const;
 
 /** Toutes les langues qui ont une table, servies ou non. */
 export const LANGUES_DECLAREES = [...LANGUES_VIVANTES, ...LANGUES_EN_PREPARATION] as const;
