@@ -92,7 +92,7 @@ const methodology = methodologyData as any;
 // SITE du pays de cette fiche, avec sa réserve A-25 si elle s'applique.
 import indicesData from "../../public/data/indices.json";
 import { nomDePaysEnPhrase } from "../config/indices";
-import { LOCALE, RACINE, donnee } from "../content/langues";
+import { LOCALE, donnee } from "../content/langues";
 // 🔴 « pas operational » n'est pas « est un projet ». La note sous l'image satellite
 // (« le terrain visible ici peut ne pas encore accueillir le data center ») sortait dès que
 // le statut n'était pas `operational` — donc aussi pour un statut NON ÉTABLI, ce qui en
@@ -130,7 +130,7 @@ if (_idxEntry?.eligible) {
           .split("{grade}");
         return { avant, apres: apres ?? "", grade: _idxEntry.grade };
       })(),
-      href: `${/* i18n:route */ RACINE[lang]}indices/?pays=${dc.country}`,
+      href: `${cheminDePage(lang, "indices")}?pays=${dc.country}`,
     };
   }
 }
