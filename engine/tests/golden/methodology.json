@@ -1,7 +1,7 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "status": "draft",
-  "published_at": "2026-11-16",
+  "published_at": "2026-12-03",
   "pillars": [
     {
       "id": "energy",
@@ -1091,7 +1091,7 @@
         "de": "Das Ausmaß des festgestellten Widerstands: Rechtsbehelfe, Petitionen, Mobilisierungen, über die die Presse berichtet."
       },
       "pillar": "local_impact",
-      "weight_in_pillar": 0.2,
+      "weight_in_pillar": 0,
       "block": "base",
       "tier": 2,
       "nature": "public_fact",
@@ -1116,7 +1116,9 @@
         "type": "editorial_choice",
         "rationale": "PROVISIONAL — observed fact (fait accompli), scored directly; bands to be calibrated in phase 5."
       },
-      "calibration_status": "calibrated"
+      "calibration_status": "calibrated",
+      "informational": true,
+      "retired_weight_in_pillar": 0.2
     },
     {
       "id": "L7",
@@ -1133,7 +1135,7 @@
         "de": "Die Haltung der Mandatsträger, wie sie ausschließlich in offiziellen Abstimmungen (Ratsbeschlüssen) zum Ausdruck kommt, ohne jedes Urteil über Personen."
       },
       "pillar": "local_impact",
-      "weight_in_pillar": 0.15,
+      "weight_in_pillar": 0,
       "block": "base",
       "tier": 2,
       "nature": "public_fact",
@@ -1157,7 +1159,9 @@
         "type": "editorial_choice",
         "rationale": "PROVISIONAL — facts only, no intent, no named individuals (GDPR, pre-mortem R2); scores to be calibrated in phase 5."
       },
-      "calibration_status": "calibrated"
+      "calibration_status": "calibrated",
+      "informational": true,
+      "retired_weight_in_pillar": 0.15
     },
     {
       "id": "T1",

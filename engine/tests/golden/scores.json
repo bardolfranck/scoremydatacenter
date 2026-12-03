@@ -16,7 +16,7 @@
     "grades": {
       "site": {
         "grade": "B",
-        "score": 78.9,
+        "score": 74.7,
         "documentation": {
           "level": "high",
           "score": 1.0,
@@ -48,10 +48,10 @@
     },
     "confidence": {
       "level": "high",
-      "score": 0.952,
+      "score": 0.949,
       "causes": {
-        "missing_data": 0.018,
-        "unverifiable_declarative": 0.059,
+        "missing_data": 0.019,
+        "unverifiable_declarative": 0.062,
         "model_estimated": 0.0
       }
     },
@@ -105,8 +105,8 @@
         }
       },
       "local_impact": {
-        "grade": "B",
-        "score": 66.0,
+        "grade": "D",
+        "score": 48.5,
         "coverage": 1.0,
         "documentation": {
           "level": "high",
@@ -138,10 +138,10 @@
       }
     },
     "citable_quote": {
-      "fr": "Noté B sur le site, D en projet & processus.",
-      "en": "Rated B on site, D on project & process.",
-      "nl": "Beoordeeld met B op de site, D op project & proces.",
-      "de": "Bewertung B für den Standort, D für Projekt & Verfahren."
+      "fr": "Noté B sur le site, mais D sur « Impact local ».",
+      "en": "Rated B on site, but D on “Local impact”.",
+      "nl": "Beoordeeld met B op de site, maar D op ‘Lokale impact’.",
+      "de": "Bewertung B für den Standort, aber D bei „Lokale Auswirkungen“."
     },
     "publication_status": "published",
     "provisional_band": {
@@ -153,10 +153,10 @@
       "a_reserved": true,
       "confidence": "high",
       "band": "B",
-      "worst": 72.6,
-      "best": 84.6,
+      "worst": 69.8,
+      "best": 81.8,
       "span": 0,
-      "n_present": 15,
+      "n_present": 13,
       "n_base": 15,
       "label": {
         "fr": "note provisoire (plage) — se resserre à la livraison",
@@ -238,15 +238,15 @@
         "wide": false,
         "central": "C",
         "edges": [
-          "B"
+          "D"
         ],
-        "band": "B–C",
+        "band": "C–D",
         "a_reserved": false,
-        "worst": 58.8,
-        "best": 70.8,
+        "worst": 46.8,
+        "best": 58.8,
         "floor": 12.0,
         "width": 12.0,
-        "n_present": 5,
+        "n_present": 3,
         "n_base": 5,
         "confidence": "high",
         "label": {
@@ -278,7 +278,7 @@
         "score": 29.5,
         "documentation": {
           "level": "high",
-          "score": 0.89,
+          "score": 0.96,
           "dots": 4,
           "label": {
             "fr": "documentation solide",
@@ -295,9 +295,9 @@
     },
     "confidence": {
       "level": "medium",
-      "score": 0.691,
+      "score": 0.733,
       "causes": {
-        "missing_data": 0.309,
+        "missing_data": 0.267,
         "unverifiable_declarative": 0.0,
         "model_estimated": 0.0
       }
@@ -354,16 +354,16 @@
       "local_impact": {
         "grade": "E",
         "score": 24.0,
-        "coverage": 0.533,
+        "coverage": 1.0,
         "documentation": {
-          "level": "medium",
-          "score": 0.656,
-          "dots": 3,
+          "level": "high",
+          "score": 1.0,
+          "dots": 4,
           "label": {
-            "fr": "documentation moyenne",
-            "en": "moderately documented",
-            "nl": "gedeeltelijk gedocumenteerd",
-            "de": "durchschnittliche Dokumentation"
+            "fr": "documentation solide",
+            "en": "well documented",
+            "nl": "ruim gedocumenteerd",
+            "de": "solide Dokumentation"
           }
         }
       },

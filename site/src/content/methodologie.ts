@@ -19,7 +19,7 @@ import { cheminDePage } from "../config/routes";
 
 const FR = {
   title: "Méthodologie — ScoreMyDataCenter",
-  metaDescription: "La méthode de notation : une note A–E du site, une seconde du projet quand son dossier est public, confiance documentaire, 24 indicateurs en 5 piliers, seuils ancrés sur des référentiels publics. Méthode ouverte, versionnée, datée.",
+  metaDescription: "La méthode de notation : une note A–E du site, une seconde du projet quand son dossier est public, confiance documentaire, 22 indicateurs en 5 piliers, seuils ancrés sur des référentiels publics. Méthode ouverte, versionnée, datée.",
   tagline: "Observatoire indépendant",
   h1: "Méthodologie",
   banner: "Version <strong>{version}</strong>. La méthode est <strong>publique, versionnée et datée</strong> (antériorité vérifiable) ; le code et la grille sont sur <a href=\"{repo}\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
@@ -87,8 +87,9 @@ const FR = {
     { label: "RTE eCO2mix / Caparéseau — carbone et capacité du réseau", url: "https://www.rte-france.com/eco2mix" },
     { label: "Cadre « Social Licence to Operate » — acceptabilité sociale des projets", url: "https://en.wikipedia.org/wiki/Social_license" },
   ],
-  detailsSummary: "Voir le détail des 24 indicateurs",
-  detailsIntro: "<p>Chaque indicateur porte son <strong>coefficient</strong> (poids dans le pilier), son <strong>sens de notation</strong>, la <strong>base de son seuil</strong> (référentiel externe ou choix éditorial déclaré) et sa <strong>source de donnée</strong> — c'est une contrainte de schéma, pas une bonne pratique.</p>",
+  detailsSummary: "Voir le détail des 22 indicateurs notés et des 4 informationnels",
+  detailsIntro: "<p>Chaque indicateur porte son <strong>coefficient</strong> (poids dans le pilier), son <strong>sens de notation</strong>, la <strong>base de son seuil</strong> (référentiel externe ou choix éditorial déclaré) et sa <strong>source de donnée</strong> — c'est une contrainte de schéma, pas une bonne pratique.</p><p>Dans un pilier, les coefficients ne totalisent pas toujours 100 % : le calcul les ramène à 100 % sur les indicateurs pris en compte. Un indicateur <strong>informationnel</strong> (publié, hors note) en sort, comme une donnée de contexte manquante.</p>",
+  coefHorsNote: "hors note",
   th: { indicator: "Indicateur", block: "Bloc", coef: "Coef.", direction: "Sens", thresholdRef: "Référentiel de seuil", source: "Source" },
   blockLabel: { base: "Site (subi)", project: "Projet (choisi)", process: "Processus" },
   dirLabel: { lower_is_better: "plus bas = mieux", higher_is_better: "plus haut = mieux", encoded_in_scoring: "qualitatif", non_monotonic: "nuancé" },
@@ -98,7 +99,7 @@ const FR = {
 
 const EN: typeof FR = {
   title: "Methodology — ScoreMyDataCenter",
-  metaDescription: "The scoring method: an A–E grade for the site, a second for the project when its dossier is public, documentation confidence, 24 indicators across 5 pillars, thresholds anchored on public referentials. Open, versioned, dated method.",
+  metaDescription: "The scoring method: an A–E grade for the site, a second for the project when its dossier is public, documentation confidence, 22 indicators across 5 pillars, thresholds anchored on public referentials. Open, versioned, dated method.",
   tagline: "Independent observatory",
   h1: "Methodology",
   banner: "Version <strong>{version}</strong>. The method is <strong>public, versioned and dated</strong> (verifiable anteriority); the code and the grid are on <a href=\"{repo}\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
@@ -166,8 +167,9 @@ const EN: typeof FR = {
     { label: "RTE eCO2mix / Caparéseau — grid carbon and capacity", url: "https://www.rte-france.com/eco2mix" },
     { label: "“Social Licence to Operate” framework — social acceptability of projects", url: "https://en.wikipedia.org/wiki/Social_license" },
   ],
-  detailsSummary: "See the 24 indicators in detail",
-  detailsIntro: "<p>Each indicator carries its <strong>coefficient</strong> (weight within the pillar), its <strong>scoring direction</strong>, the <strong>basis of its threshold</strong> (external referential or declared editorial choice) and its <strong>data source</strong> — a schema constraint, not a best practice.</p>",
+  detailsSummary: "See the 22 scored indicators and the 4 informational ones in detail",
+  detailsIntro: "<p>Each indicator carries its <strong>coefficient</strong> (weight within the pillar), its <strong>scoring direction</strong>, the <strong>basis of its threshold</strong> (external referential or declared editorial choice) and its <strong>data source</strong> — a schema constraint, not a best practice.</p><p>Within a pillar, the coefficients do not always add up to 100%: the calculation brings them back to 100% over the indicators taken into account. An <strong>informational</strong> indicator (published, not scored) is left out, as is a missing context datum.</p>",
+  coefHorsNote: "not scored",
   th: { indicator: "Indicator", block: "Block", coef: "Coef.", direction: "Direction", thresholdRef: "Threshold referential", source: "Source" },
   blockLabel: { base: "Site (endured)", project: "Project (chosen)", process: "Process" },
   dirLabel: { lower_is_better: "lower = better", higher_is_better: "higher = better", encoded_in_scoring: "qualitative", non_monotonic: "nuanced" },
@@ -184,7 +186,7 @@ const EN: typeof FR = {
 // ses valeurs sont celles du français.
 const NL: typeof FR = {
   title: "Methodologie — ScoreMyDataCenter",
-  metaDescription: "De beoordelingsmethode: een cijfer A–E voor de site, een tweede voor het project wanneer het dossier openbaar is, documentair vertrouwen, 24 indicatoren in 5 pijlers, drempels verankerd in publieke referentiekaders. Open, geversioneerde, gedateerde methode.",
+  metaDescription: "De beoordelingsmethode: een cijfer A–E voor de site, een tweede voor het project wanneer het dossier openbaar is, documentair vertrouwen, 22 indicatoren in 5 pijlers, drempels verankerd in publieke referentiekaders. Open, geversioneerde, gedateerde methode.",
   tagline: "Onafhankelijk observatorium",
   h1: "Methodologie",
   banner: "Versie <strong>{version}</strong>. De methode is <strong>openbaar, geversioneerd en gedateerd</strong> (zo is controleerbaar wat er het eerst was); de code en de meetlat staan op <a href=\"{repo}\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
@@ -252,8 +254,9 @@ const NL: typeof FR = {
     { label: "RTE eCO2mix / Caparéseau — koolstof en capaciteit van het net", url: "https://www.rte-france.com/eco2mix" },
     { label: "Kader ‘Social Licence to Operate’ — maatschappelijke acceptatie van projecten", url: "https://en.wikipedia.org/wiki/Social_license" },
   ],
-  detailsSummary: "Bekijk het detail van de 24 indicatoren",
-  detailsIntro: "<p>Elke indicator draagt zijn <strong>coëfficiënt</strong> (gewicht binnen de pijler), zijn <strong>beoordelingsrichting</strong>, de <strong>basis van zijn drempel</strong> (extern referentiekader of verklaarde redactionele keuze) en zijn <strong>databron</strong> — een schemaverplichting, geen vrijblijvende goede praktijk.</p>",
+  detailsSummary: "Bekijk het detail van de 22 beoordeelde indicatoren en de 4 informatieve",
+  detailsIntro: "<p>Elke indicator draagt zijn <strong>coëfficiënt</strong> (gewicht binnen de pijler), zijn <strong>beoordelingsrichting</strong>, de <strong>basis van zijn drempel</strong> (extern referentiekader of verklaarde redactionele keuze) en zijn <strong>databron</strong> — een schemaverplichting, geen vrijblijvende goede praktijk.</p><p>Binnen een pijler tellen de coëfficiënten niet altijd op tot 100%: de berekening brengt ze terug tot 100% over de indicatoren die meetellen. Een <strong>informatieve</strong> indicator (gepubliceerd, niet beoordeeld) valt erbuiten, net als een ontbrekend contextgegeven.</p>",
+  coefHorsNote: "niet beoordeeld",
   th: { indicator: "Indicator", block: "Blok", coef: "Coëf.", direction: "Richting", thresholdRef: "Drempelreferentie", source: "Bron" },
   blockLabel: { base: "Site (ondergaan)", project: "Project (gekozen)", process: "Proces" },
   dirLabel: { lower_is_better: "lager = beter", higher_is_better: "hoger = beter", encoded_in_scoring: "kwalitatief", non_monotonic: "genuanceerd" },
@@ -272,7 +275,7 @@ const NL: typeof FR = {
 // française.
 const DE: typeof FR = {
   title: "Methodik – ScoreMyDataCenter",
-  metaDescription: "Die Bewertungsmethode: eine Bewertung A–E für den Standort, eine zweite für das Projekt, wenn dessen Unterlagen öffentlich sind, dokumentarisches Vertrauensniveau, 24 Indikatoren in 5 Säulen, an öffentlichen Referenzrahmen verankerte Schwellen. Offene, versionierte, datierte Methode.",
+  metaDescription: "Die Bewertungsmethode: eine Bewertung A–E für den Standort, eine zweite für das Projekt, wenn dessen Unterlagen öffentlich sind, dokumentarisches Vertrauensniveau, 22 Indikatoren in 5 Säulen, an öffentlichen Referenzrahmen verankerte Schwellen. Offene, versionierte, datierte Methode.",
   tagline: "Unabhängige Beobachtungsstelle",
   h1: "Methodik",
   banner: "Version <strong>{version}</strong>. Die Methode ist <strong>öffentlich, versioniert und datiert</strong> (nachweisbare Priorität); Code und Raster liegen auf <a href=\"{repo}\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
@@ -340,8 +343,9 @@ const DE: typeof FR = {
     { label: "RTE eCO2mix / Caparéseau – CO₂ und Kapazität des Netzes", url: "https://www.rte-france.com/eco2mix" },
     { label: "Rahmen „Social Licence to Operate“ – gesellschaftliche Akzeptanz von Projekten", url: "https://en.wikipedia.org/wiki/Social_license" },
   ],
-  detailsSummary: "Detail der 24 Indikatoren ansehen",
-  detailsIntro: "<p>Jeder Indikator trägt seinen <strong>Koeffizienten</strong> (Gewicht in der Säule), seine <strong>Bewertungsrichtung</strong>, die <strong>Grundlage seiner Schwelle</strong> (externer Referenzrahmen oder offengelegte redaktionelle Entscheidung) und seine <strong>Datenquelle</strong> – das ist eine Vorgabe des Schemas, keine bloße gute Praxis.</p>",
+  detailsSummary: "Detail der 22 bewerteten Indikatoren und der 4 informativen ansehen",
+  detailsIntro: "<p>Jeder Indikator trägt seinen <strong>Koeffizienten</strong> (Gewicht in der Säule), seine <strong>Bewertungsrichtung</strong>, die <strong>Grundlage seiner Schwelle</strong> (externer Referenzrahmen oder offengelegte redaktionelle Entscheidung) und seine <strong>Datenquelle</strong> – das ist eine Vorgabe des Schemas, keine bloße gute Praxis.</p><p>Innerhalb einer Säule ergeben die Koeffizienten nicht immer 100 %: Die Berechnung bringt sie über die berücksichtigten Indikatoren auf 100 %. Ein <strong>informativer</strong> Indikator (veröffentlicht, nicht bewertet) bleibt außen vor, ebenso eine fehlende Kontextangabe.</p>",
+  coefHorsNote: "nicht bewertet",
   th: { indicator: "Indikator", block: "Block", coef: "Koeff.", direction: "Richtung", thresholdRef: "Referenzrahmen der Schwelle", source: "Quelle" },
   blockLabel: { base: "Standort (vorgegeben)", project: "Projekt (gewählt)", process: "Verfahren" },
   dirLabel: { lower_is_better: "niedriger = besser", higher_is_better: "höher = besser", encoded_in_scoring: "qualitativ", non_monotonic: "differenziert" },

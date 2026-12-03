@@ -40,7 +40,8 @@ def test_l4_l5_sont_informationnels_et_le_pilier_somme_a_un(methodology):
     # Poids RETIRÉ, non redistribué : les poids de base du pilier ne bougent pas (0,75), et la
     # somme avec le poids retiré de L4/L5 (0,25) fait 1 — GATE 3 reste vrai.
     li = [i for i in methodology["indicators"] if i["pillar"] == "local_impact"]
-    assert abs(sum(i["weight_in_pillar"] for i in li) - 0.75) < 1e-9
+    # v0.6.0 : L6/L7 (0,35) sont retirés à leur tour — base du pilier 0,40 (L1–L3).
+    assert abs(sum(i["weight_in_pillar"] for i in li) - 0.40) < 1e-9
     assert abs(sum(i["weight_in_pillar"] + i.get("retired_weight_in_pillar", 0) for i in li) - 1.0) < 1e-9
 
 

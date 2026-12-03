@@ -174,7 +174,7 @@ const refBasis = (i: any) =>
                     <tr>
                       <td><strong>{L(i.label)}</strong>{L(i.description) ? <span class="meth-desc">{L(i.description)}</span> : null}</td>
                       <td>{t.blockLabel[i.block] ?? i.block}</td>
-                      <td>{i.weight_in_pillar != null ? pct(i.weight_in_pillar) : "—"}</td>
+                      <td>{i.informational ? (t as any).coefHorsNote : i.weight_in_pillar != null ? pct(i.weight_in_pillar) : "—"}</td>
                       <td>{t.dirLabel[i.direction] ?? i.direction}</td>
                       <td>{i.threshold_basis?.url
                         ? <a href={i.threshold_basis.url} target="_blank" rel="noopener">{refBasis(i)}</a>

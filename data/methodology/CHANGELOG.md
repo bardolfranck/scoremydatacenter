@@ -2,6 +2,29 @@
 
 Every methodology change is a version bump with a rationale and a signatory. No silent weight edits, ever. From iter-1 onward, major/minor versions require sign-off by the independent methodology council.
 
+## 0.6.0 — 2026-12-03 — L6/L7 sortent de la note
+
+- **Décision (Franck Bardol, 2026-12-03, « a pour le 2 », en session agent-codeur-site ; relevé par
+  la relecture native de l'édition allemande, L6 point 31)** : la fiche déclarait L6 (contestation
+  observée) et L7 (position des élus) « hors note » — la note mesure le site, pas la contestation —
+  pendant que la grille leur gardait 20 % et 15 % du pilier d'impact local. Deux pages publiques
+  se contredisaient.
+- **L6 et L7 deviennent INFORMATIONNELS**, sur le modèle de L4/L5 en v0.5.0 : publiés, jamais
+  notés ; `weight_in_pillar: 0`, `retired_weight_in_pillar` 0,20 et 0,15 (GATE 3 les somme) ;
+  poids retiré, NON redistribué. Les poids de base L1–L3 ne bougent pas.
+- **Effet mesuré sur le corpus servi (3 790 fiches, moteur v0.6.0 contre v0.5.0, données
+  constantes)** : **0 lettre et 0 score** changés, sur les deux axes (L6/L7 sont vides partout).
+  Mais leur poids comptait dans la confiance comme une lacune permanente : la **documentation de
+  site monte sur 1 365 fiches** (1 310 faible → moyenne, 55 moyenne → solide) et la confiance
+  globale sur 112 (111 faible → moyenne, 1 moyenne → haute). C'est l'effet voulu : on cesse de
+  compter comme un manque deux indicateurs que personne ne collecte.
+- Fixture `zz-test-alpha` (L6/L7 renseignés, favorables) : site 78,9 → 74,7 (B tient), pilier
+  d'impact local B → D. Journal : `methodology_change` sur les deux fixtures.
+- Textes : « 22 indicateurs notés » (+ 4 informationnels : L4–L7) ; la méthodologie affiche
+  « hors note » au lieu d'un coefficient pour les informationnels, et explique sous le tableau
+  que les coefficients d'un pilier se ramènent à 100 % sur les indicateurs pris en compte.
+- Signataire : décision Franck Bardol ; code `agent-codeur-site`.
+
 ## 0.5.0 (errata) — 2026-11-16 — F3 : « TVB » sort du libellé
 
 - **Décision (Franck Bardol, 2026-11-16, « oui prépare la PR et mets tout en prod » ; relevé par
