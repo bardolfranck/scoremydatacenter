@@ -209,7 +209,7 @@ export const DE_ABOUT = {
       { icon: "publish", title: "Veröffentlichung vorbereiten", body: "Sie erstellen eine erste sachliche Zusammenfassung und melden heikle Formulierungen. Die endgültige Freigabe, die Abwägungen und die Veröffentlichung liegen in meiner Verantwortung." },
     ],
     humanTitle: "Menschliche Verantwortung",
-    humanBody: "Ich lege die Strategie, die Methoden, die Gewichtungen der Methode und die Veröffentlichungsregeln fest. Ich entscheide komplexe Fälle, kläre Meinungsverschiedenheiten, steuere die spezialisierten KI-Agenten und stehe für jede veröffentlichte Bewertung ein. Die Agenten schlagen vor, der Mensch entscheidet.",
+    humanBody: "Ich lege die Strategie, die Methoden und ihre Gewichtungen sowie die Veröffentlichungsregeln fest. Ich entscheide komplexe Fälle, kläre Meinungsverschiedenheiten, steuere die spezialisierten KI-Agenten und stehe für jede veröffentlichte Bewertung ein. Die Agenten schlagen vor, der Mensch entscheidet.",
     closing: "<strong>KI ermöglicht die Arbeit im Maßstab des gesamten Korpus. Methode, Abwägungen und Verantwortung bleiben menschlich.</strong>",
     closingCta: "Unsere Methode verstehen",
   },
