@@ -1,4 +1,4 @@
-import type { LangueDeclaree } from "../content/langues";
+import { LANGUES_DECLAREES, type LangueDeclaree } from "../content/langues";
 import { fmtInt, fmtDec, type Lang } from "./stats";
 // Libellés lisibles des valeurs catégorielles et des unités.
 //
@@ -26,86 +26,102 @@ import { fmtInt, fmtDec, type Lang } from "./stats";
 // `astro build` ne lance pas `astro check` — donc personne ne le voyait. Une langue de plus
 // est une clé OPTIONNELLE : tant qu'elle manque, `libelleValeur` rend la valeur BRUTE, pas
 // l'anglais, et c'est la barrière de langue servie qui compte le trou.
-type Libelle = { fr: string; en: string; nl?: string };
+//
+// 🔴 ET LA BARRIÈRE N'A RIEN COMPTÉ (2026-12-03). L'allemand est arrivé sans colonne ici :
+// `no_stress`, `near_1_to_5km`, `artificialized` partaient BRUTS sur 207 à 370 portraits
+// /de/, et aucun contrôle ne cherchait un code — seulement « undefined » et NaN. Relevé par
+// la relecture native L6. Désormais chaque libellé porte TOUTES les langues DÉCLARÉES
+// (vivantes et en préparation), et un trou arrête le BUILD au chargement de ce module —
+// même forme que `copie()`. La valeur brute reste le repli de `libelleValeur` pour une
+// valeur que la table ne connaît pas du tout, pas pour une langue oubliée.
+type Libelle = Record<LangueDeclaree, string>;
 
-const L = (fr: string, en: string, nl?: string): Libelle =>
-  nl === undefined ? { fr, en } : { fr, en, nl };
+const L = (fr: string, en: string, nl: string, de: string): Libelle => ({ fr, en, nl, de });
+
+function exigerToutesLesLangues(nom: string, table: Record<string, Record<string, Libelle>>): void {
+  const trous: string[] = [];
+  for (const [indicateur, valeurs] of Object.entries(table))
+    for (const [valeur, libelle] of Object.entries(valeurs))
+      for (const lg of LANGUES_DECLAREES)
+        if (!libelle[lg]?.trim()) trous.push(`${indicateur}/${valeur}:${lg}`);
+  if (trous.length)
+    throw new Error(`${nom} : ${trous.length} libellé(s) manquant(s) — ${trous.join(", ")}`);
+}
 
 export const VALEURS: Record<string, Record<string, Libelle>> = {
   // ——— Énergie ———
   E2: {
-    ample: L("capacité de raccordement largement disponible", "ample connection capacity", "ruim beschikbare aansluitcapaciteit"),
-    adequate: L("capacité de raccordement suffisante", "adequate connection capacity", "voldoende aansluitcapaciteit"),
-    constrained: L("capacité de raccordement contrainte", "constrained connection capacity", "beperkte aansluitcapaciteit"),
-    saturated: L("réseau saturé au point de raccordement", "grid saturated at the connection point", "net verzadigd op het aansluitpunt"),
+    ample: L("capacité de raccordement largement disponible", "ample connection capacity", "ruim beschikbare aansluitcapaciteit", "Anschlusskapazität reichlich verfügbar"),
+    adequate: L("capacité de raccordement suffisante", "adequate connection capacity", "voldoende aansluitcapaciteit", "ausreichende Anschlusskapazität"),
+    constrained: L("capacité de raccordement contrainte", "constrained connection capacity", "beperkte aansluitcapaciteit", "eingeschränkte Anschlusskapazität"),
+    saturated: L("réseau saturé au point de raccordement", "grid saturated at the connection point", "net verzadigd op het aansluitpunt", "Netz am Anschlusspunkt ausgelastet"),
   },
   E3: {
-    low: L("réseau local peu encombré", "little local grid congestion", "weinig congestie op het lokale net"),
-    moderate: L("réseau local moyennement encombré", "moderate local grid congestion", "matige congestie op het lokale net"),
-    high: L("réseau local très encombré", "heavy local grid congestion", "zware congestie op het lokale net"),
-    critical: L("réseau local en congestion critique", "critical local grid congestion", "kritieke congestie op het lokale net"),
+    low: L("réseau local peu encombré", "little local grid congestion", "weinig congestie op het lokale net", "geringe lokale Netzengpässe"),
+    moderate: L("réseau local moyennement encombré", "moderate local grid congestion", "matige congestie op het lokale net", "mäßige lokale Netzengpässe"),
+    high: L("réseau local très encombré", "heavy local grid congestion", "zware congestie op het lokale net", "starke lokale Netzengpässe"),
+    critical: L("réseau local en congestion critique", "critical local grid congestion", "kritieke congestie op het lokale net", "kritische lokale Netzengpässe"),
   },
   E6: {
-    raccordable: L("raccordable à un réseau de chaleur existant", "connectable to an existing heat network", "aansluitbaar op een bestaand warmtenet"),
-    proche: L("réseau de chaleur à proximité", "heat network nearby", "warmtenet in de buurt"),
-    eloigne: L("aucun réseau de chaleur à proximité", "no heat network nearby", "geen warmtenet in de buurt"),
+    raccordable: L("raccordable à un réseau de chaleur existant", "connectable to an existing heat network", "aansluitbaar op een bestaand warmtenet", "an ein bestehendes Wärmenetz anschließbar"),
+    proche: L("réseau de chaleur à proximité", "heat network nearby", "warmtenet in de buurt", "Wärmenetz in der Nähe"),
+    eloigne: L("aucun réseau de chaleur à proximité", "no heat network nearby", "geen warmtenet in de buurt", "kein Wärmenetz in der Nähe"),
   },
   E7: {
-    realise: L("récupération de chaleur réalisée", "heat recovery in operation", "warmteterugwinning gerealiseerd"),
-    contrat_signe: L("contrat de récupération de chaleur signé", "heat-recovery contract signed"),
-    etude: L("récupération de chaleur à l'étude", "heat recovery under study", "warmteterugwinning in onderzoek"),
-    intention: L("intention annoncée, sans engagement", "stated intention, no commitment"),
-    aucun: L("aucune récupération de chaleur annoncée", "no heat recovery announced"),
+    realise: L("récupération de chaleur réalisée", "heat recovery in operation", "warmteterugwinning gerealiseerd", "Abwärmenutzung umgesetzt"),
+    contrat_signe: L("contrat de récupération de chaleur signé", "heat-recovery contract signed", "contract voor warmteterugwinning ondertekend", "Vertrag zur Abwärmenutzung unterzeichnet"),
+    etude: L("récupération de chaleur à l'étude", "heat recovery under study", "warmteterugwinning in onderzoek", "Abwärmenutzung in Prüfung"),
+    intention: L("intention annoncée, sans engagement", "stated intention, no commitment", "aangekondigde intentie, zonder verbintenis", "Absicht angekündigt, ohne Verpflichtung"),
+    aucun: L("aucune récupération de chaleur annoncée", "no heat recovery announced", "geen warmteterugwinning aangekondigd", "keine Abwärmenutzung angekündigt"),
   },
 
   // ——— Eau ———
   W1: {
-    no_stress: L("zone sans stress hydrique mesuré", "no measured water stress in the area", "geen gemeten waterstress in het gebied"),
-    moderate: L("stress hydrique modéré", "moderate water stress", "matige waterstress"),
-    high: L("stress hydrique élevé", "high water stress", "hoge waterstress"),
-    zre_or_crisis: L("zone de répartition des eaux ou arrêté de crise", "water-allocation zone or drought order", "waterverdelingszone of droogtebesluit"),
+    no_stress: L("zone sans stress hydrique mesuré", "no measured water stress in the area", "geen gemeten waterstress in het gebied", "kein gemessener Wasserstress im Gebiet"),
+    moderate: L("stress hydrique modéré", "moderate water stress", "matige waterstress", "mäßiger Wasserstress"),
+    high: L("stress hydrique élevé", "high water stress", "hoge waterstress", "hoher Wasserstress"),
+    zre_or_crisis: L("zone de répartition des eaux ou arrêté de crise", "water-allocation zone or drought order", "waterverdelingszone of droogtebesluit", "Wassermangelgebiet (ZRE) oder Krisenerlass bei Dürre"),
   },
   W2: {
-    very_good: L("masse d'eau en très bon état", "water body in very good status", "waterlichaam in zeer goede toestand"),
-    good: L("masse d'eau en bon état", "water body in good status", "waterlichaam in goede toestand"),
-    moderate: L("masse d'eau en état moyen", "water body in moderate status", "waterlichaam in matige toestand"),
-    poor: L("masse d'eau en état médiocre", "water body in poor status", "waterlichaam in ontoereikende toestand"),
-    bad: L("masse d'eau en mauvais état", "water body in bad status", "waterlichaam in slechte toestand"),
+    very_good: L("masse d'eau en très bon état", "water body in very good status", "waterlichaam in zeer goede toestand", "Wasserkörper in sehr gutem Zustand"),
+    good: L("masse d'eau en bon état", "water body in good status", "waterlichaam in goede toestand", "Wasserkörper in gutem Zustand"),
+    moderate: L("masse d'eau en état moyen", "water body in moderate status", "waterlichaam in matige toestand", "Wasserkörper in mäßigem Zustand"),
+    poor: L("masse d'eau en état médiocre", "water body in poor status", "waterlichaam in ontoereikende toestand", "Wasserkörper in unbefriedigendem Zustand"),
+    bad: L("masse d'eau en mauvais état", "water body in bad status", "waterlichaam in slechte toestand", "Wasserkörper in schlechtem Zustand"),
   },
   W3: {
-    low: L("prélèvements faibles sur le bassin", "low abstraction in the basin", "lage onttrekkingen uit het stroomgebied"),
-    moderate: L("prélèvements modérés sur le bassin", "moderate abstraction in the basin", "matige onttrekkingen uit het stroomgebied"),
-    high: L("prélèvements élevés sur le bassin", "high abstraction in the basin", "hoge onttrekkingen uit het stroomgebied"),
-    very_high: L("prélèvements très élevés sur le bassin", "very high abstraction in the basin", "zeer hoge onttrekkingen uit het stroomgebied"),
+    low: L("prélèvements faibles sur le bassin", "low abstraction in the basin", "lage onttrekkingen uit het stroomgebied", "geringe Entnahmen im Einzugsgebiet"),
+    moderate: L("prélèvements modérés sur le bassin", "moderate abstraction in the basin", "matige onttrekkingen uit het stroomgebied", "mäßige Entnahmen im Einzugsgebiet"),
+    high: L("prélèvements élevés sur le bassin", "high abstraction in the basin", "hoge onttrekkingen uit het stroomgebied", "hohe Entnahmen im Einzugsgebiet"),
+    very_high: L("prélèvements très élevés sur le bassin", "very high abstraction in the basin", "zeer hoge onttrekkingen uit het stroomgebied", "sehr hohe Entnahmen im Einzugsgebiet"),
   },
   W4: {
-    closed_loop_dry: L("refroidissement en circuit fermé, sans eau", "dry closed-loop cooling", "koeling in gesloten kringloop, zonder water"),
-    hybrid_adiabatic: L("refroidissement hybride adiabatique", "hybrid adiabatic cooling"),
-    evaporative_open: L("refroidissement évaporatif en circuit ouvert", "open-circuit evaporative cooling"),
-    unknown: L("technologie de refroidissement non communiquée", "cooling technology not disclosed"),
+    closed_loop_dry: L("refroidissement en circuit fermé, sans eau", "dry closed-loop cooling", "koeling in gesloten kringloop, zonder water", "Kühlung im geschlossenen Kreislauf, ohne Wasser"),
+    hybrid_adiabatic: L("refroidissement hybride adiabatique", "hybrid adiabatic cooling", "hybride adiabatische koeling", "hybride adiabatische Kühlung"),
+    evaporative_open: L("refroidissement évaporatif en circuit ouvert", "open-circuit evaporative cooling", "verdampingskoeling in open kringloop", "Verdunstungskühlung im offenen Kreislauf"),
+    unknown: L("technologie de refroidissement non communiquée", "cooling technology not disclosed", "koeltechniek niet bekendgemaakt", "Kühltechnik nicht angegeben"),
   },
 
   // ——— Foncier & biodiversité ———
   F1: {
-    overlap: L("recoupe une zone naturelle protégée", "overlaps a protected natural area", "overlapt een beschermd natuurgebied"),
-    adjacent_under_1km: L("zone naturelle protégée à moins de 1 km", "protected natural area within 1 km", "beschermd natuurgebied binnen 1 km"),
-    near_1_to_5km: L("zone naturelle protégée entre 1 et 5 km", "protected natural area 1–5 km away", "beschermd natuurgebied tussen 1 en 5 km"),
-    distant_over_5km: L(
-      "aucune zone naturelle protégée recensée à moins de 5 km, à notre connaissance",
-      "no protected natural area on record within 5 km, to our knowledge", "geen beschermd natuurgebied geregistreerd binnen 5 km, voor zover ons bekend"),
+    overlap: L("recoupe une zone naturelle protégée", "overlaps a protected natural area", "overlapt een beschermd natuurgebied", "überschneidet sich mit einem geschützten Naturgebiet"),
+    adjacent_under_1km: L("zone naturelle protégée à moins de 1 km", "protected natural area within 1 km", "beschermd natuurgebied binnen 1 km", "geschütztes Naturgebiet in weniger als 1 km"),
+    near_1_to_5km: L("zone naturelle protégée entre 1 et 5 km", "protected natural area 1–5 km away", "beschermd natuurgebied tussen 1 en 5 km", "geschütztes Naturgebiet in 1–5 km Entfernung"),
+    distant_over_5km: L("aucune zone naturelle protégée recensée à moins de 5 km, à notre connaissance", "no protected natural area on record within 5 km, to our knowledge", "geen beschermd natuurgebied geregistreerd binnen 5 km, voor zover ons bekend", "kein geschütztes Naturgebiet im Umkreis von 5 km erfasst, nach unserem Kenntnisstand"),
   },
   F7: {
     oui: L(
       "procédure de mise en compatibilité du document d'urbanisme engagée",
       "a procedure is under way to align the planning document with the project",
       "procedure gestart om het bestemmingsplan aan het project aan te passen",
+      "Verfahren zur Anpassung des Bauleitplans eingeleitet",
     ),
   },
   F2: {
-    artificialized: L("terrain déjà artificialisé", "previously developed land", "reeds verhard terrein"),
-    transitional: L("terrain en transition", "transitional land", "terrein in overgang"),
-    agricultural: L("terre agricole", "farmland", "landbouwgrond"),
-    natural_or_enaf: L("espace naturel, agricole ou forestier", "natural, agricultural or forest land", "natuur-, landbouw- of bosgrond"),
+    artificialized: L("terrain déjà artificialisé", "previously developed land", "reeds verhard terrein", "bereits baulich genutztes Gelände"),
+    transitional: L("terrain en transition", "transitional land", "terrein in overgang", "Gelände im Übergangszustand"),
+    agricultural: L("terre agricole", "farmland", "landbouwgrond", "landwirtschaftliche Fläche"),
+    natural_or_enaf: L("espace naturel, agricole ou forestier", "natural, agricultural or forest land", "natuur-, landbouw- of bosgrond", "natürliche, landwirtschaftliche oder forstwirtschaftliche Fläche"),
   },
   // F6 et F7 posent DEUX questions différentes et reçoivent la même valeur `oui` — le
   // terrain est-il déjà désigné à l'urbanisation (F6), et une procédure est-elle engagée
@@ -117,43 +133,42 @@ export const VALEURS: Record<string, Record<string, Libelle>> = {
       "terrain désigné à l'urbanisation dans un plan supra-communal",
       "land designated for urban development in a supra-municipal plan",
       "terrein aangewezen voor verstedelijking in een bovengemeentelijk plan",
+      "Gelände in einem überörtlichen Plan als Siedlungsbereich ausgewiesen",
     ),
   },
   F5: {
-    erc_complet: L("mesures éviter-réduire-compenser complètes", "full avoid-reduce-offset measures", "volledige maatregelen om te vermijden, te beperken en te compenseren"),
-    partiel: L("mesures éviter-réduire-compenser partielles", "partial avoid-reduce-offset measures", "gedeeltelijke maatregelen om te vermijden, te beperken en te compenseren"),
-    aucun: L("aucune mesure éviter-réduire-compenser", "no avoid-reduce-offset measures"),
+    erc_complet: L("mesures éviter-réduire-compenser complètes", "full avoid-reduce-offset measures", "volledige maatregelen om te vermijden, te beperken en te compenseren", "vollständige Maßnahmen zur Vermeidung, Verminderung und zum Ausgleich"),
+    partiel: L("mesures éviter-réduire-compenser partielles", "partial avoid-reduce-offset measures", "gedeeltelijke maatregelen om te vermijden, te beperken en te compenseren", "teilweise Maßnahmen zur Vermeidung, Verminderung und zum Ausgleich"),
+    aucun: L("aucune mesure éviter-réduire-compenser", "no avoid-reduce-offset measures", "geen maatregelen om te vermijden, te beperken en te compenseren", "keine Maßnahmen zur Vermeidung, Verminderung oder zum Ausgleich"),
   },
 
   // ——— Impact local ———
   L1: {
-    strong_fit: L("profil social de la commune : favorable", "municipality's social profile: favourable", "sociaal profiel van de gemeente: gunstig"),
-    neutral: L("profil social de la commune : intermédiaire", "municipality's social profile: intermediate", "sociaal profiel van de gemeente: gemiddeld"),
-    sensitive: L("profil social de la commune : fragile", "municipality's social profile: fragile", "sociaal profiel van de gemeente: kwetsbaar"),
+    strong_fit: L("profil social de la commune : favorable", "municipality's social profile: favourable", "sociaal profiel van de gemeente: gunstig", "Sozialprofil der Gemeinde: günstig"),
+    neutral: L("profil social de la commune : intermédiaire", "municipality's social profile: intermediate", "sociaal profiel van de gemeente: gemiddeld", "Sozialprofil der Gemeinde: mittel"),
+    sensitive: L("profil social de la commune : fragile", "municipality's social profile: fragile", "sociaal profiel van de gemeente: kwetsbaar", "Sozialprofil der Gemeinde: verwundbar"),
   },
   L3: {
-    none_within_5km: L(
-      "aucun site à risque technologique recensé dans un rayon de 5 km, à notre connaissance",
-      "no technological-risk site on record within 5 km, to our knowledge", "geen industriële risicosite geregistreerd binnen een straal van 5 km, voor zover ons bekend"),
-    seveso_low_within_5km: L("un établissement Seveso recensé à moins de 5 km", "a Seveso establishment on record within 5 km", "een Seveso-inrichting geregistreerd binnen 5 km"),
-    seveso_high_within_2km: L(
-      "un établissement Seveso seuil haut recensé à moins de 2 km",
-      "an upper-tier Seveso establishment on record within 2 km", "een Seveso-inrichting met hoge drempel geregistreerd binnen 2 km"),
+    none_within_5km: L("aucun site à risque technologique recensé dans un rayon de 5 km, à notre connaissance", "no technological-risk site on record within 5 km, to our knowledge", "geen industriële risicosite geregistreerd binnen een straal van 5 km, voor zover ons bekend", "keine Anlage mit technologischem Risiko im Umkreis von 5 km erfasst, nach unserem Kenntnisstand"),
+    seveso_low_within_5km: L("un établissement Seveso recensé à moins de 5 km", "a Seveso establishment on record within 5 km", "een Seveso-inrichting geregistreerd binnen 5 km", "ein Seveso-Betrieb (Störfallbetrieb) in weniger als 5 km erfasst"),
+    seveso_high_within_2km: L("un établissement Seveso seuil haut recensé à moins de 2 km", "an upper-tier Seveso establishment on record within 2 km", "een Seveso-inrichting met hoge drempel geregistreerd binnen 2 km", "ein Seveso-Betrieb der oberen Klasse in weniger als 2 km erfasst"),
   },
   L5: {
-    documented_significant: L("retombées fiscales documentées", "documented tax revenue"),
-    announced_unquantified: L("retombées annoncées sans chiffrage", "revenue announced without figures", "aangekondigde baten, zonder bedragen"),
-    none: L("aucune retombée fiscale annoncée", "no tax revenue announced"),
+    documented_significant: L("retombées fiscales documentées", "documented tax revenue", "gedocumenteerde belastingopbrengsten", "belegte Steuereinnahmen"),
+    announced_unquantified: L("retombées annoncées sans chiffrage", "revenue announced without figures", "aangekondigde baten, zonder bedragen", "Einnahmen angekündigt, ohne Bezifferung"),
+    none: L("aucune retombée fiscale annoncée", "no tax revenue announced", "geen belastingopbrengsten aangekondigd", "keine Steuereinnahmen angekündigt"),
   },
 
   // ——— Transparence & gouvernance ———
   T2: {
-    full_dossier_online: L("dossier complet publié en ligne", "full dossier published online", "volledig dossier online gepubliceerd"),
-    partial: L("dossier partiellement publié", "dossier partially published"),
-    minimal: L("dossier minimal", "minimal dossier", "minimaal dossier"),
-    unavailable: L("dossier non accessible", "dossier not accessible"),
+    full_dossier_online: L("dossier complet publié en ligne", "full dossier published online", "volledig dossier online gepubliceerd", "vollständige Unterlagen online veröffentlicht"),
+    partial: L("dossier partiellement publié", "dossier partially published", "dossier gedeeltelijk gepubliceerd", "Unterlagen teilweise veröffentlicht"),
+    minimal: L("dossier minimal", "minimal dossier", "minimaal dossier", "minimale Unterlagen"),
+    unavailable: L("dossier non accessible", "dossier not accessible", "dossier niet toegankelijk", "Unterlagen nicht zugänglich"),
   },
 };
+exigerToutesLesLangues("VALEURS", VALEURS);
+
 
 
 // ─────────────────────────────────────────────────────────────────────────────────────────
@@ -173,19 +188,21 @@ export const VALEURS: Record<string, Record<string, Libelle>> = {
 // que le dossier ne dit pas.
 export const VALEURS_DOSSIER: Record<string, Record<string, Libelle>> = {
   backup_generator_fuel: {
-    fuel_oil_or_diesel: L("fioul ou gazole", "fuel oil or diesel", "stookolie of diesel"),
-    domestic_fuel_oil: L("fioul domestique", "domestic heating oil", "huisbrandolie"),
-    hvo: L("HVO (gazole d'origine végétale)", "HVO (hydrotreated vegetable oil)", "HVO (gehydrogeneerde plantaardige olie)"),
+    fuel_oil_or_diesel: L("fioul ou gazole", "fuel oil or diesel", "stookolie of diesel", "Heizöl oder Diesel"),
+    domestic_fuel_oil: L("fioul domestique", "domestic heating oil", "huisbrandolie", "Heizöl extra leicht"),
+    hvo: L("HVO (gazole d'origine végétale)", "HVO (hydrotreated vegetable oil)", "HVO (gehydrogeneerde plantaardige olie)", "HVO (hydriertes Pflanzenöl)"),
   },
   waste_heat_recovery_status: {
-    under_study: L("valorisation de la chaleur à l'étude", "heat reuse under study", "warmtebenutting in onderzoek"),
+    under_study: L("valorisation de la chaleur à l'étude", "heat reuse under study", "warmtebenutting in onderzoek", "Abwärmenutzung in Prüfung"),
   },
   cooling_technology: {
-    adiabatic: L("refroidissement adiabatique", "adiabatic cooling", "adiabatische koeling"),
-    free_cooling: L("free cooling (refroidissement par l'air extérieur)", "free cooling (outside-air cooling)", "free cooling (koeling met buitenlucht)"),
-    closed_loop: L("refroidissement en circuit fermé", "closed-loop cooling", "koeling in gesloten kringloop"),
+    adiabatic: L("refroidissement adiabatique", "adiabatic cooling", "adiabatische koeling", "adiabatische Kühlung"),
+    free_cooling: L("free cooling (refroidissement par l'air extérieur)", "free cooling (outside-air cooling)", "free cooling (koeling met buitenlucht)", "Free Cooling (Kühlung mit Außenluft)"),
+    closed_loop: L("refroidissement en circuit fermé", "closed-loop cooling", "koeling in gesloten kringloop", "Kühlung im geschlossenen Kreislauf"),
   },
 };
+exigerToutesLesLangues("VALEURS_DOSSIER", VALEURS_DOSSIER);
+
 
 /** Le libellé d'une valeur du dossier, ou la valeur brute si elle n'en a pas. */
 export function libelleFait(indicateur: string, valeur: string, lang: string): string {
