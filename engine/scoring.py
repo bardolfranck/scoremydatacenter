@@ -149,9 +149,9 @@ def _confidence(dc_entries: dict[str, dict], definitions: list[dict],
 
 
 _DOC_LABELS = {
-    "high": {"fr": "documentation solide", "en": "well documented", "nl": "ruim gedocumenteerd"},
-    "medium": {"fr": "documentation moyenne", "en": "moderately documented", "nl": "gedeeltelijk gedocumenteerd"},
-    "low": {"fr": "documentation faible", "en": "sparsely documented", "nl": "dun gedocumenteerd"},
+    "high": {"fr": "documentation solide", "en": "well documented", "nl": "ruim gedocumenteerd", "de": "solide Dokumentation"},
+    "medium": {"fr": "documentation moyenne", "en": "moderately documented", "nl": "gedeeltelijk gedocumenteerd", "de": "durchschnittliche Dokumentation"},
+    "low": {"fr": "documentation faible", "en": "sparsely documented", "nl": "dun gedocumenteerd", "de": "dünne Dokumentation"},
 }
 
 _GRADE_ORDER = "ABCDE"  # index rises with severity (A best, E worst)
@@ -206,22 +206,22 @@ CITABLE: dict[str, dict[str, str]] = {
     "site_insuffisant": {
         "fr": "Données insuffisantes pour noter ce site ; aucune note n'est publiée.",
         "en": "Insufficient data to grade this site; no grade is published.",
-        "nl": "Onvoldoende gegevens om deze site een cijfer te geven; er wordt geen cijfer gepubliceerd.",
+        "nl": "Onvoldoende gegevens om deze site een cijfer te geven; er wordt geen cijfer gepubliceerd.", "de": "Unzureichende Datenlage für eine Bewertung dieses Standorts; es wird keine Bewertung veröffentlicht.",
     },
     "contraste": {
         "fr": "Noté {lettre} sur le site, mais {pire} sur « {pilier} ».",
         "en": "Rated {lettre} on site, but {pire} on “{pilier}”.",
-        "nl": "Beoordeeld met {lettre} op de site, maar {pire} op ‘{pilier}’.",
+        "nl": "Beoordeeld met {lettre} op de site, maar {pire} op ‘{pilier}’.", "de": "Bewertung {lettre} für den Standort, aber {pire} bei „{pilier}“.",
     },
     "projet_insuffisant": {
         "fr": "Noté {lettre} sur le site ; données de projet insuffisantes pour une note projet & processus.",
         "en": "Rated {lettre} on site; project data insufficient to grade project & process.",
-        "nl": "Beoordeeld met {lettre} op de site; onvoldoende projectgegevens voor een cijfer project & proces.",
+        "nl": "Beoordeeld met {lettre} op de site; onvoldoende projectgegevens voor een cijfer project & proces.", "de": "Bewertung {lettre} für den Standort; unzureichende Projektdaten für eine Bewertung Projekt & Verfahren.",
     },
     "deux_notes": {
         "fr": "Noté {lettre} sur le site, {projet} en projet & processus.",
         "en": "Rated {lettre} on site, {projet} on project & process.",
-        "nl": "Beoordeeld met {lettre} op de site, {projet} op project & proces.",
+        "nl": "Beoordeeld met {lettre} op de site, {projet} op project & proces.", "de": "Bewertung {lettre} für den Standort, {projet} für Projekt & Verfahren.",
     },
 }
 

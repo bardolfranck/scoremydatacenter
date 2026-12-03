@@ -66,7 +66,9 @@ DETTES: dict[str, str] = {}
 # avec une dette ici, c'est servir l'anglais sous pavillon allemand depuis la donnée — la
 # faute même que ce fichier a été écrit pour attraper. Même discipline que
 # `DETTE_PAGES_EN_PREPARATION` [[cliquet-nest-pas-verrou]].
-DETTE_PRODUCTEURS_EN_PREPARATION: dict[str, int] = {"de": 25}
+# SOLDÉE le 2026-12-03 : 25 → 0. Les 25 adresses portent leur colonne `de`, rédigée par un
+# agent natif (lots L1 + L1-bis du chantier « allemand vivant ») — aucune traduction machine.
+DETTE_PRODUCTEURS_EN_PREPARATION: dict[str, int] = {}
 
 
 def langues_dues_par_la_donnee() -> set[str]:

@@ -24,7 +24,8 @@
           "label": {
             "fr": "documentation solide",
             "en": "well documented",
-            "nl": "ruim gedocumenteerd"
+            "nl": "ruim gedocumenteerd",
+            "de": "solide Dokumentation"
           }
         }
       },
@@ -39,7 +40,8 @@
           "label": {
             "fr": "documentation solide",
             "en": "well documented",
-            "nl": "ruim gedocumenteerd"
+            "nl": "ruim gedocumenteerd",
+            "de": "solide Dokumentation"
           }
         }
       }
@@ -65,7 +67,8 @@
           "label": {
             "fr": "documentation solide",
             "en": "well documented",
-            "nl": "ruim gedocumenteerd"
+            "nl": "ruim gedocumenteerd",
+            "de": "solide Dokumentation"
           }
         }
       },
@@ -80,7 +83,8 @@
           "label": {
             "fr": "documentation solide",
             "en": "well documented",
-            "nl": "ruim gedocumenteerd"
+            "nl": "ruim gedocumenteerd",
+            "de": "solide Dokumentation"
           }
         }
       },
@@ -95,7 +99,8 @@
           "label": {
             "fr": "documentation solide",
             "en": "well documented",
-            "nl": "ruim gedocumenteerd"
+            "nl": "ruim gedocumenteerd",
+            "de": "solide Dokumentation"
           }
         }
       },
@@ -110,7 +115,8 @@
           "label": {
             "fr": "documentation solide",
             "en": "well documented",
-            "nl": "ruim gedocumenteerd"
+            "nl": "ruim gedocumenteerd",
+            "de": "solide Dokumentation"
           }
         }
       },
@@ -125,7 +131,8 @@
           "label": {
             "fr": "documentation solide",
             "en": "well documented",
-            "nl": "ruim gedocumenteerd"
+            "nl": "ruim gedocumenteerd",
+            "de": "solide Dokumentation"
           }
         }
       }
@@ -133,7 +140,8 @@
     "citable_quote": {
       "fr": "Noté B sur le site, D en projet & processus.",
       "en": "Rated B on site, D on project & process.",
-      "nl": "Beoordeeld met B op de site, D op project & proces."
+      "nl": "Beoordeeld met B op de site, D op project & proces.",
+      "de": "Bewertung B für den Standort, D für Projekt & Verfahren."
     },
     "publication_status": "published",
     "provisional_band": {
@@ -153,7 +161,8 @@
       "label": {
         "fr": "note provisoire (plage) — se resserre à la livraison",
         "en": "provisional grade (range) — narrows at delivery",
-        "nl": "voorlopig cijfer (bandbreedte) — versmalt bij levering van de gegevens"
+        "nl": "voorlopig cijfer (bandbreedte) — versmalt bij levering van de gegevens",
+        "de": "vorläufige Bewertung (Spanne) – wird mit der Lieferung der Daten enger"
       }
     },
     "pillar_bands": {
@@ -175,7 +184,8 @@
         "label": {
           "fr": "sous-note probable — la plage se resserre à la collecte",
           "en": "probable sub-grade — the range narrows as data lands",
-          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen"
+          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen",
+          "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger"
         }
       },
       "water": {
@@ -196,7 +206,8 @@
         "label": {
           "fr": "sous-note probable — la plage se resserre à la collecte",
           "en": "probable sub-grade — the range narrows as data lands",
-          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen"
+          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen",
+          "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger"
         }
       },
       "land_biodiversity": {
@@ -217,7 +228,8 @@
         "label": {
           "fr": "sous-note probable — la plage se resserre à la collecte",
           "en": "probable sub-grade — the range narrows as data lands",
-          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen"
+          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen",
+          "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger"
         }
       },
       "local_impact": {
@@ -240,7 +252,8 @@
         "label": {
           "fr": "sous-note probable — la plage se resserre à la collecte",
           "en": "probable sub-grade — the range narrows as data lands",
-          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen"
+          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen",
+          "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger"
         }
       }
     }
@@ -270,7 +283,8 @@
           "label": {
             "fr": "documentation solide",
             "en": "well documented",
-            "nl": "ruim gedocumenteerd"
+            "nl": "ruim gedocumenteerd",
+            "de": "solide Dokumentation"
           }
         }
       },
@@ -300,7 +314,8 @@
           "label": {
             "fr": "documentation moyenne",
             "en": "moderately documented",
-            "nl": "gedeeltelijk gedocumenteerd"
+            "nl": "gedeeltelijk gedocumenteerd",
+            "de": "durchschnittliche Dokumentation"
           }
         }
       },
@@ -315,7 +330,8 @@
           "label": {
             "fr": "documentation solide",
             "en": "well documented",
-            "nl": "ruim gedocumenteerd"
+            "nl": "ruim gedocumenteerd",
+            "de": "solide Dokumentation"
           }
         }
       },
@@ -330,7 +346,8 @@
           "label": {
             "fr": "documentation solide",
             "en": "well documented",
-            "nl": "ruim gedocumenteerd"
+            "nl": "ruim gedocumenteerd",
+            "de": "solide Dokumentation"
           }
         }
       },
@@ -345,7 +362,8 @@
           "label": {
             "fr": "documentation moyenne",
             "en": "moderately documented",
-            "nl": "gedeeltelijk gedocumenteerd"
+            "nl": "gedeeltelijk gedocumenteerd",
+            "de": "durchschnittliche Dokumentation"
           }
         }
       },
@@ -360,7 +378,8 @@
           "label": {
             "fr": "documentation faible",
             "en": "sparsely documented",
-            "nl": "dun gedocumenteerd"
+            "nl": "dun gedocumenteerd",
+            "de": "dünne Dokumentation"
           }
         }
       }
@@ -368,7 +387,8 @@
     "citable_quote": {
       "fr": "Noté E sur le site ; données de projet insuffisantes pour une note projet & processus.",
       "en": "Rated E on site; project data insufficient to grade project & process.",
-      "nl": "Beoordeeld met E op de site; onvoldoende projectgegevens voor een cijfer project & proces."
+      "nl": "Beoordeeld met E op de site; onvoldoende projectgegevens voor een cijfer project & proces.",
+      "de": "Bewertung E für den Standort; unzureichende Projektdaten für eine Bewertung Projekt & Verfahren."
     },
     "publication_status": "published",
     "provisional_band": {
@@ -390,7 +410,8 @@
       "label": {
         "fr": "note provisoire (plage) — se resserre à la livraison",
         "en": "provisional grade (range) — narrows at delivery",
-        "nl": "voorlopig cijfer (bandbreedte) — versmalt bij levering van de gegevens"
+        "nl": "voorlopig cijfer (bandbreedte) — versmalt bij levering van de gegevens",
+        "de": "vorläufige Bewertung (Spanne) – wird mit der Lieferung der Daten enger"
       }
     },
     "pillar_bands": {
@@ -414,7 +435,8 @@
         "label": {
           "fr": "sous-note probable — la plage se resserre à la collecte",
           "en": "probable sub-grade — the range narrows as data lands",
-          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen"
+          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen",
+          "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger"
         }
       },
       "water": {
@@ -437,7 +459,8 @@
         "label": {
           "fr": "sous-note probable — la plage se resserre à la collecte",
           "en": "probable sub-grade — the range narrows as data lands",
-          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen"
+          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen",
+          "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger"
         }
       },
       "land_biodiversity": {
@@ -460,7 +483,8 @@
         "label": {
           "fr": "sous-note probable — la plage se resserre à la collecte",
           "en": "probable sub-grade — the range narrows as data lands",
-          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen"
+          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen",
+          "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger"
         }
       },
       "local_impact": {
@@ -483,7 +507,8 @@
         "label": {
           "fr": "sous-note probable — la plage se resserre à la collecte",
           "en": "probable sub-grade — the range narrows as data lands",
-          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen"
+          "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen",
+          "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger"
         }
       }
     }
