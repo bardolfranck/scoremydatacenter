@@ -81,10 +81,10 @@ export const EUROPE_ISO: string[] = (STATS as any).scopes?.europe ?? [];
 /** Les périmètres qui ne sont pas des pays : un libellé par langue, comme COUNTRY_NAMES.
  *  « Monde » était en ternaire dans la fonction — un mot dans une expression, donc un mot
  *  qu'une langue nouvelle ne trouve pas. */
-// `de` n'y est pas (2026-12-01) : le mot n'a pas été livré par l'agent natif, et il ne
-// s'invente pas au câblage. Le repli vers l'anglais est NOMMÉ dans `perimeterLabel`.
+// `de` livré par l'agent natif le 2026-12-03 (lot L4-bis). Le repli vers l'anglais reste
+// NOMMÉ dans `perimeterLabel` pour la langue suivante.
 const PERIMETRES: Record<string, Partial<Record<Lang, string>> & { en: string }> = {
-  monde: { fr: "Monde", en: "World", nl: "Wereld" },
+  monde: { fr: "Monde", en: "World", nl: "Wereld", de: "Welt" },
 };
 
 export function perimeterLabel(key: string, lang: Lang): string {

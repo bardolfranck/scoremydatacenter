@@ -194,7 +194,7 @@ export const DE_NAV: NavNode[] = [
     { href: `${cheminDePage("de", "nuisances")}`, label: "Lärm und Belästigungen" },
     { href: `${cheminDePage("de", "comprendre")}`, label: "Rechenzentren verstehen" },
     { href: `${cheminDePage("de", "normes")}`, label: "Die Normen · wo wir stehen" },
-    { href: `${cheminDePage("de", "methodologie")}`, label: "Methode" },
+    { href: `${cheminDePage("de", "methodologie")}`, label: "Methodik" },
     { href: `${cheminDePage("de", "sources")}`, label: "Quellen & Lizenzen" },
     { href: `${cheminDePage("de", "glossaire")}`, label: "Glossar" },
     { href: `${cheminDePage("de", "accueil")}#faq`, label: "FAQ" },

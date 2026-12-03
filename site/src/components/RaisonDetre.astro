@@ -54,6 +54,20 @@ const T = {
     caption: "Datacenters zijn geen ondoorzichtige forten.",
     alt: "Satellietbeeld van een groot datacenter, van bovenaf gezien.",
   },
+  de: {
+    // 🔴 « WARUM ES UNS GIBT », et non « UNSERE RAISON D'ÊTRE » ni « UNSERE DASEINSBERECHTIGUNG ».
+    // « Raison d'être » existe en allemand (Duden), mais comme mot savant : un élu local le lit
+    // comme une coquetterie. « Daseinsberechtigung » est le calque exact, mais il sonne comme
+    // une défense (« le droit d'exister »), ce qui est un mauvais signal pour une Beobachtungsstelle.
+    // « Warum es uns gibt » est la tournure courante des pages « Über uns » : la langue du
+    // lecteur passe avant la cohérence de marque, même doctrine que le NL « bestaansreden ».
+    eyebrow: "WARUM ES UNS GIBT",
+    heading: "Daten, die undurchsichtig bleiben. Eine Seite hat alle Zahlen. Die andere nicht.",
+    p1: "Rechenzentren werden immer zahlreicher; was sie verbrauchen – den Boden, das Wasser, die Region, in der sie entstehen –, bleibt verstreut und unlesbar. Wir tragen diese Daten zusammen, legen sie an einen einheitlichen Maßstab an und machen sie <b>öffentlich, kostenlos und überprüfbar</b>.",
+    p2: "Dann bringen wir sie <b>auf beide Seiten des Tisches</b>: eine klare, belegte Akzeptanzbewertung, in der Sprache derer, die vor Ort entscheiden. Unabhängig und kostenlos – denn Daten, die die Betroffenen nicht erreichen, nützen nichts.",
+    caption: "Rechenzentren sind keine undurchsichtigen Festungen.",
+    alt: "Satellitenbild eines großen Rechenzentrums, von oben gesehen",
+  },
 } as const;
 const t = copie(T, lang);
 ---

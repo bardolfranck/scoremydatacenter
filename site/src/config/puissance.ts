@@ -39,21 +39,21 @@ import { fmtInt, fmtDec, type Lang } from "./stats";
  *  c'est le mot qu'écrit déjà `engine/puissance.py` quand le champ est absent. */
 export type OriginePuissance = "measured" | "announced" | "estimated" | "non_documente";
 
-type Libelle = { fr: string; en: string; nl?: string };
+type Libelle = { fr: string; en: string; nl?: string; de?: string };
 
 // Le libellé dit la PROVENANCE, jamais un jugement sur le chiffre : « annoncé » est un fait
 // vérifiable (quelqu'un l'a annoncé), « non documenté » est l'aveu d'un trou chez nous.
 // `measured` n'a pas de libellé : une mesure est le cas normal, et le signaler suggérerait
 // que les autres sont normales aussi.
 const LIBELLES: Record<Exclude<OriginePuissance, "measured">, Libelle> = {
-  announced: { fr: "annoncé", en: "announced", nl: "aangekondigd" },
-  estimated: { fr: "estimé", en: "estimated", nl: "geschat" },
+  announced: { fr: "annoncé", en: "announced", nl: "aangekondigd", de: "angekündigt" },
+  estimated: { fr: "estimé", en: "estimated", nl: "geschat", de: "geschätzt" },
   // ⚠️ COURT, parce que le même mot va dans six endroits dont deux sont étroits (les
   // vignettes d'accueil, la carte sociale). Un libellé long y aurait appelé une version
   // abrégée, donc deux vocabulaires pour un état [[liste-a-deux-endroits-ment]]. Et il dit
   // ce qui est vrai de NOUS — aucune source enregistrée — pas de l'exploitant, qui n'a
   // peut-être rien caché.
-  non_documente: { fr: "non sourcé", en: "unsourced", nl: "bron onbekend" },
+  non_documente: { fr: "non sourcé", en: "unsourced", nl: "bron onbekend", de: "ohne Quelle" },
 };
 
 // Le libellé du plafond. Le néerlandais vient du moteur à glossaire (`smdc-fr-nl`), pas de mon
@@ -74,7 +74,7 @@ const LIBELLES: Record<Exclude<OriginePuissance, "measured">, Libelle> = {
 const PLAGE: Libelle = {
   fr: "fourchette annoncée : {min} à {max} MW",
   en: "announced range: {min} to {max} MW",
-  nl: "aangekondigd bereik: {min} tot {max} MW",
+  nl: "aangekondigd bereik: {min} tot {max} MW", de: "angekündigte Spanne: {min} bis {max} MW",
 };
 
 // Une fourchette ESTIMÉE n'est pas « annoncée » (Franck 2026-11-25, puissance d'après les MWth
@@ -83,7 +83,7 @@ const PLAGE: Libelle = {
 const PLAGE_ESTIMEE: Libelle = {
   fr: "fourchette estimée : {min} à {max} MW",
   en: "estimated range: {min} to {max} MW",
-  nl: "geschat bereik: {min} tot {max} MW",
+  nl: "geschat bereik: {min} tot {max} MW", de: "geschätzte Spanne: {min} bis {max} MW",
 };
 
 export function libellePlage(lang: string, origine?: OriginePuissance): string {
@@ -96,7 +96,7 @@ export function libellePlage(lang: string, origine?: OriginePuissance): string {
 const INFOBULLE_ESTIMATION: Libelle = {
   fr: "Puissance électrique estimée d'après la puissance thermique des groupes de secours autorisée par le permis {ref}, en tenant compte du rendement des groupes et de leur redondance. Fourchette pour le site autorisé (toutes phases).",
   en: "Electrical capacity estimated from the thermal input of the backup generators authorised by permit {ref}, taking into account generator efficiency and redundancy. Range for the authorised site (all phases).",
-  nl: "Elektrisch vermogen geschat op basis van het thermisch vermogen van de noodstroomaggregaten vergund in vergunning {ref}, rekening houdend met het rendement en de redundantie van de aggregaten. Bandbreedte voor de vergunde locatie (alle fasen).",
+  nl: "Elektrisch vermogen geschat op basis van het thermisch vermogen van de noodstroomaggregaten vergund in vergunning {ref}, rekening houdend met het rendement en de redundantie van de aggregaten. Bandbreedte voor de vergunde locatie (alle fasen).", de: "Elektrische Leistung, geschätzt anhand der thermischen Leistung der Notstromaggregate, die mit der Genehmigung {ref} zugelassen sind, unter Berücksichtigung des Wirkungsgrads der Aggregate und ihrer Redundanz. Spanne für den genehmigten Standort (alle Phasen).",
 };
 
 export function infobulleEstimation(lang: string, ref: string): string {

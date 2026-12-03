@@ -177,6 +177,48 @@ const T = copie({
     },
     ogTitle: (name: string) => `De SITE-index van ${name}`,
   },
+  de: {
+    pageTitle: "STANDORT-Index pro Land – ScoreMyDataCenter",
+    metaDescription: "Der STANDORT-Index pro Land: der Mittelwert der Standortbewertungen (Netz, Wasser, Fläche, Risiken), Land für Land zusammengefasst – mit seiner Dokumentation, seinen Schwellen und seinem Verlauf. Er bewertet weder die Betreiber noch das Vorgehen bei den Projekten.",
+    tagline: "Unabhängige Beobachtungsstelle",
+    lede: "Der gleich gewichtete Mittelwert der veröffentlichten STANDORT-Bewertungen, Land für Land – der Kontext, den die Projekte hinnehmen müssen (Netz, Wasser, Fläche, Risiken).",
+    tableTitle: "Die Rangliste (Tabellenansicht)",
+    // « Score » (FR) est rendu « Wert » : le lexique bannit « Score » de la prose et des libellés.
+    th: { country: "Land", index: "Index", score: "Wert", n: "n Standorte", doc: "Dokumentation", cov: "Was wir gemessen haben", cmp: "Vergleich", denom: "In Betrieb / angekündigt", last: "Letzte Änderung" },
+    cmp: {
+      ouvert: (v: number, n: number) => `bis zu ${n} vergleichbare · ${v} gemeinsame Variablen`,
+      mince: (n: number) => `Korpus zu dünn (${n} Standorte)`,
+      absent: "—",
+      note: "Die Spalte „Vergleich“ gibt Land für Land an, bis zu wie vielen nahen Standorten wir anzeigen und auf wie vielen gemeinsamen Variablen der Vergleich beruht. Ein Land unter der Untergrenze hat überhaupt keinen Vergleich: Das ist eine Lücke in unserer Erhebung, kein Fehlen von Standorten.",
+      lien: "Den Vergleich öffnen",
+    },
+    comparability: {
+      title: "Diese Länder werden nicht auf derselben Grundlage gemessen",
+      body: "Unsere Indikatoren hängen von den offenen Quellen jedes Landes ab, und diese sind sehr ungleich. Frankreich verfügt über ein öffentliches Register der Kapazität des Stromnetzes (Caparéseau): Seine Standorte werden daher nach der Auslastung des Netzanschlusses bewertet. Deutschland, Italien, Spanien oder die Schweiz haben kein Gegenstück – diese Dimension wird dort überhaupt nicht gemessen. Dasselbe gilt für das Profil der Standortgemeinden, das in Frankreich erfasst ist und fast nirgends sonst. Jüngste Ergänzung, am 30. September 2026: die Anschließbarkeit an ein Wärmenetz, die Frankreich veröffentlicht und für die kein anderes Land unseres Korpus ein offenes Gegenstück hat. Es ist unsere Messung, die sich ausweitet, nicht die Bewertung der anderen, die sinkt – aber Frankreich wird damit zum einzigen Land, dessen Säule Energie als „vollständig“ gemessen gilt.",
+      consequence: "Folge: Ein reich dokumentiertes Land wird nach dem bewertet, was es offenlegt, einschließlich seiner Schwächen, während ein Land ohne Daten dem entgeht. Diese Indizes sind daher als PROFILE zu lesen, nicht als Rangliste – und die Spalte „Was wir gemessen haben“ gibt Säule für Säule an, auf welcher Grundlage jedes Land bewertet wird.",
+      why: "Warum wir sie trotzdem veröffentlichen: Die Abdeckung ist selbst eine Information. Eine „fehlende“ Säule sagt nicht, dass es einem Land gut geht, sondern dass wir es nicht wissen.",
+    },
+    covPillars: { energy: "Energie", water: "Wasser", land_biodiversity: "Fläche", local_impact: "Lokale Auswirkungen" },
+    veilleRow: "erfasst – kein Mittelwert berechnet",
+    reserved: "· A vorbehalten",
+    docBands: { solide: "solide", moyenne: "durchschnittlich", faible: "dünn" },
+    asOf: "Index zum",
+    lastEvo: "letzte Änderung:",
+    methodo: "Methodik",
+    denoms: "Nenner des Korpus: {0} Standorte in Betrieb · {1} angekündigte Standorte gehen in die Mittelwerte ein – offengelegt, nie verborgen.",
+    method: {
+      title: "Die Methode des Index",
+      items: [
+        "Zusammenfassung: gleich gewichteter Mittelwert der veröffentlichten stetigen STANDORT-Werte (alle bewerteten Standorte gehen in den Mittelwert ein, auch die angekündigten – der Standortwert misst die Region). Der nach Leistung (MW) gewichtete Wert wird daneben veröffentlicht, wenn ein Land genügend Leistungsangaben mitteilt.",
+        "Schwellen: A ≥ 80 · B ≥ 65 · C ≥ 50 · D ≥ 35 · E < 35 – das Raster der Profile, unverändert.",
+        "Vorbehalt A-25: Ein Index ≥ 80 wird als „B · A vorbehalten“ angezeigt, solange kein Standort des Landes eine Prüfung durch Dritte im Betrieb vorweist.",
+        "Dokumentation: Median der STANDORT-Dokumentationswerte – solide ≥ 0,75 · durchschnittlich ≥ 0,5 · dünn. Sie begleitet immer die Bewertung, sie filtert nie.",
+        "Untergrenze: n ≥ 5 bewertete Standorte. Darunter ist ein Land „erfasst“ – ein Mittelwert aus 2 ist kein Mittelwert.",
+      ],
+      changelog: "Versionierte Methodik →",
+    },
+    ogTitle: (name: string) => `STANDORT-Index: ${name}`,
+  },
 }, lang);
 
 const dateFmt = (iso: string | null) => dateCourte(lang as LangueDeclaree, iso);
