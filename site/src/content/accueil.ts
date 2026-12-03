@@ -286,8 +286,8 @@ const FR = {
       a: "Par qui les publie, jamais par ce qu'ils disent. <b>Documents officiels</b> : les actes d'une autorité (permis, arrêtés, avis, décisions de justice). <b>Documents des acteurs du projet</b> : ce que publient l'exploitant ou le porteur. <b>Contributions et recours de tiers</b> : les objections argumentées, à quatre conditions — déposées dans une procédure officielle (recours, enquête publique, concertation), par une organisation identifiée (association, collectivité, cabinet d'expertise), reliées chez leur auteur ou au registre officiel (sinon, l'acte qui les enregistre), et jamais comptées dans la note. Nous ne jugeons pas qui a raison : nous montrons les deux camps, de la même façon, avec leur source. Un communiqué, une pétition ou un tract n'entrent pas.",
     },
     {
-      q: "Pourquoi les projets américains n'ont-ils pas (encore) de note ?",
-      a: "Parce que la profondeur suit la donnée. Une note exige des seuils calibrés pays par pays (réseau électrique, eau, foncier, registres, procédures) et un canal de correction et de réponse opérationnel — c'est le cas aujourd'hui en Europe. Aux États-Unis, nous publions d'abord la couche « en veille » : oppositions citoyennes ✋🏼 et moratoires ⏸️ — des faits sourcés, jamais une note. Les premières notes américaines viendront quand les données et la calibration seront au niveau, pas avant : nous ne notons pas l'inconnu.",
+      q: "Les projets américains sont-ils notés ?",
+      a: "Oui, sur le contexte du site, avec la même méthode. Mais la donnée ouverte y est plus mince : l'énergie et l'impact local n'y sont que très partiellement mesurés, et la plupart des fiches portent une confiance documentaire faible — chaque fiche le dit à côté de sa note. À côté de la note, la couche « en veille » publie les oppositions citoyennes ✋🏼 et les moratoires ⏸️ : des faits sourcés, qui ne pèsent pas sur la note.",
     },
     {
       q: "Un opérateur peut-il payer pour améliorer sa note ?",
@@ -597,8 +597,8 @@ const EN: typeof FR = {
       a: "By who publishes them, never by what they say. <b>Official documents</b>: acts of an authority (permits, orders, opinions, court decisions). <b>Documents from the project's parties</b>: what the operator or the applicant publishes. <b>Third-party submissions and appeals</b>: argued objections, on four conditions — lodged in an official procedure (appeal, public inquiry, consultation), by an identified organisation (association, local authority, expert firm), linked on the author's site or the official record (otherwise, the act that records them), and never counted in the grade. We do not judge who is right: we show both sides, the same way, with their source. A press release, a petition or a leaflet does not qualify.",
     },
     {
-      q: "Why don't US projects have a grade (yet)?",
-      a: "Because depth follows the data. A grade requires thresholds calibrated country by country (grid, water, land, registries, procedures) and a working correction-and-response channel — which is the case in Europe today. In the United States we first publish the 'on watch' layer: citizen oppositions ✋🏼 and moratoria ⏸️ — sourced facts, never a grade. The first US grades will come when the data and the calibration are ready, not before: we do not grade the unknown.",
+      q: "Are US projects graded?",
+      a: "Yes, on the site's context, with the same method. But open data is thinner there: energy and local impact are only very partially measured, and most pages carry low documentary confidence — each page says so next to its grade. Alongside the grade, the 'on watch' layer publishes citizen oppositions ✋🏼 and moratoria ⏸️: sourced facts that do not weigh on the grade.",
     },
     {
       q: "Can an operator pay to improve its grade?",
@@ -912,8 +912,8 @@ const NL: typeof FR = {
       a: "Naar wie ze publiceert, nooit naar wat ze zeggen. <b>Officiële documenten</b>: besluiten van een overheid (vergunningen, besluiten, adviezen, uitspraken). <b>Documenten van projectbetrokkenen</b>: wat de exploitant of de initiatiefnemer publiceert. <b>Inbreng en beroepen van derden</b>: onderbouwde bezwaren, onder vier voorwaarden — ingediend in een officiële procedure (beroep, openbaar onderzoek, inspraak), door een herkenbare organisatie (vereniging, overheid, adviesbureau), gekoppeld aan de site van de indiener of het officiële register (anders het besluit dat ze vermeldt), en nooit meegeteld in het cijfer. Wij oordelen niet wie gelijk heeft: we tonen beide kanten, op dezelfde manier, met hun bron. Een persbericht, petitie of pamflet telt niet.",
     },
     {
-      q: "Waarom hebben de Amerikaanse projecten (nog) geen cijfer?",
-      a: "Omdat we pas diep gaan waar de data het toelaten. Een cijfer vraagt per land gekalibreerde drempels (elektriciteitsnet, water, bodem, registers, procedures) en een werkend kanaal voor correctie en weerwoord — dat is vandaag het geval in Europa. In de Verenigde Staten publiceren we eerst de monitoringlaag: burgerverzet ✋🏼 en moratoria ⏸️ — gedocumenteerde feiten, nooit een cijfer. De eerste Amerikaanse cijfers komen wanneer de data en de kalibratie op niveau zijn, niet eerder: het onbekende beoordelen we niet.",
+      q: "Krijgen de Amerikaanse projecten een cijfer?",
+      a: "Ja, op de context van de site, met dezelfde methode. Maar de open data zijn er dunner: energie en lokale impact zijn er maar zeer gedeeltelijk gemeten, en de meeste fiches hebben een laag documentair vertrouwen — elke fiche vermeldt dat naast het cijfer. Naast het cijfer publiceert de monitoringlaag burgerverzet ✋🏼 en moratoria ⏸️: gedocumenteerde feiten die niet meetellen in het cijfer.",
     },
     {
       q: "Kan een exploitant betalen om zijn cijfer te verbeteren?",
@@ -1228,8 +1228,8 @@ const DE: typeof FR = {
       a: "Danach, wer sie veröffentlicht, nie danach, was sie sagen. <b>Amtliche Dokumente</b>: die Akte einer Behörde (Genehmigungen, Erlasse, Stellungnahmen, Gerichtsentscheidungen). <b>Dokumente der Projektbeteiligten</b>: was der Betreiber oder der Projektträger veröffentlicht. <b>Stellungnahmen und Rechtsbehelfe Dritter</b>: begründete Einwände, unter vier Bedingungen – eingereicht in einem amtlichen Verfahren (Rechtsbehelf, öffentliches Beteiligungsverfahren, Dialogverfahren), von einer identifizierten Organisation (Verein, Gebietskörperschaft, Gutachterbüro), beim Verfasser oder im amtlichen Register verlinkt (andernfalls das Dokument, das sie erfasst) und nie in die Bewertung eingerechnet. Wir beurteilen nicht, wer recht hat: Wir zeigen beide Seiten, auf dieselbe Weise, mit ihrer Quelle. Eine Pressemitteilung, eine Petition oder ein Flugblatt werden nicht aufgenommen.",
     },
     {
-      q: "Warum haben amerikanische Projekte (noch) keine Bewertung?",
-      a: "Weil die Tiefe den Daten folgt. Eine Bewertung erfordert Land für Land kalibrierte Schwellen (Stromnetz, Wasser, Fläche, Register, Verfahren) und einen funktionierenden Kanal für Korrektur und Gegendarstellung – das ist heute in Europa der Fall. In den Vereinigten Staaten veröffentlichen wir zunächst die Beobachtungsebene: Widerstand aus der Bevölkerung ✋🏼 und Moratorien ⏸️ – belegte Fakten, nie eine Bewertung. Die ersten amerikanischen Bewertungen kommen, wenn Daten und Kalibrierung so weit sind, nicht vorher: Wir bewerten nicht das Unbekannte.",
+      q: "Werden amerikanische Projekte bewertet?",
+      a: "Ja, nach dem Kontext des Standorts und mit derselben Methode. Die offenen Daten sind dort aber dünner: Energie und lokale Auswirkungen werden nur sehr lückenhaft gemessen, und die meisten Profile haben ein niedriges dokumentarisches Vertrauensniveau – jedes Profil weist das neben der Bewertung aus. Daneben veröffentlicht die Beobachtungsebene Widerstand aus der Bevölkerung ✋🏼 und Moratorien ⏸️: belegte Fakten, die nicht in die Bewertung eingehen.",
     },
     {
       q: "Kann ein Betreiber bezahlen, um seine Bewertung zu verbessern?",
