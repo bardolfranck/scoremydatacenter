@@ -34,6 +34,7 @@ SRC = Path(
 # garde doivent voir LES MÊMES champs, sinon les rangs ne parlent pas de la même chose.
 PROSE = re.compile(r'fr:\s*"((?:[^"\\]|\\.)*)",\s*en:\s*"((?:[^"\\]|\\.)*)",', re.S)
 NL_POSE = re.compile(r'\s*nl:\s*"((?:[^"\\]|\\.)*)",', re.S)
+DE_POSE = re.compile(r'\s*de:\s*"((?:[^"\\]|\\.)*)",', re.S)
 CITE = re.compile(r'cite:\s*"((?:[^"\\]|\\.)*)"')
 
 
@@ -54,6 +55,7 @@ def main() -> int:
         texte = chemin.read_text(encoding="utf-8")
         for rang, m in enumerate(PROSE.finditer(texte)):
             nl = NL_POSE.match(texte, m.end())
+            de = DE_POSE.match(texte, nl.end() if nl else m.end())
             # Le `cite` qui SUIT la prose : la structure met `text` puis `cite`, et le
             # traducteur doit savoir de quel article parle la phrase qu'il traduit.
             c = CITE.search(texte[m.end() : m.end() + 600])
@@ -64,6 +66,7 @@ def main() -> int:
                 "fr": _desechappe(m.group(1)),
                 "en": _desechappe(m.group(2)),
                 "nl": _desechappe(nl.group(1)) if nl else "",
+                "de": _desechappe(de.group(1)) if de else "",
             })
 
     sortie.write_text(json.dumps(champs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

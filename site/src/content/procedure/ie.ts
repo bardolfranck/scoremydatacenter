@@ -32,6 +32,7 @@ export const IE: ProcedureCountry = {
       fr: "l'autorité locale d'urbanisme ; en appel, An Coimisiún Pleanála (ex-An Bord Pleanála). Le recours juridictionnel se porte devant la High Court.",
       en: "the local planning authority; on appeal, An Coimisiún Pleanála (formerly An Bord Pleanála). Judicial review goes to the High Court.",
       nl: "de lokale planningsautoriteit; in beroep An Coimisiún Pleanála (voorheen An Bord Pleanála). Het beroep bij de rechter (judicial review) loopt via de High Court.",
+      de: "die örtliche Planungsbehörde; in der Berufung An Coimisiún Pleanála (ehemals An Bord Pleanála). Die gerichtliche Überprüfung erfolgt vor dem High Court.",
     },
     windows: {},
     deadlines: [
@@ -40,6 +41,7 @@ export const IE: ProcedureCountry = {
           fr: "Huit semaines pour engager un recours juridictionnel (judicial review) devant la High Court, à compter de la décision. La High Court peut accorder une prolongation pour un motif valable et suffisant.",
           en: "Eight weeks to bring a judicial review before the High Court, from the date of the decision. The High Court may grant an extension for good and sufficient reason.",
           nl: "Acht weken om een rechterlijke toetsing (judicial review) te starten bij de High Court, te rekenen vanaf het besluit. De High Court kan een verlenging toestaan om een geldige en toereikende reden.",
+          de: "Acht Wochen, um eine gerichtliche Überprüfung (judicial review) vor dem High Court einzuleiten, ab der Entscheidung. Der High Court kann aus triftigem und hinreichendem Grund eine Verlängerung gewähren.",
         },
         cite: "Planning and Development Act 2024 (No. 34 of 2024), s. 281(1)",
         url: "https://www.irishstatutebook.ie/eli/2024/act/34/section/281/enacted/en/html",
