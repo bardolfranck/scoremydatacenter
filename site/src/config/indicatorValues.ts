@@ -123,6 +123,16 @@ export const VALEURS: Record<string, Record<string, Libelle>> = {
     agricultural: L("terre agricole", "farmland", "landbouwgrond", "landwirtschaftliche Fläche"),
     natural_or_enaf: L("espace naturel, agricole ou forestier", "natural, agricultural or forest land", "natuur-, landbouw- of bosgrond", "natürliche, landwirtschaftliche oder forstwirtschaftliche Fläche"),
   },
+  // F3 — servi par le seul producteur SUISSE (inventaire OFEV des corridors faunistiques
+  // d'importance SUPRARÉGIONALE ; régionaux et locaux non inclus), paliers fixés : dans /
+  // ≤ 300 m / ≤ 1 000 m. 🔴 SANS TABLE jusqu'au 2026-12-03 : `no_interference` partait brut
+  // sur 46 fiches CH, en toutes langues — vu par la relecture native L6.
+  F3: {
+    corridor_crossed: L("site dans un corridor faunistique suprarégional", "site inside a supra-regional wildlife corridor", "locatie in een bovenregionale faunacorridor", "Standort in einem überregionalen Wildtierkorridor"),
+    corridor_nearby: L("corridor faunistique suprarégional à moins de 300 m", "supra-regional wildlife corridor within 300 m", "bovenregionale faunacorridor binnen 300 m", "überregionaler Wildtierkorridor in weniger als 300\u00a0m"),
+    marginal: L("corridor faunistique suprarégional entre 300 m et 1 km", "supra-regional wildlife corridor 300 m–1 km away", "bovenregionale faunacorridor op 300 m tot 1 km", "überregionaler Wildtierkorridor in 300\u00a0m–1\u00a0km Entfernung"),
+    no_interference: L("aucun corridor faunistique suprarégional à moins de 1 km", "no supra-regional wildlife corridor within 1 km", "geen bovenregionale faunacorridor binnen 1 km", "kein überregionaler Wildtierkorridor im Umkreis von 1\u00a0km"),
+  },
   // F6 et F7 posent DEUX questions différentes et reçoivent la même valeur `oui` — le
   // terrain est-il déjà désigné à l'urbanisation (F6), et une procédure est-elle engagée
   // pour rendre le document compatible (F7). Un seul libellé pour les deux aurait fait
