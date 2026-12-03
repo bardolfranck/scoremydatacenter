@@ -30,9 +30,9 @@ export const AT: ProcedureCountry = {
     deadlines: [
       {
         text: {
-          fr: "Quatre semaines pour former un recours contre la décision d'une autorité devant le tribunal administratif.",
-          en: "Four weeks to bring an appeal against an authority's decision before the administrative court.",
-          nl: "Vier weken om tegen het besluit van een autoriteit beroep in te stellen bij de bestuursrechter.",
+          fr: "Quatre semaines à compter de la notification pour former un recours devant le tribunal administratif ; il se dépose auprès de l'autorité qui a rendu la décision. Lorsqu'un appel administratif (Berufung) est encore ouvert, le délai est de deux semaines.",
+          en: "Four weeks from notification to bring an appeal before the administrative court; it is lodged with the authority that issued the decision. Where an administrative appeal (Berufung) is still open, the deadline is two weeks.",
+          nl: "Vier weken vanaf de kennisgeving om beroep in te stellen bij de bestuursrechter; het wordt ingediend bij de autoriteit die het besluit nam. Staat nog een administratief beroep (Berufung) open, dan is de termijn twee weken.",
           de: "Vier Wochen, um gegen den Bescheid einer Behörde Beschwerde beim Verwaltungsgericht zu erheben.",
         },
         cite: "VwGVG § 7 Abs. 4",

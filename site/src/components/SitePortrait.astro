@@ -364,7 +364,7 @@ const seoTitle = [
         <PillarIcon name="noise" size={20} />
         <div>
           <p class="pt-card-title">{t.noiseTitle}</p>
-          <p>{t.noiseBody}</p>
+          <p>{dc.country === "FR" ? t.noiseBodyFr : t.noiseBody}</p>
           <p class="pt-ask">
             {dc.nearest_dwelling?.distance_m != null
               ? t.noiseDistance.replace("{m}", String(Math.round(dc.nearest_dwelling.distance_m)))
