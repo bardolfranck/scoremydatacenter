@@ -774,7 +774,7 @@ const DE: typeof FR = {
     hors_note: "Nicht Teil der Bewertung",
   },
   indStatusHint: {
-    missing: "Die Information wurde in den öffentlichen Unterlagen gesucht und ist dort nicht enthalten. Sie zählt in der Bewertung als null.",
+    missing: "Die Information wurde in den öffentlichen Unterlagen gesucht und ist dort nicht enthalten. Sie zählt in der Bewertung als Null.",
     missing_base: "Diese Kontextangabe fehlt. Sie wird aus der Berechnung herausgenommen: Sie zählt nicht als Null, sie senkt das dokumentarische Vertrauensniveau.",
     not_collected: "Diese Information wird noch nicht erhoben. Sie ist aus der Berechnung herausgenommen und wirkt sich nicht nachteilig auf den Standort aus.",
     not_applicable: "Dieses Instrument gilt für diesen Standort nicht (zum Beispiel: unterhalb der Schwelle für eine Umweltverträglichkeitsprüfung). Es ist aus der Berechnung herausgenommen; es ist weder eine Null noch eine Lücke.",

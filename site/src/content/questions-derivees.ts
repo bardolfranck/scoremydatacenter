@@ -119,7 +119,7 @@ export const VERBES: Record<StadeProjet, { fr: string; en: string; nl?: string; 
     fr: "à reposer si le projet revient — il a été refusé ou retiré, et un nouveau dossier repartirait de zéro",
     en: "to raise again if the project returns — it was refused or withdrawn, and a new application would start from scratch",
     nl: "opnieuw te stellen als het project terugkomt — het is geweigerd of ingetrokken, en een nieuw dossier begint dan opnieuw",
-    de: "erneut zu stellen, falls das Projekt zurückkehrt – es wurde abgelehnt oder zurückgezogen, und ein neuer Antrag finge bei null an",
+    de: "erneut zu stellen, falls das Projekt zurückkehrt – es wurde abgelehnt oder zurückgezogen, und ein neuer Antrag finge von vorn an",
   },
   // 🔴 Le stade n'est pas établi : on ne dit donc NI « le site fonctionne » NI « le chantier
   // a commencé ». On dit à qui demander, et quoi.

@@ -418,7 +418,7 @@ export const CHECKLIST_DE: Checklist = {
       items: [
         {
           q: "Wie wird der Standort gekühlt, und wie viel Wasser verbraucht er pro Jahr, entnommen woher – Trinkwassernetz, Brunnen, Fluss?",
-          why: "Je nach Kühltechnik reicht der Wasserverbrauch von nahezu null bis zu erheblichen Mengen.",
+          why: "Je nach Kühltechnik reicht der Wasserverbrauch von fast nichts bis zu erheblichen Mengen.",
         },
         {
           q: "Was geschieht bei behördlichen Wassernutzungsbeschränkungen (etwa einem Dürreerlass): Reduziert der Standort seine Entnahmen, und steht das schriftlich fest?",
