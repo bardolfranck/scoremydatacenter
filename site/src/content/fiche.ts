@@ -720,7 +720,7 @@ const DE: typeof FR = {
   siteScore: "Standortbewertung",
   ppScore: "Bewertung Projekt & Verfahren",
   naLabel: "unzureichende Datenlage",
-  reserved: "A vorbehalten – wird im Betrieb nachgewiesen",
+  reserved: "A nur mit Betriebsnachweis",
   confidence: { high: "Vertrauensniveau: hoch", medium: "Vertrauensniveau: mittel", low: "Vertrauensniveau: niedrig" },
   confidenceNote: { high: "Unterlagen weitgehend belegt", medium: "Unterlagen teilweise belegt", low: "Unterlagen kaum belegt" },
   confGlobal: "Gesamtes dokumentarisches Vertrauensniveau",
@@ -835,7 +835,7 @@ const DE: typeof FR = {
   schemaOperator: "Betreiber",
   idx: {
     line: "Dieser Standort liegt in {country} – Standortindex des Landes: {grade}{reserved} ({score}).",
-    reserved: " · A vorbehalten",
+    reserved: " · A nur mit Betriebsnachweis",
     cta: "Länderindex ansehen",
   },
   prov: {

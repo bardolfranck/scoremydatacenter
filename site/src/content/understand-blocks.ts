@@ -761,7 +761,7 @@ export const RICH_DE: Record<string, RichBlock> = {
         body: "Ein vorgelagertes Dialogverfahren (concertation préalable), mitunter mit einem von der CNDP (der französischen Nationalen Kommission für öffentliche Debatten) benannten Garanten, kann im Vorfeld stattfinden. Achtung: Seit einem Dekret vom 3. März 2026 gehören Rechenzentren nicht mehr zu den Projekten, bei denen die CNDP zwingend befasst werden muss<sup><a href='#src-your-rights-2'>2</a></sup> – ob ein Dialogverfahren stattfindet, hängt also vom Projektträger oder vom Staat ab. Findet es statt, ist das der Moment, in dem sich das Projekt noch am stärksten verändern lässt.",
       },
       {
-        lead: "Während der Prüfung: die öffentliche Anhörung (enquête publique).",
+        lead: "Während der Prüfung: das öffentliche Beteiligungsverfahren (enquête publique).",
         body: "Bei Projekten, die einer Umweltprüfung unterliegen, dauert sie mindestens 30 Tage (code de l'environnement, Art. L.123-9)<sup><a href='#src-your-rights-3'>3</a></sup>. Jede Person – ob Einwohner der Gemeinde oder nicht – kann schriftliche Stellungnahmen einreichen, im Rathaus oder online. Sie werden zu den Unterlagen genommen, und der Untersuchungsbeauftragte (commissaire enquêteur) antwortet darauf in seinem Bericht.",
       },
       {
@@ -812,8 +812,8 @@ export const RICH_DE: Record<string, RichBlock> = {
         a: "Zuerst drei Zahlen, schriftlich: die <b>Leistung</b> in Megawatt, den vorgesehenen <b>Wasserverbrauch</b> und die Kühlungsart, die <b>Entfernung zu den nächsten Wohnhäusern</b>. Dann drei Zusagen: die Nutzung der Abwärme, den Zeitplan der Antragstellung und was nach Inbetriebnahme <b>veröffentlicht</b> wird. Die <a href='#questions'>Checkliste aus Block 3</a> passt auf eine Seite, und <a href='#droits'>Rechte und Zeitplan</a> sagt, wann jede Frage noch Gewicht hat.",
       },
       {
-        q: "In meiner Nähe ist gerade ein Aushang zu einer öffentlichen Anhörung erschienen.",
-        a: "Notieren Sie das Enddatum: Die Anhörung dauert mindestens 30 Tage (siehe <a href='#droits'>Rechte und Zeitplan</a>). Sie können eine schriftliche Stellungnahme einreichen, im Rathaus oder online, auch wenn Sie nicht in der Gemeinde wohnen. Eine präzise, sachliche Stellungnahme wiegt mehr als eine grundsätzliche Petition: Stützen Sie sich auf die <a href='#questions'>Checkliste aus Block 3</a>.",
+        q: "In meiner Nähe ist gerade ein Aushang zu einem öffentlichen Beteiligungsverfahren erschienen.",
+        a: "Notieren Sie das Enddatum: Das Verfahren dauert mindestens 30 Tage (siehe <a href='#droits'>Rechte und Zeitplan</a>). Sie können eine schriftliche Stellungnahme einreichen, im Rathaus oder online, auch wenn Sie nicht in der Gemeinde wohnen. Eine präzise, sachliche Stellungnahme wiegt mehr als eine grundsätzliche Petition: Stützen Sie sich auf die <a href='#questions'>Checkliste aus Block 3</a>.",
       },
       {
         q: "Ich bin Mandatsträger, ein Beratungsbüro hat mich gerade wegen eines Projekts angerufen.",
@@ -825,7 +825,7 @@ export const RICH_DE: Record<string, RichBlock> = {
       },
       {
         q: "Wen kontaktiert man konkret?",
-        a: "Das Rathaus oder den Gemeindeverband für die Bauleitplanung; die Präfektur für die Unterlagen der Umweltgenehmigung; den Untersuchungsbeauftragten während der öffentlichen Anhörung; und die bereits aktiven Initiativen in Ihrer Nähe (siehe <a href='#aller-plus-loin'>Weiterführendes</a>).",
+        a: "Das Rathaus oder den Gemeindeverband für die Bauleitplanung; die Präfektur für die Unterlagen der Umweltgenehmigung; den Untersuchungsbeauftragten während des öffentlichen Beteiligungsverfahrens; und die bereits aktiven Initiativen in Ihrer Nähe (siehe <a href='#aller-plus-loin'>Weiterführendes</a>).",
       },
       {
         q: "Wie erfahre ich, was es in meiner Umgebung bereits gibt?",

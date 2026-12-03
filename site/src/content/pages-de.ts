@@ -23,7 +23,7 @@ export const CLASSEMENT_DE = {
   // chaque collecte (« 1 400+ » affichait encore 1 400 pour 2 195 sites notés), et un
   // « tous les sites » promettrait une exhaustivité qu'on n'a pas. « Site par site » dit
   // l'unité sans la quantité — et c'est aussi le registre où le site est déjà trouvé.
-  pageTitle: "Welche Rechenzentren bestehen, welche fallen durch?",
+  pageTitle: "Wo steht jedes Rechenzentrum in der Verteilung?",
   metaDescription: "Die Akzeptanzbewertung A–E, Standort für Standort: Energie, Wasser, Boden, lokale Auswirkungen. Belegt, öffentlich, kostenlos. Sortieren Sie nach Betreiber, Säule oder Land und finden Sie das Rechenzentrum in Ihrer Nähe.",
   tagline: "Unabhängige Beobachtungsstelle",
   title: "Rangliste der bewerteten Projekte",
@@ -66,7 +66,7 @@ export const CLASSEMENT_DE = {
     announced: "Projekt öffentlich bekannt gemacht, noch nicht genehmigt",
     permitting: "Unterlagen in Prüfung bei den Behörden (Genehmigung, öffentliches Beteiligungsverfahren)",
     under_construction: "die Bauarbeiten haben begonnen",
-    operational: "in Betrieb",
+    operational: "der Standort ist in Betrieb",
     decommissioned: "Standort außer Betrieb genommen: Die Bewertung bleibt als Archiv erhalten",
     withdrawn: "Projekt abgelehnt oder zurückgezogen: Die Bewertung bleibt als Archiv erhalten",
     // 🔴 On ne dit pas « nous ne savons pas » : on dit ce qui MANQUE, et où le chercher.
@@ -80,14 +80,14 @@ export const CLASSEMENT_DE = {
   thStatus: "Status",
   thPower: "Leistung",
   thSite: "Standort",
-  thOperator: "Betreiber",
+  thOperator: "Projekt & Verfahren",
   // « Situation dans la distribution » est du vocabulaire de statisticien. Un élu cherche
   // une note (Franck, 2026-10-21). Ce que la colonne montre EST la note, replacée parmi
   // les autres — le sous-titre de chaque rail le dit déjà en clair.
   thRails: "Bewertung",
   railSite: "STANDORT",
-  railOperator: "BETREIBER",
-  railUnproven: "nicht belegt – Betreiberdaten vorbehalten",
+  railOperator: "PROJEKT & VERFAHREN",
+  railUnproven: "nicht belegt – Projektdaten fehlen",
   reference: "Perzentile berechnet über {n} bewertete Projekte · Methodik v{version}",
   srSummary: "Jedes Projekt wird in der Verteilung der beobachteten Bewertungen verortet, nach Achse Standort und Projekt, mit seinem Vertrauensniveau. Die Perzentile beschreiben eine Position, nie ein Urteil.",
   pct: {
@@ -119,7 +119,7 @@ export const CLASSEMENT_DE = {
   },
   opBand: {
     proven: "im Betrieb geprüfte Zusagen",
-    documented: "einige erklärte Zusagen",
+    documented: "einige angekündigte Zusagen",
     partial: "teilweise Zusagen, kaum belegt",
   },
   thConfidence: "Vertrauensniveau",
@@ -131,7 +131,7 @@ export const CLASSEMENT_DE = {
   enAttenteLabel: "Bewertung ausstehend",
   probable: "voraussichtlich",
   range: "Spanne",
-  reserved: "A vorbehalten",
+  reserved: "A nur mit Betriebsnachweis",
   fixture: "fiktive Testdaten",
   // DOUBLE ENTRÉE : le classement est la seule surface où les deux publics se croisent —
   // on y trie par note (analyste) et on y cherche sa commune (riverain). Le nom du site
@@ -153,11 +153,11 @@ export const CARTE_DE = {
   tagline: "Unabhängige Beobachtungsstelle",
   labels: {
     site: "Standort",
-    operator: "Betreiber",
+    operator: "Projekt & Verfahren",
     confidence: { high: "Vertrauensniveau: hoch", medium: "Vertrauensniveau: mittel", low: "Vertrauensniveau: niedrig" },
     insufficient: "unzureichende Datenlage",
     fixture: "Fiktive Testdaten",
-    reserved: "· A vorbehalten",
+    reserved: "· A nur mit Betriebsnachweis",
     probable: "voraussichtlich",
     range: "Spanne",
     regles: reglesDeLien("de"),
@@ -223,15 +223,15 @@ export const MENTIONS_DE = {
     {
       h2: "Geistiges Eigentum und Lizenzen",
       html: [
-        "<p>Das Projekt ist von Grund auf offen („wir legen die Wahrheit offen“):</p>",
-        "<ul><li>Berechnungsmodul und Parser: <strong>AGPL-3.0</strong>.</li><li>Daten: <strong>Lizenz je nach Quelle</strong> – OpenStreetMap und DCWatch (Hubblo) unter ODbL, institutionelle Daten unter Licence Ouverte oder eigener Lizenz; jeder angezeigte Wert nennt seine Quelle.</li><li>Methodik und redaktionelle Inhalte: <strong>CC BY-SA 4.0</strong>.</li></ul>",
+        "<p>Das Projekt ist von Grund auf offen („wir legen alles offen“):</p>",
+        "<ul><li>Rechenmodell und Parser: <strong>AGPL-3.0</strong>.</li><li>Daten: <strong>Lizenz je nach Quelle</strong> – OpenStreetMap und DCWatch (Hubblo) unter ODbL, institutionelle Daten unter Licence Ouverte oder eigener Lizenz; jeder angezeigte Wert nennt seine Quelle.</li><li>Methodik und redaktionelle Inhalte: <strong>CC BY-SA 4.0</strong>.</li></ul>",
         "<p>Code und Daten sind auf <a href=\"https://github.com/bardolfranck/scoremydatacenter\" target=\"_blank\" rel=\"noopener\">GitHub</a> öffentlich. Zitierte Presseartikel werden nie wiedergegeben: Veröffentlicht werden nur der Link, eine archivierte Kopie und die entnommene Tatsache.</p>",
       ],
     },
     {
       h2: "Personenbezogene Daten",
       html: [
-        "<p>Die Website verwendet keinerlei Werbe-Tracker. Die Reichweitenmessung (Google Analytics 4) wird nur mit Ihrer Einwilligung aktiviert: Es wird kein Mess-Cookie gesetzt, solange Sie im Banner nicht auf „Akzeptieren“ geklickt haben, und eine Ablehnung ändert nichts an Ihrer Nutzung der Website. Ihre Wahl wird höchstens 6 Monate gespeichert, danach wird die Frage erneut gestellt. Sie können sie jederzeit ändern: <button type=\"button\" class=\"linklike\" onclick=\"window.smdcConsentReset && window.smdcConsentReset()\">Einwilligungsbanner erneut anzeigen</button>. Die Bewertungen enthalten keine personenbezogenen Daten: Die Haltung der Mandatsträger wird nur in Form abgestimmter Fakten (Ratsbeschlüsse) erfasst, nie mit dem Namen einer Person.</p>",
+        "<p>Die Website verwendet keinerlei Werbe-Tracker. Die Reichweitenmessung (Google Analytics 4) wird nur mit Ihrer Einwilligung aktiviert: Es wird kein Mess-Cookie gesetzt, solange Sie im Banner nicht auf „Akzeptieren“ geklickt haben, und eine Ablehnung ändert nichts an Ihrer Nutzung der Website. Ihre Wahl wird höchstens 6 Monate gespeichert, danach wird die Frage erneut gestellt. Sie können sie jederzeit ändern: <button type=\"button\" class=\"linklike\" onclick=\"window.smdcConsentReset && window.smdcConsentReset()\">Einwilligungsbanner erneut anzeigen</button>. Die Bewertungen enthalten keine personenbezogenen Daten: Die Haltung der Mandatsträger wird nur in Form von Abstimmungsergebnissen (Ratsbeschlüsse) erfasst, nie mit dem Namen einer Person.</p>",
         "<p>Das Formular „Ihre Meinung“ übermittelt Ihre Antworten (Nachricht, Name und Funktion) an ein von uns verwaltetes Google-Forms-Formular. Ein Erfahrungsbericht wird nur veröffentlicht, wenn Sie das Kästchen für die ausdrückliche Zustimmung angekreuzt haben; ohne diese bleibt er privat. Um einen veröffentlichten Erfahrungsbericht zurückzuziehen: contact@scoremydatacenter.org.</p>",
         // Section données personnelles proportionnée — validée par Franck Bardol le 2026-07-16
         "<p>Wenn personenbezogene Daten in unseren Inhalten vorkommen, beschränken sie sich auf öffentliche und berufliche Fakten (Ratsbeschlüsse, Abstimmungen, öffentliche Stellungnahmen von Personen, die an einem Projekt beteiligt sind). Zweck: über die Akzeptanz von Rechenzentrumsprojekten informieren. Rechtsgrundlage: das berechtigte Interesse, abgewogen gegen die Rechte der betroffenen Personen. Wir erstellen keine Persönlichkeitsprofile und leiten keine Absichten ab. Zur Ausübung Ihrer Rechte (Auskunft, Berichtigung, Widerspruch): contact@scoremydatacenter.org.</p>",
@@ -279,7 +279,7 @@ export const CONTACT_DE = {
     },
     {
       h2: "Eine Korrektur melden",
-      html: ["<p>Jede Angabe kann auf Nachweis korrigiert werden. Am wirksamsten ist es, ein <a href=\"https://github.com/bardolfranck/scoremydatacenter/issues\" target=\"_blank\" rel=\"noopener\">GitHub-Issue</a> zu eröffnen (Quelle verpflichtend, Interessenerklärung erbeten); die Validierung wird von einer betreuenden Person gegengelesen. Andernfalls schreiben Sie uns per E-Mail.</p>"],
+      html: ["<p>Jede Angabe kann auf Nachweis korrigiert werden. Am wirksamsten ist es, ein <a href=\"https://github.com/bardolfranck/scoremydatacenter/issues\" target=\"_blank\" rel=\"noopener\">GitHub-Issue</a> zu eröffnen (Quelle verpflichtend, Interessenerklärung erbeten); die Prüfung übernimmt eine Person aus dem Projektteam. Andernfalls schreiben Sie uns per E-Mail.</p>"],
     },
   ],
   backHref: "/de/",
@@ -296,8 +296,8 @@ export const BIBLIOTHEQUE_DE = {
   nav: DE_NAV,
   nameplateTitle: "Die Berichte",
   lead:
-    "Jeder Bericht ist eine Momentaufnahme des Korpus am Tag seines Stichtags. Die Website dagegen wird bei jeder Aktualisierung neu berechnet: Für die heutige Bewertung ist das Profil des Standorts maßgeblich.",
-  freeLabel: "Kostenlos · freie Vorschau",
+    "Jeder Bericht ist eine Momentaufnahme des Korpus zu seinem Stichtag. Die Website dagegen wird bei jeder Aktualisierung neu berechnet: Für die heutige Bewertung ist das Profil des Standorts maßgeblich.",
+  freeLabel: "Kostenlos · frei zugänglich",
   withdrawnLabel: "Bericht zurückgezogen · die Bewertung ist öffentlich",
   readCta: "Lesen →",
   editionNote:

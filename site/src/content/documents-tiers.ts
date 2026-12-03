@@ -105,7 +105,7 @@ const DE: typeof FR = {
     inquiry_contribution: "Stellungnahme im öffentlichen Beteiligungsverfahren",
     consultation_contribution: "Beitrag zum Dialogverfahren",
     expert_report: "Gegengutachten",
-    hearing_submission: "Eingabe bei einer öffentlichen Anhörung",
+    hearing_submission: "Eingabe im Rahmen einer Öffentlichkeitsbeteiligung",
   },
   datePattern: "{j}.{m}.{a}",
 };

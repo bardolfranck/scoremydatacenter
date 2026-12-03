@@ -314,7 +314,7 @@ const DE: typeof FR = {
   ],
 
   madeTitle: "Wie es entsteht",
-  madeBody: `Porträt und Profil lesen <strong>dasselbe Artefakt</strong>, erzeugt durch dieselbe Berechnung. Nichts wird doppelt erfasst, also kann nichts auseinanderlaufen. Die Fragen stammen aus einer Tabelle „Indikator × Status × Verfahrensstand“; das Verfahren aus einem Dossier, in dem jede Aussage ihren Gesetzesartikel, einen Link zum Text und das Datum trägt, an dem wir ihn gelesen haben. Wenn eine Rechtsordnung nicht gelesen ist, erfindet das Porträt sie nicht: Es sagt, was ohne sie wahr bleibt. <a href="${cheminDePage("de", "methodologie")}">Die Methode</a> und <a href="${cheminDePage("de", "note-pas-a-pas")}">die Bewertung Schritt für Schritt</a> erläutern die Berechnung.`,
+  madeBody: `Porträt und Profil lesen <strong>dasselbe Artefakt</strong>, erzeugt durch dieselbe Berechnung. Nichts wird doppelt erfasst, also kann nichts auseinanderlaufen. Die Fragen stammen aus einer Tabelle „Indikator × Status × Verfahrensstand“; das Verfahren aus einem Dossier, in dem jede Aussage ihren Gesetzesartikel, einen Link zum Text und das Datum trägt, an dem wir ihn gelesen haben. Wenn eine Rechtsordnung noch nicht ausgewertet ist, erfindet das Porträt sie nicht: Es sagt, was ohne sie wahr bleibt. <a href="${cheminDePage("de", "methodologie")}">Die Methode</a> und <a href="${cheminDePage("de", "note-pas-a-pas")}">die Bewertung Schritt für Schritt</a> erläutern die Berechnung.`,
 
   findTitle: "Das Porträt eines Standorts finden",
   findBody: "Es gibt keine Liste der Porträts: Es gibt eines pro bewertetem Standort, und man erreicht es über den Standort. Gehen Sie vom Ort aus oder von der Bewertung.",
@@ -324,9 +324,9 @@ const DE: typeof FR = {
   rankLabel: "Die Rangliste durchsehen →",
   examplesIntro: "Drei Beispiele, drei unterschiedliche Situationen:",
   examples: [
-    { href: `${cheminDePortrait("de", "fr-campus-ia-fouju")}`, name: "Campus IA Fouju", why: "Projekt im Genehmigungsverfahren in Seine-et-Marne: Das Fenster für Stellungnahmen ist offen, und das französische Verfahren ist vollständig gelesen." },
+    { href: `${cheminDePortrait("de", "fr-campus-ia-fouju")}`, name: "Campus IA Fouju", why: "Projekt im Genehmigungsverfahren in Seine-et-Marne: Das Fenster für Stellungnahmen ist offen, und das französische Verfahren ist vollständig im Gesetzestext ausgewertet." },
     { href: "/dc/us-stamp-data-center/portrait/", name: "STAMP Data Center (New York)", why: "angekündigtes Projekt in den Vereinigten Staaten: verpflichtende Anhörung der Wirtschaftsförderungsagentur, SEQRA-Prüfung, Rechtsbehelf innerhalb von vier Monaten." },
-    { href: "/dc/us-microsoft-hoffman-estates-campus/portrait/", name: "Hoffman Estates (Illinois)", why: "ein Bundesstaat, dessen Gesetz wir noch nicht gelesen haben: Das Porträt sagt, was wahr bleibt, und was man stattdessen erfragen sollte." },
+    { href: "/dc/us-microsoft-hoffman-estates-campus/portrait/", name: "Hoffman Estates (Illinois)", why: "ein Bundesstaat, dessen Gesetz wir noch nicht ausgewertet haben: Das Porträt sagt, was wahr bleibt, und was man stattdessen erfragen sollte." },
   ],
 };
 

@@ -230,7 +230,7 @@ const DE: typeof FR = {
   groups: [
     { title: "Identität & Lage des Standorts", rows: [
       { source: "DCWatch (Hubblo)", url: "https://dcwatch.hubblo.org", feeds: "Einer der Ausgangspunkte des Korpus: Name, Betreiber, Koordinaten, angekündigte Leistung, Projektstatus – die unsere Pipeline anschließend neu ableitet und prüft.", license: "<strong>ODbL</strong>" },
-      { source: "Carte DCmag", url: "https://carte.dcmag.fr", feeds: "Lage und Status angekündigter Projekte (Projekt oder Standort in Betrieb), Profil für Profil abgeglichen.", license: "Öffentliche Karte" },
+      { source: "DCmag-Karte", url: "https://carte.dcmag.fr", feeds: "Lage und Status angekündigter Projekte (Projekt oder Standort in Betrieb), Profil für Profil abgeglichen.", license: "Öffentliche Karte" },
       { source: "PeeringDB", url: "https://www.peeringdb.com", feeds: "Wöchentliche Prüfung des Status „in Betrieb“: angebundene Netzwerke im Gebäude.", license: "Öffentliche Daten von PeeringDB" },
       { source: "SIRENE-Verzeichnis (INSEE)", url: "https://annuaire-entreprises.data.gouv.fr", feeds: "Identifizierung des Betreibers, wenn sie fehlt (Unternehmensregister).", license: "Licence Ouverte (französische offene Lizenz)" },
       { source: "geo.api.gouv.fr", url: "https://geo.api.gouv.fr", feeds: "Gemeinde und Departement (aus den Koordinaten neu abgeleitet).", license: "Licence Ouverte (französische offene Lizenz)" },
@@ -244,7 +244,7 @@ const DE: typeof FR = {
       { source: "ICPE-Unterlagen · Presse", feeds: "Angekündigter PUE (Eigenangabe, vorsichtig bewertet).", license: "Öffentliche Dokumente" },
     ]},
     { title: "Säule Wasser", rows: [
-      { source: "ZRE (Erlasse des Präfekten) · Propluvia", url: "https://propluvia.developpement-durable.gouv.fr", feeds: "Wasserstress und Beschränkungen im Gebiet.", license: "Rechtsvorschriften / Licence Ouverte (französische offene Lizenz)" },
+      { source: "ZRE (zones de répartition des eaux) · Dürreerlasse der Präfekturen (Propluvia)", url: "https://propluvia.developpement-durable.gouv.fr", feeds: "Wasserstress und Beschränkungen im Gebiet.", license: "Rechtsvorschriften / Licence Ouverte (französische offene Lizenz)" },
       { source: "Hub'Eau", url: "https://hubeau.eaufrance.fr", feeds: "Zustand des Wasserkörpers.", license: "Licence Ouverte (französische offene Lizenz)" },
       { source: "BNPE · Hub'Eau", url: "https://bnpe.eaufrance.fr", feeds: "Entnahmedruck im Einzugsgebiet.", license: "Licence Ouverte (französische offene Lizenz)" },
       { source: "ICPE-Unterlagen", feeds: "Kühlung und angekündigte Wassermenge.", license: "Öffentliche Dokumente" },
@@ -261,13 +261,13 @@ const DE: typeof FR = {
       { source: "Presse · Pressemitteilungen · Gemeinderatsbeschlüsse", feeds: "Angekündigte Arbeitsplätze und Effekte, beobachteter Widerstand, Haltung der Mandatsträger – <strong>belegte Fakten, nie der neu veröffentlichte Artikel</strong>.", license: "Links + kurze Auszüge" },
     ]},
     { title: "Transparenz & Governance", rows: [
-      { source: "Öffentliche Anhörungen (enquêtes publiques) · Öffentlichkeitsbeteiligung", feeds: "Zustimmung und Governance des Projekts.", license: "Öffentliche Dokumente" },
+      { source: "Öffentliche Beteiligungsverfahren (enquêtes publiques) · frühe Öffentlichkeitsbeteiligung (concertation)", feeds: "Zustimmung und Governance des Projekts.", license: "Öffentliche Dokumente" },
     ]},
     { title: "Prüfung & Abdeckung außerhalb Frankreichs", rows: [
       { source: "EED-Register / RVO (Niederlande)", feeds: "Belastbare Leistungswerte und Prüfquelle für eine Bewertung A.", license: "Offenes Register" },
       { source: "Eurostat (NUTS)", url: "https://ec.europa.eu/eurostat", feeds: "Brücke für Einkommen / Bodennutzung in Ländern außerhalb Frankreichs.", license: "Freie Weiterverwendung (Eurostat)" },
       { source: "datacentertracker.org", url: "https://www.datacentertracker.org", feeds: "Nordamerikanische Fälle.", license: "<strong>CC BY</strong>" },
-      { source: "GDELT", url: "https://www.gdeltproject.org", feeds: "Suchnetz für Widerstand (Beobachtung, Präzisierung bei der redaktionellen Sichtung).", license: "Gemeinfrei" },
+      { source: "GDELT", url: "https://www.gdeltproject.org", feeds: "Suchraster für Widerstandsfälle (Erkennung; Präzisierung bei der redaktionellen Prüfung).", license: "Gemeinfrei" },
     ]},
   ],
   closeP: "Eine Bewertung beruht ausschließlich auf <strong>belegten Fakten</strong>. Jeder Wert eines Profils verweist auf seine Herkunft; unter 40 % dokumentarischer Abdeckung schreiben wir „unzureichende Datenlage“, statt das Unbekannte zu bewerten.",
