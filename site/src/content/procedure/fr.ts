@@ -25,25 +25,25 @@ export const FR: ProcedureCountry = {
     windows: {
       announced: {
         text: {
-          fr: "Rien n'est encore déposé : la délibération du conseil municipal sur le terrain et sur l'urbanisme se prend maintenant, avant tout dossier.",
-          en: "Nothing is filed yet: the municipal council's votes on the land and on planning happen now, before any application.",
-          nl: "Er is nog niets ingediend: het raadsbesluit van de gemeenteraad over de grond en over de ruimtelijke ordening valt nú, vóór enig dossier.",
+          fr: "Rien n'est encore déposé : si le projet suppose de céder un terrain communal ou de modifier le plan local d'urbanisme, c'est à ce stade que le conseil municipal — ou, pour le PLU, souvent le conseil intercommunal — en délibère, avant tout dossier.",
+          en: "Nothing is filed yet: if the project requires selling municipal land or amending the local land-use plan, this is when the municipal council — or, for the plan, often the intermunicipal council — votes on it, before any application.",
+          nl: "Er is nog niets ingediend: als het project de verkoop van gemeentegrond of een wijziging van het lokale bestemmingsplan (PLU) vergt, beslist de gemeenteraad — of, voor het PLU, vaak de intergemeentelijke raad — daar nú over, vóór enig dossier.",
           de: "Noch ist nichts eingereicht: Der Beschluss des Gemeinderats (conseil municipal) über das Gelände und die Bauleitplanung wird jetzt gefasst, vor jedem Antrag.",
         },
-        cite: "Code de l'environnement, art. L. 123-9",
-        url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033038541",
-        verified: "2026-10-22",
+        cite: "Code général des collectivités territoriales, art. L. 2241-1 ; Code de l'urbanisme, art. L. 153-43",
+        url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054141933",
+        verified: "2026-12-03",
       },
       permitting: {
         text: {
-          fr: "C'est la fenêtre utile : une observation écrite pendant l'enquête publique entre au dossier et appelle une réponse du commissaire enquêteur.",
-          en: "This is the useful window: a written observation during the public inquiry enters the file and requires an answer from the inquiry commissioner.",
-          nl: "Dit is het nuttige venster: een schriftelijke opmerking tijdens de inspraak komt in het dossier en vraagt om een antwoord van de onderzoekscommissaris.",
+          fr: "C'est la fenêtre utile : une observation écrite pendant l'enquête publique entre au dossier, et le commissaire enquêteur l'examine dans son rapport, avec les éventuelles réponses du responsable du projet.",
+          en: "This is the useful window: a written observation during the public inquiry enters the file, and the inquiry commissioner examines it in the report, together with any responses from the party responsible for the project.",
+          nl: "Dit is het nuttige venster: een schriftelijke opmerking tijdens de inspraak komt in het dossier, en de onderzoekscommissaris behandelt ze in zijn rapport, samen met de eventuele antwoorden van de projectverantwoordelijke.",
           de: "Das ist das nützliche Zeitfenster: Eine schriftliche Stellungnahme während der enquête publique (öffentliches Beteiligungsverfahren) wird Teil der Akte und erfordert eine Antwort des commissaire enquêteur (Untersuchungsbeauftragter).",
         },
-        cite: "Code de l'environnement, art. L. 123-9",
-        url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033038541",
-        verified: "2026-10-22",
+        cite: "Code de l'environnement, art. R. 123-19",
+        url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049913413",
+        verified: "2026-12-03",
       },
       operational: {
         text: {
@@ -95,14 +95,14 @@ export const FR: ProcedureCountry = {
     documents: [
       {
         text: {
-          fr: "Le dossier d'enquête — étude d'impact, étude acoustique, avis de l'autorité environnementale — est consultable en mairie et en ligne pendant toute l'enquête.",
-          en: "The inquiry file — impact assessment, acoustic study, environmental authority opinion — is open at the town hall and online for the whole inquiry.",
-          nl: "Het inspraakdossier — milieueffectrapport, akoestisch onderzoek, advies van de milieuautoriteit — is in het gemeentehuis en online in te zien zolang de inspraak loopt.",
+          fr: "Le dossier d'enquête — dont l'étude d'impact et l'avis de l'autorité environnementale — est en ligne pendant toute l'enquête, et consultable sur papier dans les lieux fixés à son ouverture.",
+          en: "The inquiry file — including the impact assessment and the environmental authority's opinion — is online throughout the inquiry, and can be consulted on paper at the places set when it opens.",
+          nl: "Het inspraakdossier — waaronder het milieueffectrapport en het advies van de milieuautoriteit — staat zolang de inspraak loopt online, en is op papier in te zien op de plaatsen die bij de opening worden vastgesteld.",
           de: "Die Unterlagen der enquête publique (öffentliches Beteiligungsverfahren) – UVP-Bericht (étude d'impact), Lärmgutachten, Stellungnahme der Umweltbehörde (autorité environnementale; unabhängig, entscheidet nicht) – können während der gesamten Dauer des Verfahrens im Rathaus (mairie) und online eingesehen werden.",
         },
-        cite: "Code de l'environnement, art. L. 123-9",
-        url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033038541",
-        verified: "2026-10-22",
+        cite: "Code de l'environnement, art. L. 123-12",
+        url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033038526",
+        verified: "2026-12-03",
       },
     ],
   },
