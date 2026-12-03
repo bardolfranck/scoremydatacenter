@@ -27,6 +27,8 @@ export interface Prose {
   fr: string;
   en: string;
   nl?: string;
+  /** Même statut que `nl` : optionnel, compté par `test_la_dette_de_du_bloc_juridique`. */
+  de?: string;
 }
 
 /** One actionable statement, traceable to the text that creates it. */

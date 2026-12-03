@@ -17,13 +17,17 @@ trois choses sont vérifiées AVANT d'écrire.
      mois » qui devient « drie maanden » est une faute de droit, pas une faute de style.
      Même critère que `engine.validate.grandeurs_gate`, IMPORTÉ et non recopié : une
      règle à deux endroits dérive.
-  3. L'ORDRE — `nl` se pose juste après `en`, parce que le cliquet du test le vérifie et
-     parce que des champs toujours dans le même ordre se relisent en diagonale.
+  3. L'ORDRE — `fr`, `en`, `nl`, `de` : `nl` se pose juste après `en`, `de` juste après
+     `nl` (ou après `en` si `nl` manque), parce que le cliquet du test le vérifie et parce
+     que des champs toujours dans le même ordre se relisent en diagonale.
+
+La langue se choisit par `--lang` (défaut `nl`, l'usage d'origine). Ajouter une langue,
+c'est l'ajouter à `ORDRE` : le reste de l'outil ne la nomme pas.
 
 Les champs d'un même fichier sont posés de la FIN vers le DÉBUT : une insertion décale
 tout ce qui la suit, et un rang calculé avant l'écriture ne vaut plus après.
 
-Usage : python3 scripts/injecter_traduction_procedure.py <paquet.json> [--ecrire]
+Usage : python3 scripts/injecter_traduction_procedure.py <paquet.json> [--lang nl|de] [--ecrire]
 Sans --ecrire, l'outil ne fait que dire ce qu'il ferait.
 """
 from __future__ import annotations
@@ -48,8 +52,23 @@ SRC = Path(
 # doivent voir LE MÊME découpage, sinon les rangs ne parlent pas de la même chose.
 PROSE = re.compile(r'fr:\s*"((?:[^"\\]|\\.)*)",(\s*)en:\s*"((?:[^"\\]|\\.)*)",', re.S)
 
-# Un `nl` déjà posé, lu À PARTIR de la fin du champ `en` — jamais ailleurs dans le fichier.
-_NL_POSE = re.compile(r'(\s*)nl:\s*"((?:[^"\\]|\\.)*)",', re.S)
+# Les langues qui suivent `en`, dans l'ordre où elles s'écrivent.
+ORDRE = ("nl", "de")
+
+
+def _pose(lg: str) -> re.Pattern:
+    """Un champ `lg` déjà posé, lu À UNE POSITION — jamais ailleurs dans le fichier."""
+    return re.compile(rf'(\s*){lg}:\s*"((?:[^"\\]|\\.)*)",', re.S)
+
+
+def _apres(texte: str, fin_en: int, lg: str) -> int:
+    """Où s'écrit `lg` : après la dernière langue qui la PRÉCÈDE dans `ORDRE` et qui est posée."""
+    pos = fin_en
+    for avant in ORDRE[: ORDRE.index(lg)]:
+        m = _pose(avant).match(texte, pos)
+        if m:
+            pos = m.end()
+    return pos
 
 
 def _echappe(s: str) -> str:
@@ -62,6 +81,11 @@ def main() -> int:
         return 2
     paquet = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     ecrire = "--ecrire" in sys.argv
+    lg = sys.argv[sys.argv.index("--lang") + 1] if "--lang" in sys.argv else "nl"
+    if lg not in ORDRE:
+        print(f"--lang {lg!r} inconnue ; connues : {', '.join(ORDRE)}")
+        return 2
+    POSE = _pose(lg)
 
     refus: list[str] = []
     a_poser: dict[str, list[tuple[int, str]]] = {}  # fichier → [(position, littéral nl)]
@@ -70,7 +94,7 @@ def main() -> int:
     deja = 0
 
     for champ in paquet:
-        nl = (champ.get("nl") or "").strip()
+        nl = (champ.get(lg) or "").strip()  # le nom reste `nl` : c'est la langue posée
         if not nl:
             continue  # pas encore traduit : ce n'est pas une faute, c'est la dette
         nom = champ["fichier"]
@@ -103,13 +127,14 @@ def main() -> int:
         # courte, le `nl` posé n'était pas vu, et une seconde passe en écrivait un DOUBLON.
         # Trouvé en relançant l'outil deux fois de suite sur la copie — un outil qu'on
         # n'essaie qu'une fois ne dit rien de ce qu'il fait la deuxième.
-        existant = _NL_POSE.match(texte, m.end())
+        ancre = _apres(texte, m.end(), lg)
+        existant = POSE.match(texte, ancre)
         if existant:
             if existant.group(2) == _echappe(nl):
                 deja += 1
                 continue
             a_remplacer.setdefault(nom, []).append(
-                (existant.start(), existant.end(), f'{existant.group(1)}nl: "{_echappe(nl)}",')
+                (existant.start(), existant.end(), f'{existant.group(1)}{lg}: "{_echappe(nl)}",')
             )
             continue
 
@@ -122,7 +147,7 @@ def main() -> int:
             continue
 
         indent = m.group(2).rsplit("\n", 1)[-1] if "\n" in m.group(2) else " "
-        a_poser.setdefault(nom, []).append((m.end(), f'\n{indent}nl: "{_echappe(nl)}",'))
+        a_poser.setdefault(nom, []).append((ancre, f'\n{indent}{lg}: "{_echappe(nl)}",'))
 
     poses = corriges = 0
     for nom in sorted(set(a_poser) | set(a_remplacer)):

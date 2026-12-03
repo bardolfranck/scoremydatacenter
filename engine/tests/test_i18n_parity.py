@@ -2066,6 +2066,44 @@ def test_la_dette_nl_du_bloc_juridique_ne_peut_que_baisser():
         )
 
 
+# 🔴 L'ALLEMAND DU BLOC JURIDIQUE (2026-12-03), compté par le même relevé que le néerlandais.
+# 181 → 0 d'un seul lot : les 181 affirmations ont été rédigées par un agent natif (chantier
+# « allemand vivant », lot L2), posées par `injecter_traduction_procedure.py --lang de`, aucune
+# traduction machine. `de` suit `nl` : l'ordre fr / en / nl / de fait partie de la règle.
+DETTE_DE_PROCEDURE = 0
+
+_PROSE_DE = re.compile(
+    r'fr:\s*"(?:[^"\\]|\\.)*",\s*en:\s*"(?:[^"\\]|\\.)*",(?:\s*nl:\s*"(?:[^"\\]|\\.)*",)?(\s*de:\s*")?',
+    re.S,
+)
+
+
+def test_la_dette_de_du_bloc_juridique_ne_peut_que_baisser():
+    """Même cliquet que le néerlandais, pour l'allemand — et le `de` doit SUIVRE le `nl`.
+
+    Un `de` posé ailleurs qu'après `nl` (ou après `en` si `nl` manque) n'est pas compté : le
+    relevé le voit absent, et la dette monte. C'est voulu : l'ordre est la règle.
+    """
+    restants, par_fichier = 0, []
+    for chemin in sorted(PROCEDURE.glob("*.ts")):
+        if chemin.name == "types.ts":
+            continue
+        trouves = _PROSE_DE.findall(chemin.read_text(encoding="utf-8"))
+        manque = sum(1 for g in trouves if not g)
+        restants += manque
+        if manque:
+            par_fichier.append(f"{chemin.name} {manque}")
+    assert restants <= DETTE_DE_PROCEDURE, (
+        f"{restants} champs du bloc juridique sans allemand (ou `de` hors de sa place, après "
+        f"`nl`), la dette déclarée est {DETTE_DE_PROCEDURE} : {', '.join(par_fichier)}"
+    )
+    if restants < DETTE_DE_PROCEDURE:
+        pytest.fail(
+            f"plus que {restants} champs sans allemand (déclaré : {DETTE_DE_PROCEDURE}). "
+            f"Abaissez DETTE_DE_PROCEDURE à {restants}."
+        )
+
+
 # ─────────────────────────────────────────────────────────────────────────────────────────
 # UN LIEN DE MENU QUI NE MÈNE NULLE PART.
 #
