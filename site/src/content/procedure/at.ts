@@ -33,7 +33,7 @@ export const AT: ProcedureCountry = {
           fr: "Quatre semaines à compter de la notification pour former un recours devant le tribunal administratif ; il se dépose auprès de l'autorité qui a rendu la décision. Lorsqu'un appel administratif (Berufung) est encore ouvert, le délai est de deux semaines.",
           en: "Four weeks from notification to bring an appeal before the administrative court; it is lodged with the authority that issued the decision. Where an administrative appeal (Berufung) is still open, the deadline is two weeks.",
           nl: "Vier weken vanaf de kennisgeving om beroep in te stellen bij de bestuursrechter; het wordt ingediend bij de autoriteit die het besluit nam. Staat nog een administratief beroep (Berufung) open, dan is de termijn twee weken.",
-          de: "Vier Wochen, um gegen den Bescheid einer Behörde Beschwerde beim Verwaltungsgericht zu erheben.",
+          de: "Vier Wochen ab Zustellung, um Beschwerde beim Verwaltungsgericht zu erheben; sie wird bei der Behörde eingebracht, die den Bescheid erlassen hat. Ist gegen den Bescheid noch eine Berufung im Verwaltungsweg zulässig, beträgt die Frist zwei Wochen.",
         },
         cite: "VwGVG § 7 Abs. 4",
         url: "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20008255&Paragraf=7",

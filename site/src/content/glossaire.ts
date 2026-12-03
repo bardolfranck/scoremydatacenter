@@ -402,7 +402,7 @@ const DE: typeof FR = {
     { term: "Tier (Uptime)", slug: "tier", fam: "secteur",
       def: "<p>Eine Klassifizierung (I bis IV) der Zuverlässigkeit und Redundanz eines Rechenzentrums. Sie sagt etwas über die Betriebssicherheit aus, nicht über die Umweltauswirkungen.</p>" },
     { term: "TVB", slug: "tvb", fam: "territoire",
-      def: "<p>Trame Verte et Bleue (französischer Biotopverbund): das Netz ökologischer Verbindungen (Korridore, Biodiversitätsreservoire), das ein Bauvorhaben nicht unterbrechen darf.</p>" },
+      def: "<p>Trame Verte et Bleue (französischer Biotopverbund): das Netz ökologischer Verbindungen (Korridore, Biodiversitätsreservoire), das in der Bauleitplanung zu berücksichtigen ist und bei Vorhaben erhalten oder ausgeglichen werden muss.</p>" },
     { term: "WUE", slug: "wue", fam: "filiere", dir: "lower",
       def: "<p>Water Usage Effectiveness: das vom Rechenzentrum verbrauchte Wasser pro Einheit IT-Energie. Eine Kennzahl auf Seiten der Maschine – die wir um den Wasserstress der Region ergänzen.</p>",
       more: { href: `${cheminDePage("de", "normes")}`, label: "Die Normen" } },

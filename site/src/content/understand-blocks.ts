@@ -765,7 +765,7 @@ export const RICH_DE: Record<string, RichBlock> = {
       },
       {
         lead: "Während der Prüfung: das öffentliche Beteiligungsverfahren (enquête publique).",
-        body: "Bei Projekten, die einer Umweltprüfung unterliegen, dauert sie mindestens 30 Tage (code de l'environnement, Art. L.123-9)<sup><a href='#src-your-rights-3'>3</a></sup>. Jede Person – ob Einwohner der Gemeinde oder nicht – kann schriftliche Stellungnahmen einreichen, im Rathaus oder online. Sie werden zu den Unterlagen genommen, und der Untersuchungsbeauftragte (commissaire enquêteur) antwortet darauf in seinem Bericht.",
+        body: "Bei Projekten, die einer Umweltprüfung unterliegen, dauert sie mindestens 30 Tage (code de l'environnement, Art. L.123-9)<sup><a href='#src-your-rights-3'>3</a></sup>. Jede Person – ob Einwohner der Gemeinde oder nicht – kann schriftliche Stellungnahmen einreichen, im Rathaus oder online. Sie werden zu den Unterlagen genommen, und der Untersuchungsbeauftragte (commissaire enquêteur) prüft sie in seinem Bericht, zusammen mit etwaigen Erwiderungen des Projektträgers (code de l'environnement, Art. R. 123-19)<sup><a href='#src-your-rights-7'>7</a></sup>.",
       },
       {
         lead: "Sonderfall seit Mai 2026.",
@@ -793,7 +793,7 @@ export const RICH_DE: Record<string, RichBlock> = {
       { label: "Code de l'environnement, Art. R. 181-50 – Rechtsbehelfsfrist für Dritte, zwei Monate (Dekret Nr. 2024-423 vom 10. Mai 2024)", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
       { label: "Code de l'environnement, Art. R. 181-52 – Beschwerde beim Präfekten ab der Inbetriebnahme", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
       { label: "Code de l'environnement, Art. L. 514-6, III – Unzulässigkeit für Dritte, die sich nach dem Aushang ansiedeln", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000006176598" },
-      { label: "Code de l'environnement, Art. R. 123-19 — Bericht des commissaire enquêteur", url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049913413" },
+      { label: "Code de l'environnement, Art. R. 123-19 – Bericht des Untersuchungsbeauftragten (commissaire enquêteur)", url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049913413" },
     ],
   },
 

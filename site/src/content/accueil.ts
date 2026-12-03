@@ -1058,7 +1058,7 @@ const DE: typeof FR = {
     aria: "Unser Manifest",
     line1: "Eine Kritikerin bewertet einen Film ohne Zustimmung des Studios. Ein Journalist veröffentlicht seine Recherche ohne Zustimmung derer, die sie stört. ScoreMyDataCenter steht in dieser Tradition: der Freiheit der Kritik und dem Beitrag zur Debatte von allgemeinem Interesse.",
     contractLead: "Unsere Gegenleistung:",
-    contract: "eine öffentliche Methode, belegte Fakten, maßvolle Worte und ein dauerhaftes Recht auf Korrektur und Gegendarstellung.",
+    contract: "eine öffentliche Methode, belegte Fakten, maßvolle Worte und ein dauerhafter, freiwillig eröffneter Raum für Richtigstellung und Stellungnahme.",
     link: "Lesen, warum",
   },
   mattersTitle: "Warum es wichtig ist",
@@ -1136,7 +1136,7 @@ const DE: typeof FR = {
   principles: [
     { title: "Öffentliche Methode", body: "Offenes, versioniertes, zitierfähiges Bewertungsraster. Jede Bewertung kann von allen nachvollzogen werden." },
     { title: "Nachvollziehbare Daten", body: "Jeder Wert verweist auf seine Quelle. Angekündigtes wird nie mit Gemessenem vermengt." },
-    { title: "Korrektur und Gegendarstellung des Betreibers", body: "Erscheint eine Angabe unzutreffend? Sie kann mit Quelle gemeldet werden. Nach Prüfung wird das Profil korrigiert und die Änderung datiert. Der Betreiber kann zudem eine Antwort übermitteln, die in einem eigenen Bereich veröffentlicht wird." },
+    { title: "Korrektur und Stellungnahme des Betreibers", body: "Erscheint eine Angabe unzutreffend? Sie kann mit Quelle gemeldet werden. Nach Prüfung wird das Profil korrigiert und die Änderung datiert. Der Betreiber kann zudem eine Antwort übermitteln, die in einem eigenen Bereich veröffentlicht wird." },
     { title: "Unabhängigkeit", body: "Bewertete Einrichtungen bezahlen nie für ihre Bewertung. Kein Einfluss, weder dafür noch dagegen: Die Bewertung folgt der Methode." },
   ],
   scoresTitle: "Zuletzt bewertete Projekte",
@@ -1249,7 +1249,7 @@ const DE: typeof FR = {
     },
     {
       q: "Warum wir veröffentlichen, ohne um Erlaubnis zu bitten",
-      a: "Eine Kritikerin bewertet einen Film ohne Zustimmung des Studios. Ein Journalist veröffentlicht seine Recherche ohne Zustimmung derer, die sie stört. ScoreMyDataCenter steht in dieser Tradition: der Freiheit der Kritik und dem Beitrag zur Debatte von allgemeinem Interesse. Die Bewertung fällt unter die Freiheit der Kritik; ihre Belastbarkeit hängt von der Transparenz der Methode, der Qualität der Quellen und dem Maß der Worte ab. Wir bitten nicht um Erlaubnis, eine unabhängige Bewertung zu veröffentlichen. Im Gegenzug verpflichten wir uns auf eine öffentliche Methode, belegte Fakten, maßvolle Worte und ein dauerhaftes Recht auf Korrektur und Gegendarstellung.",
+      a: "Eine Kritikerin bewertet einen Film ohne Zustimmung des Studios. Ein Journalist veröffentlicht seine Recherche ohne Zustimmung derer, die sie stört. ScoreMyDataCenter steht in dieser Tradition: der Freiheit der Kritik und dem Beitrag zur Debatte von allgemeinem Interesse. Die Bewertung fällt unter die Freiheit der Kritik; ihre Belastbarkeit hängt von der Transparenz der Methode, der Qualität der Quellen und dem Maß der Worte ab. Wir bitten nicht um Erlaubnis, eine unabhängige Bewertung zu veröffentlichen. Im Gegenzug verpflichten wir uns auf eine öffentliche Methode, belegte Fakten, maßvolle Worte und einen dauerhaften, freiwillig eröffneten Raum für Richtigstellung und Stellungnahme.",
     },
     {
       q: "Und wenn eine Angabe unzutreffend ist oder der Betreiber nicht einverstanden ist?",
