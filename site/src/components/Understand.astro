@@ -7,7 +7,7 @@
 // structure; editorial texts land block by block from the methodology lead
 // (block 3, the five-pillar checklist one-pager, ships first).
 import Base from "../layouts/Base.astro";
-import type { LangueDeclaree } from "../content/langues";
+import { entreGuillemets, type LangueDeclaree } from "../content/langues";
 import type { Checklist } from "../content/questions";
 import type { WhatIsDC } from "../content/what-is-a-dc";
 import type { RichBlock } from "../content/understand-blocks";
@@ -144,7 +144,9 @@ const faqJsonLd = qas.length
                         <tr>
                           <th scope="row">{row.label}</th>
                           <td class="learn-table-power">{row.power}</td>
-                          <td>{row.note}</td>
+                          {/* La note porte ses appels de source (<sup><a href="#src-what-is-1">) :
+                              rendue en texte, elle affichait les balises (C16, 2026-12-03). */}
+                          <td set:html={row.note}></td>
                         </tr>
                       ))}
                     </tbody>
@@ -170,7 +172,7 @@ const faqJsonLd = qas.length
                       <h4><PillarIcon name={group.icon} /> {group.pillar}</h4>
                       {group.items.map((item) => (
                         <div class="checklist-item">
-                          <p class="checklist-q">« {item.q} »</p>
+                          <p class="checklist-q">{entreGuillemets(lang, item.q)}</p>
                           <p class="checklist-why" set:html={`${t.whyLabel} ${item.why}`}></p>
                         </div>
                       ))}

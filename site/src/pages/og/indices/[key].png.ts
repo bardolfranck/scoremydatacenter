@@ -13,8 +13,15 @@ import { join } from "node:path";
 import indicesData from "../../../../public/data/indices.json";
 import historyData from "../../../../public/data/indices_history.json";
 import { COUNTRY_NAMES } from "../../../config/indices";
+import { LANGUES_DECLAREES, dateCourte, nombreDecimal, type LangueDeclaree } from "../../../content/langues";
+import { etiquetteDoc } from "../../../content/documentation";
+import { editionOuverte } from "../../../config/previz";
 
-type Lang = "fr" | "en";
+// 🔴 TOUTES LES LANGUES DONT L'ÉDITION EST OUVERTE (2026-12-03). La carte n'existait qu'en fr
+// et en : `IndicesPage` annonçait pourtant `/og/indices/nl-xx.png` en og:image sur chaque page
+// néerlandaise — une image qui n'a jamais été construite. Une langue en préparation n'a sa
+// carte que derrière le même portillon que ses pages (`editionOuverte`).
+type Lang = LangueDeclaree;
 const INDICES = indicesData as any;
 const HISTORY = historyData as any[];
 
@@ -48,8 +55,9 @@ const T = {
     veilleSub: (n: number) => `n = ${n} < 5 sites notés : moyenne non calculée`,
     insert: ["Cet indice agrège les notes de SITES (réseau, eau, foncier, risques).",
              "Il ne note ni les opérateurs ni la conduite des projets."],
-    doc: { solide: "doc solide", moyenne: "doc moyenne", faible: "doc faible" },
     asOf: "indice au",
+    methodo: "méthodo",
+    chipReserve: "B · A réservé",
   },
   en: {
     kicker: "country site index",
@@ -59,8 +67,33 @@ const T = {
     veilleSub: (n: number) => `n = ${n} < 5 scored sites: no mean computed`,
     insert: ["This index aggregates SITE grades (grid, water, land, hazards).",
              "It grades neither operators nor how projects are run."],
-    doc: { solide: "solid doc", moyenne: "medium doc", faible: "weak doc" },
     asOf: "index as of",
+    methodo: "methodology",
+    chipReserve: "B · A reserved",
+  },
+  nl: {
+    kicker: "SITE-index per land",
+    notes: (name: string, grade: string) => `${name} krijgt ${grade} — SITE-index`,
+    reserved: "A voorbehouden — geen geverifieerde exploitatie in het land (A-25)",
+    veille: (name: string) => `${name} — gevolgd`,
+    veilleSub: (n: number) => `n = ${n} < 5 beoordeelde sites: geen gemiddelde berekend`,
+    insert: ["Deze index bundelt de SITE-cijfers (net, water, grond, risico's).",
+             "Hij beoordeelt niet de exploitanten en evenmin hoe projecten worden gevoerd."],
+    asOf: "index per",
+    methodo: "methodologie",
+    chipReserve: "B · A voorbehouden",
+  },
+  de: {
+    kicker: "STANDORT-Index pro Land",
+    notes: (name: string, grade: string) => `${name}: Note ${grade} – STANDORT-Index`,
+    reserved: "A vorbehalten – kein geprüfter Betrieb im Land (A-25)",
+    veille: (name: string) => `${name} – in Beobachtung`,
+    veilleSub: (n: number) => `n = ${n} < 5 bewertete Standorte: kein Mittelwert berechnet`,
+    insert: ["Dieser Index fasst die Bewertungen von STANDORTEN zusammen (Netz, Wasser, Fläche, Risiken).",
+             "Er bewertet weder die Betreiber noch das Vorgehen bei den Projekten."],
+    asOf: "Index vom",
+    methodo: "Methodik",
+    chipReserve: "B · A vorbehalten",
   },
 };
 
@@ -75,18 +108,18 @@ function card(lang: Lang, iso: string): string {
   const entry = INDICES.countries[iso];
   const ev = lastEvent(iso);
   const name = (COUNTRY_NAMES as any)[iso]?.[lang] ?? iso;
-  const dfmt = (d: string) => (lang === "fr" ? d.split("-").reverse().join("/") : d);
+  const dfmt = (d: string) => dateCourte(lang, d);
   // §1 bis: figures FROM THE EVENT — the card only changes when the country moves.
   const evDate = ev ? dfmt(ev.date) : "";
   const grade = ev?.to?.grade ?? null;
   const score = ev?.to?.score ?? null;
   const n = ev?.to?.n ?? entry?.n ?? 0;
-  const scoreTxt = score === null ? "" : (lang === "fr" ? String(score).replace(".", ",") : String(score));
+  const scoreTxt = score === null ? "" : nombreDecimal(lang, score);
   const reserved = entry?.reserved_from === "A";
   const doc = entry?.documentation;
 
   const title = grade ? t.notes(name, grade) : t.veille(name);
-  const docTxt = doc ? ` · ${(t.doc as any)[doc.band]}` : "";
+  const docTxt = doc ? ` · ${etiquetteDoc(lang, doc.band)}` : "";
   const sub = grade
     ? (reserved ? t.reserved : `${scoreTxt} / 100 · n = ${n}${docTxt}`)
     : t.veilleSub(n);
@@ -94,7 +127,7 @@ function card(lang: Lang, iso: string): string {
   const fill = grade ? GRADE_FILL[grade] : "#3a5474";
   const letter = grade ?? "–";
 
-  const meta = [`${t.asOf} ${evDate}`, `${lang === "fr" ? "méthodo" : "methodology"} v${INDICES.methodology_version}`]
+  const meta = [`${t.asOf} ${evDate}`, `${t.methodo} v${INDICES.methodology_version}`]
     .filter(Boolean).join(" · ");
 
   return `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
@@ -106,7 +139,7 @@ function card(lang: Lang, iso: string): string {
   <rect x="64" y="170" width="240" height="240" rx="36" fill="${fill}"/>
   <text x="184" y="352" font-family="Chivo" font-weight="900" font-size="180" fill="#ffffff" text-anchor="middle">${esc(letter)}</text>
   ${reserved ? `<rect x="64" y="418" width="240" height="34" rx="17" fill="#1b3a5c" stroke="#3a5474"/>
-  <text x="184" y="441" font-family="Chivo Mono" font-weight="600" font-size="16" fill="#c6d3e2" text-anchor="middle">${lang === "fr" ? "B · A réservé" : "B · A reserved"}</text>` : ""}
+  <text x="184" y="441" font-family="Chivo Mono" font-weight="600" font-size="16" fill="#c6d3e2" text-anchor="middle">${esc(t.chipReserve)}</text>` : ""}
 
   <text x="352" y="252" font-family="Chivo" font-weight="900" font-size="52" fill="#ffffff">${esc(title)}</text>
   <text x="352" y="308" font-family="Chivo" font-weight="700" font-size="28" fill="#e7edf5">${esc(sub)}</text>
@@ -123,7 +156,7 @@ function card(lang: Lang, iso: string): string {
 
 export function getStaticPaths() {
   const paths: { params: { key: string }; props: { lang: Lang; iso: string } }[] = [];
-  for (const lang of ["fr", "en"] as Lang[]) {
+  for (const lang of LANGUES_DECLAREES.filter(editionOuverte) as Lang[]) {
     for (const iso of Object.keys(INDICES.countries)) {
       paths.push({ params: { key: `${lang}-${iso.toLowerCase()}` }, props: { lang, iso } });
     }

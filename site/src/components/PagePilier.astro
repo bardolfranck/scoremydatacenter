@@ -18,9 +18,10 @@
 // phrase, pas en note de bas de page qu'on ne lit jamais.
 import Base from "../layouts/Base.astro";
 import PillarIcon from "./PillarIcon.astro";
+import { TIRET, type LangueDeclaree } from "../content/langues";
 
 const { lang, t, nav, altHref, altLabel } = Astro.props as {
-  lang: "fr" | "en";
+  lang: LangueDeclaree;
   t: {
     title: string; metaDescription: string; tagline: string; h1: string;
     lead: string;                                   // la définition — premier paragraphe
@@ -107,7 +108,7 @@ const faqJsonLd = t.questions?.length
             {t.piliers.map((p) => (
               <li>
                 <span class="pilier-ico" aria-hidden="true"><PillarIcon name={p.icone as any} size={20} /></span>
-                <span><strong>{p.titre}</strong> — <Fragment set:html={p.corps} /></span>
+                <span><strong>{p.titre}</strong>{TIRET[lang]}<Fragment set:html={p.corps} /></span>
               </li>
             ))}
           </ul>

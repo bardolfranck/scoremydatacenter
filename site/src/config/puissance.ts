@@ -132,7 +132,10 @@ const arrondirEstimation = (v: number) => Number(v.toPrecision(2));
 // on écrit le nombre comme la langue l'écrit (virgule ≠ point, relevé en néerlandais).
 const ecrire = (v: number, lang: Lang | string): string => {
   const l = lang as Lang;
-  return v % 1 === 0 ? fmtInt(v, l) : fmtDec(v, l, 2);
+  if (v % 1 === 0) return fmtInt(v, l);
+  // Au plus deux décimales, sans zéro de traîne : « 1,5 MW », pas « 1,50 MW » (relecture
+  // native DE, C19, 2026-12-03 — vrai dans toutes les langues).
+  return fmtDec(v, l, Math.round(v * 100) % 10 === 0 ? 1 : 2);
 };
 
 // 🔴 LA FOURCHETTE ÉTAIT DANS LA DONNÉE ET NULLE PART À L'ÉCRAN (Franck 2026-11-07). Le projet

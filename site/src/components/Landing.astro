@@ -30,6 +30,8 @@ import ProjectsStrip from "./ProjectsStrip.astro";
 import ActuStrip from "./ActuStrip.astro";
 import CountryRing from "./CountryRing.astro";
 import { COUNTRY_NAMES, countryFlag } from "../config/indices";
+import { fmtPct } from "../config/stats";
+import { etiquetteDoc } from "../content/documentation";
 
 const showcase = showcaseData as any;
 
@@ -121,11 +123,16 @@ const ringCountries = [...new Set([...real.map((d: any) => d.country), ...watchC
   .filter((c: string) => Boolean(c) && c !== "EH");
 const nCountries = ringCountries.length;
 const noPowerCount = real.filter((d: any) => typeof d.power_mw !== "number").length;
+// Un entier s'écrit dans la forme de la langue : « 3 677 » (FR, espace fine insécable),
+// « 3,677 » (EN), « 3.677 » (NL, DE). `String(n)` écrivait « 3677 » partout (relecture
+// native DE, C1, 2026-12-03). `n` suit la figure pour que l'animation compte sur le nombre,
+// pas sur un texte où « 3.677 » ressemble à trois virgule sept.
+const entier = (n: number) => n.toLocaleString(t.formes.locale);
 const corpusStats = [
-  { figure: String(notedCount), label: t.corpus.noted },
-  { figure: String(nCountries), label: t.corpus.countries },
-  { figure: String(stressCount), label: t.corpus.stress },
-  { figure: String(watchCount), label: t.corpus.watch },
+  { figure: entier(notedCount), n: notedCount, label: t.corpus.noted },
+  { figure: entier(nCountries), n: nCountries, label: t.corpus.countries },
+  { figure: entier(stressCount), n: stressCount, label: t.corpus.stress },
+  { figure: entier(watchCount), n: watchCount, label: t.corpus.watch },
 ];
 // The flag ring now MAKES the "N pays" statement, so the hero strip drops that
 // stat and keeps the three figures the ring can't say (sites / stress / veille).
@@ -232,7 +239,7 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
       <div class="corpus-stats corpus-strip">
         {heroStrip.map((stat) => (
           <div class="stat">
-            <b><span class="sr-only">{stat.figure}</span><span class="stat-anim" aria-hidden="true">{stat.figure}</span></b>
+            <b><span class="sr-only">{stat.figure}</span><span class="stat-anim" aria-hidden="true" data-n={stat.n} data-locale={t.formes.locale}>{stat.figure}</span></b>
             <span>{stat.label}</span>
           </div>
         ))}
@@ -331,7 +338,7 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
                 </div>
                 <div class="demo-site">
                   <span class="demo-slabel">{t.siteScore}</span>
-                  <span class="demo-score">{demo.grades.site.score.toFixed(1)}/100</span>
+                  <span class="demo-score">{demo.grades.site.score.toFixed(1).replace(".", t.formes.decimale)}/100</span>
                   <span class="demo-bar"><i style={`--demo-score:${demo.grades.site.score / 100}`}></i></span>
                 </div>
                 <div class="demo-badge">
@@ -446,7 +453,7 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
             <a class="home-idx-row" href={`${t.chemins.indicesPays}${iso}`}>
               <span class={`idx-chip idx-g${e.grade}`}>{e.grade}</span>
               <span class="home-idx-name">{countryFlag(iso)} {(COUNTRY_NAMES as any)[iso]?.[lang] ?? iso}
-                <small>{e.reserved_from === "A" ? t.indices.reserve : ""}n = {e.n} · doc {e.documentation.band}</small>
+                <small>{e.reserved_from === "A" ? t.indices.reserve : ""}n = {e.n} · {etiquetteDoc(lang as LangueDeclaree, e.documentation.band)}</small>
               </span>
               <span class="home-idx-score">{String(e.score).replace(".", t.formes.decimale)}</span>
             </a>
@@ -515,7 +522,7 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
               <li>
                 <span class="donut-ico" style={`color: ${pillarColor[p.id]}`}><PillarIcon name={pillarIconName[p.id]} size={16} /></span>
                 <span class="donut-name">{p.label[lang]}</span>
-                <b>{Math.round(p.weight * 100)}%</b>
+                <b>{fmtPct(p.weight * 100, lang as LangueDeclaree)}</b>
               </li>
             ))}
           </ul>
@@ -629,6 +636,24 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
         const el = stat.querySelector<HTMLElement>(".stat-anim");
         if (!el) return;
         const text = el.textContent || "";
+        const bar = stat.querySelector<HTMLElement>(".stat-bar i");
+        const start = performance.now() + i * 160;
+        const DURATION = 1500;
+        // Un ENTIER déclaré (`data-n`) se compte sur le nombre et s'écrit dans la forme de la
+        // langue à chaque image : « 3.677 » allemand n'est pas un décimal à relire dans le texte.
+        if (el.dataset.n) {
+          const cible = Number(el.dataset.n);
+          const fmt = new Intl.NumberFormat(el.dataset.locale || undefined);
+          el.style.minWidth = `${el.offsetWidth}px`;
+          const compte = (now: number) => {
+            const k = Math.min(Math.max((now - start) / DURATION, 0), 1);
+            el.textContent = fmt.format(Math.round(cible * (1 - Math.pow(1 - k, 3))));
+            if (k < 1) requestAnimationFrame(compte);
+            else el.textContent = text; // land exactly on the served value
+          };
+          requestAnimationFrame(compte);
+          return;
+        }
         const m = text.match(/(\d+(?:[.,]\d+)?)/);
         if (!m || m.index === undefined) return;
         const finalToken = m[1];
@@ -638,10 +663,7 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
         const before = text.slice(0, m.index);
         const after = text.slice(m.index + finalToken.length);
         el.style.minWidth = `${el.offsetWidth}px`; // reserve layout — zero CLS
-        const bar = stat.querySelector<HTMLElement>(".stat-bar i");
         if (bar) bar.style.transform = "scaleX(0)";
-        const start = performance.now() + i * 160;
-        const DURATION = 1500;
         const frame = (now: number) => {
           const k = Math.min(Math.max((now - start) / DURATION, 0), 1);
           const eased = 1 - Math.pow(1 - k, 3);

@@ -32,6 +32,10 @@ const FR = {
   baseline: "Observatoire indépendant du risque d'acceptabilité des data centers.",
   // La devise (Franck, 2026-11-27), en tête du pied de page, au-dessus de la baseline.
   devise: "Mesurer l'impact d'un data center. Site par site.",
+  // La ligne de licences du pied de page. Elle était écrite en dur, en anglais, dans Base.astro :
+  // FR, EN et NL la gardent telle quelle (rien ne change pour elles) ; l'allemand a la sienne
+  // (relecture native L6, R3, 2026-12-03). La traduire en FR/NL est une décision à part.
+  licences: "Engine AGPL-3.0 · Data: licence by source (ODbL, Licence Ouverte…) · Methodology CC BY-SA 4.0",
   ogLocale: "fr_FR",
   search: {
     action: "/fr/classement/",
@@ -95,6 +99,7 @@ const EN: typeof FR = {
   baseline: "Independent observatory of data-center acceptability risk.",
   // La devise (Franck, 2026-11-27), en tête du pied de page, au-dessus de la baseline.
   devise: "Measuring a data center's impact. Site by site.",
+  licences: "Engine AGPL-3.0 · Data: licence by source (ODbL, Licence Ouverte…) · Methodology CC BY-SA 4.0",
   ogLocale: "en_GB",
   search: {
     action: "/ranking/",
@@ -147,6 +152,7 @@ const NL: typeof FR = {
   baseline: "Onafhankelijk observatorium van het acceptatierisico van datacenters.",
   // La devise (Franck, 2026-11-27), en tête du pied de page, au-dessus de la baseline.
   devise: "De impact van een datacenter meten. Site per site.",
+  licences: "Engine AGPL-3.0 · Data: licence by source (ODbL, Licence Ouverte…) · Methodology CC BY-SA 4.0",
   ogLocale: "nl_NL",
   search: {
     action: "/nl/ranglijst/",
@@ -197,6 +203,7 @@ const DE: typeof FR = {
   dcwatch: 'Enthält Informationen von <a href="https://dcwatch.hubblo.org" target="_blank" rel="noopener">DCWatch (Hubblo)</a>, ODbL',
   baseline: "Unabhängige Beobachtungsstelle für das Akzeptanzrisiko von Rechenzentren.",
   devise: "Die Auswirkungen eines Rechenzentrums messen. Standort für Standort.",
+  licences: "Rechenmodell AGPL-3.0 · Daten: Lizenz je nach Quelle (ODbL, Licence Ouverte …) · Methodik CC BY-SA 4.0",
   ogLocale: "de_DE",
   search: {
     action: `${cheminDePage("de", "classement")}`,

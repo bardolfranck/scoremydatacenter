@@ -11,9 +11,10 @@
 // renders the map renders the insert.
 import indicesData from "../../public/data/indices.json";
 import { copie, nombreDecimal, type LangueDeclaree } from "../content/langues";
+import { etiquetteDoc } from "../content/documentation";
 
 interface Props {
-  lang: "fr" | "en";
+  lang: LangueDeclaree;
   compact?: boolean; // home block: map only + insert (no legend)
 }
 const { lang, compact = false } = Astro.props;
@@ -136,7 +137,7 @@ const markers = Object.entries(INDICES.countries as Record<string, any>)
     eligible: !!e.eligible && /^[A-E]$/.test(e.grade ?? ""),
     grade: /^[A-E]$/.test(e.grade ?? "") ? e.grade : null,
     title: /^[A-E]$/.test(e.grade ?? "")
-      ? `${iso} — ${e.grade}${e.reserved_from === "A" ? ` · ${T.reserved}` : ""} · ${fmtScore(e.score)} · n=${e.n} · doc ${e.documentation.band}`
+      ? `${iso} — ${e.grade}${e.reserved_from === "A" ? ` · ${T.reserved}` : ""} · ${fmtScore(e.score)} · n=${e.n} · ${etiquetteDoc(lang as LangueDeclaree, e.documentation.band)}`
       : `${iso} — ${e.en_veille ? T.veilleChoix : T.veille} (n=${e.n})`,
   }));
 ---
