@@ -144,7 +144,8 @@ export const fmtDec = (n: number, lang: Lang, decimales = 1): string =>
 // source vide, sans erreur [[absence-ressemble-a-zero]].
 type SrcTxt = { fr: string; en: string; nl: string; de?: string };
 type SrcMap = { FR?: SrcTxt; default: SrcTxt };
-const txt = (t: SrcTxt, lang: Lang): string => t[lang as keyof SrcTxt] ?? t.en;
+// Le repli de langue est celui de `content/langues.ts` (donnee), jamais re-déclaré ici.
+const txt = (t: SrcTxt, lang: Lang): string => donnee(t as Record<string, string>, lang);
 const FRANCE: Record<string, string> = { fr: "France", en: "France", nl: "Frankrijk", de: "Frankreich" };
 const SOURCES: Record<string, SrcMap> = {
   grid_saturated: {
@@ -200,7 +201,7 @@ export function sourceLine(statId: string, countries: string[], lang: Lang): str
     // la France AJOUTE ; s'il n'y a rien, le défaut suffit.
     const base = txt(map.default, lang).split(" · ");
     const ajout = txt(map.FR, lang).split(" · ").filter((t) => !base.includes(t));
-    return ajout.length ? `${txt(map.default, lang)} · ${ajout.join(" · ")} (${FRANCE[lang] ?? FRANCE.en})` : txt(map.default, lang);
+    return ajout.length ? `${txt(map.default, lang)} · ${ajout.join(" · ")} (${donnee(FRANCE, lang)})` : txt(map.default, lang);
   }
   return txt(map.default, lang);
 }

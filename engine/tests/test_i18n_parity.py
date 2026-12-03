@@ -1403,7 +1403,7 @@ def test_chaque_langue_declaree_a_sa_regle_de_pluriel():
 # 63 → 43 le 2026-11-03 : les 20 noms de pays ont reçu leur néerlandais. Le cliquet a crié
 # pour le DIRE — un cliquet qui ne signale que les hausses laisse oublier les baisses, et
 # une dette qu'on ne voit pas diminuer est une dette qu'on cesse de rembourser.
-DETTE_PAIRES_STATS = 43
+DETTE_PAIRES_STATS = 23
 
 
 def test_la_prose_hors_table_ne_grossit_jamais():
