@@ -54,13 +54,13 @@ export interface FamilleDeRoutes {
 // `check_liens_servis.py` refuse maintenant toute adresse interne servie qui ne mène à
 // rien, et c'est ce garde-là qui tient la règle [[absence-ressemble-a-zero]].
 export const FAMILLES: FamilleDeRoutes[] = [
-  { id: "accueil", chemins: { en: "/", fr: "/fr/", nl: "/nl/" } },
+  { id: "accueil", chemins: { en: "/", fr: "/fr/", nl: "/nl/", de: "/de/" } },
   // La colonne `nl` est revenue le 2026-11-06 : `pages/nl/kaart.astro` existe. Une
   // colonne se remplit le jour où la page est bâtie — c'est ce jour-là.
-  { id: "carte", chemins: { en: "/map/", fr: "/fr/carte/", nl: "/nl/kaart/" } },
-  { id: "classement", chemins: { en: "/ranking/", fr: "/fr/classement/", nl: "/nl/ranglijst/" } },
-  { id: "comparer", chemins: { en: "/compare/", fr: "/fr/comparer/", nl: "/nl/vergelijken/" } },
-  { id: "indices", chemins: { en: "/indices/", fr: "/fr/indices/", nl: "/nl/indices/" } },
+  { id: "carte", chemins: { en: "/map/", fr: "/fr/carte/", nl: "/nl/kaart/", de: "/de/karte/" } },
+  { id: "classement", chemins: { en: "/ranking/", fr: "/fr/classement/", nl: "/nl/ranglijst/", de: "/de/rangliste/" } },
+  { id: "comparer", chemins: { en: "/compare/", fr: "/fr/comparer/", nl: "/nl/vergelijken/", de: "/de/vergleichen/" } },
+  { id: "indices", chemins: { en: "/indices/", fr: "/fr/indices/", nl: "/nl/indices/", de: "/de/indizes/" } },
   // 🔴 LES PAGES DE CHIFFRES SONT HORS TABLE, ET C'EST UN FAIT, PAS UN OUBLI. La même
   // adresse n'y porte pas le même contenu : le périmètre par défaut est la FRANCE en
   // français et l'EUROPE en anglais (cadrage §4.10). `/fr/chiffres/` a donc pour jumelle
@@ -71,47 +71,47 @@ export const FAMILLES: FamilleDeRoutes[] = [
   // Découvert en comparant les deux rendus octet à octet : la table « corrigeait » ces
   // quatre pages vers index↔index, ce qui aurait déclaré à Google que les chiffres
   // européens sont la version anglaise des chiffres français.
-  { id: "fiche", chemins: { en: "/dc/:id/", fr: "/fr/dc/:id/", nl: "/nl/dc/:id/" } },
+  { id: "fiche", chemins: { en: "/dc/:id/", fr: "/fr/dc/:id/", nl: "/nl/dc/:id/", de: "/de/dc/:id/" } },
   { id: "portrait", chemins: {
-    en: "/dc/:id/portrait/", fr: "/fr/dc/:id/portrait/", nl: "/nl/dc/:id/portret/" } },
+    en: "/dc/:id/portrait/", fr: "/fr/dc/:id/portrait/", nl: "/nl/dc/:id/portret/", de: "/de/dc/:id/portraet/" } },
   { id: "portrait-explainer", chemins: {
-    en: "/site-portrait/", fr: "/fr/portrait-du-site/", nl: "/nl/portret-van-de-site/" } },
+    en: "/site-portrait/", fr: "/fr/portrait-du-site/", nl: "/nl/portret-van-de-site/", de: "/de/standortportraet/" } },
   { id: "acceptabilite", chemins: {
     en: "/acceptability-of-data-centers/",
     fr: "/fr/acceptabilite-data-center/",
-    nl: "/nl/acceptatie-datacenter/" } },
+    nl: "/nl/acceptatie-datacenter/", de: "/de/akzeptanz-rechenzentren/" } },
   { id: "notation", chemins: {
-    en: "/data-center-rating/", fr: "/fr/notation-data-center/", nl: "/nl/beoordeling-datacenter/" } },
+    en: "/data-center-rating/", fr: "/fr/notation-data-center/", nl: "/nl/beoordeling-datacenter/", de: "/de/bewertung-rechenzentren/" } },
   { id: "nuisances", chemins: {
-    en: "/data-center-nuisances/", fr: "/fr/nuisances-data-center/", nl: "/nl/hinder-datacenter/" } },
+    en: "/data-center-nuisances/", fr: "/fr/nuisances-data-center/", nl: "/nl/hinder-datacenter/", de: "/de/laerm-rechenzentren/" } },
   { id: "comprendre", chemins: {
-    en: "/understand/", fr: "/fr/comprendre/", nl: "/nl/datacenters-begrijpen/" } },
+    en: "/understand/", fr: "/fr/comprendre/", nl: "/nl/datacenters-begrijpen/", de: "/de/rechenzentren-verstehen/" } },
   { id: "one-pager", chemins: {
     en: "/understand/one-pager/",
     fr: "/fr/comprendre/one-pager/",
-    nl: "/nl/datacenters-begrijpen/one-pager/" } },
-  { id: "normes", chemins: { en: "/standards/", fr: "/fr/normes/", nl: "/nl/normen/" } },
+    nl: "/nl/datacenters-begrijpen/one-pager/", de: "/de/rechenzentren-verstehen/one-pager/" } },
+  { id: "normes", chemins: { en: "/standards/", fr: "/fr/normes/", nl: "/nl/normen/", de: "/de/normen/" } },
   { id: "methodologie", chemins: {
-    en: "/methodology/", fr: "/fr/methodologie/", nl: "/nl/methodologie/" } },
+    en: "/methodology/", fr: "/fr/methodologie/", nl: "/nl/methodologie/", de: "/de/methodik/" } },
   { id: "note-pas-a-pas", chemins: {
     en: "/the-grade-step-by-step/", fr: "/fr/la-note-pas-a-pas/" } },
-  { id: "sources", chemins: { en: "/sources/", fr: "/fr/sources/", nl: "/nl/bronnen/" } },
-  { id: "glossaire", chemins: { en: "/glossary/", fr: "/fr/glossaire/", nl: "/nl/glossarium/" } },
+  { id: "sources", chemins: { en: "/sources/", fr: "/fr/sources/", nl: "/nl/bronnen/", de: "/de/quellen/" } },
+  { id: "glossaire", chemins: { en: "/glossary/", fr: "/fr/glossaire/", nl: "/nl/glossarium/", de: "/de/glossar/" } },
   { id: "actu", chemins: { en: "/news/", fr: "/fr/actu/" } },
   { id: "bibliotheque", chemins: {
-    en: "/intelligence/", fr: "/fr/bibliotheque/", nl: "/nl/bibliotheek/" } },
+    en: "/intelligence/", fr: "/fr/bibliotheque/", nl: "/nl/bibliotheek/", de: "/de/bibliothek/" } },
   { id: "developpeurs", chemins: {
     en: "/developers/", fr: "/fr/developpeurs/" } },
   { id: "cle", chemins: {
     en: "/developers/key/", fr: "/fr/developpeurs/cle/" } },
   // Colonne `nl` rendue le 2026-11-06 : `pages/nl/over-ons.astro` existe.
   { id: "qui-sommes-nous", chemins: {
-    en: "/who-we-are/", fr: "/fr/qui-sommes-nous/", nl: "/nl/over-ons/" } },
+    en: "/who-we-are/", fr: "/fr/qui-sommes-nous/", nl: "/nl/over-ons/", de: "/de/ueber-uns/" } },
   { id: "presse", chemins: { en: "/press/", fr: "/fr/presse/" } },
   // La page de partage de la visite vidéo (v5, 2026-11-12) : trois langues bâties le même jour.
-  { id: "video", chemins: { en: "/video/", fr: "/fr/video/", nl: "/nl/video/" } },
-  { id: "contact", chemins: { en: "/contact/", fr: "/fr/contact/", nl: "/nl/contact/" } },
-  { id: "mentions", chemins: { en: "/legal/", fr: "/fr/mentions-legales/", nl: "/nl/juridisch/" } },
+  { id: "video", chemins: { en: "/video/", fr: "/fr/video/", nl: "/nl/video/", de: "/de/video/" } },
+  { id: "contact", chemins: { en: "/contact/", fr: "/fr/contact/", nl: "/nl/contact/", de: "/de/kontakt/" } },
+  { id: "mentions", chemins: { en: "/legal/", fr: "/fr/mentions-legales/", nl: "/nl/juridisch/", de: "/de/rechtliches/" } },
 
   // Les rapports restent à DEUX langues, et c'est une décision : un rapport pays se publie
   // dans la langue du pays et en anglais, jamais en trois exemplaires du site.

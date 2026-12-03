@@ -207,16 +207,16 @@ export function libelleFait(indicateur: string, valeur: string, lang: string): s
 // La table est donc indexée PAR LANGUE, et l'anglais y est la clé d'origine : l'unité telle
 // que la méthodologie l'écrit. Une langue absente rend la notation inchangée.
 const UNITES: Record<string, Partial<Record<LangueDeclaree, string>>> = {
-  hectares: { fr: "hectares", nl: "hectare" },
-  "% renewable": { fr: "% renouvelable", nl: "% hernieuwbaar" },
+  hectares: { fr: "hectares", nl: "hectare", de: "Hektar" },
+  "% renewable": { fr: "% renouvelable", nl: "% hernieuwbaar", de: "% erneuerbar" },
   "MW per 1000 inhabitants": {
-    fr: "MW pour 1000 habitants", nl: "MW per 1000 inwoners",
+    fr: "MW pour 1000 habitants", nl: "MW per 1000 inwoners", de: "MW pro 1000 Einwohner",
   },
   "kW per 1000 inhabitants": {
-    fr: "kW pour 1 000 habitants", en: "kW per 1,000 inhabitants", nl: "kW per 1.000 inwoners",
+    fr: "kW pour 1 000 habitants", en: "kW per 1,000 inhabitants", nl: "kW per 1.000 inwoners", de: "kW pro 1.000 Einwohner",
   },
   "permanent jobs per 100 MW": {
-    fr: "emplois permanents pour 100 MW", nl: "vaste banen per 100 MW",
+    fr: "emplois permanents pour 100 MW", nl: "vaste banen per 100 MW", de: "dauerhafte Arbeitsplätze pro 100 MW",
   },
 };
 
@@ -280,31 +280,31 @@ export function libelleUnite(unite: string, lang: string): string {
 // E6 n'y est pas parce que le moteur écarte les tiers 2 de cette position (un tier 2 qui
 // domine est le drapeau d'une couverture tier 1 trop mince, pas un signal).
 const FACTEUR_DOMINANT: Record<string, Libelle> = {
-  E1: { fr: "un mix électrique national très carboné", en: "a carbon-heavy national electricity mix", nl: "een zeer koolstofrijke nationale stroommix" },
-  E2: { fr: "un réseau électrique saturé au raccordement", en: "a saturated local power-grid connection", nl: "een verzadigd elektriciteitsnet op het aansluitpunt" },
-  E3: { fr: "une capacité réseau déjà largement réservée", en: "grid capacity already heavily reserved", nl: "al grotendeels gereserveerde netcapaciteit" },
-  W1: { fr: "un bassin d'eau sous tension", en: "a water-stressed basin", nl: "een stroomgebied onder waterstress" },
-  W2: { fr: "la proximité d'un milieu aquatique fragile", en: "closeness to a fragile water body", nl: "de nabijheid van een kwetsbaar waterlichaam" },
-  F1: { fr: "la proximité d'une zone naturelle protégée", en: "closeness to a protected natural area", nl: "de nabijheid van een beschermd natuurgebied" },
-  F2: { fr: "la consommation de terres agricoles ou naturelles", en: "building on farmland or natural land", nl: "het bebouwen van landbouwgrond of natuur" },
-  W3: { fr: "de forts prélèvements d'eau sur le bassin", en: "heavy water abstraction on the basin", nl: "zware wateronttrekkingen uit het stroomgebied" },
-  L3: { fr: "la proximité d'un site industriel à risque (Seveso)", en: "closeness to a major-hazard (Seveso) site", nl: "de nabijheid van een industriële risicosite (Seveso)" },
+  E1: { fr: "un mix électrique national très carboné", en: "a carbon-heavy national electricity mix", nl: "een zeer koolstofrijke nationale stroommix", de: "ein sehr CO₂-intensiver nationaler Strommix" },
+  E2: { fr: "un réseau électrique saturé au raccordement", en: "a saturated local power-grid connection", nl: "een verzadigd elektriciteitsnet op het aansluitpunt", de: "ein am Anschlusspunkt ausgelastetes Stromnetz" },
+  E3: { fr: "une capacité réseau déjà largement réservée", en: "grid capacity already heavily reserved", nl: "al grotendeels gereserveerde netcapaciteit", de: "bereits weitgehend reservierte Netzkapazität" },
+  W1: { fr: "un bassin d'eau sous tension", en: "a water-stressed basin", nl: "een stroomgebied onder waterstress", de: "ein Einzugsgebiet unter Wasserstress" },
+  W2: { fr: "la proximité d'un milieu aquatique fragile", en: "closeness to a fragile water body", nl: "de nabijheid van een kwetsbaar waterlichaam", de: "die Nähe zu einem empfindlichen Gewässer" },
+  F1: { fr: "la proximité d'une zone naturelle protégée", en: "closeness to a protected natural area", nl: "de nabijheid van een beschermd natuurgebied", de: "die Nähe zu einem Schutzgebiet" },
+  F2: { fr: "la consommation de terres agricoles ou naturelles", en: "building on farmland or natural land", nl: "het bebouwen van landbouwgrond of natuur", de: "die Inanspruchnahme landwirtschaftlicher oder natürlicher Flächen" },
+  W3: { fr: "de forts prélèvements d'eau sur le bassin", en: "heavy water abstraction on the basin", nl: "zware wateronttrekkingen uit het stroomgebied", de: "hohe Wasserentnahmen im Einzugsgebiet" },
+  L3: { fr: "la proximité d'un site industriel à risque (Seveso)", en: "closeness to a major-hazard (Seveso) site", nl: "de nabijheid van een industriële risicosite (Seveso)", de: "die Nähe zu einem Störfallbetrieb (Seveso)" },
 };
 
-const GENTILES: Record<string, { fr: string; en: string }> = {
-  FR: { fr: "français", en: "French", nl: "Franse" },
-  NL: { fr: "néerlandais", en: "Dutch", nl: "Nederlandse" },
-  DE: { fr: "allemands", en: "German", nl: "Duitse" },
-  GB: { fr: "britanniques", en: "British", nl: "Britse" },
-  IT: { fr: "italiens", en: "Italian", nl: "Italiaanse" },
-  ES: { fr: "espagnols", en: "Spanish", nl: "Spaanse" },
-  PL: { fr: "polonais", en: "Polish", nl: "Poolse" },
-  BE: { fr: "belges", en: "Belgian", nl: "Belgische" },
-  CH: { fr: "suisses", en: "Swiss", nl: "Zwitserse" },
-  SE: { fr: "suédois", en: "Swedish", nl: "Zweedse" },
-  NO: { fr: "norvégiens", en: "Norwegian", nl: "Noorse" },
-  DK: { fr: "danois", en: "Danish", nl: "Deense" },
-  FI: { fr: "finlandais", en: "Finnish", nl: "Finse" },
+const GENTILES: Record<string, { fr: string; en: string; nl?: string; de?: string }> = {
+  FR: { fr: "français", en: "French", nl: "Franse", de: "französischen" },
+  NL: { fr: "néerlandais", en: "Dutch", nl: "Nederlandse", de: "niederländischen" },
+  DE: { fr: "allemands", en: "German", nl: "Duitse", de: "deutschen" },
+  GB: { fr: "britanniques", en: "British", nl: "Britse", de: "britischen" },
+  IT: { fr: "italiens", en: "Italian", nl: "Italiaanse", de: "italienischen" },
+  ES: { fr: "espagnols", en: "Spanish", nl: "Spaanse", de: "spanischen" },
+  PL: { fr: "polonais", en: "Polish", nl: "Poolse", de: "polnischen" },
+  BE: { fr: "belges", en: "Belgian", nl: "Belgische", de: "belgischen" },
+  CH: { fr: "suisses", en: "Swiss", nl: "Zwitserse", de: "Schweizer" },
+  SE: { fr: "suédois", en: "Swedish", nl: "Zweedse", de: "schwedischen" },
+  NO: { fr: "norvégiens", en: "Norwegian", nl: "Noorse", de: "norwegischen" },
+  DK: { fr: "danois", en: "Danish", nl: "Deense", de: "dänischen" },
+  FI: { fr: "finlandais", en: "Finnish", nl: "Finse", de: "finnischen" },
 };
 
 /** Les deux phrases du bloc « ce qui tire la note », un motif par langue.
@@ -329,6 +329,10 @@ const PHRASES: Partial<Record<LangueDeclaree, { ici: string; part: string }>> = 
   // Néerlandais : pas d'espace avant le `%`, comme l'anglais. Et les gentilés-adjectifs
   // prennent la MAJUSCULE en néerlandais (« Nederlandse ») — ce n'est pas une coquille.
   nl: { ici: "Wat hier het zwaarst weegt: {facteur}.", part: "{base} Belangrijkste factor voor {pct}% van de {gentile} sites die we hebben beoordeeld." },
+  // Allemand : le gentilé suit « der » (génitif pluriel), il est donc FLÉCHI (« deutschen »,
+  // « französischen »), sauf « Schweizer », invariable. Espace insécable avant `%`, comme
+  // `FORMES.de` de stats.ts. Agent natif, 2026-12-03.
+  de: { ici: "Was hier am schwersten wiegt: {facteur}.", part: "{base} Wichtigster Faktor bei {pct}\u00a0% der {gentile} Standorte, die wir bewertet haben." },
 };
 
 /** La phrase « ce qui pèse le plus ici », ou null si on n'a pas de mots sûrs pour ce facteur. */
