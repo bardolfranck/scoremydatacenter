@@ -74,6 +74,7 @@ const T = copie({
     },
     covPillars: { energy: "Énergie", water: "Eau", land_biodiversity: "Foncier", local_impact: "Impact local" },
     veilleRow: "en veille — moyenne non calculée",
+    veilleChoixRow: "en veille — notes non publiées, par décision de publication",
     reserved: "· A réservé",
     docBands: { solide: "solide", moyenne: "moyenne", faible: "faible" },
     asOf: "Indice au",
@@ -117,6 +118,7 @@ const T = copie({
     },
     covPillars: { energy: "Energy", water: "Water", land_biodiversity: "Land", local_impact: "Local impact" },
     veilleRow: "on watch — no mean computed",
+    veilleChoixRow: "on watch — grades not published, by publication decision",
     reserved: "· A reserved",
     docBands: { solide: "solid", moyenne: "medium", faible: "weak" },
     asOf: "Index as of",
@@ -158,6 +160,7 @@ const T = copie({
     },
     covPillars: { energy: "Energie", water: "Water", land_biodiversity: "Grond", local_impact: "Lokale impact" },
     veilleRow: "gevolgd — geen gemiddelde berekend",
+    veilleChoixRow: "gevolgd — cijfers niet gepubliceerd, bij publicatiebesluit",
     reserved: "· A voorbehouden",
     docBands: { solide: "degelijk", moyenne: "gemiddeld", faible: "zwak" },
     asOf: "Index per",
@@ -200,6 +203,7 @@ const T = copie({
     },
     covPillars: { energy: "Energie", water: "Wasser", land_biodiversity: "Fläche", local_impact: "Lokale Auswirkungen" },
     veilleRow: "erfasst – kein Mittelwert berechnet",
+    veilleChoixRow: "erfasst – Bewertungen nicht veröffentlicht, aufgrund einer Veröffentlichungsentscheidung",
     reserved: "· A vorbehalten",
     docBands: { solide: "solide", moyenne: "durchschnittlich", faible: "dünn" },
     asOf: "Index zum",
@@ -344,7 +348,7 @@ const denomTotal = countries.reduce((acc, [, e]) => [acc[0] + (e.n_operational ?
                   </>
                 ) : (
                   <>
-                    <td colspan="6">{T.veilleRow} (n={e.n})</td>
+                    <td colspan="6">{e.en_veille ? (T as any).veilleChoixRow : T.veilleRow} (n={e.n})</td>
                     <td></td>
                     <td class="idx-ev">{ev && <>{dateFmt(ev.date)}</>}</td>
                   </>

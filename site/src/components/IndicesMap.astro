@@ -23,6 +23,7 @@ const T = copie({
   fr: {
     insert: "Cet indice agrège les notes de SITES (le contexte territorial : réseau, eau, foncier, risques). Il ne note ni les opérateurs ni la conduite des projets.",
     veille: "en veille — n < 5 : moyenne non calculée",
+    veilleChoix: "en veille — notes non publiées, par décision de publication",
     // 🔴 « Carte d'Europe » était faux depuis que les États-Unis et Israël ont une ancre :
     // `fitBounds` ajuste sur TOUS les pays ancrés. Un texte alternatif est la seule
     // description qu'un lecteur d'écran reçoit — il ne peut pas voir que la carte le
@@ -38,6 +39,7 @@ const T = copie({
   en: {
     insert: "This index aggregates SITE grades (the territorial context: grid, water, land, hazards). It grades neither operators nor how projects are run.",
     veille: "on watch — n < 5: no mean computed",
+    veilleChoix: "on watch — grades not published, by publication decision",
     aria: "World map: SITE index per country",
     reserved: "A reserved",
     legend: {
@@ -49,6 +51,7 @@ const T = copie({
   nl: {
     insert: "Deze index bundelt de SITE-cijfers (de territoriale context: elektriciteitsnet, water, grond, risico's). Hij beoordeelt niet de exploitanten en evenmin hoe projecten worden gevoerd.",
     veille: "gevolgd — n < 5: geen gemiddelde berekend",
+    veilleChoix: "gevolgd — cijfers niet gepubliceerd, bij publicatiebesluit",
     aria: "Wereldkaart: SITE-index per land",
     reserved: "A voorbehouden",
     legend: {
@@ -60,6 +63,7 @@ const T = copie({
   de: {
     insert: "Dieser Index fasst die Bewertungen von STANDORTEN zusammen (den räumlichen Kontext: Netz, Wasser, Fläche, Risiken). Er bewertet weder die Betreiber noch das Vorgehen bei den Projekten.",
     veille: "erfasst – n < 5: kein Mittelwert berechnet",
+    veilleChoix: "erfasst – Bewertungen nicht veröffentlicht, aufgrund einer Veröffentlichungsentscheidung",
     aria: "Weltkarte: STANDORT-Index pro Land",
     reserved: "A vorbehalten",
     legend: {
@@ -131,7 +135,7 @@ const markers = Object.entries(INDICES.countries as Record<string, any>)
     grade: /^[A-E]$/.test(e.grade ?? "") ? e.grade : null,
     title: /^[A-E]$/.test(e.grade ?? "")
       ? `${iso} — ${e.grade}${e.reserved_from === "A" ? ` · ${T.reserved}` : ""} · ${fmtScore(e.score)} · n=${e.n} · doc ${e.documentation.band}`
-      : `${iso} — ${T.veille} (n=${e.n})`,
+      : `${iso} — ${e.en_veille ? T.veilleChoix : T.veille} (n=${e.n})`,
   }));
 ---
 

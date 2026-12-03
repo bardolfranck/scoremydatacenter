@@ -82,7 +82,7 @@ const FR = {
     "Nous sommes indépendants. Nous appliquons les standards de la filière — <strong>PUE</strong> (ISO/IEC&nbsp;30134), énergie, carbone — puis nous mesurons ce qu'ils ignorent : <strong>l'eau, le sol, le territoire</strong>. On obtient un nutri-score pour {n} sites réels.",
   heroChecks: [
     "La note est <strong>gratuite</strong>",
-    "La méthode est <strong>publique</strong> (v0.1.0 gelée)",
+    "La méthode est <strong>publique</strong> (v{version}, versionnée)",
     "Les sources sont <strong>vérifiables</strong>",
   ],
   corpus: {
@@ -410,7 +410,7 @@ const EN: typeof FR = {
     "We are independent. We apply the industry's own standards — <strong>PUE</strong> (ISO/IEC&nbsp;30134), energy, carbon — then we measure what they leave out: <strong>water, land, territory</strong>. The result is a Nutri-Score for {n} real sites.",
   heroChecks: [
     "The grade is <strong>free</strong>",
-    "The method is <strong>public</strong> (v0.1.0 frozen)",
+    "The method is <strong>public</strong> (v{version}, versioned)",
     "The sources are <strong>verifiable</strong>",
   ],
   corpus: {
@@ -725,7 +725,7 @@ const NL: typeof FR = {
     "We zijn onafhankelijk. We passen de standaarden van de sector toe — <strong>PUE</strong> (ISO/IEC&nbsp;30134), energie, koolstof — en meten vervolgens wat zij negeren: <strong>het water, de bodem, het gebied</strong>. Het resultaat is een nutri-score voor {n} echte sites.",
   heroChecks: [
     "Het cijfer is <strong>gratis</strong>",
-    "De methode is <strong>openbaar</strong> (v0.1.0 bevroren)",
+    "De methode is <strong>openbaar</strong> (v{version}, met versiebeheer)",
     "De bronnen zijn <strong>verifieerbaar</strong>",
   ],
   corpus: {
@@ -1042,7 +1042,7 @@ const DE: typeof FR = {
     "Wir sind unabhängig. Wir wenden die Standards der Branche an – <strong>PUE</strong> (ISO/IEC&nbsp;30134), Energie, CO₂ – und messen dann, was sie ausblenden: <strong>Wasser, Boden, Region</strong>. So entsteht ein Nutri-Score für {n} reale Standorte.",
   heroChecks: [
     "Die Bewertung ist <strong>kostenlos</strong>",
-    "Die Methode ist <strong>öffentlich</strong> (v0.1.0 eingefroren)",
+    "Die Methode ist <strong>öffentlich</strong> (v{version}, versioniert)",
     "Die Quellen sind <strong>überprüfbar</strong>",
   ],
   corpus: {

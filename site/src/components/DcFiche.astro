@@ -315,6 +315,11 @@ const place = (refPlace ? `${cm.near} ${refPlace} · ` : "")
 // du juge) et Wissous (délibération votée). Ils portent donc leur propre état.
 const HORS_NOTE = new Set(["L6", "L7"]);
 const etat = (ind: any) => (HORS_NOTE.has(ind.id) ? "hors_note" : ind.status);
+// Bulle d'état. « Absent du dossier » ne vaut zéro que sur le bloc PROJET/PROCESSUS
+// (l'opacité ne doit jamais battre la transparence). Sur le bloc BASE, le moteur retire la
+// ligne et renormalise (engine/scoring.py, _substantive) : dire « compte comme un zéro »
+// sur F3, L2 ou E6 — des milliers de lignes — était faux (relecture L6, point 32).
+const etatBulle = (ind: any) => (etat(ind) === "missing" && ind.block === "base" ? "missing_base" : etat(ind));
 const counts = { measured: 0, announced: 0, estimated: 0, missing: 0, not_collected: 0, hors_note: 0 } as Record<string, number>;
 for (const ind of dc.indicators) counts[etat(ind)] = (counts[etat(ind)] ?? 0) + 1;
 const dataState = t.dataState
@@ -1127,10 +1132,10 @@ const seoDesc = seoLead
                         </td>
                         <td>
                           <span class={`status-tag status-${etat(ind)}`}>{t.indStatus[etat(ind)] ?? etat(ind)}</span>
-                          {t.indStatusHint?.[etat(ind)] && (
-                            <span class="info" tabindex="0" role="note" aria-label={t.indStatusHint[etat(ind)]}>
+                          {t.indStatusHint?.[etatBulle(ind)] && (
+                            <span class="info" tabindex="0" role="note" aria-label={t.indStatusHint[etatBulle(ind)]}>
                               <span class="info-ico" set:html={icon("info", 12)}></span>
-                              <span class="info-tip">{t.indStatusHint[etat(ind)]}</span>
+                              <span class="info-tip">{t.indStatusHint[etatBulle(ind)]}</span>
                             </span>
                           )}
                         </td>

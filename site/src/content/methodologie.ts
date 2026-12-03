@@ -78,7 +78,7 @@ const FR = {
   ],
   refsH2: "Références & standards",
   references: [
-    { label: "ISO/IEC 30134 (2 PUE · 3 REF · 4 CUE) — indicateurs de performance des centres de données", url: "https://www.iso.org/standard/63451.html" },
+    { label: "ISO/IEC 30134 (‑2 PUE · ‑3 REF · ‑8 CUE) — indicateurs de performance des centres de données", url: "https://www.iso.org/standard/63451.html" },
     { label: "EU Code of Conduct for Data Centres (JRC)", url: "https://e3p.jrc.ec.europa.eu/communities/data-centres-code-conduct" },
     { label: "Directive Efficacité Énergétique (EED) 2023/1791 — reporting des data centers", url: "https://eur-lex.europa.eu/eli/dir/2023/1791/oj" },
     { label: "WRI Aqueduct — stress hydrique de bassin", url: "https://www.wri.org/aqueduct" },
@@ -157,7 +157,7 @@ const EN: typeof FR = {
   ],
   refsH2: "References & standards",
   references: [
-    { label: "ISO/IEC 30134 (2 PUE · 3 REF · 4 CUE) — data centre performance indicators", url: "https://www.iso.org/standard/63451.html" },
+    { label: "ISO/IEC 30134 (‑2 PUE · ‑3 REF · ‑8 CUE) — data centre performance indicators", url: "https://www.iso.org/standard/63451.html" },
     { label: "EU Code of Conduct for Data Centres (JRC)", url: "https://e3p.jrc.ec.europa.eu/communities/data-centres-code-conduct" },
     { label: "Energy Efficiency Directive (EED) 2023/1791 — data centre reporting", url: "https://eur-lex.europa.eu/eli/dir/2023/1791/oj" },
     { label: "WRI Aqueduct — basin water stress", url: "https://www.wri.org/aqueduct" },
@@ -243,7 +243,7 @@ const NL: typeof FR = {
   ],
   refsH2: "Referenties & standaarden",
   references: [
-    { label: "ISO/IEC 30134 (2 PUE · 3 REF · 4 CUE) — prestatie-indicatoren voor datacenters", url: "https://www.iso.org/standard/63451.html" },
+    { label: "ISO/IEC 30134 (‑2 PUE · ‑3 REF · ‑8 CUE) — prestatie-indicatoren voor datacenters", url: "https://www.iso.org/standard/63451.html" },
     { label: "EU Code of Conduct for Data Centres (JRC)", url: "https://e3p.jrc.ec.europa.eu/communities/data-centres-code-conduct" },
     { label: "Energie-efficiëntierichtlijn (EED) 2023/1791 — rapportage voor datacenters", url: "https://eur-lex.europa.eu/eli/dir/2023/1791/oj" },
     { label: "WRI Aqueduct — waterstress per stroomgebied", url: "https://www.wri.org/aqueduct" },
@@ -331,7 +331,7 @@ const DE: typeof FR = {
   ],
   refsH2: "Referenzen & Standards",
   references: [
-    { label: "ISO/IEC 30134 (2 PUE · 3 REF · 4 CUE) – Leistungskennzahlen für Rechenzentren", url: "https://www.iso.org/standard/63451.html" },
+    { label: "ISO/IEC 30134 (‑2 PUE · ‑3 REF · ‑8 CUE) – Leistungskennzahlen für Rechenzentren", url: "https://www.iso.org/standard/63451.html" },
     { label: "EU Code of Conduct for Data Centres (JRC)", url: "https://e3p.jrc.ec.europa.eu/communities/data-centres-code-conduct" },
     { label: "Energieeffizienzrichtlinie (EED) 2023/1791 – Berichterstattung der Rechenzentren", url: "https://eur-lex.europa.eu/eli/dir/2023/1791/oj" },
     { label: "WRI Aqueduct – Wasserstress des Einzugsgebiets", url: "https://www.wri.org/aqueduct" },
