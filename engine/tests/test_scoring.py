@@ -19,7 +19,10 @@ def test_alpha_dual_grades(methodology, alpha):
     # 79,8 -> 78,9 le 2026-11-08 : L2 se note par décade (barème 0.4.0, bassin de 50 km) et
     # le ratio d'alpha vaut 14,2 au lieu de 30. La LETTRE ne bouge pas non plus — le détail
     # du mouvement est figé dans test_le_barème_0_4_0_fait_tomber_limpact_local_dalpha.
-    assert (site["grade"], site["score"]) == ("B", 78.9)
+    # 78,9 -> 74,7 le 2026-12-03 (v0.6.0) : L6/L7 deviennent informationnels. alpha est une des
+    # rares fiches où ils sont RENSEIGNÉS (fixture), et favorables : ils tiraient le pilier
+    # d'impact local vers le haut. Sur le corpus servi, L6/L7 sont vides partout : 0 note bouge.
+    assert (site["grade"], site["score"]) == ("B", 74.7)
     assert "close_to" not in site
     pp = r["grades"]["project_process"]
     # v0.2.0: heat recovery split out of F5 → E7 (project) entered MVP; alpha discloses no
@@ -38,8 +41,9 @@ def test_alpha_confidence_two_causes(methodology, alpha):
     # the unverifiable_declarative share renormalizes over the reweighted importance pool.
     # v0.5.0 : L4/L5 (déclaratifs « announced » chez alpha) sortent de l'importance — la part
     # invérifiable descend de 0,096 à 0,059 ; le manque reste à 0,018.
-    assert c["causes"]["missing_data"] == 0.018
-    assert c["causes"]["unverifiable_declarative"] == 0.059
+    # v0.6.0 : L6/L7 (renseignés chez alpha) sortent de l'importance → 0,018 / 0,059 → 0,019 / 0,062.
+    assert c["causes"]["missing_data"] == 0.019
+    assert c["causes"]["unverifiable_declarative"] == 0.062
 
 
 def test_beta_site_grade_on_rounded_score(methodology, beta):
@@ -64,7 +68,8 @@ def test_beta_confidence_missing_cause(methodology, beta):
     # v0.2.0: E6/E7 entered MVP; beta discloses no project data and its heat-network E6 is
     # not collected, nudging missing_data up to 0.336.
     # v0.5.0 : L4/L5 `missing` chez beta ne pèsent plus (informationnels) → 0,336 → 0,309.
-    assert c["causes"]["missing_data"] == 0.309
+    # v0.6.0 : L6/L7 `missing` chez beta ne pèsent plus non plus → 0,309 → 0,267.
+    assert c["causes"]["missing_data"] == 0.267
     assert c["causes"]["unverifiable_declarative"] == 0.0
 
 
@@ -81,7 +86,8 @@ def test_une_sous_note_calculee_est_affichee_quelle_que_soit_sa_couverture(metho
     assert pillars["energy"]["coverage"] == 0.602 and pillars["energy"]["grade"] == "E"
     # 0,4 était exactement le seuil ; il n'y a plus de seuil du tout.
     # v0.5.0 : L4/L5 (poids 0) ne comptent plus dans la couverture du pilier → 0,4 → 0,533.
-    assert pillars["local_impact"]["coverage"] == 0.533 and pillars["local_impact"]["grade"] == "E"
+    # v0.6.0 : L6/L7 (informationnels) ne comptent plus non plus → 0,533 → 1,0 (L1–L3 présents).
+    assert pillars["local_impact"]["coverage"] == 1.0 and pillars["local_impact"]["grade"] == "E"
     # couverture NULLE et pourtant une lettre — et c'est juste : T1 et T2 sont `missing`,
     # c'est-à-dire LUS ET ABSENTS du dossier. Une opacité vérifiée est l'information même que
     # le pilier transparence mesure, pas un trou de collecte. La couverture, elle, ne compte
@@ -256,9 +262,11 @@ def test_le_barème_0_4_0_fait_tomber_limpact_local_dalpha(methodology, alpha):
     # v0.5.0 : le pilier d'impact local ne porte plus L4/L5 (son L4 de 37,5 emplois le tirait
     # dans la sous-note affichée) — il remonte à B. La note de SITE ne bouge pas : L4/L5 sont
     # du bloc projet, et les poids de base du pilier sont rééchelonnés en proportion.
-    assert r["pillars"]["local_impact"]["grade"] == "B"
+    # v0.6.0 (2026-12-03) : L6/L7 informationnels. Chez alpha ils sont renseignés et favorables ;
+    # sans eux le pilier redescend à D et la note de site à 74,7. La lettre de site tient (B).
+    assert r["pillars"]["local_impact"]["grade"] == "D"
     assert r["grades"]["site"]["grade"] == "B"
-    assert r["grades"]["site"]["score"] == pytest.approx(78.9, abs=0.05)
+    assert r["grades"]["site"]["score"] == pytest.approx(74.7, abs=0.05)
 
 
 def test_grade_boundary_is_inclusive(methodology, alpha):

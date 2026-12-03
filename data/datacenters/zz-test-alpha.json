@@ -354,6 +354,17 @@
       "confidence": "high",
       "event": "methodology_change",
       "rationale": "v0.5.0 : L4/L5 informationnels (publiés, non notés) ; F5 peut être sans objet (not_applicable) — décision Franck 2026-11-16"
+    },
+    {
+      "date": "2026-12-03",
+      "methodology_version": "0.6.0",
+      "grades": {
+        "site": "B",
+        "project_process": "D"
+      },
+      "confidence": "high",
+      "event": "methodology_change",
+      "rationale": "Méthodologie 0.6.0 : L6 (contestation observée) et L7 (position des élus) deviennent informationnels — publiés, hors note ; poids retiré non redistribué. Décision Franck du 2026-12-03 (relecture L6, point 31)."
     }
   ],
   "contestation": [

@@ -36,7 +36,7 @@ const FR = {
   sheetFor: "La fiche technique",
   sheetWho: "Pour qui lit des indicateurs : exploitant, analyste, assureur, bureau d'études.",
   sheetBullets: [
-    "Les <strong>vingt-quatre indicateurs</strong> notés, un par un",
+    "Les <strong>vingt-deux indicateurs</strong> notés, un par un",
     "Chaque valeur avec <strong>sa source et sa date</strong>",
     "L'état de chaque mesure : mesurée, annoncée, absente du dossier",
     "Les sites comparables, notés sur la même grille",
@@ -52,7 +52,7 @@ const FR = {
     {
       icon: "measure",
       title: "Les points qui décideront",
-      body: "Trois, pas vingt-quatre. Choisis par le calcul, pas par nous : le facteur que le moteur désigne comme dominant d'abord, puis ce que le <strong>territoire impose</strong> avant ce que le <strong>porteur annonce</strong>. La distinction compte : l'un ne se négocie pas, l'autre si.",
+      body: "Trois, pas vingt-deux. Choisis par le calcul, pas par nous : le facteur que le moteur désigne comme dominant d'abord, puis ce que le <strong>territoire impose</strong> avant ce que le <strong>porteur annonce</strong>. La distinction compte : l'un ne se négocie pas, l'autre si.",
     },
     {
       icon: "transparency",
@@ -109,7 +109,7 @@ const EN: typeof FR = {
   sheetFor: "The technical sheet",
   sheetWho: "For whoever reads indicators: operator, analyst, insurer, consultancy.",
   sheetBullets: [
-    "The <strong>twenty-four scored indicators</strong>, one by one",
+    "The <strong>twenty-two scored indicators</strong>, one by one",
     "Every value with <strong>its source and its date</strong>",
     "The state of each measure: measured, announced, absent from the file",
     "Comparable sites, graded on the same grid",
@@ -125,7 +125,7 @@ const EN: typeof FR = {
     {
       icon: "measure",
       title: "The points that will decide",
-      body: "Three, not twenty-four. Chosen by the calculation, not by us: the factor the engine names as dominant first, then what the <strong>territory imposes</strong> before what the <strong>developer announces</strong>. The distinction matters: one is not negotiable, the other is.",
+      body: "Three, not twenty-two. Chosen by the calculation, not by us: the factor the engine names as dominant first, then what the <strong>territory imposes</strong> before what the <strong>developer announces</strong>. The distinction matters: one is not negotiable, the other is.",
     },
     {
       icon: "transparency",
@@ -189,7 +189,7 @@ const NL: typeof FR = {
   sheetFor: "De technische fiche",
   sheetWho: "Voor wie indicatoren leest: exploitant, analist, verzekeraar, adviesbureau.",
   sheetBullets: [
-    "De <strong>vierentwintig beoordeelde indicatoren</strong>, één voor één",
+    "De <strong>tweeëntwintig beoordeelde indicatoren</strong>, één voor één",
     "Elke waarde met <strong>de bijbehorende bron en datum</strong>",
     "De status van elke meting: gemeten, aangekondigd, niet in het dossier",
     "Vergelijkbare sites, beoordeeld langs dezelfde meetlat",
@@ -210,7 +210,7 @@ const NL: typeof FR = {
     {
       icon: "measure",
       title: "De punten die de doorslag geven",
-      body: "Drie, geen vierentwintig. Gekozen door de berekening, niet door ons: eerst de factor die de motor als dominant aanwijst, daarna wat het <strong>gebied oplegt</strong> vóór wat de <strong>initiatiefnemer aankondigt</strong>. Dat onderscheid telt: over het ene valt niet te onderhandelen, over het andere wel.",
+      body: "Drie, geen tweeëntwintig. Gekozen door de berekening, niet door ons: eerst de factor die de motor als dominant aanwijst, daarna wat het <strong>gebied oplegt</strong> vóór wat de <strong>initiatiefnemer aankondigt</strong>. Dat onderscheid telt: over het ene valt niet te onderhandelen, over het andere wel.",
     },
     {
       icon: "transparency",
@@ -276,7 +276,7 @@ const DE: typeof FR = {
   sheetFor: "Das technische Profil",
   sheetWho: "Für alle, die Indikatoren lesen: Betreiber, Analysten, Versicherer, Ingenieurbüros.",
   sheetBullets: [
-    "Die <strong>vierundzwanzig bewerteten Indikatoren</strong>, einzeln",
+    "Die <strong>zweiundzwanzig bewerteten Indikatoren</strong>, einzeln",
     "Jeder Wert mit <strong>Quelle und Datum</strong>",
     "Der Status jeder Messung: gemessen, angekündigt, in den Unterlagen nicht enthalten",
     "Vergleichbare Standorte, nach demselben Raster bewertet",
@@ -292,7 +292,7 @@ const DE: typeof FR = {
     {
       icon: "measure",
       title: "Die entscheidenden Punkte",
-      body: "Drei, nicht vierundzwanzig. Ausgewählt durch die Berechnung, nicht durch uns: zuerst der Faktor, den das Rechenmodell als dominierend ausweist, dann das, was das <strong>Gebiet vorgibt</strong>, vor dem, was der <strong>Projektträger ankündigt</strong>. Der Unterschied zählt: Das eine ist nicht verhandelbar, das andere schon.",
+      body: "Drei, nicht zweiundzwanzig. Ausgewählt durch die Berechnung, nicht durch uns: zuerst der Faktor, den das Rechenmodell als dominierend ausweist, dann das, was das <strong>Gebiet vorgibt</strong>, vor dem, was der <strong>Projektträger ankündigt</strong>. Der Unterschied zählt: Das eine ist nicht verhandelbar, das andere schon.",
     },
     {
       icon: "transparency",

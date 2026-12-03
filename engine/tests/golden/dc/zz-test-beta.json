@@ -19,7 +19,7 @@
       "score": 29.5,
       "documentation": {
         "level": "high",
-        "score": 0.89,
+        "score": 0.96,
         "dots": 4,
         "label": {
           "fr": "documentation solide",
@@ -36,9 +36,9 @@
   },
   "confidence": {
     "level": "medium",
-    "score": 0.691,
+    "score": 0.733,
     "causes": {
-      "missing_data": 0.309,
+      "missing_data": 0.267,
       "unverifiable_declarative": 0.0,
       "model_estimated": 0.0
     }
@@ -95,16 +95,16 @@
     "local_impact": {
       "grade": "E",
       "score": 24.0,
-      "coverage": 0.533,
+      "coverage": 1.0,
       "documentation": {
-        "level": "medium",
-        "score": 0.656,
-        "dots": 3,
+        "level": "high",
+        "score": 1.0,
+        "dots": 4,
         "label": {
-          "fr": "documentation moyenne",
-          "en": "moderately documented",
-          "nl": "gedeeltelijk gedocumenteerd",
-          "de": "durchschnittliche Dokumentation"
+          "fr": "documentation solide",
+          "en": "well documented",
+          "nl": "ruim gedocumenteerd",
+          "de": "solide Dokumentation"
         }
       }
     },
@@ -824,6 +824,17 @@
       "confidence": "medium",
       "event": "methodology_change",
       "rationale": "v0.5.0 : L4/L5 informationnels (publiés, non notés) ; F5 peut être sans objet (not_applicable) — décision Franck 2026-11-16"
+    },
+    {
+      "date": "2026-12-03",
+      "methodology_version": "0.6.0",
+      "grades": {
+        "site": "E",
+        "project_process": "insufficient_data"
+      },
+      "confidence": "medium",
+      "event": "methodology_change",
+      "rationale": "Méthodologie 0.6.0 : L6 (contestation observée) et L7 (position des élus) deviennent informationnels — publiés, hors note ; poids retiré non redistribué. Décision Franck du 2026-12-03 (relecture L6, point 31)."
     }
   ],
   "contestation": null,
