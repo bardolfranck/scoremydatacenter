@@ -421,7 +421,7 @@ export const CHECKLIST_DE: Checklist = {
           why: "Je nach Kühltechnik reicht der Wasserverbrauch von nahezu null bis zu erheblichen Mengen.",
         },
         {
-          q: "Was geschieht bei einem Dürreerlass: Reduziert der Standort seine Entnahmen, und steht das schriftlich fest?",
+          q: "Was geschieht bei behördlichen Wassernutzungsbeschränkungen (etwa einem Dürreerlass): Reduziert der Standort seine Entnahmen, und steht das schriftlich fest?",
           why: "Die Antwort sollte man vor der Krise kennen, nicht währenddessen.",
         },
         {
@@ -465,7 +465,7 @@ export const CHECKLIST_DE: Checklist = {
           why: "Der Lärm der Kühlanlagen ist dauerhaft, der der Probeläufe wiederkehrend – beides wird gemessen und in den Unterlagen festgehalten.",
         },
         {
-          q: "Welche Steuereinnahmen, für wen genau – die Gemeinde, den Gemeindeverband, das Departement?",
+          q: "Welche Steuereinnahmen, für wen genau – die Gemeinde, den Gemeindeverband, den Kreis bzw. Bezirk, das Land bzw. den Kanton?",
           why: "Die „für die Region“ angekündigten Einnahmen kommen nicht unbedingt Ihrer Gemeinde zugute.",
         },
         {
@@ -491,7 +491,7 @@ export const CHECKLIST_DE: Checklist = {
           why: "Der Dialog nach der Inbetriebnahme ist der wichtigste Hebel, damit Zusagen eingehalten werden.",
         },
         {
-          q: "Wo sind die vollständigen Unterlagen einsehbar, und wann findet die öffentliche Anhörung statt?",
+          q: "Wo sind die vollständigen Unterlagen einsehbar, und wann findet das öffentliche Beteiligungsverfahren statt?",
           why: "Diese Termine eröffnen Ihre Rechte – wer sie verpasst, verliert Rechtsbehelfe (siehe <a href='#droits'>Rechte und Zeitplan</a>).",
         },
       ],

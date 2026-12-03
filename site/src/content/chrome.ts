@@ -222,7 +222,7 @@ const DE: typeof FR = {
       { label: "Impressum", href: `${cheminDePage("de", "mentions")}` },
     ] },
   ],
-  apercuEdition: "Profile und Erläuterungsseiten: {pays}. Andernorts auf Englisch.",
+  apercuEdition: "Diese Sprachausgabe: Profile und Erläuterungsseiten nur für {pays}, sonst auf Englisch.",
   consent: {
     aria: "Einwilligung zur Reichweitenmessung",
     text: "Reichweitenmessung: Wir verwenden Google Analytics, um Besuche zu zählen und zu verstehen, was gelesen wird. Ohne Ihre Einwilligung wird kein Cookie gesetzt.",

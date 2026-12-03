@@ -118,7 +118,7 @@ export const CH: ProcedureCountry = {
             fr: "Vingt jours pour déposer un recours écrit après la communication de la décision — et non trente.",
             en: "Twenty days to file a written appeal after the decision is communicated — not thirty.",
             nl: "Twintig dagen om na de mededeling van het besluit een schriftelijk beroep in te dienen — geen dertig.",
-            de: "Zwanzig Tage, um nach der Mitteilung des Entscheids schriftlich Beschwerde einzureichen – und nicht dreißig.",
+            de: "Zwanzig Tage (nicht dreißig wie im Bundesverfahren), um nach der Mitteilung des Entscheids schriftlich Beschwerde einzureichen.",
           },
           cite: "Gesetz über den Rechtsschutz in Verwaltungssachen (BGS 162.1), § 43 Abs. 1",
           url: "https://bgs.zg.ch/app/de/texts_of_law/162.1",

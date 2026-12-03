@@ -185,7 +185,7 @@ const T = copie({
     metaDescription: "Der STANDORT-Index pro Land: der Mittelwert der Standortbewertungen (Netz, Wasser, Fläche, Risiken), Land für Land zusammengefasst – mit seiner Dokumentation, seinen Schwellen und seinem Verlauf. Er bewertet weder die Betreiber noch das Vorgehen bei den Projekten.",
     tagline: "Unabhängige Beobachtungsstelle",
     lede: "Der gleich gewichtete Mittelwert der veröffentlichten STANDORT-Bewertungen, Land für Land – der Kontext, den die Projekte hinnehmen müssen (Netz, Wasser, Fläche, Risiken).",
-    tableTitle: "Die Rangliste (Tabellenansicht)",
+    tableTitle: "Die Länder im Überblick (Tabellenansicht)",
     // « Score » (FR) est rendu « Wert » : le lexique bannit « Score » de la prose et des libellés.
     th: { country: "Land", index: "Index", score: "Wert", n: "n Standorte", doc: "Dokumentation", cov: "Was wir gemessen haben", cmp: "Vergleich", denom: "In Betrieb / angekündigt", last: "Letzte Änderung" },
     cmp: {
@@ -202,9 +202,9 @@ const T = copie({
       why: "Warum wir sie trotzdem veröffentlichen: Die Abdeckung ist selbst eine Information. Eine „fehlende“ Säule sagt nicht, dass es einem Land gut geht, sondern dass wir es nicht wissen.",
     },
     covPillars: { energy: "Energie", water: "Wasser", land_biodiversity: "Fläche", local_impact: "Lokale Auswirkungen" },
-    veilleRow: "erfasst – kein Mittelwert berechnet",
-    veilleChoixRow: "erfasst – Bewertungen nicht veröffentlicht, aufgrund einer Veröffentlichungsentscheidung",
-    reserved: "· A vorbehalten",
+    veilleRow: "in Beobachtung – kein Mittelwert berechnet",
+    veilleChoixRow: "in Beobachtung – Bewertungen nicht veröffentlicht, aufgrund einer Veröffentlichungsentscheidung",
+    reserved: "· A nur mit Betriebsnachweis",
     docBands: { solide: "solide", moyenne: "durchschnittlich", faible: "dünn" },
     asOf: "Index zum",
     lastEvo: "letzte Änderung:",
@@ -215,9 +215,9 @@ const T = copie({
       items: [
         "Zusammenfassung: gleich gewichteter Mittelwert der veröffentlichten stetigen STANDORT-Werte (alle bewerteten Standorte gehen in den Mittelwert ein, auch die angekündigten – der Standortwert misst die Region). Der nach Leistung (MW) gewichtete Wert wird daneben veröffentlicht, wenn ein Land genügend Leistungsangaben mitteilt.",
         "Schwellen: A ≥ 80 · B ≥ 65 · C ≥ 50 · D ≥ 35 · E < 35 – das Raster der Profile, unverändert.",
-        "Vorbehalt A-25: Ein Index ≥ 80 wird als „B · A vorbehalten“ angezeigt, solange kein Standort des Landes eine Prüfung durch Dritte im Betrieb vorweist.",
+        "Vorbehalt A-25: Ein Index ≥ 80 wird als „B · A nur mit Betriebsnachweis“ angezeigt, solange kein Standort des Landes eine Prüfung durch Dritte im Betrieb vorweist.",
         "Dokumentation: Median der STANDORT-Dokumentationswerte – solide ≥ 0,75 · durchschnittlich ≥ 0,5 · dünn. Sie begleitet immer die Bewertung, sie filtert nie.",
-        "Untergrenze: n ≥ 5 bewertete Standorte. Darunter ist ein Land „erfasst“ – ein Mittelwert aus 2 ist kein Mittelwert.",
+        "Untergrenze: n ≥ 5 bewertete Standorte. Darunter ist ein Land „in Beobachtung“ – ein Mittelwert aus 2 ist kein Mittelwert.",
       ],
       changelog: "Versionierte Methodik →",
     },

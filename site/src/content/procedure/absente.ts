@@ -81,7 +81,7 @@ const HORS_SOCLE: ProcedureAbsente = {
     fr: "L'autorisation relève du droit de ce pays, que nous n'avons pas encore lu.",
     en: "The permit falls under this country's own law, which we have not yet read.",
     nl: "De vergunning valt onder het recht van dit land, dat we nog niet hebben gelezen.",
-    de: "Die Genehmigung unterliegt dem Recht dieses Landes, das wir noch nicht gelesen haben.",
+    de: "Die Genehmigung unterliegt hier einem Recht, das wir noch nicht ausgewertet haben.",
   },
   levier: {
     fr: "Les indicateurs de la fiche technique, eux, sont mesurés de la même façon partout : ils se comparent à n'importe quel autre site du corpus, quel que soit le droit applicable.",
