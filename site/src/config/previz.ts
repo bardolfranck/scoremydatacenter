@@ -14,7 +14,7 @@
 // fichier HTML dans `dist/`. Rendre `[]` est la seule forme qui ne produit aucun octet.
 // `test_la_previz_ne_sort_rien_en_production` le vérifie sur le code, et le diff d'octets du
 // site rendu le vérifie sur le résultat.
-import { LANGUES_EN_PREPARATION } from "../content/langues";
+import { LANGUES_EN_PREPARATION, LANGUES_VIVANTES } from "../content/langues";
 
 export const PREVIZ = process.env.SMDC_PREVIZ === "1";
 
@@ -70,4 +70,22 @@ export function choisirDemo(dcs: any[], pays: string): any {
   return pool.sort(
     (a: any, b: any) => garniture(b) - garniture(a) || String(a.id).localeCompare(String(b.id)),
   )[0];
+}
+
+/**
+ * Le PORTILLON des routes d'une édition (2026-12-03, chantier « allemand vivant »).
+ *
+ * Une édition se bâtit si sa langue est VIVANTE, ou si c'est la langue de préviz et que la
+ * préviz est demandée (SMDC_PREVIZ=1, en local seulement). Sinon ses routes rendent `[]` dans
+ * `getStaticPaths` : aucun octet dans `dist`, donc ni sitemap, ni hreflang, ni lien. La
+ * bascule (la langue passe dans LANGUES_VIVANTES) ouvre TOUTES ses routes d'un coup, sans
+ * toucher une page. `check_langue_en_preparation_absente.py` vérifie sur `dist` que rien ne fuit.
+ */
+export function editionOuverte(langue: string): boolean {
+  return (LANGUES_VIVANTES as readonly string[]).includes(langue) || (PREVIZ && LANGUE_PREVIZ === langue);
+}
+
+/** Les chemins d'une édition, ou AUCUN — et aucun travail — si son portillon est fermé. */
+export function cheminsEdition<T>(langue: string, fabrique: () => T[]): T[] {
+  return editionOuverte(langue) ? fabrique() : [];
 }

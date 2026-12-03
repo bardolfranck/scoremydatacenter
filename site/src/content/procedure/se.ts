@@ -15,7 +15,7 @@ export const SE: ProcedureCountry = {
       fr: "la commune pour le permis de construire ; pour l'autorisation environnementale, la délégation d'autorisation environnementale de la länsstyrelsen (l'administration de l'État dans le comté), ou le tribunal foncier et de l'environnement pour les installations les plus lourdes",
       en: "the municipality for the building permit; for the environmental permit, the environmental permitting delegation of the länsstyrelsen (the State's administration in the county), or the land and environment court for the heaviest installations",
       nl: "de gemeente voor de bouwvergunning; voor de milieuvergunning de milieuvergunningsdelegatie van de länsstyrelsen (het rijksbestuur in de provincie), of de grond- en milieurechtbank voor de zwaarste installaties",
-      de: "die Gemeinde für die Baugenehmigung, die Provinzialregierung (länsstyrelsen) für die Umweltgenehmigung",
+      de: "die Gemeinde für die Baugenehmigung; für die Umweltgenehmigung die Umweltprüfungsdelegation (miljöprövningsdelegationen) der länsstyrelsen (staatliche Verwaltung in der Provinz) oder, für die größten Anlagen, das Land- und Umweltgericht (mark- och miljödomstol)",
     },
     windows: {},
     deadlines: [

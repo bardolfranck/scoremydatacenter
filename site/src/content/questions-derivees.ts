@@ -49,7 +49,7 @@ export const QUESTIONS: Record<string, { fr: string; en: string; nl?: string; de
         de: "Welche Kühltechnik, und welche Wassermenge pro Jahr?" },
   F4: { fr: "Quelle surface au sol, et sur quelles parcelles ?",
         en: "What ground footprint, and on which parcels?", nl: "Welk grondoppervlak, en op welke percelen?",
-        de: "Welche Grundfläche, und auf welchen Flurstücken?" },
+        de: "Welche Flächeninanspruchnahme, und auf welchen Flurstücken?" },
   F5: { fr: "Quelles mesures d'évitement, de réduction et de compensation ?",
         en: "Which avoidance, reduction and offset measures?", nl: "Welke maatregelen om te vermijden, te verminderen en te compenseren?",
         de: "Welche Maßnahmen zur Vermeidung, Verminderung und zum Ausgleich?" },

@@ -253,7 +253,7 @@ const DE: typeof FR = {
       { source: "INPN · Natura 2000 · ZNIEFF", url: "https://inpn.mnhn.fr", feeds: "Überschneidung mit Schutzgebieten und Entfernung dazu.", license: "Licence Ouverte (französische offene Lizenz)" },
       { source: "Cerema · RPG", url: "https://www.cerema.fr", feeds: "Bodenstatus (baulich genutzt, landwirtschaftlich, natürlich).", license: "Licence Ouverte (französische offene Lizenz)" },
       { source: "SRADDET · INPN (TVB)", feeds: "Ökologische Verbundachsen (trame verte et bleue).", license: "Öffentliche regionale Daten" },
-      { source: "Genehmigungen · ICPE-Unterlagen", feeds: "Grundfläche des Projekts.", license: "Öffentliche Dokumente" },
+      { source: "Genehmigungen · ICPE-Unterlagen", feeds: "Flächeninanspruchnahme des Projekts.", license: "Öffentliche Dokumente" },
     ]},
     { title: "Säule Lokale Auswirkungen", rows: [
       { source: "INSEE", url: "https://www.insee.fr", feeds: "Sozioökonomisches Profil und Aufnahmefähigkeit der Gemeinde.", license: "Licence Ouverte (französische offene Lizenz)" },

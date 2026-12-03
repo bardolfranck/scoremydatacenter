@@ -57,6 +57,17 @@ const T = copie({
       veille: "gevolgd — n < 5: geen gemiddelde berekend",
     },
   },
+  de: {
+    insert: "Dieser Index fasst die Bewertungen von STANDORTEN zusammen (den räumlichen Kontext: Netz, Wasser, Fläche, Risiken). Er bewertet weder die Betreiber noch das Vorgehen bei den Projekten.",
+    veille: "erfasst – n < 5: kein Mittelwert berechnet",
+    aria: "Weltkarte: STANDORT-Index pro Land",
+    reserved: "A vorbehalten",
+    legend: {
+      a: "A ≥ 80 – vorbehalten: wird nur angezeigt, wenn es durch geprüften Betrieb belegt ist (A-25)",
+      b: "B ≥ 65", c: "C ≥ 50", d: "D ≥ 35", e: "E < 35",
+      veille: "erfasst – n < 5: kein Mittelwert berechnet",
+    },
+  },
 }, lang);
 
 // Visual anchor per country (lon/lat) — cartographic constants, same family
@@ -188,6 +199,8 @@ const markers = Object.entries(INDICES.countries as Record<string, any>)
             "NavigationControl.ZoomIn": "Zoom avant", "NavigationControl.ZoomOut": "Zoom arrière" },
       nl: { "FullscreenControl.Enter": "Volledig scherm", "FullscreenControl.Exit": "Volledig scherm sluiten",
             "NavigationControl.ZoomIn": "Inzoomen", "NavigationControl.ZoomOut": "Uitzoomen" },
+      de: { "FullscreenControl.Enter": "Vollbild", "FullscreenControl.Exit": "Vollbild beenden",
+            "NavigationControl.ZoomIn": "Vergrößern", "NavigationControl.ZoomOut": "Verkleinern" },
     };
 
     const map = new maplibregl.Map({

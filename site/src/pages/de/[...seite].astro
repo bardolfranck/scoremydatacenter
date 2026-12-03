@@ -1,0 +1,154 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+// https://scoremydatacenter.org · independent data center acceptability-risk score
+//
+// L'ÉDITION ALLEMANDE — toutes ses pages sans identifiant, derrière UN portillon (2026-12-03).
+//
+// 🔴 POURQUOI UNE SEULE ROUTE ET PAS UN FICHIER PAR PAGE. Le français, l'anglais et le
+// néerlandais ont une page .astro par adresse. Une page statique se construit TOUJOURS :
+// vingt pages /de/ écrites ainsi sur main partiraient au prochain déploiement, avant toute
+// relecture — et le sitemap les annoncerait. Seule une route dynamique peut ne rien rendre :
+// `getStaticPaths` rend `[]` tant que `de` n'est pas vivante (portillon `cheminsEdition`, voir
+// config/previz.ts). La bascule ouvre l'édition entière sans toucher ce fichier.
+//
+// Les ADRESSES ne sont pas écrites ici : elles viennent de la colonne `de` de `FAMILLES`
+// (config/routes.ts), la même table qui sert le sélecteur de langue et le hreflang. Ce
+// fichier ne décide que du GABARIT de chaque famille — exactement ce que fait chaque page
+// néerlandaise, dont il reprend les appels un par un.
+import Landing from "../../components/Landing.astro";
+import Ranking from "../../components/Ranking.astro";
+import IndicesPage from "../../components/IndicesPage.astro";
+import ComparerPage from "../../components/ComparerPage.astro";
+import VideoPartage from "../../components/VideoPartage.astro";
+import PortraitExplainer from "../../components/PortraitExplainer.astro";
+import Normes from "../../components/Normes.astro";
+import Understand from "../../components/Understand.astro";
+import OnePager from "../../components/OnePager.astro";
+import Glossaire from "../../components/Glossaire.astro";
+import Methodologie from "../../components/Methodologie.astro";
+import Sources from "../../components/Sources.astro";
+import PagePilier from "../../components/PagePilier.astro";
+import ProsePage from "../../components/ProsePage.astro";
+import LibraryRevue from "../../components/LibraryRevue.astro";
+import MapIsland from "../../components/MapIsland.astro";
+import RaisonDetre from "../../components/RaisonDetre.astro";
+import AboutSection from "../../components/AboutSection.astro";
+import Base from "../../layouts/Base.astro";
+import { ACCUEIL } from "../../content/accueil";
+import { PORTRAIT_EXPLAINER } from "../../content/portrait-explainer";
+import { NORMES } from "../../content/normes";
+import { COMPRENDRE } from "../../content/comprendre";
+import { GLOSSAIRE } from "../../content/glossaire";
+import { METHODOLOGIE } from "../../content/methodologie";
+import { SOURCES } from "../../content/sources";
+import { NOTATION } from "../../content/notation";
+import { ACCEPTABILITE } from "../../content/acceptabilite";
+import { nuisances } from "../../content/nuisances";
+import { CHECKLIST_DE } from "../../content/questions";
+import { WHATIS_DE } from "../../content/what-is-a-dc";
+import { RICH_DE } from "../../content/understand-blocks";
+import {
+  CLASSEMENT_DE, CARTE_DE, MENTIONS_DE, CONTACT_DE, BIBLIOTHEQUE_DE, QUI_SOMMES_NOUS_DE, DIVERS_DE,
+} from "../../content/pages-de";
+import { DE_ABOUT } from "../../config/about";
+import { DE_NAV } from "../../config/nav";
+import { FAMILLES, cheminDePage } from "../../config/routes";
+import { perimeterSites, derivedCount } from "../../config/stats";
+import { cheminsEdition } from "../../config/previz";
+
+type Famille = string;
+
+export function getStaticPaths() {
+  // Les familles que cette route rend. `fiche` et `portrait` ont leur propre route (un `:id`).
+  // 🔴 DÉCLARÉES ICI, PAS AU NIVEAU DU MODULE : Astro isole `getStaticPaths` du reste du
+  // frontmatter, et une constante de module y vaut `undefined` au build (vu au premier essai).
+  const RENDUES = [
+    "accueil", "carte", "classement", "comparer", "indices", "portrait-explainer",
+    "acceptabilite", "notation", "nuisances", "comprendre", "one-pager", "normes",
+    "methodologie", "sources", "glossaire", "bibliotheque", "qui-sommes-nous", "video",
+    "contact", "mentions",
+  ];
+  return cheminsEdition("de", () =>
+    RENDUES.map((famille) => {
+      const chemin = FAMILLES.find((f) => f.id === famille)?.chemins.de;
+      if (!chemin) throw new Error(`pages/de : la famille ${famille} n'a pas de colonne de`);
+      const seite = chemin.replace(/^\/de\/?/, "").replace(/\/$/, "");
+      return { params: { seite: seite || undefined }, props: { famille } };
+    }),
+  );
+}
+
+const { famille } = Astro.props as { famille: Famille };
+const lang = "de";
+const nav = DE_NAV;
+const SITE = "https://scoremydatacenter.org";
+const q = QUI_SOMMES_NOUS_DE;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization", "@id": `${SITE}/#organization`, name: "ScoreMyDataCenter", url: SITE,
+      logo: `${SITE}/assets/smdc-icon.svg`, description: q.jsonLd.organizationDescription,
+      founder: { "@id": `${SITE}/#founder` },
+      sameAs: ["https://github.com/bardolfranck/scoremydatacenter"],
+    },
+    {
+      "@type": "Person", "@id": `${SITE}/#founder`, name: "Franck Bardol", jobTitle: q.jsonLd.jobTitle,
+      worksFor: { "@id": `${SITE}/#organization` }, url: `${SITE}${q.jsonLd.personUrl}`,
+      image: `${SITE}/assets/franck-bardol.jpg`,
+      sameAs: [
+        "https://www.linkedin.com/in/franckbardol/",
+        "https://www.meetup.com/paris-machine-learning-applications-group/",
+      ],
+    },
+    {
+      "@type": "AboutPage", "@id": `${SITE}${q.jsonLd.pageId}`, url: `${SITE}${q.jsonLd.pageUrl}`,
+      name: q.jsonLd.pageName, inLanguage: q.jsonLd.inLanguage, about: { "@id": `${SITE}/#organization` },
+    },
+  ],
+};
+---
+
+{famille === "accueil" && <Landing lang={lang} t={ACCUEIL.de} />}
+{famille === "classement" && <Ranking lang={lang} t={CLASSEMENT_DE} nav={nav} />}
+{famille === "indices" && <IndicesPage lang={lang} nav={nav} />}
+{famille === "comparer" && <ComparerPage lang={lang} nav={nav} />}
+{famille === "video" && <VideoPartage lang={lang} nav={nav} tagline={DIVERS_DE.videoTagline} />}
+{famille === "portrait-explainer" && <PortraitExplainer lang={lang} t={PORTRAIT_EXPLAINER.de} nav={nav} />}
+{famille === "normes" && <Normes lang={lang} t={NORMES.de} nav={nav} />}
+{famille === "comprendre" && (
+  <Understand lang={lang} t={COMPRENDRE.de} checklist={CHECKLIST_DE} whatIs={WHATIS_DE} rich={RICH_DE} />
+)}
+{famille === "one-pager" && (
+  <OnePager
+    lang={lang}
+    checklist={CHECKLIST_DE}
+    printButton={DIVERS_DE.onePager.printButton}
+    backLabel={DIVERS_DE.onePager.backLabel}
+    backHref={`${cheminDePage("de", "comprendre")}#questions`}
+  />
+)}
+{famille === "glossaire" && <Glossaire lang={lang} t={GLOSSAIRE.de} nav={nav} />}
+{famille === "methodologie" && <Methodologie lang={lang} t={METHODOLOGIE.de} nav={nav} />}
+{famille === "sources" && <Sources lang={lang} t={SOURCES.de} nav={nav} />}
+{famille === "notation" && <PagePilier lang={lang} t={NOTATION.de} nav={nav} />}
+{famille === "acceptabilite" && <PagePilier lang={lang} t={ACCEPTABILITE.de} nav={nav} />}
+{famille === "nuisances" && (
+  <PagePilier lang={lang} t={nuisances("de", perimeterSites("monde"), derivedCount("n_nearest_dwelling"))} nav={nav} />
+)}
+{famille === "contact" && <ProsePage lang={lang} t={CONTACT_DE} nav={nav} />}
+{famille === "mentions" && <ProsePage lang={lang} t={MENTIONS_DE} nav={nav} />}
+{famille === "bibliotheque" && <LibraryRevue lang={lang} t={BIBLIOTHEQUE_DE} />}
+{famille === "carte" && (
+  <Base lang={lang} title={CARTE_DE.title} description={CARTE_DE.description} tagline={CARTE_DE.tagline} nav={nav}>
+    <MapIsland variant="full" labels={CARTE_DE.labels} />
+  </Base>
+)}
+{famille === "qui-sommes-nous" && (
+  <Base lang={lang} title={q.title} description={q.description} tagline={q.tagline} nav={nav}>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <RaisonDetre lang={lang} />
+    <AboutSection lang={lang} t={DE_ABOUT} pourquoi />
+  </Base>
+)}

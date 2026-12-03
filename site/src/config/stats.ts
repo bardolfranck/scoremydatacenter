@@ -81,10 +81,10 @@ export const EUROPE_ISO: string[] = (STATS as any).scopes?.europe ?? [];
 /** Les périmètres qui ne sont pas des pays : un libellé par langue, comme COUNTRY_NAMES.
  *  « Monde » était en ternaire dans la fonction — un mot dans une expression, donc un mot
  *  qu'une langue nouvelle ne trouve pas. */
-// `de` n'y est pas (2026-12-01) : le mot n'a pas été livré par l'agent natif, et il ne
-// s'invente pas au câblage. Le repli vers l'anglais est NOMMÉ dans `perimeterLabel`.
+// `de` livré par l'agent natif le 2026-12-03 (lot L4-bis). Le repli vers l'anglais reste
+// NOMMÉ dans `perimeterLabel` pour la langue suivante.
 const PERIMETRES: Record<string, Partial<Record<Lang, string>> & { en: string }> = {
-  monde: { fr: "Monde", en: "World", nl: "Wereld" },
+  monde: { fr: "Monde", en: "World", nl: "Wereld", de: "Welt" },
 };
 
 export function perimeterLabel(key: string, lang: Lang): string {
@@ -149,39 +149,39 @@ const txt = (t: SrcTxt, lang: Lang): string => donnee(t as Record<string, string
 const FRANCE: Record<string, string> = { fr: "France", en: "France", nl: "Frankrijk", de: "Frankreich" };
 const SOURCES: Record<string, SrcMap> = {
   grid_saturated: {
-    FR: { fr: "Capacités d'accueil réseau — Caparéseau (RTE)", en: "Grid hosting capacity — Caparéseau (RTE)", nl: "Aansluitcapaciteit van het net — Caparéseau (RTE)" },
-    default: { fr: "Capacités d'accueil des gestionnaires de réseau", en: "Grid operators' hosting-capacity registers", nl: "Registers van aansluitcapaciteit van de netbeheerders" },
+    FR: { fr: "Capacités d'accueil réseau — Caparéseau (RTE)", en: "Grid hosting capacity — Caparéseau (RTE)", nl: "Aansluitcapaciteit van het net — Caparéseau (RTE)", de: "Aufnahmekapazität des Netzes – Caparéseau (RTE)" },
+    default: { fr: "Capacités d'accueil des gestionnaires de réseau", en: "Grid operators' hosting-capacity registers", nl: "Registers van aansluitcapaciteit van de netbeheerders", de: "Kapazitätsregister der Netzbetreiber" },
   },
   grid_queue_critical: {
-    FR: { fr: "Files d'attente de raccordement — Caparéseau (RTE)", en: "Connection queues — Caparéseau (RTE)", nl: "Wachtrijen voor netaansluiting — Caparéseau (RTE)" },
-    default: { fr: "Files d'attente des gestionnaires de réseau", en: "Grid operators' connection queues", nl: "Aansluitwachtrijen van de netbeheerders" },
+    FR: { fr: "Files d'attente de raccordement — Caparéseau (RTE)", en: "Connection queues — Caparéseau (RTE)", nl: "Wachtrijen voor netaansluiting — Caparéseau (RTE)", de: "Warteschlangen für den Netzanschluss – Caparéseau (RTE)" },
+    default: { fr: "Files d'attente des gestionnaires de réseau", en: "Grid operators' connection queues", nl: "Aansluitwachtrijen van de netbeheerders", de: "Anschluss-Warteschlangen der Netzbetreiber" },
   },
   water_stress_high: {
-    FR: { fr: "WRI Aqueduct 4.0 · VigiEau", en: "WRI Aqueduct 4.0 · VigiEau", nl: "WRI Aqueduct 4.0 · VigiEau" },
-    default: { fr: "WRI Aqueduct 4.0", en: "WRI Aqueduct 4.0", nl: "WRI Aqueduct 4.0" },
+    FR: { fr: "WRI Aqueduct 4.0 · VigiEau", en: "WRI Aqueduct 4.0 · VigiEau", nl: "WRI Aqueduct 4.0 · VigiEau", de: "WRI Aqueduct 4.0 · VigiEau" },
+    default: { fr: "WRI Aqueduct 4.0", en: "WRI Aqueduct 4.0", nl: "WRI Aqueduct 4.0", de: "WRI Aqueduct 4.0" },
   },
   water_no_stress: {
-    FR: { fr: "WRI Aqueduct 4.0 · VigiEau", en: "WRI Aqueduct 4.0 · VigiEau", nl: "WRI Aqueduct 4.0 · VigiEau" },
-    default: { fr: "WRI Aqueduct 4.0", en: "WRI Aqueduct 4.0", nl: "WRI Aqueduct 4.0" },
+    FR: { fr: "WRI Aqueduct 4.0 · VigiEau", en: "WRI Aqueduct 4.0 · VigiEau", nl: "WRI Aqueduct 4.0 · VigiEau", de: "WRI Aqueduct 4.0 · VigiEau" },
+    default: { fr: "WRI Aqueduct 4.0", en: "WRI Aqueduct 4.0", nl: "WRI Aqueduct 4.0", de: "WRI Aqueduct 4.0" },
   },
   soil_artificialized: {
-    FR: { fr: "Occupation des sols — IGN API Carto", en: "Land use — IGN API Carto", nl: "Bodemgebruik — IGN API Carto" },
-    default: { fr: "Corine Land Cover (EEA)", en: "Corine Land Cover (EEA)", nl: "Corine Land Cover (EEA)" },
+    FR: { fr: "Occupation des sols — IGN API Carto", en: "Land use — IGN API Carto", nl: "Bodemgebruik — IGN API Carto", de: "Bodennutzung – IGN API Carto" },
+    default: { fr: "Corine Land Cover (EEA)", en: "Corine Land Cover (EEA)", nl: "Corine Land Cover (EEA)", de: "Corine Land Cover (EEA)" },
   },
   protected_area_close: {
-    FR: { fr: "Natura 2000 & ZNIEFF — INPN / IGN", en: "Natura 2000 & ZNIEFF — INPN / IGN", nl: "Natura 2000 & ZNIEFF — INPN / IGN" },
-    default: { fr: "Zones protégées — EEA CDDA / Natura 2000", en: "Protected areas — EEA CDDA / Natura 2000", nl: "Beschermde gebieden — EEA CDDA / Natura 2000" },
+    FR: { fr: "Natura 2000 & ZNIEFF — INPN / IGN", en: "Natura 2000 & ZNIEFF — INPN / IGN", nl: "Natura 2000 & ZNIEFF — INPN / IGN", de: "Natura 2000 & ZNIEFF – INPN / IGN" },
+    default: { fr: "Zones protégées — EEA CDDA / Natura 2000", en: "Protected areas — EEA CDDA / Natura 2000", nl: "Beschermde gebieden — EEA CDDA / Natura 2000", de: "Schutzgebiete – EEA CDDA / Natura 2000" },
   },
   seveso_high_2km: {
-    FR: { fr: "Installations classées — Géorisques", en: "Classified installations — Géorisques", nl: "Geclassificeerde installaties — Géorisques" },
-    default: { fr: "Registres nationaux des sites industriels à risque", en: "National registers of high-hazard industrial sites", nl: "Nationale registers van industriële risicolocaties" },
+    FR: { fr: "Installations classées — Géorisques", en: "Classified installations — Géorisques", nl: "Geclassificeerde installaties — Géorisques", de: "Klassifizierte Anlagen (ICPE) – Géorisques" },
+    default: { fr: "Registres nationaux des sites industriels à risque", en: "National registers of high-hazard industrial sites", nl: "Nationale registers van industriële risicolocaties", de: "Nationale Register der Störfallbetriebe" },
   },
-  pue_published: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten" } },
-  heat_reuse: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten" } },
-  power_disclosed: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten" } },
-  operational_share: { default: { fr: "Corpus ScoreMyDataCenter — statut des projets", en: "ScoreMyDataCenter corpus — project status", nl: "Corpus ScoreMyDataCenter — projectstatus" } },
-  pipeline: { default: { fr: "Corpus ScoreMyDataCenter — projets annoncés & en instruction", en: "ScoreMyDataCenter corpus — announced & permitting projects", nl: "Corpus ScoreMyDataCenter — aangekondigde projecten & projecten in vergunningsprocedure" } },
-  oppositions: { default: { fr: "Couche veille — faits sourcés, jamais une note", en: "Watch layer — sourced facts, never a grade", nl: "Signaleringslaag — gedocumenteerde feiten, nooit een cijfer" } },
+  pue_published: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten", de: "Öffentliche Angaben der Betreiber" } },
+  heat_reuse: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten", de: "Öffentliche Angaben der Betreiber" } },
+  power_disclosed: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten", de: "Öffentliche Angaben der Betreiber" } },
+  operational_share: { default: { fr: "Corpus ScoreMyDataCenter — statut des projets", en: "ScoreMyDataCenter corpus — project status", nl: "Corpus ScoreMyDataCenter — projectstatus", de: "Korpus ScoreMyDataCenter – Projektstatus" } },
+  pipeline: { default: { fr: "Corpus ScoreMyDataCenter — projets annoncés & en instruction", en: "ScoreMyDataCenter corpus — announced & permitting projects", nl: "Corpus ScoreMyDataCenter — aangekondigde projecten & projecten in vergunningsprocedure", de: "Korpus ScoreMyDataCenter – angekündigte Projekte & Projekte im Genehmigungsverfahren" } },
+  oppositions: { default: { fr: "Couche veille — faits sourcés, jamais une note", en: "Watch layer — sourced facts, never a grade", nl: "Signaleringslaag — gedocumenteerde feiten, nooit een cijfer", de: "Beobachtungsebene – belegte Fakten, nie eine Bewertung" } },
 };
 
 export function sourceLine(statId: string, countries: string[], lang: Lang): string {
