@@ -139,48 +139,55 @@ export const fmtDec = (n: number, lang: Lang, decimales = 1): string =>
 /** Source lines — institutions live HERE, resolved per country (cadrage §4.10:
  * regulatory concepts never reach the punch phrase). `default` covers every
  * other wired country with the neutral, truthful dataset family. */
-type SrcMap = { FR?: { fr: string; en: string }; default: { fr: string; en: string } };
+// `nl` obligatoire (langue vivante) ; `de` facultatif tant que l'allemand est en préparation.
+// Le 2026-12-03, `nl` manquait : l'accueil néerlandais servait « … ·  · n = 154 » — une
+// source vide, sans erreur [[absence-ressemble-a-zero]].
+type SrcTxt = { fr: string; en: string; nl: string; de?: string };
+type SrcMap = { FR?: SrcTxt; default: SrcTxt };
+// Le repli de langue est celui de `content/langues.ts` (donnee), jamais re-déclaré ici.
+const txt = (t: SrcTxt, lang: Lang): string => donnee(t as Record<string, string>, lang);
+const FRANCE: Record<string, string> = { fr: "France", en: "France", nl: "Frankrijk", de: "Frankreich" };
 const SOURCES: Record<string, SrcMap> = {
   grid_saturated: {
-    FR: { fr: "Capacités d'accueil réseau — Caparéseau (RTE)", en: "Grid hosting capacity — Caparéseau (RTE)" },
-    default: { fr: "Capacités d'accueil des gestionnaires de réseau", en: "Grid operators' hosting-capacity registers" },
+    FR: { fr: "Capacités d'accueil réseau — Caparéseau (RTE)", en: "Grid hosting capacity — Caparéseau (RTE)", nl: "Aansluitcapaciteit van het net — Caparéseau (RTE)" },
+    default: { fr: "Capacités d'accueil des gestionnaires de réseau", en: "Grid operators' hosting-capacity registers", nl: "Registers van aansluitcapaciteit van de netbeheerders" },
   },
   grid_queue_critical: {
-    FR: { fr: "Files d'attente de raccordement — Caparéseau (RTE)", en: "Connection queues — Caparéseau (RTE)" },
-    default: { fr: "Files d'attente des gestionnaires de réseau", en: "Grid operators' connection queues" },
+    FR: { fr: "Files d'attente de raccordement — Caparéseau (RTE)", en: "Connection queues — Caparéseau (RTE)", nl: "Wachtrijen voor netaansluiting — Caparéseau (RTE)" },
+    default: { fr: "Files d'attente des gestionnaires de réseau", en: "Grid operators' connection queues", nl: "Aansluitwachtrijen van de netbeheerders" },
   },
   water_stress_high: {
-    FR: { fr: "WRI Aqueduct 4.0 · VigiEau", en: "WRI Aqueduct 4.0 · VigiEau" },
-    default: { fr: "WRI Aqueduct 4.0", en: "WRI Aqueduct 4.0" },
+    FR: { fr: "WRI Aqueduct 4.0 · VigiEau", en: "WRI Aqueduct 4.0 · VigiEau", nl: "WRI Aqueduct 4.0 · VigiEau" },
+    default: { fr: "WRI Aqueduct 4.0", en: "WRI Aqueduct 4.0", nl: "WRI Aqueduct 4.0" },
   },
   water_no_stress: {
-    FR: { fr: "WRI Aqueduct 4.0 · VigiEau", en: "WRI Aqueduct 4.0 · VigiEau" },
-    default: { fr: "WRI Aqueduct 4.0", en: "WRI Aqueduct 4.0" },
+    FR: { fr: "WRI Aqueduct 4.0 · VigiEau", en: "WRI Aqueduct 4.0 · VigiEau", nl: "WRI Aqueduct 4.0 · VigiEau" },
+    default: { fr: "WRI Aqueduct 4.0", en: "WRI Aqueduct 4.0", nl: "WRI Aqueduct 4.0" },
   },
   soil_artificialized: {
-    FR: { fr: "Occupation des sols — IGN API Carto", en: "Land use — IGN API Carto" },
-    default: { fr: "Corine Land Cover (EEA)", en: "Corine Land Cover (EEA)" },
+    FR: { fr: "Occupation des sols — IGN API Carto", en: "Land use — IGN API Carto", nl: "Bodemgebruik — IGN API Carto" },
+    default: { fr: "Corine Land Cover (EEA)", en: "Corine Land Cover (EEA)", nl: "Corine Land Cover (EEA)" },
   },
   protected_area_close: {
-    FR: { fr: "Natura 2000 & ZNIEFF — INPN / IGN", en: "Natura 2000 & ZNIEFF — INPN / IGN" },
-    default: { fr: "Zones protégées — EEA CDDA / Natura 2000", en: "Protected areas — EEA CDDA / Natura 2000" },
+    FR: { fr: "Natura 2000 & ZNIEFF — INPN / IGN", en: "Natura 2000 & ZNIEFF — INPN / IGN", nl: "Natura 2000 & ZNIEFF — INPN / IGN" },
+    default: { fr: "Zones protégées — EEA CDDA / Natura 2000", en: "Protected areas — EEA CDDA / Natura 2000", nl: "Beschermde gebieden — EEA CDDA / Natura 2000" },
   },
   seveso_high_2km: {
-    FR: { fr: "Installations classées — Géorisques", en: "Classified installations — Géorisques" },
-    default: { fr: "Registres nationaux des sites industriels à risque", en: "National registers of high-hazard industrial sites" },
+    FR: { fr: "Installations classées — Géorisques", en: "Classified installations — Géorisques", nl: "Geclassificeerde installaties — Géorisques" },
+    default: { fr: "Registres nationaux des sites industriels à risque", en: "National registers of high-hazard industrial sites", nl: "Nationale registers van industriële risicolocaties" },
   },
-  pue_published: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures" } },
-  heat_reuse: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures" } },
-  power_disclosed: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures" } },
-  operational_share: { default: { fr: "Corpus ScoreMyDataCenter — statut des projets", en: "ScoreMyDataCenter corpus — project status" } },
-  pipeline: { default: { fr: "Corpus ScoreMyDataCenter — projets annoncés & en instruction", en: "ScoreMyDataCenter corpus — announced & permitting projects" } },
-  oppositions: { default: { fr: "Couche veille — faits sourcés, jamais une note", en: "Watch layer — sourced facts, never a grade" } },
+  pue_published: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten" } },
+  heat_reuse: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten" } },
+  power_disclosed: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten" } },
+  operational_share: { default: { fr: "Corpus ScoreMyDataCenter — statut des projets", en: "ScoreMyDataCenter corpus — project status", nl: "Corpus ScoreMyDataCenter — projectstatus" } },
+  pipeline: { default: { fr: "Corpus ScoreMyDataCenter — projets annoncés & en instruction", en: "ScoreMyDataCenter corpus — announced & permitting projects", nl: "Corpus ScoreMyDataCenter — aangekondigde projecten & projecten in vergunningsprocedure" } },
+  oppositions: { default: { fr: "Couche veille — faits sourcés, jamais une note", en: "Watch layer — sourced facts, never a grade", nl: "Signaleringslaag — gedocumenteerde feiten, nooit een cijfer" } },
 };
 
 export function sourceLine(statId: string, countries: string[], lang: Lang): string {
   const map = SOURCES[statId];
   if (!map) return "";
-  if (map.FR && countries.length === 1 && countries[0] === "FR") return map.FR[lang];
+  if (map.FR && countries.length === 1 && countries[0] === "FR") return txt(map.FR, lang);
   if (map.FR && countries.includes("FR")) {
     // 🔴 Les deux côtés du ternaire d'avant écrivaient LA MÊME phrase : seul l'indice de
     // langue changeait (`map.FR.fr` / `map.FR.en`). Une branche qui ne décide rien coûte
@@ -192,11 +199,11 @@ export function sourceLine(statId: string, countries: string[], lang: Lang): str
     // « WRI Aqueduct 4.0 · WRI Aqueduct 4.0 · VigiEau (France) » — un bégaiement, vu sur
     // l'accueil anglais le 2026-11-02. Ce qu'on veut nommer après le défaut, c'est ce que
     // la France AJOUTE ; s'il n'y a rien, le défaut suffit.
-    const base = map.default[lang].split(" · ");
-    const ajout = map.FR[lang].split(" · ").filter((t) => !base.includes(t));
-    return ajout.length ? `${map.default[lang]} · ${ajout.join(" · ")} (France)` : map.default[lang];
+    const base = txt(map.default, lang).split(" · ");
+    const ajout = txt(map.FR, lang).split(" · ").filter((t) => !base.includes(t));
+    return ajout.length ? `${txt(map.default, lang)} · ${ajout.join(" · ")} (${donnee(FRANCE, lang)})` : txt(map.default, lang);
   }
-  return map.default[lang];
+  return txt(map.default, lang);
 }
 
 /** La charnière entre le fait qui tire vers le haut et celui qui tire vers le bas. C'est un
