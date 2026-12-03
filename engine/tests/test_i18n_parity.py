@@ -269,8 +269,16 @@ def test_toute_page_est_declaree_dans_la_liste_des_paires():
         c.strip("/").replace(":id", "[id]") for f in _familles().values() for c in f.values()
     }
 
+    # Une route ATTRAPE-TOUT d'édition (`de/[...seite].astro`, 2026-12-03) n'a pas UNE
+    # adresse : ses `getStaticPaths` lisent la colonne de sa langue dans `FAMILLES`. Elle est
+    # donc déclarée par la table si cette colonne existe — et par elle seule.
+    colonnes = {lg for f in _familles().values() for lg in f}
+
     def _declaree_en_table(page: str) -> bool:
         adresse = page.removesuffix(".astro").removesuffix("/index")
+        tete, _, reste = adresse.partition("/")
+        if reste.startswith("[...") and "/" not in reste and tete in colonnes:
+            return True
         return adresse in en_table or adresse.removesuffix("index").strip("/") in en_table
 
     declarees = {fr for fr, _, _ in PAIRS} | {en for _, en, _ in PAIRS} | set(SANS_JUMELLE)
@@ -2176,9 +2184,39 @@ def _liens_de_chrome(langue: str) -> list[str]:
     return [h.split("?")[0] for h in liens if "#" not in h]
 
 
+_ATTRAPE_TOUT: dict[str, str] | None = None
+
+
+def _rendues_attrape_tout() -> dict[str, str]:
+    """Adresse → fichier, pour les routes ATTRAPE-TOUT d'édition (`de/[...seite].astro`).
+
+    Une telle route n'a pas une adresse par fichier : sa liste `RENDUES` nomme des familles,
+    et chaque adresse est la colonne de SA langue dans `FAMILLES`. On lit donc la liste dans
+    le fichier et on la traduit par la table — une famille sans colonne est une faute
+    (KeyError), comme au build. Le portillon (`cheminsEdition`) n'entre pas en compte : la
+    page EXISTE, qu'elle soit servie ou non ; ce qui part est gardé après le build par
+    `check_langue_en_preparation_absente.py`.
+    """
+    global _ATTRAPE_TOUT
+    if _ATTRAPE_TOUT is None:
+        familles = _familles()
+        _ATTRAPE_TOUT = {}
+        for p in sorted(PAGES.glob("*/*.astro")):
+            if not p.name.startswith("[..."):
+                continue
+            lg = p.parent.name
+            m = re.search(r"const RENDUES = \[(.*?)\];", p.read_text(encoding="utf-8"), re.S)
+            assert m, f"{p.relative_to(PAGES)} : liste RENDUES introuvable"
+            for fam in re.findall(r'"([\w-]+)"', m.group(1)):
+                _ATTRAPE_TOUT[familles[fam][lg]] = p.relative_to(PAGES).as_posix()
+    return _ATTRAPE_TOUT
+
+
 def _page_absente(href: str) -> bool:
     """Vrai si aucun fichier de `pages/` ne rend cette adresse."""
     chemin = href.strip("/")
+    if f"/{chemin}/" in _rendues_attrape_tout():
+        return False
     if not chemin:
         return not (PAGES / "index.astro").exists()
     return not (PAGES / f"{chemin}.astro").exists() and not (
@@ -2485,7 +2523,7 @@ def test_le_releve_de_la_table_de_routes_voit_bien_les_familles():
     familles = _familles()
     assert len(familles) >= 30, f"{len(familles)} familles relevées — le relevé ne lit plus routes.ts"
     assert familles["fiche"] == {
-        "en": "/dc/:id/", "fr": "/fr/dc/:id/", "nl": "/nl/dc/:id/"
+        "en": "/dc/:id/", "fr": "/fr/dc/:id/", "nl": "/nl/dc/:id/", "de": "/de/dc/:id/"
     }, familles.get("fiche")
     # une famille volontairement à deux langues doit sortir SANS néerlandais
     assert "nl" not in familles["rapport-france"], familles["rapport-france"]
@@ -2543,6 +2581,10 @@ def test_la_table_de_routes_couvre_toute_page_servie():
     for chemin in sorted(PAGES.rglob("*.astro")):
         rel = chemin.relative_to(PAGES).as_posix()
         if rel.startswith(("previz/", "og/")) or rel == "404.astro" or rel in HORS_TABLE:
+            continue
+        # Une route attrape-tout n'a que des adresses LUES dans la table (voir
+        # `_rendues_attrape_tout`) : elle y est par construction, si elle en rend au moins une.
+        if rel in _rendues_attrape_tout().values():
             continue
         adresse = "/" + re.sub(r"\[\.{3}?(\w+)\]", ":id", rel.removesuffix(".astro")).replace(
             "/index", ""
