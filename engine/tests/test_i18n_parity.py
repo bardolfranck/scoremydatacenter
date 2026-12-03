@@ -2332,7 +2332,9 @@ def _dettes_de_prose() -> dict[str, int]:
 # Le nombre d'EXEMPTIONS de prose déclarées, au 2026-11-06 : trois (la bibliothèque, son
 # index, les titres d'actu de l'accueil). Un cliquet qui ne peut que BAISSER — on ajoute une
 # exemption en la discutant, pas en la glissant.
-EXEMPTIONS_PROSE_ATTENDUES = 3
+# Par langue depuis le 2026-12-03 : l'allemand en déclare deux (sa bibliothèque, les titres
+# d'actu de son accueil) — il n'a pas de page « bibliothèque/alles » à exempter.
+EXEMPTIONS_PROSE_ATTENDUES = {"nl": 3, "de": 2}
 
 
 def test_les_exemptions_de_prose_sont_nommees_datees_et_ne_peuvent_que_baisser():
@@ -2354,20 +2356,26 @@ def test_les_exemptions_de_prose_sont_nommees_datees_et_ne_peuvent_que_baisser()
     import importlib
 
     barriere = importlib.import_module("scripts.check_langue_servie")
-    exemptions = getattr(barriere, "EXEMPTIONS_NL", None)
+    for lg, attendues in EXEMPTIONS_PROSE_ATTENDUES.items():
+        _exemptions_tenues(barriere, lg, attendues)
+
+
+def _exemptions_tenues(barriere, lg: str, attendues: int) -> None:
+    nom = f"EXEMPTIONS_{lg.upper()}"
+    exemptions = getattr(barriere, nom, None)
     assert isinstance(exemptions, dict), (
-        "EXEMPTIONS_NL a disparu de check_langue_servie.py — les surfaces décidées "
+        f"{nom} a disparu de check_langue_servie.py — les surfaces décidées "
         "retomberaient dans la dette, et le verrou redeviendrait un mur"
     )
-    assert len(exemptions) <= EXEMPTIONS_PROSE_ATTENDUES, (
-        f"{len(exemptions)} exemptions déclarées pour {EXEMPTIONS_PROSE_ATTENDUES} "
+    assert len(exemptions) <= attendues, (
+        f"{len(exemptions)} exemptions {lg} déclarées pour {attendues} "
         f"attendues : une surface vient d'être EXEMPTÉE au lieu d'être traduite. Si c'est "
         f"une décision, elle se discute et ce chiffre monte avec elle."
     )
-    if len(exemptions) < EXEMPTIONS_PROSE_ATTENDUES:
+    if len(exemptions) < attendues:
         raise AssertionError(
-            f"bonne nouvelle : plus que {len(exemptions)} exemption(s) sur "
-            f"{EXEMPTIONS_PROSE_ATTENDUES}. Abaissez EXEMPTIONS_PROSE_ATTENDUES — un "
+            f"bonne nouvelle : plus que {len(exemptions)} exemption(s) {lg} sur "
+            f"{attendues}. Abaissez EXEMPTIONS_PROSE_ATTENDUES[{lg!r}] — un "
             f"cliquet qui garde un vieux chiffre autorise une exemption à revenir."
         )
     muettes = sorted(k for k, v in exemptions.items() if len(str(v).strip()) < 40)
