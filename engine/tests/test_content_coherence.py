@@ -464,6 +464,11 @@ HOTES_DE_TEXTE = (
     "wetten.overheid.nl",      # Pays-Bas
     "legislation.gov.uk",      # Royaume-Uni
     "boe.es",                  # Espagne
+    # EXCEPTION MOTIVÉE (2026-12-03) — es#2 : le silence administratif n'ouvre AUCUN délai,
+    # et cela ne se lit pas dans la loi (le BOE sert toujours « seis meses » à l'art. 46.1)
+    # mais dans l'arrêt qui l'écarte : STC 52/2014, FJ 5. Le texte qui fonde l'affirmation
+    # est la décision, publiée par la juridiction qui l'a rendue — pas un commentaire.
+    "hj.tribunalconstitucional.es",  # Espagne — jurisprudence constitutionnelle officielle
     "fedlex.admin.ch",         # Suisse (fédéral — JAMAIS pour un permis cantonal)
     "normattiva.it",           # Italie
     "isap.sejm.gov.pl",        # Pologne           — à écrire

@@ -20,16 +20,16 @@ export const DE: ProcedureCountry = {
   decentralised: false,
   inherits: "EU",
   frame: {
-    fr: "En Allemagne la loi est fédérale et l'instruction régionale : c'est le Regierungspräsidium du Land qui délivre l'autorisation. Un data center y entre généralement par ses groupes électrogènes de secours, soumis à la loi sur les immissions.",
-    en: "In Germany the law is federal and the review regional: the Land's Regierungspräsidium issues the permit. A data centre usually enters that regime through its standby generators, caught by the immission-control act.",
-    nl: "In Duitsland is de wet federaal en de behandeling regionaal: het Regierungspräsidium van het Land verleent de vergunning. Een datacenter komt er doorgaans binnen via zijn noodstroomaggregaten, die onder de immissiewet vallen.",
+    fr: "En Allemagne la loi est fédérale, mais chaque Land désigne l'autorité compétente : selon le Land, l'administration d'arrondissement (Landratsamt, ville-arrondissement) ou l'échelon régional (Regierungspräsidium, Bezirksregierung). Un grand data center relève de la loi sur les immissions par ses groupes électrogènes de secours lorsque leur puissance thermique cumulée atteint 50 MW (procédure formelle) ; en dessous, les groupes de secours ne sont pas soumis à autorisation.",
+    en: "In Germany the law is federal, but each Land designates the competent authority: depending on the Land, the district administration (Landratsamt, district-free city) or the regional tier (Regierungspräsidium, Bezirksregierung). A large data centre falls under the immission-control act through its standby generators once their combined thermal input reaches 50 MW (formal procedure); below that, standby generators need no permit.",
+    nl: "In Duitsland is de wet federaal, maar elk Land wijst de bevoegde autoriteit aan: naargelang het Land het districtsbestuur (Landratsamt, kreisfreie Stadt) of het regionale niveau (Regierungspräsidium, Bezirksregierung). Een groot datacenter valt onder de immissiewet via zijn noodstroomaggregaten zodra hun samengeteld thermisch vermogen 50 MW bereikt (formele procedure); daaronder zijn noodstroomaggregaten niet vergunningplichtig.",
     de: "In Deutschland ist das Gesetz ein Bundesgesetz, der Vollzug liegt bei den Ländern: Das Regierungspräsidium des Landes erteilt die Genehmigung. Ein Rechenzentrum fällt in der Regel über seine Notstromaggregate unter das Bundes-Immissionsschutzgesetz (BImSchG).",
   },
   national: {
     authority: {
-      fr: "le Regierungspräsidium du Land (autorisation d'immissions), la commune pour le permis de construire",
-      en: "the Land's Regierungspräsidium (immission-control permit), the municipality for the building permit",
-      nl: "het Regierungspräsidium van het Land (immissievergunning), de gemeente voor de bouwvergunning",
+      fr: "selon le Land, l'administration d'arrondissement ou l'échelon régional (Regierungspräsidium, Bezirksregierung) pour l'autorisation d'immissions ; le service de contrôle des constructions de l'arrondissement ou de la ville, avec l'accord de la commune, pour le permis de construire — inclus dans l'autorisation d'immissions quand celle-ci est requise",
+      en: "depending on the Land, the district administration or the regional tier (Regierungspräsidium, Bezirksregierung) for the immission-control permit; the district or city building-control authority, with the municipality's consent, for the building permit — included in the immission-control permit where one is required",
+      nl: "naargelang het Land het districtsbestuur of het regionale niveau (Regierungspräsidium, Bezirksregierung) voor de immissievergunning; de bouwtoezichthouder van het district of de stad, met instemming van de gemeente, voor de bouwvergunning — begrepen in de immissievergunning wanneer die vereist is",
       de: "das Regierungspräsidium des Landes (immissionsschutzrechtliche Genehmigung), die Gemeinde für die Baugenehmigung",
     },
     windows: {
@@ -48,14 +48,14 @@ export const DE: ProcedureCountry = {
     deadlines: [
       {
         text: {
-          fr: "Le recours contre l'autorisation doit être introduit dans le mois qui suit sa notification. Passé ce délai, elle devient définitive.",
-          en: "An action against the permit must be brought within one month of its notification. After that it becomes final.",
-          nl: "Het beroep tegen de vergunning moet worden ingesteld binnen een maand na de kennisgeving. Na die termijn wordt ze onherroepelijk.",
+          fr: "Le recours doit être introduit dans le mois qui suit la notification (ou la publication officielle) de l'autorisation, ou de la décision sur recours administratif quand il y en a une. Passé ce délai, elle devient définitive.",
+          en: "An action must be brought within one month of the notification (or official publication) of the permit, or of the decision on the administrative objection where there is one. After that it becomes final.",
+          nl: "Het beroep moet worden ingesteld binnen een maand na de kennisgeving (of de officiële bekendmaking) van de vergunning, of van de beslissing op het administratief bezwaar als er een is. Na die termijn wordt ze onherroepelijk.",
           de: "Die Klage gegen die Genehmigung muss innerhalb eines Monats nach ihrer Bekanntgabe erhoben werden. Nach Ablauf dieser Frist wird die Genehmigung bestandskräftig.",
         },
-        cite: "VwGO § 74 Abs. 1",
+        cite: "VwGO § 74 Abs. 1 ; BImSchG § 10 Abs. 8",
         url: "https://www.gesetze-im-internet.de/vwgo/__74.html",
-        verified: "2026-10-23",
+        verified: "2026-12-03",
       },
     ],
     documents: [],
