@@ -255,6 +255,7 @@ deploy-pages:
 	uv run python scripts/check_titres_servis.py
 	uv run python scripts/check_liens_servis.py
 	uv run python scripts/check_langue_servie.py
+	uv run python scripts/check_langue_en_preparation_absente.py
 	uv run python scripts/check_rapport_retire.py
 	uv run python scripts/check_langue_donnee_servie.py
 	uv run python scripts/check_vocabulaire_esg.py
@@ -300,6 +301,7 @@ deploy-worker:
 	uv run python scripts/check_titres_servis.py
 	uv run python scripts/check_liens_servis.py
 	uv run python scripts/check_langue_servie.py
+	uv run python scripts/check_langue_en_preparation_absente.py
 	uv run python scripts/check_rapport_retire.py
 	uv run python scripts/check_langue_donnee_servie.py
 	uv run python scripts/check_vocabulaire_esg.py
