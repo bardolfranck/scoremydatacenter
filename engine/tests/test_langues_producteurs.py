@@ -325,6 +325,19 @@ def test_la_barriere_de_langue_servie_tient_debout():
     )
     assert isinstance(getattr(barriere, "DETTE_SURFACES_NL", None), int)
 
+    # 🔴 CHAQUE ÉDITION-PAYS VIVANTE A SA DETTE DÉCLARÉE (2026-12-03). L'allemand est passé
+    # vivant alors que la barrière était câblée sur « nl » : rien ne le jugeait, et le verrou
+    # `test_une_langue_ne_passe_pas_vivante_tant_que_sa_dette_de_prose_court`, qui lit les
+    # `DETTE_SURFACES_<LANGUE>`, ne voyait pas de constante allemande — il ne gardait rien.
+    for lg in barriere.editions_a_juger():
+        assert isinstance(getattr(barriere, f"DETTE_SURFACES_{lg.upper()}", None), int), (
+            f"« {lg} » est vivante mais check_langue_servie.py ne déclare pas "
+            f"DETTE_SURFACES_{lg.upper()} : la barrière ne la juge pas et le verrou de prose "
+            f"ne la garde pas"
+        )
+        assert isinstance(getattr(barriere, f"EXEMPTIONS_{lg.upper()}", None), dict)
+        assert lg in barriere.DETTE_SURFACES and lg in barriere.EXEMPTIONS
+
     vivantes = set(langues_vivantes())
     en_preparation = [lg for lg in langues_declarees() if lg not in vivantes]
     manquantes = [lg for lg in en_preparation if lg not in barriere.PAYS_DE_LA_LANGUE]
