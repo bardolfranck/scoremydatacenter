@@ -37,6 +37,11 @@ const fmt = new Intl.DateTimeFormat(e.locale, { day: "numeric", month: "long", y
 const jour = (iso?: string) => (iso ? fmt.format(new Date(`${iso}T00:00:00Z`)) : "");
 const lien = (s: string) => s.match(/https?:\/\/\S+/)?.[0];
 const sansLien = (s: string) => s.replace(/\s*—\s*https?:\/\/\S+/, "");
+// « Collecte à venir » dit où en est NOTRE outillage (« lecteur du format pdf pas encore écrit »,
+// « lecteur hart_cumulatif », « relecture humaine requise ») : rien sur la source, tout sur nous,
+// en jargon de pipeline. Le statut suffit au lecteur. Relevé par check_codes_bruts_servis le
+// 2026-12-03 (10 portraits US) ; les autres motifs décrivent la SOURCE et restent servis.
+const RAISON_INTERNE = new Set(["collecte_a_venir"]);
 ---
 {volet && (
   <section class="pt-electoral" aria-labelledby="pt-electoral-title">
@@ -56,7 +61,7 @@ const sansLien = (s: string) => s.replace(/\s*—\s*https?:\/\/\S+/, "");
                 <h4>{`${b.libelle ?? e.tour[b.tour] ?? b.tour} · ${jour(b.date)}`}</h4>
                 {b.variante && e.variante[b.variante] && <p class="el-sous">{e.variante[b.variante]}</p>}
                 {b.statut ? (
-                  <p>{e.statut[b.statut] ?? b.statut}{e.raisonDonnee && b.raison ? ` ${b.raison}.` : ""}</p>
+                  <p>{e.statut[b.statut] ?? b.statut}{e.raisonDonnee && b.raison && !RAISON_INTERNE.has(b.statut) ? ` ${b.raison}.` : ""}</p>
                 ) : (
                   b.lignes.map((l: any) => {
                     const sous = l.sous ?? l["Libellé du canton"] ?? l["Libellé de la section électorale"];
