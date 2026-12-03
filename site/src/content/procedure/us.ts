@@ -78,7 +78,7 @@ export const US: ProcedureCountry = {
     fr: "Aux États-Unis, aucun permis fédéral ne porte sur un data center : c'est la commune ou le comté qui autorise, sous la loi de son État. Et chaque État a sa propre loi d'accès aux documents — de trois jours ouvrés au Missouri à trente au Maryland et au Wyoming, et aucun délai du tout au Texas.",
     en: "In the United States no federal permit covers a data centre: the town or county authorises it, under its own state's law. And every state has its own public-records law — from three business days in Missouri to thirty in Maryland and Wyoming, and no deadline at all in Texas.",
     nl: "In de Verenigde Staten dekt geen enkele federale vergunning een datacenter: de gemeente of de county verleent de toestemming, onder de wet van de eigen staat. En elke staat heeft zijn eigen openbaarheidswet — van drie werkdagen in Missouri tot dertig in Maryland en Wyoming, en helemaal geen termijn in Texas.",
-    de: "In den Vereinigten Staaten betrifft keine Bundesgenehmigung ein Rechenzentrum: Die Gemeinde oder das County genehmigt es, nach dem Recht ihres Bundesstaats. Und jeder Bundesstaat hat sein eigenes Informationszugangsgesetz – von drei Arbeitstagen in Missouri bis zu dreißig in Maryland, und überhaupt keine Frist in Texas.",
+    de: "In den Vereinigten Staaten betrifft keine Bundesgenehmigung ein Rechenzentrum: Die Gemeinde oder das County genehmigt es, nach dem Recht ihres Bundesstaats. Und jeder Bundesstaat hat sein eigenes Informationszugangsgesetz – von drei Arbeitstagen in Missouri bis zu dreißig in Maryland und Wyoming, und überhaupt keine Frist in Texas.",
   },
   subdivisions: {
     "Arkansas": {
