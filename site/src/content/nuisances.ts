@@ -328,7 +328,7 @@ const DE: typeof FR = {
   questions: [
     {
       q: "In welcher Entfernung von einem Rechenzentrum kann man ruhig leben?",
-      r: `<p>Es gibt <strong>keinen gesetzlichen Mindestabstand</strong> zwischen einem Rechenzentrum und Wohnhäusern. Geregelt wird nicht die Entfernung, sondern die <strong>Pegelerhöhung</strong>: wie stark der Lärm beim Nachbarn ansteigt, wenn die Anlage in Betrieb ist. Die französische Verordnung (arrêté) vom 23. Januar 1997 lässt in der Regel <strong>+5&nbsp;dB(A) tagsüber und +3&nbsp;dB(A) nachts</strong> zu.</p>
+      r: `<p>In Frankreich gibt es <strong>keinen gesetzlichen Mindestabstand</strong> zwischen einem Rechenzentrum und Wohnhäusern. Geregelt wird nicht die Entfernung, sondern die <strong>Pegelerhöhung</strong>: wie stark der Lärm beim Nachbarn ansteigt, wenn die Anlage in Betrieb ist. Die französische Verordnung (arrêté) vom 23. Januar 1997 lässt in der Regel <strong>+5&nbsp;dB(A) tagsüber und +3&nbsp;dB(A) nachts</strong> zu.</p>
 <p>Die Folge ist kontraintuitiv: <strong>Dieselbe Maschine wirkt nicht überall gleich</strong>. Eine ländliche Gegend, in der der Pegel nachts auf 30&nbsp;dB(A) sinkt, lässt fast keinen Spielraum, während ein Industriegebiet ihn aufnimmt. Zwei Häuser in gleicher Entfernung von zwei identischen Standorten erleben also nicht dasselbe.</p>
 <p>Deshalb veröffentlichen wir in jedem Profil die <strong>Entfernung zu den nächsten Wohnhäusern</strong>, sofern sie uns vorliegt: Sie ist der einzige Parameter, den niemand nachträglich korrigieren kann, und sie ist zusammen mit den übrigen Unterlagen zu lesen. <a href='${cheminDePage("de", "carte")}'>Suchen Sie den Standort in Ihrer Nähe auf der Karte</a>.</p>` },
     {

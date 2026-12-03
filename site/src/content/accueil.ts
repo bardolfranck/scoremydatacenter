@@ -1022,7 +1022,7 @@ const DE: typeof FR = {
   indices: {
     h2: "Die Rangliste der Länder",
     lead: "Dieser Index fasst die Bewertungen von STANDORTEN zusammen (den räumlichen Kontext: Netz, Wasser, Fläche, Risiken). Er bewertet weder die Betreiber noch das Vorgehen bei den Projekten.",
-    reserve: "A vorbehalten · ",
+    reserve: "A nur mit Betriebsnachweis · ",
     plus: "Karte und die {n} Länder ansehen",
   },
   powerUnknown: "Leistung nicht angegeben",
@@ -1035,7 +1035,7 @@ const DE: typeof FR = {
   tagline: "Unabhängige Beobachtungsstelle",
   nav: DE_NAV,
   heroEyebrow: "Unabhängige & öffentliche Beobachtungsstelle",
-  heroTitle: "Ein Rechenzentrum entsteht nicht mehr irgendwo.<br><span class='hero-red'>Messen wir sein Risiko.</span>",
+  heroTitle: "Ein Rechenzentrum baut man nicht mehr einfach irgendwohin.<br><span class='hero-red'>Messen wir sein Risiko.</span>",
   heroLede:
     "Rechenzentren verändern unsere Regionen. Wasser, Energie, Fläche, lokale Auswirkungen, Transparenz: ScoreMyDataCenter bewertet öffentlich die gesellschaftliche Akzeptanz jedes Projekts, nach einer offenen Methode und auf Grundlage belegter Fakten.",
   heroStandards:
@@ -1051,8 +1051,8 @@ const DE: typeof FR = {
     noted: "bewertete Projekte",
     countries: "abgedeckte Länder",
     stress: "Standorte in Gebieten mit hohem Wasserstress oder Wasserkrise",
-    watch: "„erfasste“ Projekte (Widerstand, Moratorien)",
-    scaleNote: "<strong>Eine Bewertung A–E für den Standort</strong> – was der Ort vorgibt: Wasser, Netz, Fläche, Nachbarschaft. Und eine <strong>zweite Bewertung, Projekt &amp; Verfahren</strong>, für das, was der Projektträger ankündigt und dokumentiert: Sie lässt sich nur berechnen, wenn die Projektunterlagen öffentlich sind, was selten bleibt. Immer mit ihrem dokumentarischen Vertrauensniveau angezeigt.",
+    watch: "Projekte unter Beobachtung (Widerstand, Moratorien)",
+    scaleNote: "<strong>Eine Bewertung A–E für den Standort</strong> – was der Ort vorgibt: Wasser, Netz, Fläche, Nachbarschaft. Und eine <strong>zweite Bewertung, Projekt &amp; Verfahren</strong>, für das, was der Projektträger ankündigt und dokumentiert: Sie lässt sich nur berechnen, wenn die Projektunterlagen öffentlich sind, was nach wie vor selten der Fall ist. Immer mit ihrem dokumentarischen Vertrauensniveau angezeigt.",
   },
   manifesto: {
     aria: "Unser Manifest",
@@ -1079,7 +1079,7 @@ const DE: typeof FR = {
   exploreLatestMore: "Alle Standorte ansehen",
   searchPlaceholder: "Standort, Betreiber oder Land suchen …",
   library: {
-    title: "Intelligence Library – die Analyse über den Bewertungen",
+    title: "Intelligence Library – die Analyse jenseits der Bewertungen",
     coverTitle: "State of Data Center Acceptability in Europe",
     lede: "Die Website sagt, wie viel. Unsere Analysen sagen, wohin es geht und was es bedeutet.",
     items: ["Trends nach Land und in Europa", "Risiken nach Thema – Wasser, Energie, Fläche, Transparenz", "Benchmarks der Betreiber"],
@@ -1089,7 +1089,7 @@ const DE: typeof FR = {
   whoSub: "Ein gemeinsamer Zugang, unterschiedliche Nutzungen – jedes Profil hat seinen Einstieg.",
   who: [
     { name: "Bürgerinnen und Bürger", line: "Das Projekt in Ihrer Nähe, klar dargestellt – die Karte.", href: `${cheminDePage("de", "carte")}` },
-    { name: "Journalisten", line: "Belegte, zitierfähige Fakten, mit ihren Archiven.", href: `${cheminDePage("de", "classement")}` },
+    { name: "Journalistinnen und Journalisten", line: "Belegte, zitierfähige Fakten, mit ihren Archiven.", href: `${cheminDePage("de", "classement")}` },
     { name: "Mandatsträger", line: "Ihre Gemeinde vergleichen, die Debatte vorbereiten.", href: `${cheminDePage("de", "classement")}` },
     { name: "NGOs", line: "Widerstand und Moratorien – die Beobachtungsebene.", href: `${cheminDePage("de", "carte")}?veille=tout` },
     { name: "Forschende", line: "Die Methode, die Daten – alles lässt sich nachrechnen.", href: `${cheminDePage("de", "methodologie")}` },
@@ -1103,7 +1103,7 @@ const DE: typeof FR = {
   ctaMethod: "Methode lesen",
   panelAria: "Beispiel eines Bewertungsprofils",
   siteScore: "Standort",
-  operatorScore: "Betreiber",
+  operatorScore: "Projekt & Verfahren",
   insufficient: "unzureichende Datenlage",
   confidence: { high: "Vertrauensniveau: hoch", medium: "Vertrauensniveau: mittel", low: "Vertrauensniveau: niedrig" },
   fixtureNote:
@@ -1115,7 +1115,7 @@ const DE: typeof FR = {
     perimetre: "europe" as string,
     repli: "europe" as string | null,
     stats: [
-    { genre: "vue", id: "grid_saturated", figure: "{big} an ausgelastetem Umspannwerk",
+    { genre: "vue", id: "grid_saturated", figure: "{big} an ausgelasteten Umspannwerken angeschlossen",
       attribution: "Die Zahlen zum Bestand · {src} · n = {n}", url: "/figures/#reseau-sature" },
     { genre: "vue", id: "pue_published", figure: "{big} veröffentlichen ihren PUE",
       attribution: "Die Zahlen zum Bestand · Angaben der Betreiber · n = {n}", url: "/figures/#pue-publie" },
@@ -1123,7 +1123,7 @@ const DE: typeof FR = {
       attribution: "Die Zahlen zum Bestand · {src} · n = {n}", url: "/figures/#stress-hydrique" },
     ],
   },
-  whyNowPunch: "Das heißeste Thema der KI hat keinen unabhängigen Schiedsrichter. <b>Wir sind es.</b>",
+  whyNowPunch: "Das heißeste Thema der KI hat keinen unabhängigen Schiedsrichter. <b>Diese Rolle übernehmen wir.</b>",
   missionLine:
     "Wir messen die Auswirkungen jedes Rechenzentrums, Standort für Standort, damit alle die tatsächlichen Risiken kennen, bevor sie entscheiden.",
   whyTitle: "Warum diese Beobachtungsstelle",
@@ -1164,15 +1164,15 @@ const DE: typeof FR = {
     "22 Indikatoren in 5 Säulen, getrennt nach dem, was das Projekt <span class='term'>hinnehmen muss</span>, und dem, was der Betreiber <span class='term'>wählt</span>. Das Raster, seine Gewichte und Schwellen sind <a href='https://github.com/bardolfranck/scoremydatacenter/tree/main/data/methodology'>öffentlich und herunterladbar</a>.",
   methodPedago: "Die Bewertung Schritt für Schritt verstehen",
   siteScoreExplain: "Der Kontext, den das Projekt <span class='term'>hinnehmen muss</span>: CO₂-Intensität des Stromnetzes, Wasserstress, Fläche, lokales Gefüge und Wirtschaft der Gemeinde.",
-  operatorScoreExplain: "Die Hebel, die der Betreiber <span class='term'>wählt</span>: Energieeffizienz, Kühlung, Arbeitsplätze, Öffentlichkeitsbeteiligung, Transparenz.",
+  operatorScoreExplain: "Die Hebel, die beim Projekt <span class='term'>gewählt</span> werden: Energieeffizienz, Kühlung, Arbeitsplätze, Öffentlichkeitsbeteiligung, Transparenz.",
   confidenceTitle: "Dokumentarisches Vertrauensniveau",
   confidenceExplain:
     "Eine Bewertung wird nie ohne es angezeigt. Unter 40 % Abdeckung schreiben wir „unzureichende Datenlage“. Wir bewerten nicht das Unbekannte.",
   weightsAria: "Gewichte der Säulen",
   weightsCaption: "Gewicht der Säule in der Gesamtbewertung",
-  weightsNote: "Öffentliche, versionierte und datierte Methodik – nachweisbare Priorität.",
-  openTitle: "Wir legen die Wahrheit offen.",
-  openLede: "Die Ebene, die das Urteil hervorbringt, ist offen: Methode, Daten und Rechenmodell, von allen überprüfbar.",
+  weightsNote: "Öffentliche, versionierte und datierte Methodik – zeitlicher Vorrang nachweisbar.",
+  openTitle: "Wir legen alles offen.",
+  openLede: "Die Ebene, aus der die Bewertung entsteht, ist offen: Methode, Daten und Rechenmodell, von allen überprüfbar.",
   openCta: "Code auf GitHub ansehen",
   openCols: [
     {
@@ -1201,7 +1201,7 @@ const DE: typeof FR = {
     },
     {
       q: "Der Nutri-Score für Rechenzentren. Wie wird ein Rechenzentrum bewertet?",
-      a: "Jedes Projekt erhält zwei Bewertungen <i class='gl gl-a'>A</i>–<i class='gl gl-e'>E</i> – eine für den Standort, eine für den Betreiber – auf Grundlage von 22 Indikatoren in 5 Säulen (Energie, Wasser, Fläche, lokale Auswirkungen, Transparenz). Ein Zahlenwert wird berechnet und dann in einen Buchstaben übersetzt, genau wie beim bekannten Nutri-Score für Lebensmittel; daneben zeigt ein Vertrauensniveau, ob die Bewertung auf soliden oder dünnen Daten beruht.",
+      a: "Jedes Projekt erhält zwei Bewertungen <i class='gl gl-a'>A</i>–<i class='gl gl-e'>E</i> – eine für den Standort, eine für Projekt & Verfahren – auf Grundlage von 22 Indikatoren in 5 Säulen (Energie, Wasser, Fläche, lokale Auswirkungen, Transparenz). Ein Zahlenwert wird berechnet und dann in einen Buchstaben übersetzt, genau wie beim bekannten Nutri-Score für Lebensmittel; daneben zeigt ein Vertrauensniveau, ob die Bewertung auf soliden oder dünnen Daten beruht.",
     },
     {
       q: "Was unterscheidet ein mit A bewertetes Rechenzentrum von einem mit B bewerteten?",
@@ -1221,7 +1221,7 @@ const DE: typeof FR = {
     },
     {
       q: "Woher stammen die Daten?",
-      a: "Aus öffentlichen Quellen: Stromnetz, Wasser, Fläche, INSEE, Register, Lokalpresse. Jeder angezeigte Wert verweist auf seine Quelle, und die Methode ist offen: Alle können die Berechnung nachvollziehen.",
+      a: "Aus öffentlichen Quellen: Stromnetz, Wasser, Fläche, amtliche Statistik (in Frankreich INSEE), Register, Lokalpresse. Jeder angezeigte Wert verweist auf seine Quelle, und die Methode ist offen: Alle können die Berechnung nachvollziehen.",
     },
     {
       q: "Wie ordnen Sie die Dokumente eines Profils?",
@@ -1245,7 +1245,7 @@ const DE: typeof FR = {
     },
     {
       q: "Warum hat (noch) kein Rechenzentrum die Bewertung <i class='gl gl-a'>A</i>?",
-      a: "Weil ein <i class='gl gl-a'>A</i> belegt wird, nicht versprochen: Es ist Werten vorbehalten, die im Betrieb geprüft wurden. Ein Dossier, das ausschließlich auf Eigenangaben beruht, endet – auch wenn es hervorragend ist – bei <i class='gl gl-b'>B</i> – „angekündigt ≠ gemessen“. Ein Betreiber erhält sein <i class='gl gl-a'>A</i>, indem er über den öffentlichen Korrekturkanal einen Nachweis Dritter erbringt (EED-Meldung an die Aufsichtsbehörde, Audit nach ISO/IEC 30134 durch eine akkreditierte Stelle – nie eine Marketingseite): Die Angabe wechselt dann von „angekündigt“ zu „gemessen“, die Obergrenze fällt, und die Neubewertung wird im Prüfprotokoll festgehalten. Das <i class='gl gl-a'>A</i> lässt sich weder kaufen noch erklären: Es wird nachgewiesen. Und der Nachweis hebt die Bewertung Projekt & Verfahren – nie die des Standorts: Die Region ist vorgegeben, sie lässt sich nicht nachweisen.",
+      a: "Weil ein <i class='gl gl-a'>A</i> belegt wird, nicht versprochen: Es ist Werten vorbehalten, die im Betrieb geprüft wurden. Ein Dossier, das ausschließlich auf Eigenangaben beruht, endet – auch wenn es hervorragend ist – bei <i class='gl gl-b'>B</i> – „angekündigt ≠ gemessen“. Ein Betreiber erhält sein <i class='gl gl-a'>A</i>, indem er über den öffentlichen Korrekturkanal einen Nachweis Dritter erbringt (EED-Meldung an die Aufsichtsbehörde, Audit nach ISO/IEC 30134 durch eine akkreditierte Stelle – nie eine Marketingseite): Die Angabe wechselt dann von „angekündigt“ zu „gemessen“, die Obergrenze fällt, und die Neubewertung wird im Prüfprotokoll festgehalten. Das <i class='gl gl-a'>A</i> lässt sich weder kaufen noch per Eigenerklärung erlangen: Es wird nachgewiesen. Und der Nachweis hebt die Bewertung Projekt & Verfahren – nie die des Standorts: Die Region ist gegeben – an ihr ändert ein Nachweis nichts.",
     },
     {
       q: "Warum wir veröffentlichen, ohne um Erlaubnis zu bitten",
@@ -1269,19 +1269,19 @@ const DE: typeof FR = {
     },
     {
       q: "Wer sind die Akteure der Rechenzentrumsbranche?",
-      a: "Mehrere Gruppen, die sich bei einem Projekt oft überschneiden. <b>Entwickler und Erschließungsgesellschaften</b>: Sie finden das Grundstück, holen Genehmigungen und Netzanschluss ein und verkaufen oder vermieten dann. <b>Colocation-Betreiber</b>: Sie betreiben Rechenzentren und vermieten darin Fläche, Energie und Konnektivität an ihre Kunden. <b>Hyperscaler</b>: die Cloud-Riesen, die ihre eigenen Campusse bauen und betreiben. <b>KI-Neoclouds</b>: spezialisierte Anbieter, die Rechenleistung für künstliche Intelligenz vermieten. <b>Energieversorger und Netzbetreiber</b>: Sie erzeugen und liefern den Strom und schließen den Standort an (in Frankreich RTE für die Übertragung, Enedis für die Verteilung). <b>Bauunternehmen und Ausrüster</b>: Sie bauen und liefern Kühlung, Notstromversorgung, Server. <b>Gebietskörperschaften und Staat</b>: In Frankreich legt die Gemeinde oder der Gemeindeverband die Bauleitplanung fest und erteilt in der Regel die Baugenehmigung; der Präfekt prüft die Umweltgenehmigung. <b>Investoren und Immobiliengesellschaften</b>: Fonds und Immobilienunternehmen, die die Gebäude finanzieren oder besitzen.",
+      a: "Mehrere Gruppen, die sich bei einem Projekt oft überschneiden. <b>Entwickler und Erschließungsgesellschaften</b>: Sie finden das Grundstück, holen Genehmigungen und Netzanschluss ein und verkaufen oder vermieten dann. <b>Colocation-Betreiber</b>: Sie betreiben Rechenzentren und vermieten darin Fläche, Energie und Konnektivität an ihre Kunden. <b>Hyperscaler</b>: die Cloud-Riesen, die ihre eigenen Campus bauen und betreiben. <b>KI-Neoclouds</b>: spezialisierte Anbieter, die Rechenleistung für künstliche Intelligenz vermieten. <b>Energieversorger und Netzbetreiber</b>: Sie erzeugen und liefern den Strom und schließen den Standort an (in Frankreich RTE für die Übertragung, Enedis für die Verteilung). <b>Bauunternehmen und Ausrüster</b>: Sie bauen und liefern Kühlung, Notstromversorgung, Server. <b>Gebietskörperschaften und Staat</b>: In Frankreich legt die Gemeinde oder der Gemeindeverband die Bauleitplanung fest und erteilt in der Regel die Baugenehmigung; der Präfekt prüft die Umweltgenehmigung. <b>Investoren und Immobiliengesellschaften</b>: Fonds und Immobilienunternehmen, die die Gebäude finanzieren oder besitzen.",
     },
     {
       q: "Wie unterscheidet man die Akteure der Branche: Entwickler oder Betreiber?",
-      a: "Der Entwickler bereitet Grundstück und Gebäude vor (Fläche, Genehmigung, Netzanschluss) und verkauft oder vermietet es dann; der Betreiber lässt darin die Server laufen und verkauft das Hosting an Kunden. Der Vergleich: Bauträger und Hotelier – der eine baut das Hotel, der andere betreibt es. Gibt es beides zugleich? Ja, es ist sogar das vorherrschende Modell der Großen: Data4, Equinix, Digital Realty entwickeln und betreiben ihre Campusse. Reine Entwickler sind eher Neueinsteiger aus der Immobilienbranche: H&DC, Prologis, Goodman, Segro, Altarea – sie kommen aus der Logistik oder der Projektentwicklung. Ein von einem Entwickler angekündigter Standort ist daher seinem Wesen nach ein Immobilienprojekt, kein Rechenzentrum in Betrieb.",
+      a: "Der Entwickler bereitet Grundstück und Gebäude vor (Fläche, Genehmigung, Netzanschluss) und verkauft oder vermietet sie dann; der Betreiber lässt darin die Server laufen und verkauft das Hosting an Kunden. Der Vergleich: Bauträger und Hotelier – der eine baut das Hotel, der andere betreibt es. Gibt es beides zugleich? Ja, es ist sogar das vorherrschende Modell der Großen: Data4, Equinix, Digital Realty entwickeln und betreiben ihre Campus. Reine Entwickler sind eher Neueinsteiger aus der Immobilienbranche: H&DC, Prologis, Goodman, Segro, Altarea – sie kommen aus der Logistik oder der Projektentwicklung. Ein von einem Entwickler angekündigter Standort ist daher seinem Wesen nach ein Immobilienprojekt, kein Rechenzentrum in Betrieb.",
     },
     {
       q: "Wer spricht mit der Gemeinde, und wer nie?",
-      a: "Fünf Rollen – und vor allem: wer mit der Region spricht und wer nie. <b>Der Entwickler</b> (oder die Erschließungsgesellschaft) stellt das Vorhaben auf – Fläche, Genehmigung, Netzanschluss –, baut und verkauft oder vermietet dann. Er kommt zu Beginn zum Bürgermeister; oft verschwindet er, sobald die Genehmigung erteilt ist. <b>Der Eigentümer</b> hält die Gebäude (eine Immobiliengesellschaft, ein Fonds): Er spricht vor Ort mit niemandem, kassiert aber. <b>Der Betreiber</b> vermarktet – er vermietet Räume, Energie und Konnektivität an Kunden: Sein Name steht auf dem Profil, und er ist der Ansprechpartner der Region, sobald der Standort in Betrieb ist. <b>Der technische Betreiber</b> führt das Gebäude im Alltag (Kühlung, Strom, Wartung), oft ein für die Öffentlichkeit unsichtbarer Subunternehmer – aber er steuert den Lärm und die Notstromaggregate, also das, was die Anwohner stört. <b>Der Endkunde</b> mietet die Räume oder die Leistung (eine Bank, ein Hyperscaler, eine Neocloud, die weiterverkauft): Er spricht nie mit der Gemeinde, und sein Name ist selten öffentlich. Bei den Großen sind die ersten drei Rollen oft dasselbe Unternehmen – Data4, Equinix, Digital Realty entwickeln und betreiben ihre Campusse; bei den Neueinsteigern aus der Immobilienbranche sind sie getrennt. <b>Was das für Mandatsträger bedeutet:</b> Wer die Arbeitsplätze und die genutzte Abwärme verspricht, ist nicht derjenige, der sie liefern wird, und wer tatsächlich verbraucht, sitzt fast nie mit im Saal.",
+      a: "Fünf Rollen – und vor allem: wer mit der Region spricht und wer nie. <b>Der Entwickler</b> (oder die Erschließungsgesellschaft) stellt das Vorhaben auf – Fläche, Genehmigung, Netzanschluss –, baut und verkauft oder vermietet dann. Er kommt zu Beginn zum Bürgermeister; oft verschwindet er, sobald die Genehmigung erteilt ist. <b>Der Eigentümer</b> hält die Gebäude (eine Immobiliengesellschaft, ein Fonds): Er spricht vor Ort mit niemandem, erzielt aber die Erträge. <b>Der Betreiber</b> vermarktet – er vermietet Räume, Energie und Konnektivität an Kunden: Sein Name steht auf dem Profil, und er ist der Ansprechpartner der Region, sobald der Standort in Betrieb ist. <b>Der technische Betreiber</b> führt das Gebäude im Alltag (Kühlung, Strom, Wartung), oft ein für die Öffentlichkeit unsichtbarer Subunternehmer – aber er steuert den Lärm und die Notstromaggregate, also das, was die Anwohner stört. <b>Der Endkunde</b> mietet die Räume oder die Leistung (eine Bank, ein Hyperscaler, eine Neocloud, die weiterverkauft): Er spricht nie mit der Gemeinde, und sein Name ist selten öffentlich. Bei den Großen sind die ersten drei Rollen oft dasselbe Unternehmen – Data4, Equinix, Digital Realty entwickeln und betreiben ihre Campus; bei den Neueinsteigern aus der Immobilienbranche sind sie getrennt. <b>Was das für Mandatsträger bedeutet:</b> Wer die Arbeitsplätze und die genutzte Abwärme verspricht, ist nicht derjenige, der sie liefern wird, und wer tatsächlich verbraucht, sitzt fast nie mit im Saal.",
     },
     {
       q: "Welche Schritte durchläuft ein Rechenzentrumsprojekt, von der Ankündigung bis zur Inbetriebnahme?",
-      a: `In Frankreich, vereinfacht: 1) die Ankündigung und mitunter ein vorgelagertes Dialogverfahren (concertation préalable); 2) die Einreichung der Anträge – Baugenehmigung und meist Umweltgenehmigung nach dem Recht der klassifizierten Anlagen (ICPE); 3) die Prüfung: Stellungnahme der Umweltbehörde (autorité environnementale), dann öffentliche Anhörung (enquête publique); 4) die Entscheidung: Baugenehmigung durch den Bürgermeister (in bestimmten Fällen durch den Präfekten), Umweltgenehmigung per Erlass des Präfekten; 5) die Rechtsbehelfsfristen; 6) die Bauarbeiten, oft in Phasen; 7) die Inbetriebnahme, dann die Kontrollen während des Betriebs. Die Schritte können sich überschneiden, und ein Projekt kann bei jedem von ihnen enden. Die Rechte der Öffentlichkeit in jedem Schritt: <a href='${cheminDePage("de", "comprendre")}#rights'>Rechte und Zeitplan</a>.`,
+      a: `In Frankreich, vereinfacht: 1) die Ankündigung und mitunter ein vorgelagertes Dialogverfahren (concertation préalable); 2) die Einreichung der Anträge – Baugenehmigung und meist Umweltgenehmigung nach dem Recht der klassifizierten Anlagen (ICPE); 3) die Prüfung: Stellungnahme der Umweltbehörde (autorité environnementale), dann öffentliches Beteiligungsverfahren (enquête publique); 4) die Entscheidung: Baugenehmigung durch den Bürgermeister (in bestimmten Fällen durch den Präfekten), Umweltgenehmigung per Erlass des Präfekten; 5) die Rechtsbehelfsfristen; 6) die Bauarbeiten, oft in Phasen; 7) die Inbetriebnahme, dann die Kontrollen während des Betriebs. Die Schritte können sich überschneiden, und ein Projekt kann bei jedem von ihnen enden. Die Rechte der Öffentlichkeit in jedem Schritt: <a href='${cheminDePage("de", "comprendre")}#rights'>Rechte und Zeitplan</a>.`,
     },
     {
       q: "Was ist ein „Moratorium“ für Rechenzentren? Stoppt es ein Projekt?",
@@ -1289,15 +1289,15 @@ const DE: typeof FR = {
     },
     {
       q: "Wer kann eine Baustelle stoppen? Was kann das Verwaltungsgericht entscheiden?",
-      a: "Mehrere Wege, mit unterschiedlicher Wirkung. <b>Das Verwaltungsgericht</b>: Ein Rechtsbehelf gegen eine Baugenehmigung oder eine Genehmigung stoppt die Arbeiten nicht von selbst. Um sie rasch auszusetzen, braucht es ein <b>référé-suspension</b> (französisches Eilverfahren zur Aussetzung einer Verwaltungsentscheidung), das nur bei Dringlichkeit und ernsthaften Zweifeln an der Rechtmäßigkeit gewährt wird (code de justice administrative, Art. L.521-1). In der Hauptsache kann das Gericht die Genehmigung aufheben oder dem Projektträger eine Frist zur Behebung eines heilbaren Mangels setzen (code de l'urbanisme, Art. L.600-5-1). Diese Entscheidungen können grundsätzlich in der Berufung und dann vor dem Conseil d'État angefochten werden. <b>Der Bürgermeister oder der Präfekt</b>: Sie können die Einstellung von Arbeiten anordnen, die ohne Genehmigung oder abweichend davon ausgeführt werden (code de l'urbanisme, Art. L.480-2); bei einer klassifizierten Anlage kann der Präfekt den Betreiber förmlich abmahnen und dann den Betrieb aussetzen (code de l'environnement, Art. L.171-8). <b>Der Projektträger</b> schließlich kann aus finanziellen, technischen oder kommerziellen Gründen pausieren oder aufgeben.",
+      a: "Mehrere Wege, mit unterschiedlicher Wirkung. <b>Das Verwaltungsgericht</b>: Ein Rechtsbehelf gegen eine Baugenehmigung oder eine Genehmigung stoppt die Arbeiten nicht von selbst. Um sie rasch auszusetzen, braucht es ein <b>référé-suspension</b> (französisches Eilverfahren zur Aussetzung einer Verwaltungsentscheidung), das nur bei Dringlichkeit und ernsthaften Zweifeln an der Rechtmäßigkeit gewährt wird (code de justice administrative, Art. L.521-1). In der Hauptsache kann das Gericht die Genehmigung aufheben oder dem Projektträger eine Frist zur Behebung eines heilbaren Mangels setzen (code de l'urbanisme, Art. L.600-5-1). Diese Entscheidungen können grundsätzlich in der Berufung und dann vor dem Conseil d'État angefochten werden. <b>Der Bürgermeister oder der Präfekt</b>: Sie können die Einstellung von Arbeiten anordnen, die ohne Genehmigung oder abweichend davon ausgeführt werden (code de l'urbanisme, Art. L.480-2); bei einer klassifizierten Anlage kann der Präfekt den Betreiber förmlich zur Abhilfe auffordern (mise en demeure) und dann den Betrieb aussetzen (code de l'environnement, Art. L.171-8). <b>Der Projektträger</b> schließlich kann aus finanziellen, technischen oder kommerziellen Gründen pausieren oder aufgeben.",
     },
     {
       q: "Kann ein ausgesetztes Projekt oder eines unter Moratorium wieder anlaufen?",
       a: "Ja, in mehreren Fällen: Der sursis à statuer endet (an seinem Ende muss sich die Gemeinde innerhalb von zwei Monaten äußern, wenn der Antragsteller seinen Antrag bestätigt); eine Aussetzung wird vom Gericht aufgehoben; die Genehmigung wird nachträglich geheilt; eine Aufhebung wird in der Berufung aufgehoben; oder der Projektträger reicht einen neuen Antrag ein. Umgekehrt erlischt eine Baugenehmigung: in der Regel, wenn die Arbeiten nicht innerhalb von drei Jahren beginnen oder länger als ein Jahr unterbrochen werden; diese Frist kann zweimal um ein Jahr verlängert werden (code de l'urbanisme, Art. R.424-17 und R.424-21). Ein stillstehendes Projekt ist also nicht zwingend ein aufgegebenes – deshalb entfernen wir es nie ohne Quelle.",
     },
     {
-      q: "Was bedeutet „angekündigt“ in einem Profil?",
-      a: "Dass das Rechenzentrum noch nicht in Betrieb ist: Projekt öffentlich gemacht, im Genehmigungsverfahren oder im Bau. Solange es nicht in Betrieb ist, erhält es keine endgültige Bewertung, sondern eine vorläufige Spanne, berechnet aus dem, was die Region vorgibt.",
+      q: "Was bedeutet „angekündigt“, „im Genehmigungsverfahren“ oder „im Bau“ in einem Profil?",
+      a: "Dass das Rechenzentrum noch nicht in Betrieb ist: Das Projekt ist öffentlich bekannt („angekündigt“), wird geprüft („im Genehmigungsverfahren“) oder gebaut („im Bau“). Solange es nicht in Betrieb ist, erhält es keine endgültige Bewertung, sondern eine vorläufige Spanne, berechnet aus dem, was die Region vorgibt.",
     },
     {
       q: "Wer sind Sie, und wie bleiben Sie unabhängig?",

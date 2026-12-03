@@ -181,7 +181,7 @@ export const WHATIS_DE: WhatIsDC = {
     {
       label: "Megaprojekt",
       power: "mehr als 400 MW",
-      note: "Rund zehn Projekte „außerhalb der Norm“ in Frankreich; der Campus IA in Fouju zielt auf 1 400 MW auf rund 90 Hektar<sup><a href='#src-what-is-1'>1</a></sup><sup><a href='#src-what-is-3'>3</a></sup>",
+      note: "Rund zehn Projekte „außerhalb der Norm“ in Frankreich; der Campus IA in Fouju zielt auf 1.400 MW auf rund 90 Hektar<sup><a href='#src-what-is-1'>1</a></sup><sup><a href='#src-what-is-3'>3</a></sup>",
     },
   ],
   scale: {
@@ -189,7 +189,7 @@ export const WHATIS_DE: WhatIsDC = {
     items: [
       { mw: 3, mwLabel: "einige MW", label: "klassisches Rechenzentrum" },
       { mw: 150, mwLabel: "150 MW", label: "Großprojekt ≈ Le Mans" },
-      { mw: 1400, mwLabel: "1 400 MW", label: "Megaprojekt (Fouju)" },
+      { mw: 1400, mwLabel: "1.400 MW", label: "Megaprojekt (Fouju)" },
     ],
   },
   statsParagraph:
