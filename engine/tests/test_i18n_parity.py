@@ -514,7 +514,7 @@ def _branches_nues(chemin) -> list[str]:
 # en-tête qui annonce un chiffre que rien ne recompte est une piste d'audit qui ment : il
 # reste juste tant que personne ne touche à la table, et c'est précisément quand on y touche
 # qu'on le lit. La ligne « État au … » doit donc être tenue comme du code.
-# État au 2026-11-27, après le retrait de la maquette de la bibliothèque (LibraryIndex supprimé, LibraryRevue réécrit sans branche) : 30 branches nues dans 10 fichiers.
+# État au 2026-12-03, après le passage de la carte OG des indices sur les tables de langue (pages/og/indices sort de la table) : 26 branches nues dans 9 fichiers.
 DETTE_I18N: dict[str, int] = {
     "components/ActuFeed.astro": 6,
     "components/DevelopersPage.astro": 1,
@@ -524,7 +524,6 @@ DETTE_I18N: dict[str, int] = {
     "components/ReportDownload.astro": 4,
     "components/StatsPage.astro": 10,
     "config/reportStatus.ts": 1,
-    "pages/og/indices/[key].png.ts": 4,
     "pages/og/stats/[key].png.ts": 1,
 }
 

@@ -9,9 +9,12 @@
 // `config/reportStatus.ts` ; ici on ne fait que la dire.
 import { editionState } from "../config/reportStatus";
 import { fmtInt, perimeterSites } from "../config/stats";
-import { LOCALE } from "../content/langues";
+import { LOCALE, type LangueDeclaree } from "../content/langues";
 
-interface Props { slug: string; lang: "fr" | "en"; compact?: boolean }
+// Toutes les langues déclarées (relecture native DE, R5, 2026-12-03) : le type n'admettait que
+// fr|en. QUI choisit la langue reste l'appelant — la vitrine replie ses cartes sur le
+// français (LibraryRevue), et ce composant écrit dans la langue qu'on lui passe.
+interface Props { slug: string; lang: LangueDeclaree; compact?: boolean }
 const { slug, lang, compact = false } = Astro.props;
 
 const ed = editionState(slug, new Date(), perimeterSites("europe"));
@@ -31,6 +34,16 @@ const T = {
     live: `Edition of ${jour} · measured on ${avant} sites.`,
     archived: `Archived edition — figures as of ${jour}, measured on ${avant} sites.`,
     now: (n: string) => `The site now tracks ${n} in Europe: each site's current grade is on its page.`,
+  },
+  nl: {
+    live: `Editie van ${jour} · gemeten op ${avant} sites.`,
+    archived: `Gearchiveerde editie — cijfers van ${jour}, gemeten op ${avant} sites.`,
+    now: (n: string) => `De site volgt er vandaag ${n} in Europa: het actuele cijfer van elke site staat op zijn fiche.`,
+  },
+  de: {
+    live: `Ausgabe vom ${jour} · gemessen an ${avant} Standorten.`,
+    archived: `Archivierte Ausgabe – Zahlen vom ${jour}, gemessen an ${avant} Standorten.`,
+    now: (n: string) => `Die Website verfolgt heute ${n} Standorte in Europa: Die aktuelle Bewertung jedes Standorts steht in seinem Profil.`,
   },
 }[lang];
 ---

@@ -1139,7 +1139,7 @@ const seoDesc = seoLead
                             </span>
                           )}
                         </td>
-                        <td class="ind-source"><SourceLink source={ind.source} accessedLabel={t.accessed} archivedLabel={t.archived} /></td>
+                        <td class="ind-source"><SourceLink source={ind.source} accessedLabel={t.accessed} archivedLabel={t.archived} lang={lang} /></td>
                       </tr>
                     );
                   })}
@@ -1175,7 +1175,7 @@ const seoDesc = seoLead
                   {item.kind === "press" ? t.press : ""}{L(item.label)}
                   {item.self_reported && <span class="contestation-tag">{t.selfReported}</span>}
                 </span>
-                <span class="contestation-src"><SourceLink source={item.source} accessedLabel={t.accessed} archivedLabel={t.archived} /></span>
+                <span class="contestation-src"><SourceLink source={item.source} accessedLabel={t.accessed} archivedLabel={t.archived} lang={lang} /></span>
               </li>
             ))}
           </ul>

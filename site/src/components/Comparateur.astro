@@ -20,7 +20,7 @@
 import plotlyUrl from "plotly.js-basic-dist-min/plotly-basic.min.js?url";
 import outlines from "../data/outlines.json";
 import { operateurIdentifie } from "../config/operator";
-import { LOCALE, copie, deuxPoints, type LangueDeclaree } from "../content/langues";
+import { LOCALE, TIRET, copie, deuxPoints, pluriel, type LangueDeclaree } from "../content/langues";
 import { reglesDeLien } from "../config/routes";
 import { COUNTRY_NAMES } from "../config/stats";
 
@@ -74,7 +74,7 @@ const t = copie({
   ecartPuissance: "d'écart de puissance à l'intérieur du même ordre de grandeur.",
   rien: "Aucun site ne correspond.",
   mince: "Pays dont le corpus ne permet pas encore de comparaison",
-  sitesDoc: "sites comparables",
+  sitesDoc: { un: "{n} site comparable", autres: "{n} sites comparables" },
   sansComparaison: "Pays documentés dont aucun site n'est encore comparable",
   portee: "Ce comptage décrit ces sites-là. Il ne dit rien de ce qui arrivera à",
   axes: "Les axes ne sont pas interprétables ; seule la structure locale l'est.",
@@ -120,7 +120,7 @@ const t = copie({
   ecartPuissance: "power gap within the same order of magnitude.",
   rien: "No site matches.",
   mince: "Countries whose corpus does not yet allow a comparison",
-  sitesDoc: "comparable sites",
+  sitesDoc: { un: "{n} comparable site", autres: "{n} comparable sites" },
   sansComparaison: "Documented countries where no site is comparable yet",
   portee: "This count describes those sites. It says nothing about what will happen to",
   axes: "The axes are not interpretable; only the local structure is.",
@@ -166,7 +166,7 @@ const t = copie({
   ecartPuissance: "vermogensverschil binnen dezelfde ordegrootte.",
   rien: "Geen enkele site komt overeen.",
   mince: "Landen waarvan het corpus nog geen vergelijking toelaat",
-  sitesDoc: "vergelijkbare sites",
+  sitesDoc: { un: "{n} vergelijkbare site", autres: "{n} vergelijkbare sites" },
   sansComparaison: "Gedocumenteerde landen waarvan nog geen enkele site vergelijkbaar is",
   portee: "Deze telling beschrijft díe sites. Ze zegt niets over wat er zal gebeuren met",
   axes: "De assen zijn niet interpreteerbaar; alleen de lokale structuur is dat.",
@@ -217,7 +217,7 @@ const t = copie({
   ecartPuissance: "Leistungsunterschied innerhalb derselben Größenordnung.",
   rien: "Kein Standort entspricht der Suche.",
   mince: "Länder, deren Korpus noch keinen Vergleich erlaubt",
-  sitesDoc: "vergleichbare Standorte",
+  sitesDoc: { un: "{n} vergleichbarer Standort", autres: "{n} vergleichbare Standorte" },
   sansComparaison: "Dokumentierte Länder, von denen noch kein Standort vergleichbar ist",
   portee: "Diese Zählung beschreibt diese Standorte. Sie sagt nichts darüber aus, was geschehen wird mit",
   axes: "Die Achsen sind nicht interpretierbar; nur die lokale Struktur ist es.",
@@ -275,7 +275,7 @@ const locale = LOCALE[lang];
       <label for="cmp-pays">{t.pays}</label>
       <select id="cmp-pays">
         {dispos.map((p: any) => (
-          <option value={p.pays}>{`${p.nom} — ${p.servis} ${t.sitesDoc}`}</option>
+          <option value={p.pays}>{`${p.nom}${TIRET[lang]}${pluriel(lang, p.servis, t.sitesDoc).replace("{n}", String(p.servis))}`}</option>
         ))}
       </select>
     </div>

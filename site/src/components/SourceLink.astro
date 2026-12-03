@@ -5,20 +5,27 @@
 // The single "live link + archived snapshot" primitive (A-20): the public repo
 // carries the value + a pointer, never the document. Press/official docs show a
 // live link and an archive.org snapshot, never the full text.
+import { dateCourte, type LangueDeclaree } from "../content/langues";
+
 interface Source {
   title?: string;
   url?: string;
   accessed?: string;
   archived_url?: string;
 }
-const { source, accessedLabel = "consulté le", archivedLabel = "archivé" } = Astro.props as {
-  source?: Source; accessedLabel?: string; archivedLabel?: string;
+const { source, accessedLabel = "consulté le", archivedLabel = "archivé", lang } = Astro.props as {
+  source?: Source; accessedLabel?: string; archivedLabel?: string; lang?: LangueDeclaree;
 };
+// La date de consultation dans la forme de la langue (« abgerufen am 25.09.2026 », relecture
+// native DE, C20, 2026-12-03) quand l'appelant la donne ; sinon telle que la donnée l'écrit.
+const consulte = source?.accessed
+  ? (lang && /^\d{4}-\d{2}-\d{2}$/.test(source.accessed) ? dateCourte(lang, source.accessed) : source.accessed)
+  : "";
 ---
 
 {source?.url ? (
   <Fragment>
-    <a href={source.url} target="_blank" rel="noopener">{source.title}{source.accessed ? ` — ${accessedLabel} ${source.accessed}` : ""}</a>
+    <a href={source.url} target="_blank" rel="noopener">{source.title}{consulte ? ` — ${accessedLabel} ${consulte}` : ""}</a>
     {source.archived_url && (
       <Fragment> · <a href={source.archived_url} target="_blank" rel="noopener" class="src-archived">{archivedLabel}</a></Fragment>
     )}

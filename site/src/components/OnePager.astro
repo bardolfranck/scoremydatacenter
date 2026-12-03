@@ -6,9 +6,10 @@
 // print CSS, browser print = the PDF. Same data source as the web block.
 import type { Checklist } from "../content/questions";
 import PillarIcon from "./PillarIcon.astro";
+import { entreGuillemets, type LangueDeclaree } from "../content/langues";
 
 interface Props {
-  lang: "en" | "fr";
+  lang: LangueDeclaree;
   checklist: Checklist;
   printButton: string;
   backLabel: string;
@@ -49,7 +50,7 @@ const { lang, checklist, printButton, backLabel, backHref } = Astro.props;
           <h2><PillarIcon name={group.icon} size={15} /> {group.pillar}</h2>
           {group.items.map((item) => (
             <div class="op-item">
-              <p class="op-q">« {item.q} »</p>
+              <p class="op-q">{entreGuillemets(lang, item.q)}</p>
               <p class="op-why" set:html={item.why.replace(/<a[^>]*>|<\/a>/g, "")}></p>
             </div>
           ))}

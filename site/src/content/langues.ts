@@ -265,6 +265,36 @@ export function dateCourte(lang: LangueDeclaree, iso: string | null): string {
   }
 }
 
+/**
+ * Les GUILLEMETS de la langue, ouvrant et fermant (relecture native DE, C9, 2026-12-03).
+ * Les questions-types de la checklist étaient servies « … » sur toutes les éditions : un
+ * lecteur allemand lit „…“, un anglais “…”. Le français garde exactement ce qu'il servait
+ * (espace ordinaire à l'intérieur, comme le gabarit l'écrivait).
+ */
+export const GUILLEMETS: Record<LangueDeclaree, readonly [string, string]> = {
+  fr: ["« ", " »"],
+  en: ["\u201c", "\u201d"],
+  nl: ["\u201c", "\u201d"],
+  de: ["\u201e", "\u201c"],
+};
+
+/**
+ * Le TIRET d'incise ou de liste, espaces comprises (relecture native DE, C10/C11, 2026-12-03).
+ * Les gabarits communs écrivaient « — » (cadratin) pour toutes les langues ; l'allemand
+ * écrit le demi-cadratin espacé « – » (DIN 5008). FR, EN et NL gardent le cadratin servi.
+ */
+export const TIRET: Record<LangueDeclaree, string> = {
+  fr: " \u2014 ",
+  en: " \u2014 ",
+  nl: " \u2014 ",
+  de: " \u2013 ",
+};
+
+export function entreGuillemets(lang: LangueDeclaree, texte: string): string {
+  const [o, f] = GUILLEMETS[lang];
+  return `${o}${texte}${f}`;
+}
+
 export function nombreDecimal(lang: LangueDeclaree, s: number | string): string {
   return String(s).replace(".", SEPARATEUR_DECIMAL[lang]);
 }

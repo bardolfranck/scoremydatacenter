@@ -11,6 +11,7 @@
 import "@fontsource/bricolage-grotesque/700.css";
 import { dateCourte, copie, nombreDecimal, type LangueDeclaree } from "../content/langues";
 import { cheminDePage } from "../config/routes";
+import { bandeDoc } from "../content/documentation";
 import type { NavNode } from "../config/nav";
 import "@fontsource/bricolage-grotesque/800.css";
 import Base from "../layouts/Base.astro";
@@ -20,7 +21,7 @@ import historyData from "../../public/data/indices_history.json";
 import { COUNTRY_NAMES, countryFlag } from "../config/indices";
 
 interface Props {
-  lang: "fr" | "en";
+  lang: LangueDeclaree;
   nav: NavNode[];
   altHref: string;
   altLabel: string;
@@ -76,7 +77,6 @@ const T = copie({
     veilleRow: "en veille — moyenne non calculée",
     veilleChoixRow: "en veille — notes non publiées, par décision de publication",
     reserved: "· A réservé",
-    docBands: { solide: "solide", moyenne: "moyenne", faible: "faible" },
     asOf: "Indice au",
     lastEvo: "dernière évolution :",
     // Ces deux chaînes vivaient en ternaire binaire dans le gabarit : le mot « méthodologie »
@@ -120,7 +120,6 @@ const T = copie({
     veilleRow: "on watch — no mean computed",
     veilleChoixRow: "on watch — grades not published, by publication decision",
     reserved: "· A reserved",
-    docBands: { solide: "solid", moyenne: "medium", faible: "weak" },
     asOf: "Index as of",
     lastEvo: "last change:",
     methodo: "methodology",
@@ -162,7 +161,6 @@ const T = copie({
     veilleRow: "gevolgd — geen gemiddelde berekend",
     veilleChoixRow: "gevolgd — cijfers niet gepubliceerd, bij publicatiebesluit",
     reserved: "· A voorbehouden",
-    docBands: { solide: "degelijk", moyenne: "gemiddeld", faible: "zwak" },
     asOf: "Index per",
     lastEvo: "laatste wijziging:",
     methodo: "methodologie",
@@ -205,7 +203,6 @@ const T = copie({
     veilleRow: "in Beobachtung – kein Mittelwert berechnet",
     veilleChoixRow: "in Beobachtung – Bewertungen nicht veröffentlicht, aufgrund einer Veröffentlichungsentscheidung",
     reserved: "· A nur mit Betriebsnachweis",
-    docBands: { solide: "solide", moyenne: "durchschnittlich", faible: "dünn" },
     asOf: "Index zum",
     lastEvo: "letzte Änderung:",
     methodo: "Methodik",
@@ -325,7 +322,7 @@ const denomTotal = countries.reduce((acc, [, e]) => [acc[0] + (e.n_operational ?
                     <td><span class={`idx-chip idx-g${e.grade}`}>{e.grade}</span>{e.reserved_from === "A" && <small> {T.reserved}</small>}</td>
                     <td class="idx-num">{fmtScore(e.score)}</td>
                     <td class="idx-num">{e.n}</td>
-                    <td>{DOTS[e.documentation.band]} {(T.docBands as any)[e.documentation.band]}</td>
+                    <td>{DOTS[e.documentation.band]} {bandeDoc(lang, e.documentation.band)}</td>
                     <td class="idx-cov">
                       {COV_PILLARS.map((pil) => {
                         const b = e.coverage_by_pillar?.[pil];

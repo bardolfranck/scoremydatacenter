@@ -39,10 +39,19 @@ interface Props {
   };
 }
 import { EUROPE_ISO } from "../config/stats";
+import { FICHE } from "../content/fiche";
+import { LANGUES_DECLAREES, MOTIF_DATE } from "../content/langues";
 const { variant, labels } = Astro.props;
+// 🔴 La ligne de source des fenêtres de la couche veille (« consulté le … · archivé ») était
+// écrite en FRANÇAIS dans le script client, sur toutes les éditions (vu le 2026-12-03). Ses
+// mots sont ceux de la fiche (`FICHE[lang].accessed/archived`) et sa date suit le motif de la
+// langue ; le script choisit la ligne par `<html lang>`, que Base pose sur chaque page.
+const MOTS_SOURCE = Object.fromEntries(LANGUES_DECLAREES.map((lg) => [lg, {
+  accessed: FICHE[lg].accessed, archived: FICHE[lg].archived, motif: MOTIF_DATE[lg],
+}]));
 ---
 
-<div class={`map-island map-${variant}`} data-variant={variant} data-labels={JSON.stringify(labels)} data-europe={JSON.stringify(EUROPE_ISO)}>
+<div class={`map-island map-${variant}`} data-variant={variant} data-labels={JSON.stringify(labels)} data-europe={JSON.stringify(EUROPE_ISO)} data-mots-source={JSON.stringify(MOTS_SOURCE)}>
   <div class="map-canvas"></div>
   {variant === "hero" && labels.openMap && (
     <a class="button button-primary map-open-link" href={labels.mapPath ?? "/fr/carte/"}>{labels.openMap}</a>
@@ -84,10 +93,25 @@ const { variant, labels } = Astro.props;
   }
 
   // Client-side mirror of the SourceLink component (A-20): live link + archived snapshot.
+  const motsSource = (() => {
+    const tous = JSON.parse(document.querySelector<HTMLElement>(".map-island")?.dataset.motsSource || "{}");
+    return tous[document.documentElement.lang] ?? tous.fr ?? { accessed: "consulté le", archived: "archivé", motif: "j/m/a" };
+  })();
+  const dateSource = (iso: string): string => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    if (!m) return iso;
+    const [, a, mo, j] = m;
+    switch (motsSource.motif) {
+      case "j/m/a": return `${j}/${mo}/${a}`;
+      case "j-m-a": return `${j}-${mo}-${a}`;
+      case "j.m.a": return `${j}.${mo}.${a}`;
+      default: return iso;
+    }
+  };
   function srcLink(s: any): string {
     if (!s?.url) return "—";
-    const live = `<a href="${s.url}" target="_blank" rel="noopener">${s.title}${s.accessed ? ` — consulté le ${s.accessed}` : ""}</a>`;
-    const archived = s.archived_url ? ` · <a href="${s.archived_url}" target="_blank" rel="noopener" class="src-archived">archivé</a>` : "";
+    const live = `<a href="${s.url}" target="_blank" rel="noopener">${s.title}${s.accessed ? ` — ${motsSource.accessed} ${dateSource(s.accessed)}` : ""}</a>`;
+    const archived = s.archived_url ? ` · <a href="${s.archived_url}" target="_blank" rel="noopener" class="src-archived">${motsSource.archived}</a>` : "";
     return live + archived;
   }
 
