@@ -65,7 +65,7 @@ const FR = {
       { source: "Enquêtes publiques · concertation", feeds: "Consentement et gouvernance du projet.", license: "Documents publics" },
     ]},
     { title: "Vérification & couverture hors-France", rows: [
-      { source: "Registres EED / RVO (Pays-Bas)", feeds: "Puissances-vérité et source de vérification (les premières notes A d'Europe).", license: "Registre ouvert" },
+      { source: "Registres EED / RVO (Pays-Bas)", feeds: "Puissances-vérité et source de vérification pour une note A.", license: "Registre ouvert" },
       { source: "Eurostat (NUTS)", url: "https://ec.europa.eu/eurostat", feeds: "Pont revenu / usage des sols pour les pays hors-France.", license: "Réutilisation libre (Eurostat)" },
       { source: "datacentertracker.org", url: "https://www.datacentertracker.org", feeds: "Cas nord-américains.", license: "<strong>CC BY</strong>" },
       { source: "GDELT", url: "https://www.gdeltproject.org", feeds: "Filet de découverte des contestations (veille, précision au tri éditorial).", license: "Domaine public" },
@@ -126,7 +126,7 @@ const EN: typeof FR = {
       { source: "Public inquiries · consultation", feeds: "Consent and governance of the project.", license: "Public documents" },
     ]},
     { title: "Verification & coverage beyond France", rows: [
-      { source: "EED / RVO registers (Netherlands)", feeds: "Ground-truth powers and verification source (Europe's first A grades).", license: "Open registry" },
+      { source: "EED / RVO registers (Netherlands)", feeds: "Ground-truth powers and verification source for an A grade.", license: "Open registry" },
       { source: "Eurostat (NUTS)", url: "https://ec.europa.eu/eurostat", feeds: "Income / land-use bridge for countries beyond France.", license: "Free reuse (Eurostat)" },
       { source: "datacentertracker.org", url: "https://www.datacentertracker.org", feeds: "North-American cases.", license: "<strong>CC BY</strong>" },
       { source: "GDELT", url: "https://www.gdeltproject.org", feeds: "Discovery net for opposition (monitoring; precision at editorial triage).", license: "Public domain" },
@@ -194,7 +194,7 @@ const NL: typeof FR = {
       { source: "Inspraak · overleg", feeds: "Instemming en governance van het project.", license: "Publieke documenten" },
     ]},
     { title: "Verificatie & dekking buiten Frankrijk", rows: [
-      { source: "EED- / RVO-registers (Nederland)", feeds: "Werkelijke vermogens en verificatiebron (de eerste A's van Europa).", license: "Open register" },
+      { source: "EED- / RVO-registers (Nederland)", feeds: "Werkelijke vermogens en verificatiebron voor een A-cijfer.", license: "Open register" },
       { source: "Eurostat (NUTS)", url: "https://ec.europa.eu/eurostat", feeds: "Koppeling voor inkomen / landgebruik voor landen buiten Frankrijk.", license: "Vrij hergebruik (Eurostat)" },
       { source: "datacentertracker.org", url: "https://www.datacentertracker.org", feeds: "Noord-Amerikaanse gevallen.", license: "<strong>CC BY</strong>" },
       { source: "GDELT", url: "https://www.gdeltproject.org", feeds: "Vangnet voor het ontdekken van verzet (monitoring; precisie bij de redactionele selectie).", license: "Publiek domein" },
@@ -264,7 +264,7 @@ const DE: typeof FR = {
       { source: "Öffentliche Anhörungen (enquêtes publiques) · Öffentlichkeitsbeteiligung", feeds: "Zustimmung und Governance des Projekts.", license: "Öffentliche Dokumente" },
     ]},
     { title: "Prüfung & Abdeckung außerhalb Frankreichs", rows: [
-      { source: "EED-Register / RVO (Niederlande)", feeds: "Belastbare Leistungswerte und Prüfquelle (die ersten A-Bewertungen Europas).", license: "Offenes Register" },
+      { source: "EED-Register / RVO (Niederlande)", feeds: "Belastbare Leistungswerte und Prüfquelle für eine Bewertung A.", license: "Offenes Register" },
       { source: "Eurostat (NUTS)", url: "https://ec.europa.eu/eurostat", feeds: "Brücke für Einkommen / Bodennutzung in Ländern außerhalb Frankreichs.", license: "Freie Weiterverwendung (Eurostat)" },
       { source: "datacentertracker.org", url: "https://www.datacentertracker.org", feeds: "Nordamerikanische Fälle.", license: "<strong>CC BY</strong>" },
       { source: "GDELT", url: "https://www.gdeltproject.org", feeds: "Suchnetz für Widerstand (Beobachtung, Präzisierung bei der redaktionellen Sichtung).", license: "Gemeinfrei" },

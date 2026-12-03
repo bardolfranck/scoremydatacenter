@@ -139,6 +139,7 @@ const FR = {
   },
   indStatusHint: {
     missing: "L'information a été cherchée dans le dossier public et ne s'y trouve pas. Elle compte comme un zéro dans la note.",
+    missing_base: "Cette donnée de contexte manque. Elle est retirée du calcul : elle ne compte pas comme un zéro, elle abaisse la confiance documentaire.",
     not_collected: "Cette information n'est pas encore collectée. Elle est retirée du calcul, elle ne pénalise pas le site.",
     not_applicable: "Cet instrument ne s'applique pas à ce site (par exemple : sous le seuil de l'étude d'impact). Il est retiré du calcul, ce n'est ni un zéro ni une lacune.",
     hors_note: "Non pris en compte dans la note : la note mesure le site, pas la contestation. Les faits de contestation sourcés figurent dans le bloc « Contestation & signal ».",
@@ -356,6 +357,7 @@ const EN: typeof FR = {
   },
   indStatusHint: {
     missing: "We read the public file and the information is not in it. It counts as a zero in the grade.",
+    missing_base: "This context datum is missing. It is removed from the calculation: it does not count as a zero, it lowers the documentary confidence.",
     not_collected: "This information is not collected yet. It is dropped from the calculation and does not penalise the site.",
     not_applicable: "This instrument does not apply to this site (for instance: below the environmental-impact-assessment threshold). It is dropped from the calculation — neither a zero nor a gap.",
     hors_note: "Not counted in the grade: the grade measures the site, not the opposition to it. Sourced opposition facts are listed under « Contestation & signal ».",
@@ -568,6 +570,7 @@ const NL: typeof FR = {
   },
   indStatusHint: {
     missing: "De informatie is in het publieke dossier gezocht en staat er niet in. Ze telt als een nul in het cijfer.",
+    missing_base: "Dit contextgegeven ontbreekt. Het wordt uit de berekening gehaald: het telt niet als een nul, het verlaagt het documentair vertrouwen.",
     not_collected: "Deze informatie is nog niet verzameld. Ze is uit de berekening gehaald en benadeelt de site niet.",
     not_applicable: "Dit instrument is niet van toepassing op deze site (bijvoorbeeld: onder de drempel voor een milieueffectbeoordeling). Het is uit de berekening gehaald — geen nul en geen leemte.",
     hors_note: "Telt niet mee in het cijfer: het cijfer meet de site, niet het verzet ertegen. Gedocumenteerde feiten over verzet staan in het blok « Verzet & signalen ».",
@@ -772,6 +775,7 @@ const DE: typeof FR = {
   },
   indStatusHint: {
     missing: "Die Information wurde in den öffentlichen Unterlagen gesucht und ist dort nicht enthalten. Sie zählt in der Bewertung als null.",
+    missing_base: "Diese Kontextangabe fehlt. Sie wird aus der Berechnung herausgenommen: Sie zählt nicht als null, sie senkt das dokumentarische Vertrauensniveau.",
     not_collected: "Diese Information wird noch nicht erhoben. Sie ist aus der Berechnung herausgenommen und wirkt sich nicht nachteilig auf den Standort aus.",
     not_applicable: "Dieses Instrument gilt für diesen Standort nicht (zum Beispiel: unterhalb der Schwelle für eine Umweltverträglichkeitsprüfung). Es ist aus der Berechnung herausgenommen; es ist weder eine Null noch eine Lücke.",
     hors_note: "In der Bewertung nicht berücksichtigt: Die Bewertung misst den Standort, nicht den Widerstand. Belegte Fakten zum Widerstand stehen im Block „Widerstand & Signale“.",
