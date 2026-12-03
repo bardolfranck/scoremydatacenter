@@ -100,6 +100,9 @@ export const PROCEDURE: Record<string, ProcedureCountry | null> = {
   // été lue au TEXTE, donc rien n'est déclaré.
   CA: null,
   NZ: null,
+  // AU (2026-12-03) : même trou déclaré. La procédure relève des États (NSW : EP&A Act 1979 ;
+  // VIC, QLD… : leurs propres lois) et n'a pas été lue au TEXTE : rien n'est déclaré.
+  AU: null,
 };
 
 /** Pays dont le bloc national complète le socle européen plutôt que de s'y substituer. */
