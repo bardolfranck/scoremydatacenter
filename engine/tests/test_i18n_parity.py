@@ -524,7 +524,6 @@ DETTE_I18N: dict[str, int] = {
     "components/ReportDownload.astro": 4,
     "components/StatsPage.astro": 10,
     "config/reportStatus.ts": 1,
-    "pages/og/indices/[key].png.ts": 4,
     "pages/og/stats/[key].png.ts": 1,
 }
 

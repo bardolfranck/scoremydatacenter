@@ -85,15 +85,15 @@ const T = {
   },
   de: {
     kicker: "STANDORT-Index pro Land",
-    notes: (name: string, grade: string) => `${name}: Note ${grade} – STANDORT-Index`,
-    reserved: "A vorbehalten – kein geprüfter Betrieb im Land (A-25)",
+    notes: (name: string, grade: string) => `${name}: Bewertung ${grade} – STANDORT-Index`,
+    reserved: "A nur mit Betriebsnachweis – kein geprüfter Betrieb im Land (A-25)",
     veille: (name: string) => `${name} – in Beobachtung`,
-    veilleSub: (n: number) => `n = ${n} < 5 bewertete Standorte: kein Mittelwert berechnet`,
+    veilleSub: (n: number) => `n = ${n} bewertete Standorte (< 5): kein Mittelwert berechnet`,
     insert: ["Dieser Index fasst die Bewertungen von STANDORTEN zusammen (Netz, Wasser, Fläche, Risiken).",
              "Er bewertet weder die Betreiber noch das Vorgehen bei den Projekten."],
-    asOf: "Index vom",
+    asOf: "Index zum",
     methodo: "Methodik",
-    chipReserve: "B · A vorbehalten",
+    chipReserve: "B · A nur mit Nachweis",
   },
 };
 
