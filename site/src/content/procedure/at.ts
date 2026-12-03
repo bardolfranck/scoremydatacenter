@@ -24,7 +24,7 @@ export const AT: ProcedureCountry = {
       fr: "le maire (ou le magistrat des villes statutaires), puis, selon le Land, un appel au conseil municipal, et enfin le tribunal administratif du Land",
       en: "the mayor (or the magistrate in statutory cities), then, depending on the Land, an appeal to the municipal council, and finally the Land's administrative court",
       nl: "de burgemeester (of de magistraat in statutaire steden), daarna, naargelang het Land, een beroep bij de gemeenteraad, en ten slotte de bestuursrechter van het Land",
-      de: "die Landesbehörde oder die Gemeinde nach dem anwendbaren Baurecht, dann das Landesverwaltungsgericht",
+      de: "der Bürgermeister (bzw. der Magistrat in Statutarstädten), dann, je nach Land, eine Berufung an den Gemeinderat und schließlich das Landesverwaltungsgericht",
     },
     windows: {},
     deadlines: [
