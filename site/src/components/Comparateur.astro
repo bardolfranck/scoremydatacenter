@@ -145,22 +145,22 @@ const t = copie({
   nl: {
   titre: "Op welke projecten lijkt dit project?",
   lede: "Kies een site of een project. Wij vergelijken alleen bij vergelijkbare OMVANG en ACTIVITEIT — zelfde ordegrootte van vermogen, zelfde type exploitant — en zoeken dan, binnen die groep, de sites waarvan het gebied het meest op het zijne lijkt.",
-  pays: "Land",
+  pays: "Land", recherche: "Gemeente, naam van de site of exploitant",
   placeholder: "Bijv. Marseille, Equinix, Slough…",
   vues: ["Geografische kaart", "Gelijkenisweergave", "Tabel"],
-  devenus: "Wat er is geworden van deze",
-  comparables: "De vergelijkbare sites",
+  devenus: "Wat er is geworden van deze", projets: "sites",
+  comparables: "De vergelijkbare sites", ordre: "volgorde niet betekenisvol",
   aucun: "Geen vergelijkbare sites voor deze site.",
   aucunDetail: "Ofwel ontbreken ons zijn vermogen of zijn type exploitant — en dan weigeren wij het op geografie alleen met een andere site te vergelijken —, ofwel telt geen enkele site van zijn omvang en activiteit het mee onder zijn eigen buren. Wij tonen liever niets dan een vergelijking die wij niet zouden kunnen verdedigen.",
-  identique: "Identiek aan",
-  rapproche: "Brengt het dichter bij",
-  varPartagees: "gedeelde variabelen",
+  identique: "Identiek aan", surLes: "op de", varObs: "variabelen die bij beide zijn waargenomen",
+  rapproche: "Brengt het dichter bij", separe: "Wat ze onderscheidt",
+  varPartagees: "gedeelde variabelen", ouvrirFiche: "Elke naam opent zijn fiche in een nieuw tabblad.",
   piliers: { energy: "Energie", water: "Water", land_biodiversity: "Grond", local_impact: "Lokaal", transparency_governance: "Transpar." },
   pilierNational: "nationaal cijfer — hetzelfde voor alle beoordeelde sites in dit land",
   pilierMince: "te weinig beoordeelde sites in dit land om vast te stellen of dit cijfer deze onderscheidt",
   pilierAbsent: "geen cijfer voor deze pijler",
   pilierLegende: "De pijlerkolommen dragen de letter van elk deelcijfer. Een grijze letter onderscheidt deze site niet: ze geldt voor het hele land.",
-  exploitant: "Exploitant",
+  exploitant: "Exploitant", operateurInconnu: "niet geïdentificeerd",
   noteProbable: "Waarschijnlijk cijfer — het dossier is onvolledig, het cijfer kan nog verschuiven binnen het venster {f}.",
   chargement: "Weergave laden…",
   ecartPuissance: "vermogensverschil binnen dezelfde ordegrootte.",
@@ -171,8 +171,8 @@ const t = copie({
   portee: "Deze telling beschrijft díe sites. Ze zegt niets over wat er zal gebeuren met",
   axes: "De assen zijn niet interpreteerbaar; alleen de lokale structuur is dat.",
   molette: "Scrollwiel om te zoomen · klik om de fiche te openen",
-  fond: "sites van het land",
-  familles: "families",
+  fond: "sites van het land", votre: "Kruis: de startsite", couleur: "Kleur: cijfer A–E",
+  familles: "families", horsFamille: "sites buiten een familie",
   avertissement: "De selectie werkt op de gedocumenteerde variabelen van elke site: hoe breder de documentatie, hoe fijner de selectie.",
   ici: "Hier berusten de vergelijkingen op",
   variablesCommunes: "gemeenschappelijke variabelen",
@@ -197,6 +197,8 @@ const t = copie({
 // `config/stats.ts`, et cette table-ci lui échappait. Deux listes pour une question : la
 // seconde finit toujours par être celle qu'on oublie (cf. l'avertissement en tête de
 // config/operator.ts, où la même question avait quatre réponses divergentes).
+// Le deux-points du gabarit client : l'espace avant est une typographie FRANÇAISE.
+const dp = deuxPoints(lang);
 const nomPays = (c: string) => COUNTRY_NAMES[c]?.[lang] ?? c;
 
 const dispos = index.pays.map((p: any) => ({ ...p, nom: nomPays(p.pays) }))
@@ -263,7 +265,7 @@ const locale = LOCALE[lang];
   )}
 </section>
 
-<script define:vars={{ lang, pays, outlines, plotlyUrl, regles, locale, t, dispos }}>
+<script define:vars={{ lang, pays, outlines, plotlyUrl, regles, locale, t, dispos, dp }}>
   const $ = (s) => document.querySelector(s);
   const GC = { A: "#0a7046", B: "#79b03a", C: "#f0c419", D: "#e8701c", E: "#8a1a10" };
   const gcol = (g) => GC[g] || "#8fa0b3";
@@ -408,8 +410,8 @@ const locale = LOCALE[lang];
             </div>
             <p>${x.indiscernables
                 ? `<b>${t.identique} ${a.nom}</b> ${t.surLes} ${x.variables_partagees} ${t.varObs}.`
-                : `${t.rapproche} ${a.nom} : <b>${x.rapprochent.join("</b>, <b>")}</b>.`}
-               ${x.separent.length ? `<br>${t.separe} : <b>${x.separent.join("</b>, <b>")}</b>.` : ""}
+                : `${t.rapproche} ${a.nom}${dp} <b>${x.rapprochent.join("</b>, <b>")}</b>.`}
+               ${x.separent.length ? `<br>${t.separe}${dp} <b>${x.separent.join("</b>, <b>")}</b>.` : ""}
                ${gap && gap >= 5 ? `<span class="cmp-gap">⚠ ${gap.toFixed(0)}× ${t.ecartPuissance}</span>` : ""}
             </p></div>`;
         }).join("")}

@@ -310,7 +310,16 @@ export function pluriel(
  * EMPÊCHE la page d'exister, et le bandeau de préviz dit lesquels sont encore en anglais.
  */
 export function copie<T>(table: Record<string, T>, lang: string): T {
-  return table[lang] ?? table.en;
+  const bloc = table[lang];
+  // 🔴 BLOC PRÉSENT MAIS INCOMPLET (2026-12-03). Le comparateur néerlandais avait 50 clés
+  // sur 61 : `t.projets` rendait `undefined`, et la page servait « Wat er is geworden van
+  // deze 5 undefined » — sans erreur. Un bloc absent se replie (ci-dessus) ; un bloc PRÉSENT
+  // doit être complet, et le build s'arrête sinon, au lieu de servir le trou.
+  if (bloc && typeof bloc === "object" && table.fr && typeof table.fr === "object") {
+    const manque = Object.keys(table.fr as object).filter((k) => !(k in (bloc as object)));
+    if (manque.length) throw new Error(`copie(${lang}) : ${manque.length} clé(s) absente(s) du bloc ${lang} — ${manque.join(", ")}`);
+  }
+  return bloc ?? table.en;
 }
 
 /**
