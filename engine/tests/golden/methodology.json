@@ -1,7 +1,7 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "status": "draft",
-  "published_at": "2026-12-03",
+  "published_at": "2026-12-04",
   "pillars": [
     {
       "id": "energy",
@@ -965,10 +965,10 @@
         "de": "Technologische Gefahr / Seveso-Betriebe in der Umgebung"
       },
       "description": {
-        "fr": "La présence de sites industriels dangereux (Seveso) à proximité, qui ajoutent un risque au voisinage.",
-        "en": "The presence of hazardous industrial sites (Seveso) nearby, adding risk to the surroundings.",
-        "nl": "De aanwezigheid van gevaarlijke industriële sites (Seveso) in de buurt, die risico aan de omgeving toevoegen.",
-        "de": "Das Vorhandensein gefährlicher Industriebetriebe (Seveso, Störfallbetriebe) in der Nähe, die das Risiko für die Umgebung erhöhen."
+        "fr": "La présence de sites industriels dangereux (Seveso) à proximité, ou l'inclusion du site dans le périmètre réglementaire d'un plan de prévention des risques technologiques (PPRT), qui ajoutent un risque au voisinage.",
+        "en": "The presence of hazardous industrial sites (Seveso) nearby, or the site lying inside the regulatory zone of a technological-risk prevention plan (PPRT), adding risk to the surroundings.",
+        "nl": "De aanwezigheid van gevaarlijke industriële sites (Seveso) in de buurt, of de ligging van de site binnen de reglementaire zone van een preventieplan voor technologische risico's (PPRT), die risico aan de omgeving toevoegen.",
+        "de": "Das Vorhandensein gefährlicher Industriebetriebe (Seveso, Störfallbetriebe) in der Nähe oder die Lage des Standorts innerhalb der Regelungszone eines Plans zur Vorbeugung technologischer Risiken (PPRT), die das Risiko für die Umgebung erhöhen."
       },
       "pillar": "local_impact",
       "weight_in_pillar": 0.1,
@@ -986,12 +986,13 @@
         "categories": {
           "none_within_5km": 100,
           "seveso_low_within_5km": 60,
-          "seveso_high_within_2km": 20
+          "seveso_high_within_2km": 20,
+          "in_pprt_perimeter": 20
         }
       },
       "threshold_basis": {
         "type": "editorial_choice",
-        "rationale": "PROVISIONAL — distance bands to be anchored to Seveso safety-perimeter practice in phase 5."
+        "rationale": "PROVISIONAL — distance bands to be anchored to Seveso safety-perimeter practice in phase 5. v0.7.0: in_pprt_perimeter = official regulatory zoning (Géorisques GASPAR); takes precedence over the distance bands when the site lies inside a PPRT zone; a PPRT also covers installations outside the Seveso register (e.g. military pyrotechnics). Unreadable zoning keeps the current band."
       },
       "calibration_status": "calibrated"
     },

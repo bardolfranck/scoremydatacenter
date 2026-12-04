@@ -298,7 +298,7 @@ def _frictions(dc: dict) -> int:
         + (v("E3") in ("critical", "high"))
         + (v("W1") in ("high", "zre_or_crisis"))
         + (v("F1") in ("adjacent_under_1km", "overlap"))
-        + (v("L3") == "seveso_high_within_2km")
+        + (v("L3") in ("seveso_high_within_2km", "in_pprt_perimeter"))
     )
 
 

@@ -162,6 +162,8 @@ export const VALEURS: Record<string, Record<string, Libelle>> = {
     none_within_5km: L("aucun site à risque technologique recensé dans un rayon de 5 km, à notre connaissance", "no technological-risk site on record within 5 km, to our knowledge", "geen industriële risicosite geregistreerd binnen een straal van 5 km, voor zover ons bekend", "keine Anlage mit technologischem Risiko im Umkreis von 5 km erfasst, nach unserem Kenntnisstand"),
     seveso_low_within_5km: L("un établissement Seveso recensé à moins de 5 km", "a Seveso establishment on record within 5 km", "een Seveso-inrichting geregistreerd binnen 5 km", "ein Seveso-Betrieb (Störfallbetrieb) in weniger als 5 km erfasst"),
     seveso_high_within_2km: L("un établissement Seveso seuil haut recensé à moins de 2 km", "an upper-tier Seveso establishment on record within 2 km", "een Seveso-inrichting met hoge drempel geregistreerd binnen 2 km", "ein Seveso-Betrieb der oberen Klasse in weniger als 2 km erfasst"),
+    // v0.7.0 (2026-12-04) : zonage réglementaire officiel, prioritaire sur les bandes de distance.
+    in_pprt_perimeter: L("dans le périmètre réglementaire d'un PPRT (plan de prévention des risques technologiques)", "inside a technological-risk prevention plan (PPRT) zone", "binnen de reglementaire zone van een preventieplan voor technologische risico's (PPRT)", "innerhalb der Regelungszone eines Plans zur Vorbeugung technologischer Risiken (PPRT)"),
   },
   L5: {
     documented_significant: L("retombées fiscales documentées", "documented tax revenue", "gedocumenteerde belastingopbrengsten", "belegte Steuereinnahmen"),
