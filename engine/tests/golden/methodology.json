@@ -992,7 +992,7 @@
       },
       "threshold_basis": {
         "type": "editorial_choice",
-        "rationale": "PROVISIONAL — distance bands to be anchored to Seveso safety-perimeter practice in phase 5. v0.7.0: in_pprt_perimeter = official regulatory zoning (Géorisques GASPAR); takes precedence over the distance bands when the site lies inside a PPRT zone; a PPRT also covers installations outside the Seveso register (e.g. military pyrotechnics). Unreadable zoning keeps the current band."
+        "rationale": "PROVISIONAL — distance bands to be anchored to Seveso safety-perimeter practice in phase 5. Tier-aware (errata 2026-12-04): seveso_high_within_2km requires an UPPER-tier establishment within 2 km; otherwise any Seveso establishment (upper or lower tier) within 5 km gives seveso_low_within_5km; none_within_5km only under a register that enumerates. An unknown tier within 2 km keeps the served value (never scored up by a data gap). v0.7.0: in_pprt_perimeter = official regulatory zoning (Géorisques GASPAR); takes precedence over the distance bands when the site lies inside a PPRT zone; a PPRT also covers installations outside the Seveso register (e.g. military pyrotechnics). Unreadable zoning keeps the current band."
       },
       "calibration_status": "calibrated"
     },
