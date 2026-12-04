@@ -344,10 +344,10 @@ export const CH: ProcedureCountry = {
         },
         {
           text: {
-            fr: "En cas d'urgence particulière, l'autorité peut ramener ce délai à quarante-huit heures.",
-            en: "In cases of particular urgency the authority may cut that period to forty-eight hours.",
-            nl: "Bij bijzondere spoed kan de autoriteit deze termijn terugbrengen tot achtenveertig uur.",
-            de: "In besonders dringlichen Fällen kann die Behörde diese Frist auf achtundvierzig Stunden verkürzen.",
+            fr: "En cas d'urgence particulière, l'autorité qui rend la décision peut abréger ce délai de 20 jours, jusqu'à quarante-huit heures au minimum.",
+            en: "In cases of particular urgency the authority issuing the decision may shorten this 20-day period, down to forty-eight hours at the least.",
+            nl: "Bij bijzondere spoed kan de autoriteit die het besluit neemt deze termijn van 20 dagen inkorten, tot minimaal achtenveertig uur.",
+            de: "In besonders dringlichen Fällen kann die anordnende Behörde diese Frist von 20 Tagen bis auf achtundvierzig Stunden abkürzen.",
           },
           cite: "SHR 172.200, Art. 20 Abs. 2",
           url: "https://www.rechtsbuch.sh.ch/app/de/texts_of_law/172.200",

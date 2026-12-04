@@ -125,7 +125,7 @@ export const RICH_FR: Record<string, RichBlock> = {
       },
       {
         lead: "Pendant l'instruction : l'enquête publique.",
-        body: "Pour les projets soumis à évaluation environnementale, elle dure au minimum 30 jours (code de l'environnement, art. L.123-9)<sup><a href='#src-your-rights-3'>3</a></sup>. Chacun — habitant ou non de la commune — peut déposer des observations écrites, en mairie ou en ligne. Elles sont versées au dossier et le commissaire enquêteur y répond dans son rapport.",
+        body: "Pour les projets soumis à évaluation environnementale, elle dure au minimum 30 jours (code de l'environnement, art. L.123-9)<sup><a href='#src-your-rights-3'>3</a></sup>. Chacun — habitant ou non de la commune — peut déposer des observations écrites, en mairie ou en ligne. Elles sont versées au dossier, et le commissaire enquêteur les examine dans son rapport, avec les éventuelles réponses du responsable du projet (code de l'environnement, art. R. 123-19)<sup><a href='#src-your-rights-7'>7</a></sup>.",
       },
       {
         lead: "Cas particulier depuis mai 2026.",
@@ -163,6 +163,7 @@ export const RICH_FR: Record<string, RichBlock> = {
       { label: "Code de l'environnement, art. R. 181-50 — délai de recours des tiers, deux mois (décret n° 2024-423 du 10 mai 2024)", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
       { label: "Code de l'environnement, art. R. 181-52 — réclamation auprès du préfet à compter de la mise en service", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
       { label: "Code de l'environnement, art. L. 514-6, III — irrecevabilité des tiers installés après l'affichage", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000006176598" },
+      { label: "Code de l'environnement, art. R. 123-19 — rapport du commissaire enquêteur", url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049913413" },
     ],
   },
 
@@ -340,7 +341,7 @@ export const RICH_EN: Record<string, RichBlock> = {
       },
       {
         lead: "During review: the public inquiry.",
-        body: "For projects subject to environmental assessment it lasts at least 30 days (environment code, art. L.123-9)<sup><a href='#src-your-rights-3'>3</a></sup>. Anyone — resident of the municipality or not — can file written observations, at the town hall or online. They join the file and the inquiry commissioner responds to them in the report.",
+        body: "For projects subject to environmental assessment it lasts at least 30 days (environment code, art. L.123-9)<sup><a href='#src-your-rights-3'>3</a></sup>. Anyone — resident of the municipality or not — can file written observations, at the town hall or online. They join the file, and the inquiry commissioner examines them in the report, together with any replies from the project developer (environment code, art. R. 123-19)<sup><a href='#src-your-rights-7'>7</a></sup>.",
       },
       {
         lead: "A special case since May 2026.",
@@ -375,6 +376,7 @@ export const RICH_EN: Record<string, RichBlock> = {
       { label: "Environment code, art. R. 181-50 — third-party appeal window, two months (decree no. 2024-423 of 10 May 2024)", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
       { label: "Environment code, art. R. 181-52 — claim to the préfet from entry into service", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
       { label: "Environment code, art. L. 514-6, III — third parties settling after the posting are inadmissible", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000006176598" },
+      { label: "Environment code, art. R. 123-19 — inquiry commissioner's report", url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049913413" },
     ],
   },
 
@@ -552,7 +554,7 @@ export const RICH_NL: Record<string, RichBlock> = {
       },
       {
         lead: "Tijdens de behandeling: de inspraak.",
-        body: "Voor projecten met een milieubeoordeling duurt de Franse <em>enquête publique</em> minstens 30 dagen (Franse milieuwet, art. L.123-9)<sup><a href='#src-your-rights-3'>3</a></sup>. Iedereen — inwoner van de gemeente of niet — kan schriftelijke opmerkingen indienen, op het gemeentehuis of online. Ze worden bij het dossier gevoegd en de onderzoekscommissaris beantwoordt ze in zijn rapport.",
+        body: "Voor projecten met een milieubeoordeling duurt de Franse <em>enquête publique</em> minstens 30 dagen (Franse milieuwet, art. L.123-9)<sup><a href='#src-your-rights-3'>3</a></sup>. Iedereen — inwoner van de gemeente of niet — kan schriftelijke opmerkingen indienen, op het gemeentehuis of online. Ze worden bij het dossier gevoegd, en de onderzoekscommissaris bespreekt ze in zijn rapport, samen met eventuele antwoorden van de projectontwikkelaar (Franse milieuwet, art. R. 123-19)<sup><a href='#src-your-rights-7'>7</a></sup>.",
       },
       {
         lead: "Een bijzonder geval sinds mei 2026.",
@@ -581,6 +583,7 @@ export const RICH_NL: Record<string, RichBlock> = {
       { label: "Franse milieuwet, art. R. 181-50 — beroepstermijn voor derden, twee maanden (decreet nr. 2024-423 van 10 mei 2024)", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
       { label: "Franse milieuwet, art. R. 181-52 — klacht bij de prefect vanaf de ingebruikname", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
       { label: "Franse milieuwet, art. L. 514-6, III — derden die zich ná de aanplakking vestigen zijn niet-ontvankelijk", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000006176598" },
+      { label: "Franse milieuwet, art. R. 123-19 — rapport van de onderzoekscommissaris", url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049913413" },
     ],
   },
 
@@ -762,7 +765,7 @@ export const RICH_DE: Record<string, RichBlock> = {
       },
       {
         lead: "Während der Prüfung: das öffentliche Beteiligungsverfahren (enquête publique).",
-        body: "Bei Projekten, die einer Umweltprüfung unterliegen, dauert sie mindestens 30 Tage (code de l'environnement, Art. L.123-9)<sup><a href='#src-your-rights-3'>3</a></sup>. Jede Person – ob Einwohner der Gemeinde oder nicht – kann schriftliche Stellungnahmen einreichen, im Rathaus oder online. Sie werden zu den Unterlagen genommen, und der Untersuchungsbeauftragte (commissaire enquêteur) antwortet darauf in seinem Bericht.",
+        body: "Bei Projekten, die einer Umweltprüfung unterliegen, dauert sie mindestens 30 Tage (code de l'environnement, Art. L.123-9)<sup><a href='#src-your-rights-3'>3</a></sup>. Jede Person – ob Einwohner der Gemeinde oder nicht – kann schriftliche Stellungnahmen einreichen, im Rathaus oder online. Sie werden zu den Unterlagen genommen, und der Untersuchungsbeauftragte (commissaire enquêteur) prüft sie in seinem Bericht, zusammen mit etwaigen Erwiderungen des Projektträgers (code de l'environnement, Art. R. 123-19)<sup><a href='#src-your-rights-7'>7</a></sup>.",
       },
       {
         lead: "Sonderfall seit Mai 2026.",
@@ -790,6 +793,7 @@ export const RICH_DE: Record<string, RichBlock> = {
       { label: "Code de l'environnement, Art. R. 181-50 – Rechtsbehelfsfrist für Dritte, zwei Monate (Dekret Nr. 2024-423 vom 10. Mai 2024)", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
       { label: "Code de l'environnement, Art. R. 181-52 – Beschwerde beim Präfekten ab der Inbetriebnahme", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
       { label: "Code de l'environnement, Art. L. 514-6, III – Unzulässigkeit für Dritte, die sich nach dem Aushang ansiedeln", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000006176598" },
+      { label: "Code de l'environnement, Art. R. 123-19 – Bericht des Untersuchungsbeauftragten (commissaire enquêteur)", url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049913413" },
     ],
   },
 

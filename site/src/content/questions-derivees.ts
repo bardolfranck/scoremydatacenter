@@ -95,10 +95,10 @@ export const VERBES: Record<StadeProjet, { fr: string; en: string; nl?: string; 
     de: "jetzt zu erfragen, vor Einreichung des Antrags",
   },
   permitting: {
-    fr: "à verser à l'enquête — une observation écrite entre au dossier et appelle une réponse",
-    en: "to put to the inquiry — a written observation enters the file and requires an answer",
-    nl: "in te brengen tijdens de inspraak — een schriftelijke opmerking komt in het dossier en vraagt om een antwoord",
-    de: "im Beteiligungsverfahren einzubringen – eine schriftliche Stellungnahme wird Teil der Unterlagen und erfordert eine Antwort",
+    fr: "à verser à l'enquête : une observation écrite entre au dossier et doit être examinée dans la procédure",
+    en: "to put to the inquiry: a written observation enters the file and must be examined in the procedure",
+    nl: "in te brengen tijdens de inspraak: een schriftelijke opmerking komt in het dossier en moet in de procedure worden behandeld",
+    de: "im Beteiligungsverfahren einzubringen: Eine schriftliche Stellungnahme wird Teil der Unterlagen und muss im Verfahren geprüft werden",
   },
   under_construction: {
     fr: "à exiger au titre des prescriptions : l'autorisation est délivrée, le chantier a commencé",

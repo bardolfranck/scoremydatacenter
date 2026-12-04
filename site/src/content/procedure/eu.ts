@@ -39,10 +39,10 @@ export const EU: ProcedureJurisdiction = {
   deadlines: [
     {
       text: {
-        fr: "Une fois l'autorisation délivrée ou refusée, son contenu, ses prescriptions et les motifs qui la fondent doivent être rendus publics — y compris la façon dont les observations du public ont été prises en compte.",
-        en: "Once consent is granted or refused, its content, its conditions and the reasons behind it must be made public — including how the public's comments were taken into account.",
-        nl: "Zodra de vergunning is verleend of geweigerd, moeten de inhoud, de voorschriften en de motivering openbaar worden gemaakt — met inbegrip van de manier waarop de opmerkingen van het publiek zijn meegewogen.",
-        de: "Sobald die Genehmigung erteilt oder versagt ist, müssen ihr Inhalt, ihre Auflagen und die Gründe, auf denen sie beruht, öffentlich bekannt gemacht werden – einschließlich der Art und Weise, wie die Stellungnahmen der Öffentlichkeit berücksichtigt wurden.",
+        fr: "Pour les projets soumis à évaluation environnementale, une fois l'autorisation délivrée ou refusée, son contenu, ses prescriptions et les motifs qui la fondent doivent être rendus publics — y compris la façon dont les observations du public ont été prises en compte.",
+        en: "For projects subject to environmental assessment, once consent is granted or refused, its content, its conditions and the reasons behind it must be made public — including how the public's comments were taken into account.",
+        nl: "Voor projecten met een milieubeoordeling geldt: zodra de vergunning is verleend of geweigerd, moeten de inhoud, de voorschriften en de motivering openbaar worden gemaakt — met inbegrip van de manier waarop de opmerkingen van het publiek zijn meegewogen.",
+        de: "Bei Projekten, die einer Umweltverträglichkeitsprüfung unterliegen, gilt: Sobald die Genehmigung erteilt oder versagt ist, müssen ihr Inhalt, ihre Auflagen und die Gründe, auf denen sie beruht, öffentlich bekannt gemacht werden – einschließlich der Art und Weise, wie die Stellungnahmen der Öffentlichkeit berücksichtigt wurden.",
       },
       cite: "Directive 2011/92/UE, art. 9(1)",
       url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011L0092-20140515",
@@ -50,10 +50,10 @@ export const EU: ProcedureJurisdiction = {
     },
     {
       text: {
-        fr: "Le public concerné a droit à un recours devant un tribunal pour contester la légalité de la décision, sur le fond comme sur la procédure. Le délai, lui, est fixé par chaque État — c'est la ligne nationale qu'il faut lire.",
-        en: "The public concerned has a right of review before a court to challenge the decision's legality, on substance and on procedure. The deadline itself is set by each State — that is the national line to read.",
-        nl: "Het betrokken publiek heeft recht op beroep bij een rechter om de rechtmatigheid van het besluit aan te vechten, op de inhoud én op de procedure. De termijn wordt door elke staat zelf bepaald — dat is de nationale lijn die u moet lezen.",
-        de: "Die betroffene Öffentlichkeit hat das Recht, die Rechtmäßigkeit der Entscheidung in materieller wie in verfahrensrechtlicher Hinsicht vor Gericht anzufechten. Die Frist dafür legt jedoch jeder Staat selbst fest – das ist die nationale Angabe, die man lesen muss.",
+        fr: "Pour ces projets, le public concerné qui justifie d'un intérêt suffisant ou d'une atteinte à un droit peut former un recours devant un tribunal pour contester la légalité de la décision, sur le fond comme sur la procédure. Le délai, lui, est fixé par chaque État — c'est la ligne nationale qu'il faut lire.",
+        en: "For these projects, members of the public concerned who have a sufficient interest or maintain the impairment of a right may seek review before a court to challenge the decision's legality, on substance and on procedure. The deadline itself is set by each State — that is the national line to read.",
+        nl: "Voor deze projecten kan het betrokken publiek dat een voldoende belang heeft of een rechtsaantasting aanvoert, beroep instellen bij een rechter om de rechtmatigheid van het besluit aan te vechten, op de inhoud én op de procedure. De termijn wordt door elke staat zelf bepaald — dat is de nationale lijn die u moet lezen.",
+        de: "Bei diesen Projekten können Mitglieder der betroffenen Öffentlichkeit, die ein ausreichendes Interesse haben oder eine Rechtsverletzung geltend machen, die Rechtmäßigkeit der Entscheidung in materieller wie in verfahrensrechtlicher Hinsicht vor Gericht anfechten. Die Frist dafür legt jedoch jeder Staat selbst fest – das ist die nationale Angabe, die man lesen muss.",
       },
       cite: "Directive 2011/92/UE, art. 11(1)",
       url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011L0092-20140515",

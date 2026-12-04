@@ -98,7 +98,7 @@ const FR = {
     aria: "Notre manifeste",
     line1: "Un critique note un film sans l'accord du studio. Un journaliste publie son enquête sans celui de ceux qu'elle dérange. ScoreMyDataCenter s'inscrit dans cette tradition : la liberté de critique et la contribution au débat d'intérêt général.",
     contractLead: "Notre contrat en échange :",
-    contract: "une méthode publique, des faits sourcés, des mots mesurés, et un droit permanent à la correction et à la réponse.",
+    contract: "une méthode publique, des faits sourcés, des mots mesurés, et un espace permanent de correction et de réponse, ouvert volontairement.",
     link: "Lire pourquoi",
   },
   mattersTitle: "Pourquoi ça compte",
@@ -310,7 +310,7 @@ const FR = {
     },
     {
       q: "Pourquoi nous publions sans demander la permission",
-      a: "Un critique note un film sans l'accord du studio. Un journaliste publie son enquête sans celui de ceux qu'elle dérange. ScoreMyDataCenter s'inscrit dans cette tradition : la liberté de critique et la contribution au débat d'intérêt général. La note relève de la liberté de critique ; sa solidité dépend de la transparence de la méthode, de la qualité des sources et de la mesure des mots. Nous ne demandons pas la permission de publier une évaluation indépendante. En échange, nous nous imposons une méthode publique, des faits sourcés, des mots mesurés et un droit permanent à la correction et à la réponse.",
+      a: "Un critique note un film sans l'accord du studio. Un journaliste publie son enquête sans celui de ceux qu'elle dérange. ScoreMyDataCenter s'inscrit dans cette tradition : la liberté de critique et la contribution au débat d'intérêt général. La note relève de la liberté de critique ; sa solidité dépend de la transparence de la méthode, de la qualité des sources et de la mesure des mots. Nous ne demandons pas la permission de publier une évaluation indépendante. En échange, nous nous imposons une méthode publique, des faits sourcés, des mots mesurés et un espace permanent de correction et de réponse, ouvert volontairement.",
     },
     {
       q: "Et si une donnée est inexacte, ou si l'opérateur n'est pas d'accord ?",
@@ -426,7 +426,7 @@ const EN: typeof FR = {
     aria: "Our manifesto",
     line1: "A critic reviews a film without the studio's approval. A journalist publishes an investigation without the consent of those it disturbs. ScoreMyDataCenter belongs to that tradition: freedom of criticism and contribution to the public-interest debate.",
     contractLead: "Our contract in return:",
-    contract: "a public method, sourced facts, measured words, and a permanent right to correction and response.",
+    contract: "a public method, sourced facts, measured words, and a permanent space for correction and response, opened voluntarily.",
     link: "Read why",
   },
   mattersTitle: "Why it matters",
@@ -618,7 +618,7 @@ const EN: typeof FR = {
     },
     {
       q: "Why we publish without asking permission",
-      a: "A critic reviews a film without the studio's approval. A journalist publishes an investigation without the consent of those it disturbs. ScoreMyDataCenter belongs to that tradition: freedom of criticism and contribution to the public-interest debate. The grade is an exercise of the freedom of criticism; its strength rests on the transparency of the method, the quality of the sources and the restraint of the words. We do not ask permission to publish an independent assessment. In return, we hold ourselves to a public method, sourced facts, measured words, and a permanent right to correction and response.",
+      a: "A critic reviews a film without the studio's approval. A journalist publishes an investigation without the consent of those it disturbs. ScoreMyDataCenter belongs to that tradition: freedom of criticism and contribution to the public-interest debate. The grade is an exercise of the freedom of criticism; its strength rests on the transparency of the method, the quality of the sources and the restraint of the words. We do not ask permission to publish an independent assessment. In return, we hold ourselves to a public method, sourced facts, measured words, and a permanent space for correction and response, opened voluntarily.",
     },
     {
       q: "What if a data point is wrong, or the operator disagrees?",
@@ -741,7 +741,7 @@ const NL: typeof FR = {
     aria: "Ons manifest",
     line1: "Een criticus beoordeelt een film zonder toestemming van de studio. Een journalist publiceert zijn onderzoek zonder die van wie het stoort. ScoreMyDataCenter staat in die traditie: de vrijheid van kritiek en de bijdrage aan het publieke debat.",
     contractLead: "Ons contract in ruil:",
-    contract: "een openbare methode, gedocumenteerde feiten, afgewogen woorden, en een permanent recht op correctie en weerwoord.",
+    contract: "een openbare methode, gedocumenteerde feiten, afgewogen woorden, en een permanente ruimte voor correctie en weerwoord, vrijwillig opengesteld.",
     link: "Lees waarom",
   },
   mattersTitle: "Waarom het telt",
@@ -933,7 +933,7 @@ const NL: typeof FR = {
     },
     {
       q: "Waarom we publiceren zonder toestemming te vragen",
-      a: "Een criticus beoordeelt een film zonder akkoord van de studio. Een journalist publiceert zijn onderzoek zonder dat van wie het stoort. ScoreMyDataCenter staat in die traditie: de vrijheid van kritiek en de bijdrage aan het publieke debat. Het cijfer valt onder de vrijheid van kritiek; zijn soliditeit hangt af van de transparantie van de methode, de kwaliteit van de bronnen en de afgewogenheid van de woorden. We vragen geen toestemming om een onafhankelijke beoordeling te publiceren. In ruil leggen we onszelf een openbare methode op, gedocumenteerde feiten, afgewogen woorden en een permanent recht op correctie en weerwoord.",
+      a: "Een criticus beoordeelt een film zonder akkoord van de studio. Een journalist publiceert zijn onderzoek zonder dat van wie het stoort. ScoreMyDataCenter staat in die traditie: de vrijheid van kritiek en de bijdrage aan het publieke debat. Het cijfer valt onder de vrijheid van kritiek; zijn soliditeit hangt af van de transparantie van de methode, de kwaliteit van de bronnen en de afgewogenheid van de woorden. We vragen geen toestemming om een onafhankelijke beoordeling te publiceren. In ruil leggen we onszelf een openbare methode op, gedocumenteerde feiten, afgewogen woorden en een permanente ruimte voor correctie en weerwoord, vrijwillig opengesteld.",
     },
     {
       q: "En als een gegeven onjuist is, of de exploitant het er niet mee eens is?",
@@ -1058,7 +1058,7 @@ const DE: typeof FR = {
     aria: "Unser Manifest",
     line1: "Eine Kritikerin bewertet einen Film ohne Zustimmung des Studios. Ein Journalist veröffentlicht seine Recherche ohne Zustimmung derer, die sie stört. ScoreMyDataCenter steht in dieser Tradition: der Freiheit der Kritik und dem Beitrag zur Debatte von allgemeinem Interesse.",
     contractLead: "Unsere Gegenleistung:",
-    contract: "eine öffentliche Methode, belegte Fakten, maßvolle Worte und ein dauerhaftes Recht auf Korrektur und Gegendarstellung.",
+    contract: "eine öffentliche Methode, belegte Fakten, maßvolle Worte und ein dauerhafter, freiwillig eröffneter Raum für Richtigstellung und Stellungnahme.",
     link: "Lesen, warum",
   },
   mattersTitle: "Warum es wichtig ist",
@@ -1136,7 +1136,7 @@ const DE: typeof FR = {
   principles: [
     { title: "Öffentliche Methode", body: "Offenes, versioniertes, zitierfähiges Bewertungsraster. Jede Bewertung kann von allen nachvollzogen werden." },
     { title: "Nachvollziehbare Daten", body: "Jeder Wert verweist auf seine Quelle. Angekündigtes wird nie mit Gemessenem vermengt." },
-    { title: "Korrektur und Gegendarstellung des Betreibers", body: "Erscheint eine Angabe unzutreffend? Sie kann mit Quelle gemeldet werden. Nach Prüfung wird das Profil korrigiert und die Änderung datiert. Der Betreiber kann zudem eine Antwort übermitteln, die in einem eigenen Bereich veröffentlicht wird." },
+    { title: "Korrektur und Stellungnahme des Betreibers", body: "Erscheint eine Angabe unzutreffend? Sie kann mit Quelle gemeldet werden. Nach Prüfung wird das Profil korrigiert und die Änderung datiert. Der Betreiber kann zudem eine Antwort übermitteln, die in einem eigenen Bereich veröffentlicht wird." },
     { title: "Unabhängigkeit", body: "Bewertete Einrichtungen bezahlen nie für ihre Bewertung. Kein Einfluss, weder dafür noch dagegen: Die Bewertung folgt der Methode." },
   ],
   scoresTitle: "Zuletzt bewertete Projekte",
@@ -1249,7 +1249,7 @@ const DE: typeof FR = {
     },
     {
       q: "Warum wir veröffentlichen, ohne um Erlaubnis zu bitten",
-      a: "Eine Kritikerin bewertet einen Film ohne Zustimmung des Studios. Ein Journalist veröffentlicht seine Recherche ohne Zustimmung derer, die sie stört. ScoreMyDataCenter steht in dieser Tradition: der Freiheit der Kritik und dem Beitrag zur Debatte von allgemeinem Interesse. Die Bewertung fällt unter die Freiheit der Kritik; ihre Belastbarkeit hängt von der Transparenz der Methode, der Qualität der Quellen und dem Maß der Worte ab. Wir bitten nicht um Erlaubnis, eine unabhängige Bewertung zu veröffentlichen. Im Gegenzug verpflichten wir uns auf eine öffentliche Methode, belegte Fakten, maßvolle Worte und ein dauerhaftes Recht auf Korrektur und Gegendarstellung.",
+      a: "Eine Kritikerin bewertet einen Film ohne Zustimmung des Studios. Ein Journalist veröffentlicht seine Recherche ohne Zustimmung derer, die sie stört. ScoreMyDataCenter steht in dieser Tradition: der Freiheit der Kritik und dem Beitrag zur Debatte von allgemeinem Interesse. Die Bewertung fällt unter die Freiheit der Kritik; ihre Belastbarkeit hängt von der Transparenz der Methode, der Qualität der Quellen und dem Maß der Worte ab. Wir bitten nicht um Erlaubnis, eine unabhängige Bewertung zu veröffentlichen. Im Gegenzug verpflichten wir uns auf eine öffentliche Methode, belegte Fakten, maßvolle Worte und einen dauerhaften, freiwillig eröffneten Raum für Richtigstellung und Stellungnahme.",
     },
     {
       q: "Und wenn eine Angabe unzutreffend ist oder der Betreiber nicht einverstanden ist?",

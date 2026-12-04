@@ -222,7 +222,7 @@ export const DE_ABOUT = {
   aboutPledges: [
     { icon: "verify", text: "<strong>Unabhängig</strong>: keine Finanzierung durch Betreiber, keine Interessenkonflikte." },
     { icon: "publish", text: "<strong>Öffentlich</strong>: Methode, Quellen und Bewertungen für alle zugänglich." },
-    { icon: "human", text: "<strong>Offen</strong>: Korrekturen und Gegendarstellungen für jedes bewertete Projekt möglich." },
+    { icon: "human", text: "<strong>Offen</strong>: Korrekturen und Stellungnahmen für jedes bewertete Projekt möglich." },
   ],
   founderFacts: [
     { icon: "gradcap", text: "Assoziierter Professor (u. a. Universität Genf) · unabhängiger KI-Experte für die <strong>Europäische Kommission</strong>" },
