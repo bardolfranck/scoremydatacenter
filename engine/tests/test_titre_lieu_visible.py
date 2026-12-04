@@ -72,6 +72,9 @@ COHORTE_NOM_RACCOURCI = {
     "fr-bnp-paribas-centre-de-traitement-informatique-cti-marne-nord",
     "fr-maconnais-beaujolais-agglomeration-mba-et-datavest-capital",
     "fr-sm5-sm6-sm7-credit-mutuel-euro-information-verlinghem",
+    # HU (2026-12-04) : nom officiel suivi de l'adresse entre parenthèses ; le titre le
+    # raccourcit, la page le porte en entier (même cas que TR6/TR7/ME4).
+    "hu-victor-hugo-irodahaz-victor-hugo-u-18-22-budapest-xiii",
     "nl-rijksuniversiteit-groningen-coenraad-bron-center-grouwelerie",
     "us-amazon-data-services-iad-130-iad-131-iad-313-and-dca-072",
     "us-amazon-data-services-inc-iad-12-iad-15-iad-16-iad-76-iad-230",
