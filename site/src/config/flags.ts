@@ -70,6 +70,10 @@ export const COUNTRY_NAME: Record<string, { fr: string; en: string; de?: string 
   SG: { fr: "Singapour", en: "Singapore", de: "Singapur" },
   NZ: { fr: "Nouvelle-Zélande", en: "New Zealand", de: "Neuseeland" },
   AU: { fr: "Australie", en: "Australia", de: "Australien" },
+  // CZ, HU, RO (2026-12-04) : posés AVANT le versement des sondes.
+  CZ: { fr: "Tchéquie", en: "Czechia", de: "Tschechien" },
+  HU: { fr: "Hongrie", en: "Hungary", de: "Ungarn" },
+  RO: { fr: "Roumanie", en: "Romania", de: "Rumänien" },
   FR: { fr: "France", en: "France", de: "Frankreich" }, DE: { fr: "Allemagne", en: "Germany", de: "Deutschland" },
   IT: { fr: "Italie", en: "Italy", de: "Italien" }, BE: { fr: "Belgique", en: "Belgium", de: "Belgien" },
   NL: { fr: "Pays-Bas", en: "Netherlands", de: "Niederlande" }, ES: { fr: "Espagne", en: "Spain", de: "Spanien" },
