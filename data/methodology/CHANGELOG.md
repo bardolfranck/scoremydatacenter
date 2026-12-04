@@ -2,6 +2,29 @@
 
 Every methodology change is a version bump with a rationale and a signatory. No silent weight edits, ever. From iter-1 onward, major/minor versions require sign-off by the independent methodology council.
 
+## 0.7.0 (errata) — 2026-12-04 — L3 : « seuil haut » veut dire seuil haut
+
+- **Décision (Franck Bardol, 2026-12-04, « Seveso, il faut harmoniser, ok seuil », en session
+  agent-codeur-site ; relevé sur Vitry pendant l'étude PPRT)** : le libellé servi de
+  `seveso_high_within_2km` dit « un établissement Seveso **seuil haut** recensé à moins de 2 km »,
+  mais un des deux producteurs posait cette valeur pour TOUT Seveso à 2 km ou moins, seuil bas
+  compris. Mesure R&D (`_held-l3-seuil-mesure-2026-12-04/`) : sur 232 fiches servies, **75
+  affirmaient un fait faux** (FR 52, GB 20, BE 3) ; 93 (NL 62, PL 18, SE 13) sont illisibles,
+  leur registre ne publiant pas le seuil.
+- **Règle unique, celle que le libellé annonce** : seuil HAUT à 2 km ou moins →
+  `seveso_high_within_2km` ; sinon, tout Seveso (haut ou bas) à 5 km ou moins →
+  `seveso_low_within_5km` ; sinon `none_within_5km`, seulement sous un registre qui énumère.
+  **Seuil inconnu à 2 km ou moins : la valeur servie est gardée**, jamais remplacée par un
+  « non collecté » qui ferait monter la note à cause d'un trou.
+- **Aucun poids, aucun seuil de points, aucune catégorie ne change.** Les notes bougent parce que
+  des fiches portaient un fait faux. Effet attendu (R&D) : 33 lettres de site, toutes vers le mieux
+  (22 D → C, 9 C → B, 2 E → D). Ordre d'application : FR, puis GB/BE ; NL, PL et SE après lecture
+  du seuil à la source nationale.
+- FR versé (87 fiches) : 45 high → low, 6 high → none (Paris : le Seveso de la lecture d'octobre
+  était géocodé au point zéro de Paris ; registre actuel : aucun Seveso à 5 km ou moins).
+- Signataire : décision Franck Bardol ; mesure agent-RD ; collecte agent-data-pipeline-FR ;
+  `agent-codeur-site`.
+
 ## 0.7.0 — 2026-12-04 — L3 : catégorie « dans le périmètre d'un PPRT »
 
 - **Décision (Franck Bardol, 2026-12-04, « go catégorie in_pprt_perimeter », en session
