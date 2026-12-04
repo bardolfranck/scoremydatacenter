@@ -103,6 +103,11 @@ export const PROCEDURE: Record<string, ProcedureCountry | null> = {
   // AU (2026-12-03) : même trou déclaré. La procédure relève des États (NSW : EP&A Act 1979 ;
   // VIC, QLD… : leurs propres lois) et n'a pas été lue au TEXTE : rien n'est déclaré.
   AU: null,
+  // CZ, HU, RO (2026-12-04) : membres de l'Union, ils reçoivent le socle européen. Leur DÉLAI
+  // NATIONAL de recours n'a pas été lu au TEXTE : trou déclaré, comme PT.
+  CZ: null,
+  HU: null,
+  RO: null,
 };
 
 /** Pays dont le bloc national complète le socle européen plutôt que de s'y substituer. */
