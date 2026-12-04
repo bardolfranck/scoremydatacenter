@@ -278,6 +278,17 @@
       "confidence": "medium",
       "event": "methodology_change",
       "rationale": "Méthodologie 0.6.0 : L6 (contestation observée) et L7 (position des élus) deviennent informationnels — publiés, hors note ; poids retiré non redistribué. Décision Franck du 2026-12-03 (relecture L6, point 31)."
+    },
+    {
+      "date": "2026-12-04",
+      "methodology_version": "0.7.0",
+      "grades": {
+        "site": "E",
+        "project_process": "insufficient_data"
+      },
+      "confidence": "medium",
+      "event": "methodology_change",
+      "rationale": "Méthodologie 0.7.0 : L3 gagne la catégorie in_pprt_perimeter (zonage PPRT officiel, 20 points), prioritaire sur les bandes Seveso inchangées. Décision Franck du 2026-12-04 (étude PPRT, option 3)."
     }
   ],
   "synthesis": {

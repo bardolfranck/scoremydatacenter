@@ -2,6 +2,32 @@
 
 Every methodology change is a version bump with a rationale and a signatory. No silent weight edits, ever. From iter-1 onward, major/minor versions require sign-off by the independent methodology council.
 
+## 0.7.0 — 2026-12-04 — L3 : catégorie « dans le périmètre d'un PPRT »
+
+- **Décision (Franck Bardol, 2026-12-04, « go catégorie in_pprt_perimeter », en session
+  agent-calibration-ML/R&D ; option 3 de l'étude PPRT, mesurée sur 405 fiches FR,
+  `smdc-newsroom/_held-l3-pprt-etude-2026-12-04-b/`)**.
+- **L3 gagne la catégorie `in_pprt_perimeter` (20 points)**, au même niveau que
+  `seveso_high_within_2km`. Source : zonage réglementaire officiel du plan de prévention des
+  risques technologiques (Géorisques, GASPAR). Elle est **prioritaire** sur les bandes de
+  distance : un site DANS un zonage PPRT prend cette valeur, quelle que soit sa bande Seveso.
+  Zonage illisible (PPRT non numérisé) : la valeur actuelle reste.
+- **Les bandes de distance ne bougent pas.** Un remplacement des bandes par le seul PPRT a été
+  mesuré puis écarté : 35 lettres de site auraient changé, presque toutes vers le mieux, alors
+  qu'un Seveso seuil bas n'a jamais de PPRT et qu'« hors périmètre » ne veut pas dire « sans
+  risque ».
+- **Pourquoi une valeur distincte** : un PPRT couvre aussi des installations hors registre
+  Seveso (pyrotechnie militaire, Toulon). Servir « Seveso seuil haut à moins de 2 km » pour un
+  tel site publierait un fait faux.
+- **Effet mesuré par l'étude (collecte figée, 405 fiches FR)** : libellé changé sur 3 fiches
+  (Toulon, Romans, Vitry), note changée sur 1 (fr-xl360-toulon 60,3 → 55,6, pilier d'impact
+  local C → D, lettre du site C inchangée), 0 lettre de site. Le moteur seul ne change rien au
+  corpus servi : l'effet arrive avec le versement des valeurs par la collecte L3.
+- Règle « plus contraint » (stats) : `in_pprt_perimeter` compte comme une friction, au même
+  titre que `seveso_high_within_2km`.
+- Signataire : décision Franck Bardol ; spécification agent-calibration-ML/R&D ; code
+  `agent-codeur-site`.
+
 ## 0.6.0 — 2026-12-03 — L6/L7 sortent de la note
 
 - **Décision (Franck Bardol, 2026-12-03, « a pour le 2 », en session agent-codeur-site ; relevé par
