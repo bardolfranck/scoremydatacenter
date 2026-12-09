@@ -32,25 +32,32 @@ const PHRASE_FR =
 const PHRASE_EN =
   "Selected by the {wsa}, the UN World Summit's competition committed to the Sustainable Development Goals, as the best digital solution from France in Environment & Green Energy, ScoreMyDataCenter represents France on the world stage in 2027.";
 
+/** NL et DE : traductions validées par Franck (« oui NL DE », 2026-12-09). */
+const PHRASE_NL =
+  "Door de {wsa}, de wedstrijd van de VN-Wereldtop die zich inzet voor de Duurzame Ontwikkelingsdoelen, geselecteerd als beste digitale oplossing van Frankrijk in Milieu en Groene Energie, vertegenwoordigt ScoreMyDataCenter Frankrijk op het wereldtoneel in 2027.";
+const PHRASE_DE =
+  "Von den {wsa}, dem Wettbewerb des UN-Weltgipfels im Dienst der Ziele für nachhaltige Entwicklung, als beste digitale Lösung Frankreichs in Umwelt und grüne Energie ausgewählt, vertritt ScoreMyDataCenter Frankreich 2027 auf der Weltbühne.";
+
 /** Ligne de crédibilité. Accord au féminin en FR, comme la phrase complète (la solution). */
 const LIGNE_FR = "Sélectionnée par une experte nationale indépendante, devant un jury international";
 const LIGNE_EN = "Selected by an independent national expert · now before an international jury";
+const LIGNE_NL = "Geselecteerd door een onafhankelijke nationale expert · nu voor een internationale jury";
+const LIGNE_DE = "Ausgewählt von einer unabhängigen nationalen Expertin · jetzt vor einer internationalen Jury";
 
 type WsaTextes = {
   phrase: string;
-  /** Langue réelle de la phrase (NL/DE n'ont pas de version validée : l'anglais). */
+  /** Langue réelle de la phrase. */
   phraseLang: string;
   ligne: string;
   logoAlt: string;
 };
 const LOGO_ALT = "World Summit Awards — National Nominee 2026";
-const EN: WsaTextes = { phrase: PHRASE_EN, phraseLang: "en", ligne: LIGNE_EN, logoAlt: LOGO_ALT };
 
 export const WSA_TEXTES: Record<LangueDeclaree, WsaTextes> = {
   fr: { phrase: PHRASE_FR, phraseLang: "fr", ligne: LIGNE_FR, logoAlt: LOGO_ALT },
-  en: EN,
-  nl: EN,
-  de: EN,
+  en: { phrase: PHRASE_EN, phraseLang: "en", ligne: LIGNE_EN, logoAlt: LOGO_ALT },
+  nl: { phrase: PHRASE_NL, phraseLang: "nl", ligne: LIGNE_NL, logoAlt: LOGO_ALT },
+  de: { phrase: PHRASE_DE, phraseLang: "de", ligne: LIGNE_DE, logoAlt: LOGO_ALT },
 };
 
 export function wsaTextes(lang: LangueDeclaree): WsaTextes {
