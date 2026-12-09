@@ -12,6 +12,7 @@
 // copyable block, a concrete quick-start, and a Free-vs-Pro table.
 import { API_BASE, CONTACT_EMAIL, LEMONSQUEEZY_CHECKOUT_URL_DATA_DC } from "../config/api";
 import scoresData from "../../public/data/scores.json";
+import WsaNomination from "./WsaNomination.astro";
 
 interface Props { lang: "fr" | "en"; }
 const { lang } = Astro.props;
@@ -356,6 +357,8 @@ const t = fr ? {
 <section class="section section-tinted" id="pricing">
   <div class="section-inner">
     <h2 class="dev-h2">{t.priceTitle}</h2>
+    {/* Nomination WSA (Franck, 2026-12-09) : la ligne de crédibilité, près de l'offre. */}
+    <WsaNomination lang={lang} variant="ligne" />
     <div class="dev-tiers">
       {t.tiers.map((tier: any) => (
         <div class={`dev-tier${tier.cta?.primary ? " dev-tier-feat" : ""}`}>

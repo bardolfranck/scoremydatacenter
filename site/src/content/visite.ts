@@ -19,23 +19,26 @@
 // v5 (2026-11-12, GO Franck via mkg) : le fil « Start with why » — le maire et l'acceptabilité
 // d'abord, puis la méthode (grilles de la profession complétées par les chiffres du
 // territoire, agents IA, un humain qui vérifie), puis le produit (carte, mur satellite), et
-// un appel final. 2:13. Elle a sa PAGE DE PARTAGE par langue (`VISITE_PARTAGE`) : un lien
+// un appel final. 2:16. Elle a sa PAGE DE PARTAGE par langue (`VISITE_PARTAGE`) : un lien
 // collé sur LinkedIn, X ou WhatsApp doit s'afficher avec l'affiche, pas comme un fichier .mp4.
+// v6 (2026-12-09, Franck via agent-partenariats) : annule et remplace la v5 — tampon WSA à
+// 1,5 s, devise « Measuring a data center's impact. Site by site. », 2ᵉ écran de presse
+// retiré, ligne expert/jury en fin. 2:16. Affiche inchangée.
 import type { LangueDeclaree } from "./langues";
 import { cheminDePage } from "../config/routes";
 
 const MEDIA = "https://media.scoremydatacenter.org/video/";
 
 export const VISITE_MEDIA = {
-  tour: MEDIA + "tour-en-v5.mp4",
+  tour: MEDIA + "tour-en-v6-wsa.mp4",
   tourPoster: MEDIA + "tour-poster.jpg",
   loop: MEDIA + "tour-loop.mp4",
   agent: MEDIA + "tour-agent-en.mp4",
   agentPoster: MEDIA + "tour-agent-poster.jpg",
   /** ISO 8601, pour le balisage VideoObject. */
-  tourDuration: "PT2M13S",
+  tourDuration: "PT2M16S",
   agentDuration: "PT21S",
-  uploadDate: "2026-11-12",
+  uploadDate: "2026-12-09",
 } as const;
 
 export const VISITE: Record<LangueDeclaree, {
@@ -53,7 +56,7 @@ export const VISITE: Record<LangueDeclaree, {
 }> = {
   en: {
     cta: "The 2-minute tour",
-    sub: "Why we score data centers, and how — 2:13.",
+    sub: "Why we score data centers, and how — 2:16.",
     ficheLink: "New here? Take the 2-minute tour",
     close: "Close",
     play: "Play the 2-minute tour",
@@ -66,7 +69,7 @@ export const VISITE: Record<LangueDeclaree, {
   },
   fr: {
     cta: "La visite en 2 minutes",
-    sub: "Pourquoi et comment nous notons les data centers — 2:13, en anglais sous-titré.",
+    sub: "Pourquoi et comment nous notons les data centers — 2:16, en anglais sous-titré.",
     ficheLink: "Nouveau ici ? La visite en 2 minutes",
     close: "Fermer",
     play: "Lancer la visite en 2 minutes",
@@ -79,7 +82,7 @@ export const VISITE: Record<LangueDeclaree, {
   },
   nl: {
     cta: "De rondleiding in 2 minuten",
-    sub: "Waarom en hoe we datacenters een cijfer geven — 2:13, in het Engels ondertiteld.",
+    sub: "Waarom en hoe we datacenters een cijfer geven — 2:16, in het Engels ondertiteld.",
     ficheLink: "Nieuw hier? Bekijk de rondleiding van 2 minuten",
     close: "Sluiten",
     play: "Start de rondleiding van 2 minuten",
@@ -96,7 +99,7 @@ export const VISITE: Record<LangueDeclaree, {
   // qui tient sous le bouton.
   de: {
     cta: "Der Rundgang in 2 Minuten",
-    sub: "Warum und wie wir Rechenzentren bewerten – 2:13, auf Englisch, mit englischen Untertiteln.",
+    sub: "Warum und wie wir Rechenzentren bewerten – 2:16, auf Englisch, mit englischen Untertiteln.",
     ficheLink: "Neu hier? Der Rundgang in 2 Minuten",
     close: "Schließen",
     play: "Rundgang in 2 Minuten starten",
@@ -127,9 +130,9 @@ export const VISITE_PARTAGE: Record<LangueDeclaree, {
   en: {
     path: "/video/",
     title: "The 2-minute tour (video) — ScoreMyDataCenter",
-    description: "Why social acceptance of data centers starts with the mayor and the residents, and how an independent observatory scores every site from public sources. 2:13.",
+    description: "Why social acceptance of data centers starts with the mayor and the residents, and how an independent observatory scores every site from public sources. 2:16.",
     h1: "ScoreMyDataCenter — the 2-minute tour",
-    lead: "Why acceptance of a data center starts with the mayor and the residents, how we measure it from public sources, and what you can do with it. 2:13, English with burned-in subtitles.",
+    lead: "Why acceptance of a data center starts with the mayor and the residents, how we measure it from public sources, and what you can do with it. 2:16, English with burned-in subtitles.",
     home: "Visit the observatory",
     shareLabel: "Share this video",
     copy: "Copy link",
@@ -139,9 +142,9 @@ export const VISITE_PARTAGE: Record<LangueDeclaree, {
   fr: {
     path: "/fr/video/",
     title: "La visite en 2 minutes (vidéo) — ScoreMyDataCenter",
-    description: "Pourquoi l'acceptabilité d'un data center commence par le maire et les riverains, et comment un observatoire indépendant note chaque site à partir des sources publiques. 2:13.",
+    description: "Pourquoi l'acceptabilité d'un data center commence par le maire et les riverains, et comment un observatoire indépendant note chaque site à partir des sources publiques. 2:16.",
     h1: "ScoreMyDataCenter — la visite en 2 minutes",
-    lead: "Pourquoi l'acceptabilité d'un data center commence par le maire et les riverains, comment nous la mesurons à partir des sources publiques, et ce que vous pouvez en faire. 2:13, en anglais sous-titré.",
+    lead: "Pourquoi l'acceptabilité d'un data center commence par le maire et les riverains, comment nous la mesurons à partir des sources publiques, et ce que vous pouvez en faire. 2:16, en anglais sous-titré.",
     home: "Découvrir l'observatoire",
     shareLabel: "Partager cette vidéo",
     copy: "Copier le lien",
@@ -151,9 +154,9 @@ export const VISITE_PARTAGE: Record<LangueDeclaree, {
   nl: {
     path: "/nl/video/",
     title: "De rondleiding in 2 minuten (video) — ScoreMyDataCenter",
-    description: "Waarom de aanvaarding van een datacenter begint bij de burgemeester en de omwonenden, en hoe een onafhankelijk observatorium elke locatie beoordeelt op basis van openbare bronnen. 2:13.",
+    description: "Waarom de aanvaarding van een datacenter begint bij de burgemeester en de omwonenden, en hoe een onafhankelijk observatorium elke locatie beoordeelt op basis van openbare bronnen. 2:16.",
     h1: "ScoreMyDataCenter — de rondleiding in 2 minuten",
-    lead: "Waarom de aanvaarding van een datacenter begint bij de burgemeester en de omwonenden, hoe we die meten op basis van openbare bronnen, en wat u ermee kunt doen. 2:13, in het Engels ondertiteld.",
+    lead: "Waarom de aanvaarding van een datacenter begint bij de burgemeester en de omwonenden, hoe we die meten op basis van openbare bronnen, en wat u ermee kunt doen. 2:16, in het Engels ondertiteld.",
     home: "Ontdek het observatorium",
     shareLabel: "Deel deze video",
     copy: "Link kopiëren",
@@ -166,9 +169,9 @@ export const VISITE_PARTAGE: Record<LangueDeclaree, {
   de: {
     path: cheminDePage("de", "video"),
     title: "Der Rundgang in 2 Minuten (Video) – ScoreMyDataCenter",
-    description: "Warum die gesellschaftliche Akzeptanz eines Rechenzentrums beim Bürgermeister und bei den Anwohnern beginnt und wie eine unabhängige Beobachtungsstelle jeden Standort anhand öffentlicher Quellen bewertet. 2:13.",
+    description: "Warum die gesellschaftliche Akzeptanz eines Rechenzentrums beim Bürgermeister und bei den Anwohnern beginnt und wie eine unabhängige Beobachtungsstelle jeden Standort anhand öffentlicher Quellen bewertet. 2:16.",
     h1: "ScoreMyDataCenter – der Rundgang in 2 Minuten",
-    lead: "Warum die gesellschaftliche Akzeptanz eines Rechenzentrums beim Bürgermeister und bei den Anwohnern beginnt, wie wir sie anhand öffentlicher Quellen messen und was Sie damit tun können. 2:13, auf Englisch, mit eingeblendeten englischen Untertiteln.",
+    lead: "Warum die gesellschaftliche Akzeptanz eines Rechenzentrums beim Bürgermeister und bei den Anwohnern beginnt, wie wir sie anhand öffentlicher Quellen messen und was Sie damit tun können. 2:16, auf Englisch, mit eingeblendeten englischen Untertiteln.",
     home: "Die Beobachtungsstelle entdecken",
     shareLabel: "Dieses Video teilen",
     copy: "Link kopieren",

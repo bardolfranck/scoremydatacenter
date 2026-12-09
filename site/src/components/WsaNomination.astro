@@ -1,0 +1,179 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+// https://scoremydatacenter.org · independent data center acceptability-risk score
+//
+// La nomination WSA (Franck, 2026-12-09) — trois formes, une seule table (content/wsa.ts) :
+//   - "tampon"  : accueil, cachet incliné (logo + libellé anglais) ; au survol, au focus ou au
+//                 toucher, une infobulle porte la phrase complète dans la langue de la page
+//                 (Franck, 2026-12-09 : infobulle plutôt qu'un lien vers qui-sommes-nous) ;
+//   - "complet" : qui-sommes-nous (#wsa), phrase validée + ligne de crédibilité ;
+//   - "ligne"   : page développeurs, la ligne de crédibilité près de l'offre.
+// Jamais sur les fiches de sites, jamais dans le pied de page partagé.
+import type { LangueDeclaree } from "../content/langues";
+import { WSA_URL, WSA_LOGO, WSA_TAMPON, wsaTextes } from "../content/wsa";
+import { cheminDePage } from "../config/routes";
+
+interface Props {
+  lang: LangueDeclaree;
+  variant: "tampon" | "complet" | "ligne";
+}
+const { lang, variant } = Astro.props;
+const t = wsaTextes(lang);
+const ancre = `${cheminDePage(lang, "qui-sommes-nous")}#wsa`;
+const [avant, apres] = t.phrase.split("{wsa}");
+---
+
+{variant === "tampon" && (
+  <div class="wsa-tampon-wrap" data-wsa-tampon>
+    <button class="wsa-tampon" type="button" lang="en" aria-expanded="false" aria-controls="wsa-bulle">
+      <img src={WSA_LOGO} alt={t.logoAlt} width="144" height="80" loading="eager" decoding="async" />
+      <span class="wsa-tampon-txt">
+        <span class="wsa-l">{WSA_TAMPON.before}<span class="wsa-sep"> · </span></span>
+        <span class="wsa-l wsa-vert">{WSA_TAMPON.green}<span class="wsa-sep"> · </span></span>
+        <span class="wsa-l">{WSA_TAMPON.after}</span>
+      </span>
+    </button>
+    <div class="wsa-bulle" id="wsa-bulle" role="note" lang={t.phraseLang}>
+      <p>{avant}<a href={WSA_URL} target="_blank" rel="noopener">World Summit Awards</a>{apres}</p>
+    </div>
+  </div>
+)}
+
+<script>
+    // Toucher / clic : ouvre-ferme l'infobulle (le survol et le focus l'ouvrent en CSS).
+    for (const w of document.querySelectorAll<HTMLElement>("[data-wsa-tampon]")) {
+      const b = w.querySelector("button")!;
+      const set = (open: boolean) => { w.classList.toggle("is-open", open); b.setAttribute("aria-expanded", String(open)); };
+      b.addEventListener("click", () => set(!w.classList.contains("is-open")));
+      document.addEventListener("click", (e) => { if (!w.contains(e.target as Node)) set(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); } });
+    }
+</script>
+
+{variant === "complet" && (
+  <section class="wsa-complet" id="wsa" aria-label="World Summit Awards">
+    <img src={WSA_LOGO} alt={t.logoAlt} width="216" height="120" loading="lazy" decoding="async" />
+    <div>
+      <p class="wsa-phrase">{avant}<a href={WSA_URL} target="_blank" rel="noopener">World Summit Awards</a>{apres}</p>
+      <p class="wsa-ligne">{t.ligne}</p>
+    </div>
+  </section>
+)}
+
+{variant === "ligne" && (
+  <a class="wsa-ligne-bloc" href={ancre}>
+    <img src={WSA_LOGO} alt={t.logoAlt} width="108" height="60" loading="lazy" decoding="async" />
+    <span>
+      <span class="wsa-ligne-titre" lang="en">{WSA_TAMPON.before} · <span class="wsa-vert">{WSA_TAMPON.green}</span></span>
+      <span class="wsa-ligne">{t.ligne}</span>
+    </span>
+  </a>
+)}
+
+<style>
+  /* Le logo a un texte noir sur fond transparent : il vit TOUJOURS sur fond blanc. */
+  .wsa-vert { color: #3f7e44; font-weight: 700; }
+
+  .wsa-tampon-wrap { position: relative; display: inline-block; max-width: 100%; margin: 4px 0 18px; }
+  .wsa-tampon {
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 440px;
+    margin: 0;
+    padding: 10px 16px 10px 12px;
+    background: #fff;
+    border: 2px solid #102a43;
+    border-radius: 10px;
+    box-shadow: 0 0 0 4px #fff, 0 0 0 5px rgba(16, 42, 67, 0.35), 0 8px 22px rgba(16, 42, 67, 0.12);
+    color: #102a43;
+    text-decoration: none;
+    transform: rotate(-3deg);
+    transform-origin: left center;
+    transition: transform 0.2s ease;
+  }
+  .wsa-tampon:hover, .wsa-tampon:focus-visible, .is-open .wsa-tampon { transform: rotate(0deg); }
+  .wsa-bulle {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 10px);
+    left: 0;
+    width: min(460px, calc(100vw - 32px));
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid #dbe2ea;
+    border-left: 4px solid #3f7e44;
+    border-radius: 8px;
+    box-shadow: 0 14px 34px rgba(16, 42, 67, 0.18);
+    color: #102a43;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  }
+  .wsa-bulle p { margin: 0; }
+  .wsa-bulle a { color: #102a43; font-weight: 700; }
+  .wsa-tampon-wrap:hover .wsa-bulle,
+  .wsa-tampon-wrap:focus-within .wsa-bulle,
+  .wsa-tampon-wrap.is-open .wsa-bulle { opacity: 1; visibility: visible; transform: none; }
+  .wsa-tampon img { width: 104px; height: auto; flex: none; }
+  .wsa-tampon-txt {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .wsa-l { display: block; }
+  .wsa-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .wsa-tampon, .wsa-bulle { transition: none; } }
+  @media (max-width: 520px) {
+    .wsa-tampon { max-width: calc(100% - 14px); transform: rotate(-2deg); }
+    .wsa-tampon img { width: 84px; }
+    .wsa-tampon-txt { font-size: 0.7rem; }
+  }
+
+  .wsa-complet {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 28px 0 8px;
+    padding: 20px 24px;
+    background: #fff;
+    border: 1px solid #dbe2ea;
+    border-left: 5px solid #3f7e44;
+    border-radius: 8px;
+    color: #102a43;
+    scroll-margin-top: 96px;
+  }
+  .wsa-complet img { width: 180px; height: auto; flex: none; }
+  .wsa-phrase { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.55; }
+  .wsa-phrase a { color: #102a43; font-weight: 700; }
+  .wsa-ligne { display: block; margin: 0; font-size: 0.92rem; color: #2a3b50; font-style: italic; }
+  @media (max-width: 640px) {
+    .wsa-complet { flex-direction: column; align-items: flex-start; }
+    .wsa-complet img { width: 150px; }
+  }
+
+  .wsa-ligne-bloc {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 22px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    color: #102a43;
+    text-decoration: none;
+  }
+  .wsa-ligne-bloc img { width: 96px; height: auto; flex: none; }
+  .wsa-ligne-titre { display: block; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
+  @media (max-width: 520px) { .wsa-ligne-bloc { flex-direction: column; align-items: flex-start; } }
+</style>

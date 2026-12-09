@@ -19,6 +19,7 @@ import AboutSection from "./AboutSection.astro";
 import FeedbackBand from "./FeedbackBand.astro";
 import MapIsland from "./MapIsland.astro";
 import VisiteVideo from "./VisiteVideo.astro";
+import WsaNomination from "./WsaNomination.astro";
 import PillarIcon from "./PillarIcon.astro";
 import type { PillarIconName } from "./PillarIcon.astro";
 import scoresData from "../../public/data/scores.json";
@@ -217,6 +218,8 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
 >
   <section class="hero hero-v2">
     <div class="hero-copy">
+      {/* Nomination WSA (Franck, 2026-12-09) : le tampon, lien vers le bloc complet de qui-sommes-nous. */}
+      <WsaNomination lang={lang} variant="tampon" />
       {t.heroEyebrow && <p class="hero-eyebrow">{t.heroEyebrow}</p>}
       <h1 set:html={t.heroTitle}></h1>
       <p class="hero-lede">{t.heroLede}</p>
