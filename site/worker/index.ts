@@ -30,6 +30,12 @@ import * as reportConfirm from "../functions/api/report/confirm";
 import * as reportDownload from "../functions/api/report/download";
 import * as reportSubscribe from "../functions/api/report/subscribe";
 import * as reportUnsubscribe from "../functions/api/report/unsubscribe";
+import * as accesDemande from "../functions/api/acces/demande";
+import * as accesLien from "../functions/api/acces/lien";
+import * as accesMoi from "../functions/api/acces/moi";
+import * as accesDeconnexion from "../functions/api/acces/deconnexion";
+import * as accesSupprimer from "../functions/api/acces/supprimer";
+import { estAdmin } from "../functions/_shared/acces";
 import { siteDe, moteurVerifie, pageLimite } from "./garde";
 import { siteParRang, veilleParRang } from "../functions/_shared/carte";
 export { GardeIp } from "./garde-do";
@@ -42,6 +48,13 @@ type Env = {
   GARDE_IP: DurableObjectNamespace<import("./garde-do").GardeIp>;
   // IP exemptées du garde (nos postes), séparées par des virgules ; variable, pas un secret.
   GARDE_IPS_LIBRES?: string;
+  // Connexion par lien e-mail (lot 1) : routes /api/acces/* en 404 tant que ce n'est pas "1".
+  ACCES_ACTIF?: string;
+  // Sel des clés anti-abus des demandes de lien (secret facultatif).
+  ACCES_SEL?: string;
+  // E-mails admin exemptés de la garde quand leur session est valide (décision Franck
+  // 2026-12-09, « solution 2 » : tient sous VPN, là où une IP fixe ne tient pas).
+  GARDE_ADMINS?: string;
 };
 
 // GARDE ANTI-ASPIRATION (2026-11-22, v2 2026-12-09, voir garde.ts) : les SITES DISTINCTS
@@ -63,6 +76,9 @@ async function garde(request: Request, env: Env, url: URL): Promise<Response | n
   if (libres.includes(ip)) return null;
   const cf = (request as unknown as { cf?: { verifiedBotCategory?: string; asn?: number } }).cf;
   if (moteurVerifie(request.headers.get("user-agent") || "", cf)) return null;
+  // Session admin (GARDE_ADMINS) : jamais murée. Sans cookie, aucune lecture D1 ; avec un
+  // cookie, une lecture par page comptée. Une panne de la base vaut « pas admin ».
+  if (await estAdmin(request, env)) return null;
   try {
     const v = await env.GARDE_IP.get(env.GARDE_IP.idFromName(ip)).verifier(site, Date.now());
     return v.ok ? null : pageLimite(pathname, v.reessayerDans);
@@ -96,6 +112,11 @@ const ROUTES: Record<string, Methods> = {
   "/api/report/download": reportDownload,
   "/api/report/subscribe": reportSubscribe,
   "/api/report/unsubscribe": reportUnsubscribe,
+  "/api/acces/demande": accesDemande,
+  "/api/acces/lien": accesLien,
+  "/api/acces/moi": accesMoi,
+  "/api/acces/deconnexion": accesDeconnexion,
+  "/api/acces/supprimer": accesSupprimer,
 };
 
 const METHODES: Record<string, keyof Methods> = { GET: "onRequestGet", POST: "onRequestPost" };
