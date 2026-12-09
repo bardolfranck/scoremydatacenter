@@ -18,6 +18,7 @@ import iconBookOpen from "@phosphor-icons/core/assets/regular/book-open.svg?raw"
 import iconBank from "@phosphor-icons/core/assets/regular/bank.svg?raw";
 import iconCertificate from "@phosphor-icons/core/assets/regular/certificate.svg?raw";
 import { ACCUEIL } from "../content/accueil";
+import WsaNomination from "./WsaNomination.astro";
 import type { Langue } from "../content/langues";
 
 interface Props {
@@ -76,6 +77,8 @@ const chainIcon = (name: string, size = 22) =>
           )}
         </aside>
       </div>
+      {/* Nomination WSA (Franck, 2026-12-09) : la page dédiée seulement, pas la section de l'accueil. */}
+      {pourquoi && <WsaNomination lang={lang} variant="complet" />}
       {t.ia && (
         <div class="about-ia">
           <div class="section-heading">
