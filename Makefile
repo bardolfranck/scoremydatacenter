@@ -311,8 +311,10 @@ deploy-worker:
 	uv run python scripts/check_langue_donnee_servie.py
 	uv run python scripts/check_vocabulaire_esg.py
 	CIBLE=worker uv run python scripts/check_plafond_fichiers.py
-# Lot 3 : aucune valeur verrouillée dans ce qui part.
+# Lot 3 : aucune valeur verrouillée dans ce qui part, puis les valeurs dans KV AVANT les
+# pages qui les attendent (un lot refusé arrête tout : pas de page sans ses valeurs).
 	uv run python scripts/check_verrou_servi.py
+	uv run python scripts/verrou_publier.py
 	cd site && npx wrangler deploy --config wrangler.worker.jsonc
 	$(MAKE) purge-cache
 	uv run python scripts/indexnow_ping.py
