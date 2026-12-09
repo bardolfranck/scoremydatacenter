@@ -30,7 +30,8 @@ import * as reportConfirm from "../functions/api/report/confirm";
 import * as reportDownload from "../functions/api/report/download";
 import * as reportSubscribe from "../functions/api/report/subscribe";
 import * as reportUnsubscribe from "../functions/api/report/unsubscribe";
-import { budgetDe, moteurVerifie, pageLimite } from "./garde";
+import { siteDe, moteurVerifie, pageLimite } from "./garde";
+import { siteParRang, veilleParRang } from "../functions/_shared/carte";
 export { GardeIp } from "./garde-do";
 
 type Env = {
@@ -43,12 +44,19 @@ type Env = {
   GARDE_IPS_LIBRES?: string;
 };
 
-// GARDE ANTI-ASPIRATION (2026-11-22, voir garde.ts) : les fiches et le détail carte sont
-// comptés par IP. Moteurs VÉRIFIÉS et nos IP exemptés. Une panne du compteur laisse PASSER
+// GARDE ANTI-ASPIRATION (2026-11-22, v2 2026-12-09, voir garde.ts) : les SITES DISTINCTS
+// consultés (pages de toutes langues, détail carte, veille) sont comptés par IP. Moteurs VÉRIFIÉS et nos IP exemptés. Une panne du compteur laisse PASSER
 // (on ne casse jamais le site pour une erreur de comptage).
-async function garde(request: Request, env: Env, pathname: string): Promise<Response | null> {
-  const budget = budgetDe(request.method, pathname);
-  if (!budget) return null;
+// Le rang `?t=N` de la carte se ramène à l'identifiant du site : carte + fiche = 1 unité.
+const resoudre = (liste: "carte" | "veille", t: string): string | null => {
+  const f = liste === "carte" ? siteParRang(t) : veilleParRang(t);
+  return f ? String(f.properties.id) : null;
+};
+
+async function garde(request: Request, env: Env, url: URL): Promise<Response | null> {
+  const site = siteDe(request.method, url, resoudre);
+  if (!site) return null;
+  const pathname = url.pathname;
   const ip = request.headers.get("cf-connecting-ip") || "";
   if (!ip) return null;
   const libres = (env.GARDE_IPS_LIBRES || "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -56,7 +64,7 @@ async function garde(request: Request, env: Env, pathname: string): Promise<Resp
   const cf = (request as unknown as { cf?: { verifiedBotCategory?: string; asn?: number } }).cf;
   if (moteurVerifie(request.headers.get("user-agent") || "", cf)) return null;
   try {
-    const v = await env.GARDE_IP.get(env.GARDE_IP.idFromName(ip)).verifier(budget, Date.now());
+    const v = await env.GARDE_IP.get(env.GARDE_IP.idFromName(ip)).verifier(site, Date.now());
     return v.ok ? null : pageLimite(pathname, v.reessayerDans);
   } catch {
     return null;
@@ -100,8 +108,9 @@ async function fichiers(env: Env, request: Request): Promise<Response> {
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    const { pathname } = new URL(request.url);
-    const mur = await garde(request, env, pathname);
+    const url = new URL(request.url);
+    const { pathname } = url;
+    const mur = await garde(request, env, url);
     if (mur) return mur;
     // Pages : casse ignorée, une barre finale tolérée, pas plus.
     const cle = pathname.toLowerCase().replace(/(?<=.)\/$/, "");
