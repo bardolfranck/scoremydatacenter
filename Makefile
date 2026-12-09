@@ -100,6 +100,9 @@ build:
 	@if [ -d ../smdc-newsroom/calibration ]; then $(MAKE) prod-artifacts; else $(MAKE) score; fi
 	$(MAKE) actu-latest   # site's Actu page build-imports public/data/actu/latest.json → always emit it (empty if no newsroom), else the astro build can't resolve the import
 	npm run build --prefix site
+# Fiche technique sous inscription (lot 3) : vider les <smdc-v> de dist/ TOUT DE SUITE après
+# astro build — aucune cible ne doit voir un dist/ où les valeurs verrouillées sont en clair.
+	uv run python scripts/verrou_extraire.py
 	uv run python scripts/build_redirects_fusions.py
 	$(MAKE) prune-public-json
 
@@ -308,6 +311,8 @@ deploy-worker:
 	uv run python scripts/check_langue_donnee_servie.py
 	uv run python scripts/check_vocabulaire_esg.py
 	CIBLE=worker uv run python scripts/check_plafond_fichiers.py
+# Lot 3 : aucune valeur verrouillée dans ce qui part.
+	uv run python scripts/check_verrou_servi.py
 	cd site && npx wrangler deploy --config wrangler.worker.jsonc
 	$(MAKE) purge-cache
 	uv run python scripts/indexnow_ping.py

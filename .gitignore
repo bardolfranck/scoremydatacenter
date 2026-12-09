@@ -43,3 +43,9 @@ site/.compare-pages-worker/
 
 # IndexNow : empreintes des pages déjà signalées (état local du poste qui déploie)
 site/.indexnow/
+
+# Fiche technique sous inscription (lot 3) : valeurs verrouillées sorties de dist/ (régénérables),
+# et empreintes de ce qui est déjà dans KV (état local du poste qui déploie).
+site/.verrou/
+site/.verrou-kv*.json
+site/.verrou-envoi/

@@ -39,6 +39,8 @@ import { libelleValeur, uniteAffichee, phraseFacteurDominant } from "../config/i
 // La phrase de lieu est servie par la fiche ET par le portrait : elle vit donc une fois,
 // dans content/commun.ts, et non dans les deux tables.
 import { COMMUN } from "../content/commun";
+import { VERROU } from "../content/verrou";
+import VerrouEncadre from "./VerrouEncadre.astro";
 
 import xLogo from "@phosphor-icons/core/assets/regular/x-logo.svg?raw";
 import whatsappLogo from "@phosphor-icons/core/assets/regular/whatsapp-logo.svg?raw";
@@ -59,6 +61,7 @@ const { dc, lang, t, nav, altHref, altLabel, related = [], geo = null } = Astro.
 // T0 « Les chiffres du parc » : la ligne contextuelle — ce site situé dans les
 // agrégats de SON pays (jamais un jugement, une position dans le parc).
 const cm = COMMUN[lang];
+const vt = VERROU[lang];
 
 const _fleetPeri = (STATS as any).perimeters?.[dc.country];
 const _fleetInd = (iid: string) => (dc.indicators || []).find((i: any) => i.id === iid);
@@ -976,15 +979,16 @@ const seoDesc = seoLead
               <h2 id="synth-title">{t.synthTitle}</h2>
               <span class="synth-sub">{t.synthSub}</span>
             </div>
+            <p class="verrou-appel" data-verrou-appel>🔒 <a href="#acces">{vt.appelSynthese}</a></p>
             <div class="synth-block synth-project">
               <span class="synth-tag">{t.synthProjectTag}</span>
               <span class="synth-lead">{Lead(dc.synthesis.project_process)}</span>
-              <p>{L(dc.synthesis.project_process)}</p>
+              <smdc-v k="syn-pp"><p>{L(dc.synthesis.project_process)}</p></smdc-v><smdc-p class="verrou-lecture">🔒 {vt.lecture}</smdc-p>
             </div>
             <div class="synth-block synth-site">
               <span class="synth-tag">{t.synthSiteTag}</span>
               <span class="synth-lead">{Lead(dc.synthesis.site)}</span>
-              <p>{L(dc.synthesis.site)}</p>
+              <smdc-v k="syn-site"><p>{L(dc.synthesis.site)}</p></smdc-v><smdc-p class="verrou-lecture">🔒 {vt.lecture}</smdc-p>
             </div>
           </aside>
         )}
@@ -1069,10 +1073,10 @@ const seoDesc = seoLead
               <span>{esgT.iefTitre}</span>
               <span class="fiche-esg-tip" tabindex="0" role="note" aria-label={esgT.iefTip} title={esgT.iefTip} set:html={icon("info", 13)}></span>
             </p>
-            <p class="fiche-esg-ief-val"><strong>{iefValeur}</strong> {esgT.iefUnite}</p>
+            <smdc-v k="ief"><p class="fiche-esg-ief-val"><strong>{iefValeur}</strong> {esgT.iefUnite}</p>
             <p class="fiche-esg-ief-in">{iefEntrees}{ief.inputs.footprint_source?.url && (
               <> · <a href={ief.inputs.footprint_source.url} target="_blank" rel="noopener">{esgT.iefSource}</a></>
-            )}</p>
+            )}</p></smdc-v><smdc-p class="verrou-lecture">🔒 {vt.cellule}</smdc-p>
             <p class="fiche-esg-ief-info">{esgT.iefInfo}</p>
           </div>
         )}
@@ -1081,6 +1085,7 @@ const seoDesc = seoLead
 
       <section class="fiche-section" aria-label={t.indicatorsTitle}>
         <h2>{t.indicatorsTitle}</h2>
+        <VerrouEncadre lang={lang} />
         <div class="fiche-ind-wrap">
           <table class="fiche-ind">
             <thead>
@@ -1115,7 +1120,7 @@ const seoDesc = seoLead
                             </span>
                           )}
                         </td>
-                        <td class={ind.status === "missing" ? "ind-missing" : ""}>
+                        <td class={ind.status === "missing" ? "ind-missing" : ""}><smdc-v k={`ind-${ind.id}-v`}>
                           {ind.proxies
                             ? <ul class="proxy-facts">{proxyFacts(ind.proxies).map((f) => <li>{f}</li>)}</ul>
                             : ind.status === "missing" ? t.notDisclosed
@@ -1124,12 +1129,12 @@ const seoDesc = seoLead
                                unité pour une valeur qui n'existe pas. */
                             : (() => { const v = indicatorValue(ind);
                                        return v === "—" ? v : `${v}${unit ? " " + unit : ""}`; })()}
-                        </td>
-                        <td>
+                        </smdc-v><smdc-p class="verrou-cellule" title={vt.cellule} aria-label={vt.cellule}>🔒</smdc-p></td>
+                        <td><smdc-v k={`ind-${ind.id}-l`}>
                           {band
                             ? <span class={`sense sense-${band.cls}`} title={band.label} role="img" aria-label={band.label}><i style={`width:${Math.round(ind.score)}%`}></i></span>
                             : <span class="sense-na" aria-label={t.notApplicable}>—</span>}
-                        </td>
+                        </smdc-v><smdc-p class="verrou-cellule" title={vt.cellule} aria-label={vt.cellule}>🔒</smdc-p></td>
                         <td>
                           <span class={`status-tag status-${etat(ind)}`}>{t.indStatus[etat(ind)] ?? etat(ind)}</span>
                           {t.indStatusHint?.[etatBulle(ind)] && (
@@ -1139,7 +1144,7 @@ const seoDesc = seoLead
                             </span>
                           )}
                         </td>
-                        <td class="ind-source"><SourceLink source={ind.source} accessedLabel={t.accessed} archivedLabel={t.archived} lang={lang} /></td>
+                        <td class="ind-source"><smdc-v k={`ind-${ind.id}-s`}><SourceLink source={ind.source} accessedLabel={t.accessed} archivedLabel={t.archived} lang={lang} /></smdc-v><smdc-p class="verrou-cellule" title={vt.cellule} aria-label={vt.cellule}>🔒</smdc-p></td>
                       </tr>
                     );
                   })}

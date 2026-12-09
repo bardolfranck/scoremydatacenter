@@ -2496,3 +2496,25 @@ th.dev-cmp-pro { color: var(--accent); }
 .note-inline.n-c { background: var(--grade-c); }
 .note-inline.n-d { background: var(--grade-d); }
 .note-inline.n-e { background: var(--grade-e); }
+
+/* ── Fiche technique sous inscription (lot 3, 2026-12-09) ─────────────────────────────────
+   <smdc-v> enveloppe une valeur verrouillée ; il est VIDÉ dans dist/ par
+   scripts/verrou_extraire.py et rempli par le Worker pour une session. Le 🔒 voisin
+   (<smdc-p>) ne s'affiche que tant que <smdc-v> est vide : aucun script, aucun état à tenir. */
+smdc-v { display: contents; }
+smdc-v:not(:empty) + smdc-p { display: none; }
+smdc-p.verrou-cellule { color: var(--muted); font-size: 0.95rem; cursor: help; }
+smdc-p.verrou-lecture { display: block; font-size: 0.9rem; font-style: italic; color: var(--muted); margin-top: 4px; }
+.verrou-appel { font-size: 0.85rem; margin: 6px 0 0; color: #3f7e44; }
+.verrou-appel a { color: #3f7e44; font-weight: 650; }
+.verrou-encadre { border: 2px solid #3f7e44; border-radius: 10px; padding: 14px 18px; margin: 0 0 14px; background: #f3f8f3; scroll-margin-top: 90px; }
+.verrou-encadre-titre { margin: 0 0 6px; font-weight: 700; }
+.verrou-encadre-corps { margin: 0 0 10px; font-size: 0.92rem; }
+.verrou-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.verrou-form input { flex: 1 1 220px; padding: 8px 10px; border: 1px solid #c9d3cb; border-radius: 6px; font: inherit; }
+.verrou-form button { padding: 8px 14px; background: #3f7e44; color: #fff; border: 0; border-radius: 6px; font: inherit; font-weight: 650; cursor: pointer; }
+.verrou-form button[disabled] { opacity: 0.6; cursor: default; }
+.verrou-msg { margin: 8px 0 0; font-size: 0.88rem; }
+.verrou-msg.is-err { color: #b91c1c; }
+.verrou-connecte { margin: 0 0 14px; font-size: 0.88rem; color: #3f7e44; }
+.verrou-connecte button { background: none; border: 0; padding: 0; margin-left: 8px; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
