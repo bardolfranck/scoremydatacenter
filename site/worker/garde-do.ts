@@ -10,9 +10,9 @@ import { DurableObject } from "cloudflare:workers";
 import { ETAT_VIDE, decider, type Etat } from "./garde";
 
 export class GardeIp extends DurableObject {
-  async verifier(budget: "fiche" | "carte", maintenant: number): Promise<{ ok: boolean; reessayerDans: number }> {
+  async verifier(site: string, maintenant: number): Promise<{ ok: boolean; reessayerDans: number }> {
     const etat = (await this.ctx.storage.get<Etat>("e")) ?? ETAT_VIDE;
-    const v = decider(etat, budget, maintenant);
+    const v = decider(etat, site, maintenant);
     await this.ctx.storage.put("e", v.etat);
     return { ok: v.ok, reessayerDans: v.ok ? 0 : v.reessayerDans };
   }
