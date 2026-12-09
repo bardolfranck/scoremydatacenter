@@ -36,12 +36,23 @@ const PHRASE_EN =
 const LIGNE_FR = "Sélectionnée par une experte nationale indépendante, devant un jury international";
 const LIGNE_EN = "Selected by an independent national expert · now before an international jury";
 
-export function wsaTextes(lang: LangueDeclaree) {
-  const fr = lang === "fr";
-  return {
-    phrase: fr ? PHRASE_FR : PHRASE_EN,
-    ligne: fr ? LIGNE_FR : LIGNE_EN,
-    logoAlt: "World Summit Awards — National Nominee 2026",
-    lireLaSuite: fr ? "En savoir plus" : lang === "nl" ? "Meer weten" : lang === "de" ? "Mehr erfahren" : "Learn more",
-  };
+type WsaTextes = {
+  phrase: string;
+  /** Langue réelle de la phrase (NL/DE n'ont pas de version validée : l'anglais). */
+  phraseLang: string;
+  ligne: string;
+  logoAlt: string;
+};
+const LOGO_ALT = "World Summit Awards — National Nominee 2026";
+const EN: WsaTextes = { phrase: PHRASE_EN, phraseLang: "en", ligne: LIGNE_EN, logoAlt: LOGO_ALT };
+
+export const WSA_TEXTES: Record<LangueDeclaree, WsaTextes> = {
+  fr: { phrase: PHRASE_FR, phraseLang: "fr", ligne: LIGNE_FR, logoAlt: LOGO_ALT },
+  en: EN,
+  nl: EN,
+  de: EN,
+};
+
+export function wsaTextes(lang: LangueDeclaree): WsaTextes {
+  return WSA_TEXTES[lang];
 }

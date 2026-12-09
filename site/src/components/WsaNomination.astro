@@ -34,7 +34,7 @@ const [avant, apres] = t.phrase.split("{wsa}");
         <span class="wsa-l">{WSA_TAMPON.after}</span>
       </span>
     </button>
-    <div class="wsa-bulle" id="wsa-bulle" role="note" lang={lang === "fr" ? "fr" : "en"}>
+    <div class="wsa-bulle" id="wsa-bulle" role="note" lang={t.phraseLang}>
       <p>{avant}<a href={WSA_URL} target="_blank" rel="noopener">World Summit Awards</a>{apres}</p>
     </div>
   </div>
