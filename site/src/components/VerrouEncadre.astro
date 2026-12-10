@@ -8,16 +8,19 @@
 // remplace par la ligne « connecté » pour une session, et le retire tant que ACCES_ACTIF est
 // éteint (les routes /api/acces/* répondent alors 404 : un formulaire mort ne doit pas servir).
 import type { LangueDeclaree } from "../content/langues";
-import { VERROU } from "../content/verrou";
+import { VERROU, MAX_SHEET_DEFAUT } from "../content/verrou";
 
 const { lang } = Astro.props as { lang: LangueDeclaree };
 const v = VERROU[lang];
+// Le chiffre est réécrit par le Worker si le réglage MAX_SHEET diffère du défaut.
+const [avant, apres] = v.corps.split("{n}");
 ---
 <div class="verrou-encadre" id="acces" data-verrou-encadre
   data-lang={lang}
   data-envoye={v.envoye} data-err-email={v.erreurEmail} data-err-trop={v.erreurTrop} data-err={v.erreur}>
   <p class="verrou-encadre-titre">🔒 {v.titre}</p>
-  <p class="verrou-encadre-corps">{v.corps}</p>
+  <p class="verrou-encadre-corps">{avant}<span data-quota-max>{MAX_SHEET_DEFAUT}</span>{apres}
+    <span class="verrou-info" tabindex="0" role="note" title={v.infobulle} aria-label={v.infobulle}>ⓘ</span></p>
   <form class="verrou-form" novalidate>
     <input type="email" name="email" required autocomplete="email" placeholder={v.champ} aria-label={v.champAria} />
     <button type="submit">{v.bouton}</button>
@@ -54,6 +57,28 @@ const v = VERROU[lang];
       } finally {
         btn.disabled = false;
       }
+    });
+  }
+  // « Offre Pro → » (écran quota atteint, posé par le Worker) : une demande enregistrée par clic.
+  for (const b of document.querySelectorAll<HTMLButtonElement>("[data-verrou-pro]")) {
+    b.addEventListener("click", async () => {
+      const msg = b.parentElement?.querySelector<HTMLElement>(".verrou-msg");
+      b.disabled = true;
+      let ok = false;
+      try {
+        const r = await fetch("/api/acces/pro", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ site: b.dataset.site || "" }),
+        });
+        ok = r.ok;
+      } catch { /* message d'erreur */ }
+      if (msg) {
+        msg.textContent = (ok ? b.dataset.merci : b.dataset.erreur) || "";
+        msg.classList.toggle("is-err", !ok);
+        msg.hidden = false;
+      }
+      if (!ok) b.disabled = false;
     });
   }
   // La ligne « connecté » est posée par le Worker ; son bouton se branche ici.

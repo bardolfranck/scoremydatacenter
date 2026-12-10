@@ -23,6 +23,11 @@ export type TextesAcces = {
   expireCorps: string;
   expireAction: string;
   retourAccueil: string;
+  // Lot 4 (Franck 2026-12-10). `{n}` = quota MAX_SHEET.
+  quota: string;
+  historique: string;
+  bloqueTitre: string;
+  bloqueCorps: string;
 };
 
 export const TEXTES_ACCES: Record<LangueDeclaree, TextesAcces> = {
@@ -40,6 +45,10 @@ export const TEXTES_ACCES: Record<LangueDeclaree, TextesAcces> = {
     expireCorps: "Ce lien de connexion a expiré ou a déjà été utilisé. Redemandez-en un depuis la fiche que vous consultiez.",
     expireAction: "Redemander un lien",
     retourAccueil: "Retour à l'accueil",
+    quota: "Gratuit : {n} fiches techniques par mois. Votre adresse n'est jamais revendue ni partagée.",
+    historique: "Pour le décompte, nous gardons la liste des fiches que vous ouvrez, 13 mois au plus ; elle est supprimée avec votre compte.",
+    bloqueTitre: "Accès suspendu",
+    bloqueCorps: "L'accès de cette adresse aux fiches techniques est suspendu. Pour en parler : contact@scoremydatacenter.org",
   },
   en: {
     sujet: "Your ScoreMyDataCenter sign-in link",
@@ -55,6 +64,10 @@ export const TEXTES_ACCES: Record<LangueDeclaree, TextesAcces> = {
     expireCorps: "This sign-in link has expired or has already been used. Request a new one from the sheet you were reading.",
     expireAction: "Request a new link",
     retourAccueil: "Back to home",
+    quota: "Free: {n} technical sheets per month. Your address is never sold or shared.",
+    historique: "To count them, we keep the list of sheets you open for 13 months at most; it is deleted with your account.",
+    bloqueTitre: "Access suspended",
+    bloqueCorps: "This address's access to technical sheets is suspended. To discuss it: contact@scoremydatacenter.org",
   },
   nl: {
     sujet: "Uw inloglink voor ScoreMyDataCenter",
@@ -70,6 +83,10 @@ export const TEXTES_ACCES: Record<LangueDeclaree, TextesAcces> = {
     expireCorps: "Deze inloglink is verlopen of al gebruikt. Vraag een nieuwe aan vanaf de fiche die u bekeek.",
     expireAction: "Nieuwe link aanvragen",
     retourAccueil: "Terug naar de homepage",
+    quota: "Gratis: {n} technische fiches per maand. Uw adres wordt nooit verkocht of gedeeld.",
+    historique: "Voor de telling bewaren we de lijst van fiches die u opent, maximaal 13 maanden; ze wordt met uw account verwijderd.",
+    bloqueTitre: "Toegang opgeschort",
+    bloqueCorps: "De toegang van dit adres tot de technische fiches is opgeschort. Neem contact op: contact@scoremydatacenter.org",
   },
   de: {
     sujet: "Ihr Anmeldelink für ScoreMyDataCenter",
@@ -85,5 +102,9 @@ export const TEXTES_ACCES: Record<LangueDeclaree, TextesAcces> = {
     expireCorps: "Dieser Anmeldelink ist abgelaufen oder wurde bereits verwendet. Fordern Sie auf dem Datenblatt, das Sie gelesen haben, einen neuen an.",
     expireAction: "Neuen Link anfordern",
     retourAccueil: "Zurück zur Startseite",
+    quota: "Kostenlos: {n} technische Datenblätter pro Monat. Ihre Adresse wird niemals verkauft oder weitergegeben.",
+    historique: "Für die Zählung speichern wir die Liste der von Ihnen geöffneten Datenblätter höchstens 13 Monate; sie wird mit Ihrem Konto gelöscht.",
+    bloqueTitre: "Zugang gesperrt",
+    bloqueCorps: "Der Zugang dieser Adresse zu den technischen Datenblättern ist gesperrt. Kontakt: contact@scoremydatacenter.org",
   },
 };

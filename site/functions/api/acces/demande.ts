@@ -10,8 +10,9 @@ import {
   DUREE_LIEN, JOUR, RACINE, type EnvAcces, accesActif, demandeAutorisee, envoieLien, introuvable,
   json, langueDe, nouveauJeton, origineSure, retourSur, sha256,
 } from "../../_shared/acces.ts";
+import { estBloque, maxSheet, type EnvQuota } from "../../_shared/quota.ts";
 
-export const onRequestPost = async ({ request, env }: { request: Request; env: EnvAcces }) => {
+export const onRequestPost = async ({ request, env }: { request: Request; env: EnvAcces & EnvQuota }) => {
   if (!accesActif(env)) return introuvable();
   if (!origineSure(request)) return json({ ok: false, error: "origin" }, 403);
 
@@ -33,6 +34,8 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     if (!(await demandeAutorisee(env, ip, email, maintenant))) {
       return json({ ok: false, error: "trop" }, 429);
     }
+    // Adresse bloquée (aspiration, lot 4) : même réponse qu'une autre, aucun lien envoyé.
+    if (await estBloque(env, email)) return json({ ok: true });
     const jeton = nouveauJeton();
     await env.DB.batch([
       env.DB.prepare(`DELETE FROM login_tokens WHERE created_at < ?1`).bind(maintenant - JOUR),
@@ -41,7 +44,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
          VALUES (?1, ?2, ?3, ?4, ?5, ?6)`,
       ).bind(await sha256(jeton), email, lang, retour, maintenant, maintenant + DUREE_LIEN),
     ]);
-    await envoieLien(env, email, lang, `${origin}/api/acces/lien?t=${jeton}&l=${lang}`);
+    await envoieLien(env, email, lang, `${origin}/api/acces/lien?t=${jeton}&l=${lang}`, maxSheet(env));
   } catch {
     // Rien n'est journalisé : ni adresse, ni jeton.
     return json({ ok: false, error: "envoi" }, 502);

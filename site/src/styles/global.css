@@ -2518,3 +2518,17 @@ smdc-p.verrou-lecture { display: block; font-size: 0.9rem; font-style: italic; c
 .verrou-msg.is-err { color: #b91c1c; }
 .verrou-connecte { margin: 0 0 14px; font-size: 0.88rem; color: #3f7e44; }
 .verrou-connecte button { background: none; border: 0; padding: 0; margin-left: 8px; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+/* Lot 4 (2026-12-10) : pastille du quota « n / max », couleur au taux d'usage, décompte au
+   survol (title). Écran « quota atteint » = l'encadré, liseré rouge. */
+.verrou-info { margin-left: 4px; color: var(--muted); cursor: help; }
+.verrou-quota { display: inline-block; margin-left: 10px; padding: 1px 9px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; cursor: help; vertical-align: 1px; }
+.verrou-quota.quota-vert { background: #e3f1e4; color: #2f6b34; }
+.verrou-quota.quota-orange { background: #fdeccf; color: #8a5300; }
+.verrou-quota.quota-rouge { background: #fbe0de; color: #a61b1b; }
+.verrou-quota.quota-admin { background: #eef1f5; color: var(--muted); font-weight: 600; }
+.verrou-encadre-quota { border-color: #c0392b; background: #fdf4f3; }
+.verrou-encadre-quota .verrou-quota { margin: 0 6px 0 0; }
+.verrou-pro { padding: 8px 14px; background: #16233a; color: #fff; border: 0; border-radius: 6px; font: inherit; font-weight: 650; cursor: pointer; }
+.verrou-pro[disabled] { opacity: 0.6; cursor: default; }
+.verrou-encadre-quota .verrou-connecte { margin: 10px 0 0; }
+.verrou-encadre-quota .verrou-connecte button { margin-left: 0; }

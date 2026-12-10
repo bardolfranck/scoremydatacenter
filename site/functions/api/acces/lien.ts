@@ -11,8 +11,9 @@
 // cookie `smdc_s` et ramène à `retour` (chemin du site seulement).
 import {
   DUREE_SESSION, RACINE, type EnvAcces, accesActif, appareilDe, introuvable, langueDe, nouveauJeton,
-  origineSure, pageConfirmer, pageExpiree, poseCookie, retourSur, sha256,
+  origineSure, pageBloquee, pageConfirmer, pageExpiree, poseCookie, retourSur, sha256,
 } from "../../_shared/acces.ts";
+import { estBloque } from "../../_shared/quota.ts";
 
 type Ctx = { request: Request; env: EnvAcces };
 
@@ -71,6 +72,12 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
   if (!ligne) return expiree(env, h, l, url.origin);
 
   const lang = langueDe(ligne.lang);
+  // Lot 4 : une adresse bloquée n'ouvre pas de session (le lien a pu partir avant le blocage).
+  if (await estBloque(env, ligne.email)) return pageBloquee(lang);
+  // Compte NOUVEAU → `#inscrit` sur le retour : la page envoie l'événement GA4 « sign_up »
+  // (seulement si le visiteur a accepté la mesure d'audience), puis efface le fragment.
+  const existant = await env.DB.prepare(`SELECT id FROM users WHERE email = ?1`)
+    .bind(ligne.email).first<{ id: number }>();
   await env.DB.prepare(
     `INSERT INTO users (email, lang, created_at, last_seen) VALUES (?1, ?2, ?3, ?3)
      ON CONFLICT(email) DO UPDATE SET last_seen = ?3`,
@@ -86,7 +93,8 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
   ).bind(await sha256(jeton), user.id, maintenant, maintenant + DUREE_SESSION, appareilDe(request.headers.get("user-agent")))
     .run();
 
-  const retour = retourSur(ligne.retour, url.origin) ?? RACINE[lang];
+  const base = (retourSur(ligne.retour, url.origin) ?? RACINE[lang]).replace(/#.*$/, "");
+  const retour = existant ? base : `${base}#inscrit`;
   return new Response(null, {
     status: 303,
     headers: { location: retour, "set-cookie": poseCookie(jeton), "cache-control": "no-store" },
