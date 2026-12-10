@@ -2534,3 +2534,5 @@ smdc-p.verrou-lecture { display: block; font-size: 0.9rem; font-style: italic; c
 .verrou-pro[disabled] { opacity: 0.6; cursor: default; }
 .verrou-encadre-quota .verrou-connecte { margin: 10px 0 0; }
 .verrou-encadre-quota .verrou-connecte button { margin-left: 0; }
+/* Les deux liens de l'écran (portrait, contact) se voient comme des liens. */
+.verrou-encadre-quota .verrou-encadre-corps a { color: var(--accent); text-decoration: underline; font-weight: 600; }
