@@ -216,6 +216,35 @@ GEO_WAIVERS = {
     "us-sfn-ia-emery": "2026-12-10 — géocodage d'adresse, précision ~150-230 m, bâtiment non individualisé : point = coordonnée PeeringDB déclarée (fac 6480, 16455 Lark Ave), tombe sur une piste cyclable ; numéro seulement sur une interpolation à 229 m ; proximité GeoNames = Emery (143 m). Levée = empreinte bâtiment ou autre source du site",
 }
 
+# DÉROGATIONS « LOCALITÉ » — le sous-ensemble de GEO_WAIVERS où la coordonnée EST, et reste, le point
+# de la localité (commune, comté, district), DÉCLARÉ comme tel sur la fiche par
+# `identity.coordinates_precision` (décision Franck 2026-12-10 : « on garde les fiches […] on dit juste
+# que la localisation à l'échelle de la commune »). Cette liste et le champ des fiches DOIVENT coïncider :
+# c'est `precision_gate` qui le vérifie, dans les deux sens. Raison (Franck, même jour) : le mode de
+# rendu de la photo satellite (brute, sans annotation) est DÉRIVÉ de ce champ ; le jour où une fiche est
+# recalée, elle doit perdre le champ ET sortir d'ici — un recalage à moitié fait serait une photo brute
+# oubliée, ou une photo annotée autour d'un centre-ville.
+GEO_WAIVERS_LOCALITE = frozenset({
+    "us-ardmore",
+    "us-coachella-valley-technology-campus",
+    "us-frankfort",
+    "us-harper-road-technology-park",
+    "us-lordstown-ai-data-center",
+    "us-marietta-campus-data-center",
+    "us-mooringsport-caddo-parish",
+    "us-muskie-data-campus",
+    "us-nesquehoning-borough",
+    "us-new-orleans-eans-2",
+    "us-on3",
+    "us-osawatomie",
+    "us-pekin",
+    "us-project-liberty",
+    "us-project-lightning",
+    "us-project-loon",
+    "us-project-ruby",
+    "us-warrenton",
+})
+
 
 SEUIL_POSITION_M = 1.0   # sous le mètre, deux fiches désignent le même point, pas deux points
 
@@ -341,6 +370,38 @@ def _forme_normalisee(valeur: str) -> str:
     sans_accent = unicodedata.normalize("NFD", valeur.strip().lower())
     sans_accent = "".join(c for c in sans_accent if unicodedata.category(c) != "Mn")
     return re.sub(r"\s+", " ", sans_accent)
+
+
+def precision_gate(paths: list[Path]) -> list[str]:
+    """GATE PRÉCISION — `identity.coordinates_precision` ⇔ `GEO_WAIVERS_LOCALITE`, dans les deux sens.
+
+    Une précision déclarée sans dérogation « localité » = une fiche qui se dit grossière sans que le
+    gate géo le sache (ou une fiche recalée qui a gardé sa mention : photo brute pour rien).
+    Une dérogation « localité » sans précision = une fiche recalée qui a perdu sa mention mais garde
+    sa dérogation (le gate géo ne la verrait plus si elle redevenait fabriquée), ou une fiche servie
+    sur un point de localité qui ne l'avoue pas (photo annotée autour d'un centre-ville)."""
+    problems = []
+    vus: set[str] = set()
+    for p in paths:
+        try:
+            d = load_json(p)
+        except Exception:  # noqa: BLE001 — l'illisibilité est signalée ailleurs
+            continue
+        fid = d.get("id") or p.stem
+        prec = (d.get("identity") or {}).get("coordinates_precision")
+        if fid in GEO_WAIVERS_LOCALITE:
+            vus.add(fid)
+            if prec is None:
+                problems.append(f"GATE PRÉCISION: {fid!r} a une dérogation « localité » (GEO_WAIVERS_LOCALITE) "
+                                f"mais pas de identity.coordinates_precision — recalée ? retirer la dérogation ; "
+                                f"sinon déclarer la précision")
+        elif prec is not None:
+            problems.append(f"GATE PRÉCISION: {fid!r} déclare coordinates_precision={prec!r} sans dérogation "
+                            f"« localité » (GEO_WAIVERS_LOCALITE) — l'inscrire, ou retirer le champ si la fiche "
+                            f"a été recalée sur son bâtiment")
+    for fid in sorted(GEO_WAIVERS_LOCALITE - set(GEO_WAIVERS)):
+        problems.append(f"GATE PRÉCISION: {fid!r} est dans GEO_WAIVERS_LOCALITE mais pas dans GEO_WAIVERS")
+    return problems
 
 
 def operator_gate(paths: list[Path]) -> list[str]:
@@ -1621,6 +1682,7 @@ def run_gates(data_dir: Path = DATA_DIR, today: date | None = None) -> list[str]
             seen_watch_ids.add(entry["id"])
 
     problems += geo_gate(data_dir)
+    problems += precision_gate(datacenter_paths(data_dir))
     problems += statut_gate(data_dir)
     problems += hors_service_gate(data_dir)
     problems += nom_et_statut_gate(data_dir)

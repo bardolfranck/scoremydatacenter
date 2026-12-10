@@ -809,3 +809,37 @@ def test_une_traduction_qui_deplace_une_mesure_est_refusee(tmp_path):
     assert len(problemes) == 1, f"attendu 1 refus, obtenu {len(problemes)} : {problemes}"
     assert "zz-mesure-deplacee" in problemes[0]
     assert "44" in problemes[0]
+
+
+# --- GATE PRÉCISION : identity.coordinates_precision ⇔ GEO_WAIVERS_LOCALITE (Franck 2026-12-10) ---------
+def _fiche_precision(tmp_path, fid, prec):
+    import json as _json
+    ident = {"name": fid, "coordinates": {"lat": 40.0, "lon": -90.0}}
+    if prec is not None:
+        ident["coordinates_precision"] = prec
+    p = tmp_path / f"{fid}.json"
+    p.write_text(_json.dumps({"id": fid, "identity": ident}))
+    return p
+
+
+def test_precision_sans_derogation_localite_est_rouge(tmp_path):
+    from engine.validate import precision_gate, GEO_WAIVERS_LOCALITE
+    fid = "us-zz-hors-liste"
+    assert fid not in GEO_WAIVERS_LOCALITE
+    out = precision_gate([_fiche_precision(tmp_path, fid, "commune")])
+    assert len(out) == 1 and "sans dérogation" in out[0] and fid in out[0]
+
+
+def test_derogation_localite_sans_precision_est_rouge(tmp_path):
+    from engine.validate import precision_gate, GEO_WAIVERS_LOCALITE
+    fid = sorted(GEO_WAIVERS_LOCALITE)[0]
+    out = precision_gate([_fiche_precision(tmp_path, fid, None)])
+    assert len(out) == 1 and "pas de identity.coordinates_precision" in out[0] and fid in out[0]
+
+
+def test_precision_et_derogation_localite_coincident_vert(tmp_path):
+    from engine.validate import precision_gate, GEO_WAIVERS_LOCALITE, GEO_WAIVERS
+    assert GEO_WAIVERS_LOCALITE <= set(GEO_WAIVERS)
+    fid = sorted(GEO_WAIVERS_LOCALITE)[0]
+    assert precision_gate([_fiche_precision(tmp_path, fid, "commune"),
+                           _fiche_precision(tmp_path, "us-zz-batiment", None)]) == []

@@ -35,6 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from engine.core import datacenter_paths, load_methodology, watchlist_paths   # noqa: E402
 from engine.scoring import score_datacenter                  # noqa: E402
 from engine.validate import (_schema_errors, geo_gate, operator_gate, position_gate,  # noqa: E402
+                             precision_gate,
                              prose_gate, statut_gate, filigrane_gate, grandeurs_gate,
                              hors_service_gate, nom_et_statut_gate,
                              official_documents_gate, documents_dictionary_gate)
@@ -195,6 +196,8 @@ def main() -> int:
     # corpus, ne l'appelait pas. Le gate avait toutes ses dents, braquées sur le vide.
     # Il reçoit ici le périmètre RÉEL, le même que celui qu'il compte.
     problems += geo_gate(CAL)
+    # GATE PRÉCISION — coordinates_precision ⇔ dérogation « localité » (photo brute dérivée du champ).
+    problems += precision_gate(paths)
     # La PROSE est une valeur servie : une synthèse qui affirme une absence que
     # l'indicateur contredit ne doit pas pouvoir être SERVIE (97 fiches l'ont été
     # deux jours après la démotion L3 du 10-04, parce que rien ne regardait ici).
