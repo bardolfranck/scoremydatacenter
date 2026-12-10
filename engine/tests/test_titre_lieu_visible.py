@@ -108,8 +108,8 @@ def test_les_deux_surfaces_lisent_la_meme_regle():
 
 @pytest.mark.parametrize(
     "motif,surface",
-    [("dc/*/index.html", "fiche EN"), ("dc/*/portrait/index.html", "portrait EN"),
-     ("fr/dc/*/index.html", "fiche FR"), ("fr/dc/*/portrait/index.html", "portrait FR")],
+    [("dc/*/tech/index.html", "fiche EN"), ("dc/*/index.html", "portrait EN"),
+     ("fr/dc/*/tech/index.html", "fiche FR"), ("fr/dc/*/index.html", "portrait FR")],
 )
 def test_aucun_titre_servi_ne_cache_ce_qui_suit_le_nom(motif, surface):
     if not DIST.is_dir():
@@ -166,8 +166,8 @@ def test_le_nom_du_titre_est_le_nom_SERVI_ou_un_prefixe_marque():
             continue
 
     fautifs, coupes, vus = [], 0, 0
-    for titre, p in _titres("dc/*/portrait/index.html"):
-        nom = noms.get(p.parent.parent.name)
+    for titre, p in _titres("dc/*/index.html"):
+        nom = noms.get(p.parent.name)
         if not nom:
             continue
         vus += 1
@@ -176,7 +176,7 @@ def test_le_nom_du_titre_est_le_nom_SERVI_ou_un_prefixe_marque():
         # Sinon le titre ne peut être légitime que raccourci : un préfixe du nom, marqué.
         avant = titre.split("\u2026", 1)[0]
         if "\u2026" not in titre or not nom.startswith(avant.rstrip(" /,;:·-–—(")):
-            fautifs.append(f"{p.parent.parent.name} : titre « {titre[:60]} » vs nom « {nom} »")
+            fautifs.append(f"{p.parent.name} : titre « {titre[:60]} » vs nom « {nom} »")
         else:
             coupes += 1
     assert vus > 100, f"seulement {vus} portraits appariés au servi — contrôle presque vide"
@@ -193,8 +193,8 @@ def test_le_nom_du_titre_est_le_nom_SERVI_ou_un_prefixe_marque():
 
 @pytest.mark.parametrize(
     "motif,profondeur,surface",
-    [("dc/*/index.html", 1, "fiche EN"), ("dc/*/portrait/index.html", 2, "portrait EN"),
-     ("fr/dc/*/index.html", 1, "fiche FR"), ("fr/dc/*/portrait/index.html", 2, "portrait FR")],
+    [("dc/*/tech/index.html", 2, "fiche EN"), ("dc/*/index.html", 1, "portrait EN"),
+     ("fr/dc/*/tech/index.html", 2, "fiche FR"), ("fr/dc/*/index.html", 1, "portrait FR")],
 )
 def test_la_cohorte_raccourcie_est_celle_qui_a_ete_autorisee(motif, profondeur, surface):
     """Quatorze fiches, nommées — et les quatre surfaces doivent tomber sur les MÊMES."""

@@ -68,7 +68,7 @@ export async function sha256(texte: string): Promise<string> {
 }
 
 // ── Retour : un chemin du site, jamais une autre origine ─────────────────────────────────
-/** Rend un chemin relatif sûr (`/fr/dc/x/technique/`), ou null. Refuse `//hote`, `/\hote`,
+/** Rend un chemin relatif sûr (`/fr/dc/x/tech/`), ou null. Refuse `//hote`, `/\hote`,
  * `https://…`, `javascript:` et tout ce qui, résolu, sort de l'origine. */
 export function retourSur(retour: unknown, origin: string): string | null {
   if (typeof retour !== "string" || retour.length > 512) return null;

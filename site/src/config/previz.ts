@@ -48,8 +48,8 @@ export type Gabarit = (typeof GABARITS)[number];
 /** Le FR de référence pour le côte-à-côte, par gabarit. `{id}` = la fiche choisie au build. */
 export const JUMEAU_FR: Record<Gabarit, string> = {
   accueil: "/fr/",
-  fiche: "/fr/dc/{id}/",
-  portrait: "/fr/dc/{id}/portrait/",
+  fiche: "/fr/dc/{id}/tech/",
+  portrait: "/fr/dc/{id}/",
   comprendre: "/fr/comprendre/",
   methodologie: "/fr/methodologie/",
   glossaire: "/fr/glossaire/",

@@ -89,7 +89,7 @@ async function ouvre(url: string, h: Record<string, string> = {}): Promise<Respo
 }
 const cookieDe = (r: Response) => (r.headers.get("set-cookie") || "").match(/smdc_s=([^;]*)/)?.[1] ?? "";
 
-async function connecte(email = "pro@example.org", retour = "/fr/dc/x/technique/") {
+async function connecte(email = "pro@example.org", retour = "/fr/dc/x/tech/") {
   const r = await appel(demande, post("/api/acces/demande", { email, lang: "fr", retour }));
   assert.equal(r.status, 200);
   const l = await ouvre(jetonDuCourrier(), { "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) Firefox/131.0" });
@@ -116,7 +116,7 @@ test("interrupteur éteint : toutes les routes répondent 404", async () => {
 test("le lien ouvre une session, pose le cookie et ramène au retour", async () => {
   const { r, cookie } = await connecte();
   assert.equal(r.status, 303);
-  assert.equal(r.headers.get("location"), "/fr/dc/x/technique/");
+  assert.equal(r.headers.get("location"), "/fr/dc/x/tech/");
   const sc = r.headers.get("set-cookie")!;
   for (const attr of ["HttpOnly", "Secure", "SameSite=Lax", "Path=/", `Max-Age=${DUREE_SESSION / 1000}`]) {
     assert.ok(sc.includes(attr), attr);
@@ -199,7 +199,7 @@ test("retour hors site refusé", async () => {
   }
   assert.equal(retourSur("https://evil.example/", ORIGIN), null);
   assert.equal(retourSur("//evil.example/x", ORIGIN), null);
-  assert.equal(retourSur("/fr/dc/x/technique/?a=1#b", ORIGIN), "/fr/dc/x/technique/?a=1#b");
+  assert.equal(retourSur("/fr/dc/x/tech/?a=1#b", ORIGIN), "/fr/dc/x/tech/?a=1#b");
   // De bout en bout : un retour étranger finit sur l'accueil de la langue.
   await appel(demande, post("/api/acces/demande", { email: "a@example.org", lang: "fr", retour: "//evil.example/" }));
   const r = await ouvre(jetonDuCourrier());

@@ -70,21 +70,31 @@ def main(dist: Path = DIST, sortie: Path = SORTIE) -> int:
         print(f"verrou_extraire : {dist} introuvable — rien à faire", file=sys.stderr)
         return 1
     pages = videes = deja = 0
+    attendus: set[Path] = set()
     for f in sorted(dist.rglob("*.html")):
         html = f.read_text(encoding="utf-8")
         if "<smdc-v" not in html:
             continue
         pages += 1
+        cible = sortie / (chemin_de_page(f, dist).strip("/") + ".json")
+        attendus.add(cible)
         nouveau, valeurs = extraire_page(html)
         if all(v == "" for v in valeurs.values()):
             deja += 1
             continue
-        cible = sortie / (chemin_de_page(f, dist).strip("/") + ".json")
         cible.parent.mkdir(parents=True, exist_ok=True)
         cible.write_text(json.dumps(valeurs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         f.write_text(nouveau, encoding="utf-8")
         videes += 1
-    print(f"verrou_extraire : {pages} page(s) à valeurs verrouillées — {videes} vidée(s), {deja} déjà vide(s)")
+    # Une page qui n'est plus servie (fiche retirée, adresse changée — lot 2 : /dc/x/ →
+    # /dc/x/tech/) ne garde pas ses valeurs ici : sinon verrou_publier les repousserait sous
+    # une clé que plus aucune page ne lit. On ne retire QUE ce qu'aucune page de dist ne
+    # réclame : une page déjà vidée garde ses valeurs (relance sur le même dist).
+    perimees = [g for g in sortie.rglob("*.json") if g not in attendus] if sortie.is_dir() else []
+    for g in perimees:
+        g.unlink()
+    print(f"verrou_extraire : {pages} page(s) à valeurs verrouillées — {videes} vidée(s), "
+          f"{deja} déjà vide(s), {len(perimees)} périmée(s) retirée(s)")
     return 0
 
 

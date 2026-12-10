@@ -90,7 +90,7 @@ beforeEach(() => {
     DB: d1(db),
     ACCES_ACTIF: "1",
     ASSETS: { fetch: async (req: Request) => { assetsVus.push(req); return new Response(PAGE, { headers: { "content-type": "text/html; charset=utf-8", etag: '"abc"' } }); } },
-    VERROU: { get: async (k: string) => { kvLu.push(k); return k === "v1:/fr/dc/x/" || k === "v1:/dc/x/" ? VALEURS : null; } },
+    VERROU: { get: async (k: string) => { kvLu.push(k); return k === "v1:/fr/dc/x/tech/" || k === "v1:/dc/x/tech/" ? VALEURS : null; } },
   };
 });
 
@@ -111,7 +111,7 @@ const sers = async (req: Request) => {
 
 // ── Les règles ──────────────────────────────────────────────────────────────────────────
 test("visiteur sans session, interrupteur allumé : aucune valeur, encadré présent", async () => {
-  const { r, html } = await sers(get("/fr/dc/x/"));
+  const { r, html } = await sers(get("/fr/dc/x/tech/"));
   assert.equal(r.status, 200);
   assert.ok(!html.includes("17,6"), "aucune valeur verrouillée");
   assert.ok(html.includes("data-verrou-encadre"));
@@ -121,7 +121,7 @@ test("visiteur sans session, interrupteur allumé : aucune valeur, encadré pré
 
 test("session valide : valeurs réinsérées, encadré → ligne « connecté », jamais en cache", async () => {
   const cookie = await session();
-  const { r, html } = await sers(get("/fr/dc/x/", { cookie, "if-none-match": '"abc"' }));
+  const { r, html } = await sers(get("/fr/dc/x/tech/", { cookie, "if-none-match": '"abc"' }));
   assert.ok(html.includes("17,6 gCO2 par kWh") && html.includes("17,6 gCO2e/kWh"));
   assert.ok(!html.includes("data-verrou-encadre") && !html.includes("data-verrou-appel"));
   assert.ok(html.includes("data-verrou-deconnexion") && html.includes(VERROU.fr.connecte));
@@ -134,36 +134,51 @@ test("session valide : valeurs réinsérées, encadré → ligne « connecté »
 test("interrupteur éteint : valeurs pour tous, sans encadré (ses routes sont en 404)", async () => {
   for (const off of [undefined, "0", ""]) {
     env.ACCES_ACTIF = off;
-    const { html } = await sers(get("/dc/x/"));
+    const { html } = await sers(get("/dc/x/tech/"));
     assert.ok(html.includes("17,6 gCO2e/kWh"));
     assert.ok(!html.includes("data-verrou-encadre") && !html.includes("data-verrou-deconnexion"));
   }
 });
 
 test("fail-closed : session invalide, D1 en panne ou KV vide → page verrouillée", async () => {
-  let { html } = await sers(get("/fr/dc/x/", { cookie: "smdc_s=faux" }));
+  let { html } = await sers(get("/fr/dc/x/tech/", { cookie: "smdc_s=faux" }));
   assert.ok(!html.includes("17,6"));
   const cookie = await session();
   env.DB = { prepare: () => { throw new Error("D1 en panne"); } };
-  ({ html } = await sers(get("/fr/dc/x/", { cookie })));
+  ({ html } = await sers(get("/fr/dc/x/tech/", { cookie })));
   assert.ok(!html.includes("17,6"));
   env.ACCES_ACTIF = undefined;
-  ({ html } = await sers(get("/nl/dc/inconnu/")));
+  ({ html } = await sers(get("/nl/dc/inconnu/tech/")));
   assert.ok(!html.includes("17,6"));
   env.VERROU.get = async () => { throw new Error("KV en panne"); };
-  ({ html } = await sers(get("/dc/x/")));
+  ({ html } = await sers(get("/dc/x/tech/")));
   assert.ok(!html.includes("17,6"));
 });
 
+test("une ancienne adresse de fiche fusionnée garde son 301 (pas de redirection suivie)", async () => {
+  env.ACCES_ACTIF = "0"; // ouverture pour tous : la requête vers les fichiers est reconstruite
+  env.ASSETS = {
+    fetch: async (req: Request) => {
+      assetsVus.push(req);
+      if (req.redirect !== "manual") return new Response(PAGE, { headers: { "content-type": "text/html" } });
+      return new Response(null, { status: 301, headers: { location: "/dc/neuf/tech/" } });
+    },
+  };
+  const { r } = await sers(get("/dc/vieux/tech/"));
+  assert.equal(r.status, 301);
+  assert.equal(r.headers.get("location"), "/dc/neuf/tech/");
+  assert.equal(assetsVus[0].redirect, "manual");
+});
+
 test("seule la fiche technique passe par le verrou", async () => {
-  for (const p of ["/dc/x/", "/fr/dc/x/", "/nl/dc/x/", "/de/dc/x/"]) assert.ok(FICHE.test(p), p);
-  for (const p of ["/dc/x", "/dc/x/index.html", "/fr/dc/x/portrait/", "/fr/carte/", "/api/carte/site"]) {
+  for (const p of ["/dc/x/tech/", "/fr/dc/x/tech/", "/nl/dc/x/tech/", "/de/dc/x/tech/"]) assert.ok(FICHE.test(p), p);
+  for (const p of ["/dc/x/", "/fr/dc/x/", "/dc/x/tech", "/dc/x/tech/index.html", "/fr/dc/x/portrait/", "/fr/carte/", "/api/carte/site"]) {
     assert.equal(await servirFiche(get(p), env, new URL(ORIGIN + p)), null, p);
   }
-  const post = new Request(ORIGIN + "/fr/dc/x/", { method: "POST" });
+  const post = new Request(ORIGIN + "/fr/dc/x/tech/", { method: "POST" });
   assert.equal(await servirFiche(post, env, new URL(post.url)), null);
-  assert.equal(langueDeFiche("/dc/x/"), "en");
-  assert.equal(langueDeFiche("/de/dc/x/"), "de");
+  assert.equal(langueDeFiche("/dc/x/tech/"), "en");
+  assert.equal(langueDeFiche("/de/dc/x/tech/"), "de");
 });
 
 test("chaque langue déclarée a ses textes de verrou, non vides", () => {

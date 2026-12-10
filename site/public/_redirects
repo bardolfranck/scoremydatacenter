@@ -115,3 +115,13 @@
 /fr/bibliotheque/tous     /fr/bibliotheque/     301
 /nl/bibliotheek/alles/    /nl/bibliotheek/      301
 /nl/bibliotheek/alles     /nl/bibliotheek/      301
+
+# LOT 2 — LE PORTRAIT PREND L'ADRESSE PRINCIPALE (décision Franck 2026-12-10). Le portrait
+# est servi sous /dc/<id>/, la fiche technique sous /dc/<id>/tech/ (même mot dans toutes les
+# langues). Les anciennes adresses du portrait ont été servies, indexées et partagées depuis
+# le 2026-10-25 : elles renvoient définitivement vers la nouvelle. Rien à rediriger pour la
+# fiche technique : son ancienne adresse porte désormais le portrait, qui la lie.
+/dc/:id/portrait/     /dc/:id/     301
+/fr/dc/:id/portrait/  /fr/dc/:id/  301
+/nl/dc/:id/portret/   /nl/dc/:id/  301
+/de/dc/:id/portraet/  /de/dc/:id/  301
