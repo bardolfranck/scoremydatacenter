@@ -168,6 +168,11 @@ a.lien{color:inherit}</style></head><body><div class="card">
   });
 }
 
+export function pageBloquee(lang: LangueDeclaree): Response {
+  const t = TEXTES_ACCES[lang];
+  return page(lang, t.bloqueTitre, `<p>${escapeHtml(t.bloqueCorps)}</p>`, 403);
+}
+
 export function pageExpiree(lang: LangueDeclaree, retour: string | null): Response {
   const t = TEXTES_ACCES[lang];
   const action = retour
@@ -268,10 +273,11 @@ export async function hachageSession(request: Request): Promise<string | null> {
 const FROM = "ScoreMyDataCenter <no-reply@send.scoremydatacenter.org>";
 const REPLY_TO = "contact@scoremydatacenter.org";
 
-export function courrierDeConnexion(lang: LangueDeclaree, url: string) {
+export function courrierDeConnexion(lang: LangueDeclaree, url: string, max: number) {
   const t = TEXTES_ACCES[lang];
   const e = escapeHtml;
-  const text = `${t.titre}\n\n${t.intro}\n${url}\n\n${t.validite}\n${t.ignorer}\n\n— ${t.pied}`;
+  const quota = t.quota.replace("{n}", String(max));
+  const text = `${t.titre}\n\n${t.intro}\n${url}\n\n${quota}\n${t.historique}\n\n${t.validite}\n${t.ignorer}\n\n— ${t.pied}`;
   const html = `<!doctype html><html lang="${lang}"><body style="margin:0;background:#f6f8fb;padding:24px;
 font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16233a">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
@@ -281,14 +287,15 @@ font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,s
 <tr><td style="font-size:20px;font-weight:700;padding:6px 0 2px">${e(t.titre)}</td></tr>
 <tr><td style="line-height:1.55;color:#4a5568;padding-top:8px">${e(t.intro)}</td></tr>
 <tr><td style="padding:22px 0"><a href="${e(url)}" style="display:inline-block;background:#16233a;color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:600">${e(t.bouton)}</a></td></tr>
+<tr><td style="line-height:1.5;color:#4a5568;font-size:14px;padding-bottom:12px">${e(quota)}<br><span style="color:#8a97a8;font-size:13px">${e(t.historique)}</span></td></tr>
 <tr><td style="line-height:1.5;color:#8a97a8;font-size:13px">${e(t.validite)}<br>${e(t.ignorer)}</td></tr>
 <tr><td style="padding-top:18px;border-top:1px solid #eef1f5;color:#8a97a8;font-size:12px;line-height:1.5">${e(t.pied)}</td></tr>
 </table></td></tr></table></body></html>`;
   return { subject: t.sujet, text, html };
 }
 
-export async function envoieLien(env: EnvAcces, to: string, lang: LangueDeclaree, url: string): Promise<void> {
-  const { subject, text, html } = courrierDeConnexion(lang, url);
+export async function envoieLien(env: EnvAcces, to: string, lang: LangueDeclaree, url: string, max: number): Promise<void> {
+  const { subject, text, html } = courrierDeConnexion(lang, url, max);
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },

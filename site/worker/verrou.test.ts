@@ -12,7 +12,8 @@ import { DatabaseSync } from "node:sqlite";
 import { LANGUES_DECLAREES } from "../src/content/langues.ts";
 import { VERROU, BALISE_VERROU } from "../src/content/verrou.ts";
 import { sha256 } from "../functions/_shared/acces.ts";
-import { FICHE, langueDeFiche, servirFiche } from "./verrou.ts";
+import { FICHE, dateRemise, langueDeFiche, servirFiche } from "./verrou.ts";
+import { couleur, moisDe } from "../functions/_shared/quota.ts";
 
 const ORIGIN = "https://scoremydatacenter.org";
 const SCHEMA = readFileSync(new URL("../functions/schema-acces.sql", import.meta.url), "utf-8");
@@ -30,7 +31,9 @@ class FauxRewriter {
           ? /<smdc-v\b([^>]*)>([\s\S]*?)<\/smdc-v>/g
           : sel === "[data-verrou-appel]"
             ? /<p\b([^>]*data-verrou-appel[^>]*)>([\s\S]*?)<\/p>/g
-            : /<div\b([^>]*data-verrou-encadre[^>]*)>([\s\S]*?)<\/div>/g;
+            : sel === "[data-quota-max]"
+              ? /<span\b([^>]*data-quota-max[^>]*)>([\s\S]*?)<\/span>/g
+              : /<div\b([^>]*data-verrou-encadre[^>]*)>([\s\S]*?)<\/div>/g;
         html = html.replace(re, (tout, attrs: string, inner: string) => {
           let out = tout;
           const tag = tout.slice(1, tout.search(/[\s>]/));
@@ -71,7 +74,7 @@ function d1(db: DatabaseSync) {
 const PAGE = `<html><body>
 <p class="verrou-appel" data-verrou-appel>🔒 <a href="#acces">x</a></p>
 <smdc-v k="syn-site"></smdc-v><smdc-p>🔒</smdc-p>
-<div class="verrou-encadre" id="acces" data-verrou-encadre><form></form></div>
+<div class="verrou-encadre" id="acces" data-verrou-encadre><p>Gratuit : <span data-quota-max>10</span> fiches</p><form></form></div>
 <td><smdc-v k="ind-E1-v"></smdc-v><smdc-p>🔒</smdc-p></td>
 </body></html>`;
 const VALEURS = { "syn-site": "<p>Le réseau affiche 17,6 gCO2 par kWh.</p>", "ind-E1-v": "17,6 gCO2e/kWh" };
@@ -188,4 +191,122 @@ test("chaque langue déclarée a ses textes de verrou, non vides", () => {
   assert.equal(BALISE_VERROU, "smdc-v");
   const py = readFileSync(new URL("../../scripts/verrou_extraire.py", import.meta.url), "utf-8");
   assert.ok(py.includes(`BALISE = "${BALISE_VERROU}"`), "l'extracteur cherche la même balise");
+});
+
+
+// ── Lot 4 : quota (Franck 2026-12-10) ───────────────────────────────────────────────────
+const nConsult = () => (db.prepare("SELECT COUNT(*) AS n FROM consultations").get() as any).n;
+const toutesOuvertes = () => { env.VERROU.get = async () => VALEURS; };
+
+test("quota : 1re fiche → valeurs + pastille verte « 1 / 10 », décompte au survol", async () => {
+  const cookie = await session();
+  const { html } = await sers(get("/fr/dc/x/tech/", { cookie }));
+  assert.ok(html.includes("17,6 gCO2e/kWh"));
+  assert.match(html, /class="verrou-quota quota-vert"[^>]*title="Vous avez consulté 1 fiches techniques ce mois-ci, sur 10\. Compteur remis à zéro le 1er [a-zéû]+\."[^>]*>1 \/ 10</);
+});
+
+test("quota : rouvrir une fiche déjà vue dans le mois ne compte pas", async () => {
+  const cookie = await session();
+  for (let i = 0; i < 3; i++) await sers(get("/fr/dc/x/tech/", { cookie }));
+  await sers(get("/dc/x/tech/", { cookie })); // même site, autre langue
+  assert.equal(nConsult(), 1);
+  assert.equal((db.prepare("SELECT vues FROM consultations").get() as any).vues, 4);
+});
+
+test("quota : il voit la 10e, la 11e reste verrouillée avec « Offre Pro », les 10 restent lisibles", async () => {
+  toutesOuvertes();
+  const cookie = await session();
+  for (let i = 1; i <= 10; i++) {
+    const { html } = await sers(get(`/fr/dc/s${i}/tech/`, { cookie }));
+    assert.ok(html.includes("17,6 gCO2e/kWh"), `fiche ${i} ouverte`);
+    if (i === 10) assert.match(html, /quota-rouge[^>]*>10 \/ 10</);
+  }
+  const { r, html } = await sers(get("/fr/dc/s11/tech/", { cookie }));
+  assert.ok(!html.includes("17,6"), "11e : aucune valeur");
+  assert.ok(html.includes("data-verrou-pro") && html.includes('data-site="s11"'));
+  assert.ok(html.includes(VERROU.fr.quotaPro) && html.includes("Vous avez utilisé vos 10 fiches techniques du mois."));
+  assert.ok(!html.includes("data-verrou-encadre"), "pas de formulaire d'inscription pour un inscrit");
+  assert.equal(r.headers.get("cache-control"), "private, no-store");
+  assert.equal((db.prepare("SELECT COUNT(*) AS n FROM quota_refus").get() as any).n, 1);
+  assert.equal(nConsult(), 10, "le refus n'entre pas dans l'historique");
+  const deja = await sers(get("/fr/dc/s3/tech/", { cookie }));
+  assert.ok(deja.html.includes("17,6 gCO2e/kWh"), "une fiche déjà ouverte reste lisible");
+});
+
+test("quota : MAX_SHEET est un réglage (jamais en dur) — 3 → la 4e est verrouillée", async () => {
+  toutesOuvertes();
+  env.MAX_SHEET = "3";
+  const cookie = await session();
+  for (let i = 1; i <= 3; i++) await sers(get(`/dc/s${i}/tech/`, { cookie }));
+  const { html } = await sers(get("/dc/s4/tech/", { cookie }));
+  assert.ok(!html.includes("17,6") && html.includes(VERROU.en.quotaPro));
+  // Valeur illisible → défaut 10.
+  env.MAX_SHEET = "abc";
+  assert.ok((await sers(get("/dc/s4/tech/", { cookie }))).html.includes("17,6"));
+});
+
+test("quota : l'encadré des visiteurs affiche le quota EN VIGUEUR", async () => {
+  env.MAX_SHEET = "7";
+  const { html } = await sers(get("/fr/dc/x/tech/"));
+  assert.ok(html.includes("<span data-quota-max>7</span>"), html);
+  env.MAX_SHEET = undefined;
+  assert.ok((await sers(get("/fr/dc/x/tech/"))).html.includes("<span data-quota-max>10</span>"));
+});
+
+test("quota : couleurs vert < 60 % ≤ orange < max ≤ rouge (15 : 1-8 / 9-14 / 15 ; 10 : 1-5 / 6-9 / 10)", () => {
+  assert.deepEqual([1, 8, 9, 14, 15, 16].map((n) => couleur(n, 15)), ["vert", "vert", "orange", "orange", "rouge", "rouge"]);
+  assert.deepEqual([5, 6, 9, 10].map((n) => couleur(n, 10)), ["vert", "orange", "orange", "rouge"]);
+});
+
+test("quota : le mois précédent ne compte pas (mois civil)", async () => {
+  toutesOuvertes();
+  const cookie = await session();
+  const avant = new Date(); avant.setUTCDate(1); avant.setUTCMonth(avant.getUTCMonth() - 1);
+  const m = moisDe(avant.getTime());
+  for (let i = 1; i <= 10; i++) {
+    db.prepare("INSERT INTO consultations (user_id, mois, site_id, premier_at, dernier_at) VALUES (1, ?, ?, ?, ?)")
+      .run(m, `v${i}`, avant.getTime(), avant.getTime());
+  }
+  const { html } = await sers(get("/fr/dc/neuf/tech/", { cookie }));
+  assert.ok(html.includes("17,6") && />1 \/ 10</.test(html));
+});
+
+test("quota : un admin (GARDE_ADMINS) n'est pas compté", async () => {
+  toutesOuvertes();
+  env.GARDE_ADMINS = "PRO@example.org";
+  env.MAX_SHEET = "1";
+  const cookie = await session();
+  for (let i = 1; i <= 3; i++) assert.ok((await sers(get(`/fr/dc/s${i}/tech/`, { cookie }))).html.includes("17,6"));
+  assert.equal(nConsult(), 0);
+  assert.ok((await sers(get("/fr/dc/s1/tech/", { cookie }))).html.includes(VERROU.fr.quotaAdmin));
+});
+
+test("quota : un préchargement n'est jamais compté (page verrouillée)", async () => {
+  const cookie = await session();
+  const { html } = await sers(get("/fr/dc/x/tech/", { cookie, "sec-purpose": "prefetch" }));
+  assert.ok(!html.includes("17,6"));
+  assert.equal(nConsult(), 0);
+});
+
+test("quota : panne du comptage → page verrouillée (fail-closed)", async () => {
+  const cookie = await session();
+  const vrai = env.DB;
+  env.DB = { ...vrai, prepare: (sql: string) => {
+    if (/consultations/.test(sql)) throw new Error("D1 en panne");
+    return vrai.prepare(sql);
+  } };
+  const { html } = await sers(get("/fr/dc/x/tech/", { cookie }));
+  assert.ok(!html.includes("17,6"));
+});
+
+test("quota : date de remise à zéro dans chaque langue", () => {
+  const d = new Date(Date.UTC(2027, 0, 1));
+  assert.equal(dateRemise(d, "fr"), "1er janvier");
+  assert.equal(dateRemise(d, "en"), "1 January");
+  assert.equal(dateRemise(d, "nl"), "1 januari");
+  assert.equal(dateRemise(d, "de"), "1. Januar");
+  for (const l of LANGUES_DECLAREES) {
+    for (const k of ["quotaBulle", "quotaTitre", "quotaCorps", "quotaPro", "infobulle"] as const) assert.ok(VERROU[l][k], `${l}.${k}`);
+    assert.ok(VERROU[l].corps.includes("{n}"), `${l}.corps`);
+  }
 });

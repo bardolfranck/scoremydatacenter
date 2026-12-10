@@ -35,6 +35,8 @@ import * as accesLien from "../functions/api/acces/lien";
 import * as accesMoi from "../functions/api/acces/moi";
 import * as accesDeconnexion from "../functions/api/acces/deconnexion";
 import * as accesSupprimer from "../functions/api/acces/supprimer";
+import * as accesPro from "../functions/api/acces/pro";
+import * as accesAdmin from "../functions/api/acces/admin";
 import { estAdmin } from "../functions/_shared/acces";
 import { siteDe, moteurVerifie, pageLimite } from "./garde";
 import { siteParRang, veilleParRang } from "../functions/_shared/carte";
@@ -58,6 +60,10 @@ type Env = {
   GARDE_ADMINS?: string;
   // Fiche technique sous inscription (lot 3) : valeurs verrouillées, clé « v1:<chemin> ».
   VERROU: KVNamespace;
+  // Lot 4 (Franck 2026-12-10) : quota de fiches techniques distinctes par mois et par compte
+  // (absent → 10) et seuil du 🚩 de la page admin (absent → 15). Variables, jamais en dur.
+  MAX_SHEET?: string;
+  ALERTE_JOUR?: string;
 };
 
 // GARDE ANTI-ASPIRATION (2026-11-22, v2 2026-12-09, voir garde.ts) : les SITES DISTINCTS
@@ -120,6 +126,8 @@ const ROUTES: Record<string, Methods> = {
   "/api/acces/moi": accesMoi,
   "/api/acces/deconnexion": accesDeconnexion,
   "/api/acces/supprimer": accesSupprimer,
+  "/api/acces/pro": accesPro,
+  "/api/acces/admin": accesAdmin,
 };
 
 const METHODES: Record<string, keyof Methods> = { GET: "onRequestGet", POST: "onRequestPost" };

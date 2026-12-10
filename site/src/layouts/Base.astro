@@ -334,6 +334,13 @@ const groupActive = (n: NavNode) => isGroup(n) && n.children.some((c) => isActiv
         var banner = document.getElementById("consent-banner");
         var choice = readChoice();
         if (choice === "granted") loadGA();
+        // Lot 4 : `#inscrit` = compte créé à l'instant (functions/api/acces/lien.ts). Événement
+        // GA4 « sign_up » seulement si la mesure est acceptée ; le fragment est effacé dans
+        // tous les cas (un rechargement ne recompte pas).
+        if (location.hash === "#inscrit") {
+          if (window.gtag) gtag("event", "sign_up", { method: "email" });
+          try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+        }
         else if (choice === null && banner) {
           banner.hidden = false;
           banner.addEventListener("click", function (ev) {

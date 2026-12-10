@@ -18,6 +18,9 @@ import * as lien from "../api/acces/lien.ts";
 import * as moi from "../api/acces/moi.ts";
 import * as deconnexion from "../api/acces/deconnexion.ts";
 import * as supprimer from "../api/acces/supprimer.ts";
+import * as pro from "../api/acces/pro.ts";
+import * as admin from "../api/acces/admin.ts";
+import { bloquer } from "./quota.ts";
 
 const ORIGIN = "https://scoremydatacenter.org";
 const SCHEMA = readFileSync(new URL("../schema-acces.sql", import.meta.url), "utf-8");
@@ -116,7 +119,8 @@ test("interrupteur éteint : toutes les routes répondent 404", async () => {
 test("le lien ouvre une session, pose le cookie et ramène au retour", async () => {
   const { r, cookie } = await connecte();
   assert.equal(r.status, 303);
-  assert.equal(r.headers.get("location"), "/fr/dc/x/tech/");
+  // Compte NOUVEAU : `#inscrit` (événement GA4 « sign_up », lot 4).
+  assert.equal(r.headers.get("location"), "/fr/dc/x/tech/#inscrit");
   const sc = r.headers.get("set-cookie")!;
   for (const attr of ["HttpOnly", "Secure", "SameSite=Lax", "Path=/", `Max-Age=${DUREE_SESSION / 1000}`]) {
     assert.ok(sc.includes(attr), attr);
@@ -203,7 +207,7 @@ test("retour hors site refusé", async () => {
   // De bout en bout : un retour étranger finit sur l'accueil de la langue.
   await appel(demande, post("/api/acces/demande", { email: "a@example.org", lang: "fr", retour: "//evil.example/" }));
   const r = await ouvre(jetonDuCourrier());
-  assert.equal(r.headers.get("location"), "/fr/");
+  assert.equal(r.headers.get("location"), "/fr/#inscrit");
 });
 
 test("réponse identique pour une adresse inconnue et une adresse connue", async () => {
@@ -398,4 +402,95 @@ test("garde() de worker/index.ts consulte estAdmin AVANT le compteur", () => {
   const iCompteur = corps.indexOf(".verifier(");
   assert.ok(iAdmin > 0, "garde() appelle estAdmin");
   assert.ok(iCompteur > iAdmin, "estAdmin passe avant le compteur");
+});
+
+
+// ── Lot 4 (Franck 2026-12-10) ───────────────────────────────────────────────────────────
+test("lot 4 : une reconnexion (compte existant) ne porte pas #inscrit", async () => {
+  await connecte();
+  const { r } = await connecte();
+  assert.equal(r.headers.get("location"), "/fr/dc/x/tech/");
+});
+
+test("lot 4 : le courrier annonce le quota EN VIGUEUR, « jamais revendue » et les 13 mois", async () => {
+  env.MAX_SHEET = "7";
+  await appel(demande, post("/api/acces/demande", { email: "a@example.org", lang: "fr", retour: "/fr/" }));
+  const t = courriers.at(-1)!.text;
+  assert.ok(t.includes("Gratuit : 7 fiches techniques par mois"), t);
+  assert.ok(t.includes("jamais revendue") && t.includes("13 mois"));
+  for (const l of LANGUES_DECLAREES) {
+    assert.ok(TEXTES_ACCES[l].quota.includes("{n}"), l);
+  }
+});
+
+test("lot 4 : adresse bloquée → aucun lien envoyé (même réponse), aucune session ouverte", async () => {
+  // Un lien parti AVANT le blocage n'ouvre plus rien.
+  await appel(demande, post("/api/acces/demande", { email: "aspi@example.org", lang: "fr", retour: "/fr/" }));
+  const lienAvant = jetonDuCourrier();
+  await bloquer(env as any, "Aspi@Example.org", "test");
+  const r = await appel(demande, post("/api/acces/demande", { email: "aspi@example.org", lang: "fr", retour: "/fr/" }));
+  assert.equal(r.status, 200);
+  assert.equal(courriers.length, 1, "aucun nouveau courrier");
+  const o = await ouvre(lienAvant);
+  assert.notEqual(o.status, 303);
+  assert.equal((db.prepare("SELECT COUNT(*) AS n FROM sessions").get() as any).n, 0);
+});
+
+test("lot 4 : bloquer ferme toutes les sessions de l'adresse", async () => {
+  const { cookie } = await connecte("pro@example.org");
+  await bloquer(env as any, "pro@example.org", "test");
+  const m = await appel(moi, get("/api/acces/moi", { cookie: `smdc_s=${cookie}` }));
+  assert.deepEqual(await m.json(), { connecte: false });
+});
+
+test("lot 4 : « Offre Pro » enregistre une demande, au plus une par jour et par compte", async () => {
+  const { cookie } = await connecte();
+  const h = { cookie: `smdc_s=${cookie}` };
+  assert.equal((await appel(pro, post("/api/acces/pro", { site: "fr-x" }, h))).status, 200);
+  assert.equal((await appel(pro, post("/api/acces/pro", { site: "fr-x" }, h))).status, 200);
+  assert.equal((db.prepare("SELECT COUNT(*) AS n FROM demandes_pro").get() as any).n, 1);
+  assert.equal((await appel(pro, post("/api/acces/pro", { site: "fr-x" }))).status, 401);
+  assert.equal((await appel(pro, post("/api/acces/pro", { site: "x" }, { ...h, origin: "https://evil.example" }))).status, 403);
+});
+
+test("lot 4 : supprimer le compte efface aussi historique, refus et demandes Pro", async () => {
+  const { cookie } = await connecte();
+  const h = { cookie: `smdc_s=${cookie}` };
+  db.prepare("INSERT INTO consultations (user_id, mois, site_id, premier_at, dernier_at) VALUES (1, '2026-12', 'x', 1, 1)").run();
+  db.prepare("INSERT INTO quota_refus (user_id, site_id, at) VALUES (1, 'y', 1)").run();
+  await appel(pro, post("/api/acces/pro", { site: "x" }, h));
+  assert.equal((await appel(supprimer, post("/api/acces/supprimer", {}, h))).status, 200);
+  for (const t of ["consultations", "quota_refus", "demandes_pro", "users", "sessions"]) {
+    assert.equal((db.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get() as any).n, 0, t);
+  }
+});
+
+test("lot 4 : page admin — 404 pour tout autre qu'un admin ; l'admin voit chaque compte et bloque", async () => {
+  const { cookie: c1 } = await connecte("franck@example.org");
+  const { cookie: c2 } = await connecte("pro@example.org");
+  env.GARDE_ADMINS = "franck@example.org";
+  assert.equal((await admin.onRequestGet({ request: get("/api/acces/admin"), env } as any)).status, 404);
+  assert.equal((await admin.onRequestGet({ request: get("/api/acces/admin", { cookie: `smdc_s=${c2}` }), env } as any)).status, 404);
+  const g = await admin.onRequestGet({ request: get("/api/acces/admin", { cookie: `smdc_s=${c1}` }), env } as any);
+  assert.equal(g.status, 200);
+  assert.equal(g.headers.get("cache-control"), "private, no-store");
+  const html = await g.text();
+  assert.ok(html.includes("pro@example.org") && html.includes("noindex"));
+  const form = (email: string, action: string, c: string, origin = ORIGIN) => admin.onRequestPost({
+    request: new Request(ORIGIN + "/api/acces/admin", {
+      method: "POST",
+      headers: { origin, cookie: `smdc_s=${c}`, "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ action, email }).toString(),
+    }),
+    env,
+  } as any);
+  assert.equal((await form("pro@example.org", "bloquer", c2)).status, 404, "un non-admin ne bloque pas");
+  assert.equal((await form("pro@example.org", "bloquer", c1, "https://evil.example")).status, 403);
+  assert.equal((await form("franck@example.org", "bloquer", c1)).status, 400, "pas soi-même");
+  assert.equal((await form("pro@example.org", "bloquer", c1)).status, 303);
+  assert.equal((db.prepare("SELECT COUNT(*) AS n FROM comptes_bloques").get() as any).n, 1);
+  const m = await appel(moi, get("/api/acces/moi", { cookie: `smdc_s=${c2}` }));
+  assert.deepEqual(await m.json(), { connecte: false });
+  assert.equal((await form("pro@example.org", "debloquer", c1)).status, 303);
+  assert.equal((db.prepare("SELECT COUNT(*) AS n FROM comptes_bloques").get() as any).n, 0);
 });
