@@ -1,0 +1,67 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+// https://scoremydatacenter.org · independent data center acceptability-risk score
+//
+// L'encadré d'inscription de la fiche technique (lot 3). Pas de fenêtre surgissante : un
+// encadré dans la page, et l'e-mail ne part que sur clic (Franck 2026-12-09). Le Worker le
+// remplace par la ligne « connecté » pour une session, et le retire tant que ACCES_ACTIF est
+// éteint (les routes /api/acces/* répondent alors 404 : un formulaire mort ne doit pas servir).
+import type { LangueDeclaree } from "../content/langues";
+import { VERROU } from "../content/verrou";
+
+const { lang } = Astro.props as { lang: LangueDeclaree };
+const v = VERROU[lang];
+---
+<div class="verrou-encadre" id="acces" data-verrou-encadre
+  data-lang={lang}
+  data-envoye={v.envoye} data-err-email={v.erreurEmail} data-err-trop={v.erreurTrop} data-err={v.erreur}>
+  <p class="verrou-encadre-titre">🔒 {v.titre}</p>
+  <p class="verrou-encadre-corps">{v.corps}</p>
+  <form class="verrou-form" novalidate>
+    <input type="email" name="email" required autocomplete="email" placeholder={v.champ} aria-label={v.champAria} />
+    <button type="submit">{v.bouton}</button>
+  </form>
+  <p class="verrou-msg" role="status" aria-live="polite" hidden></p>
+</div>
+<script>
+  // Un seul envoi par clic ; le serveur fait foi (format, limites, origine).
+  for (const box of document.querySelectorAll<HTMLElement>("[data-verrou-encadre]")) {
+    const form = box.querySelector("form");
+    const msg = box.querySelector<HTMLElement>(".verrou-msg");
+    if (!form || !msg) continue;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = form.querySelector("input") as HTMLInputElement;
+      const btn = form.querySelector("button") as HTMLButtonElement;
+      const dire = (texte: string, err: boolean) => {
+        msg.textContent = texte;
+        msg.classList.toggle("is-err", err);
+        msg.hidden = false;
+      };
+      btn.disabled = true;
+      try {
+        const r = await fetch("/api/acces/demande", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ email: input.value, lang: box.dataset.lang, retour: location.pathname }),
+        });
+        if (r.ok) { dire(box.dataset.envoye || "", false); form.hidden = true; return; }
+        const code = r.status === 429 ? "trop" : r.status === 400 ? "email" : "";
+        dire((code === "trop" ? box.dataset.errTrop : code === "email" ? box.dataset.errEmail : box.dataset.err) || "", true);
+      } catch {
+        dire(box.dataset.err || "", true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+  // La ligne « connecté » est posée par le Worker ; son bouton se branche ici.
+  for (const b of document.querySelectorAll<HTMLButtonElement>("[data-verrou-deconnexion]")) {
+    b.addEventListener("click", async () => {
+      b.disabled = true;
+      try { await fetch("/api/acces/deconnexion", { method: "POST" }); } catch { /* rechargement quand même */ }
+      location.reload();
+    });
+  }
+</script>
