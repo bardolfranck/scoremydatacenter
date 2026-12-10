@@ -406,6 +406,10 @@ def build_artifacts(datacenters: dict[str, dict], methodology: dict,
             "summary": dc["identity"]["summary"],
             "vintage": dc["identity"].get("vintage"),
             "admin_area": dc["identity"].get("admin_area"),
+            # Précision DÉCLARÉE d'une coordonnée grossière (commune|county|district|address,
+            # Franck 2026-12-10) : la fiche légende sa photo brute. Absent = bâtiment.
+            **({"coordinates_precision": dc["identity"]["coordinates_precision"]}
+               if dc["identity"].get("coordinates_precision") else {}),
             "indicators": indicator_detail,
             # « Ce qui pèse le plus ici » : l'id du facteur dominant + sa part dans le pays.
             # Calculé à chaque build depuis le classement des contributions — jamais stocké,
