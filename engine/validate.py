@@ -210,7 +210,7 @@ GEO_WAIVERS = {
     "us-citynet-charleston": "2026-12-10 — faux positif : point = coordonnée déclarée par l'opérateur (PeeringDB fac 7740, 233 Virginia Street East) ; géocodage de l'adresse à 26 m ; bâtiment OSM le plus proche way/1517729421 à 26 m ; proximité GeoNames = East Side (127 m). Levée = point sur l'empreinte bâtiment du site",
     # US ADRESSE NON RÉSOLUE AU BÂTIMENT, 2026-12-10 (verdict R&D) : provenance = géocodage d'adresse,
     # PAS un nom de commune ; l'adresse ne se résout qu'à une interpolation (~150-230 m). On ne recale
-    # rien sur une interpolation. Note servie ; carte de contexte retenue (coord-hold `carte`, newsroom).
+    # rien sur une interpolation. Note servie ; photo brute (coordinates_precision « address », Franck 2026-12-10).
     "us-nissan-n-america-nissan-data-center": "2026-12-10 — géocodage d'adresse, précision ~150-230 m, bâtiment non individualisé : adresse ECHO 106 Inverness Cir E (AIR CO0000000800501720), numéro absent d'OSM ; point sur le bâtiment du 88 Inverness Cir E (voisin probable) ; proximité GeoNames = Inverness CDP (22 m). Levée = empreinte bâtiment ou autre source du site",
     "us-jp-morgan-chase-bear-christiana-road": "2026-12-10 — géocodage d'adresse, précision ~150-230 m, bâtiment non individualisé : adresse ECHO 501 Bear Christiana Road (AIR DE0000001000300687), numéro seulement sur une interpolation à 153 m ; point sur la chaussée ; proximité GeoNames = Christiana Landing/Bear (144 m). Levée = empreinte bâtiment ou autre source du site",
     "us-sfn-ia-emery": "2026-12-10 — géocodage d'adresse, précision ~150-230 m, bâtiment non individualisé : point = coordonnée PeeringDB déclarée (fac 6480, 16455 Lark Ave), tombe sur une piste cyclable ; numéro seulement sur une interpolation à 229 m ; proximité GeoNames = Emery (143 m). Levée = empreinte bâtiment ou autre source du site",
@@ -244,6 +244,19 @@ GEO_WAIVERS_LOCALITE = frozenset({
     "us-project-ruby",
     "us-warrenton",
 })
+
+# DÉROGATIONS « ADRESSE » — coordonnée = géocodage d'ADRESSE qui ne se résout qu'à une interpolation
+# (~150-230 m), bâtiment non individualisé ; déclarée `coordinates_precision: "address"`. Franck
+# 2026-12-10 : photo satellite brute pour ces 3 aussi, indicateurs servis tels quels. Même contrat
+# que LOCALITE : la liste et le champ coïncident, `precision_gate` le vérifie.
+GEO_WAIVERS_ADRESSE = frozenset({
+    "us-jp-morgan-chase-bear-christiana-road",
+    "us-nissan-n-america-nissan-data-center",
+    "us-sfn-ia-emery",
+})
+# Valeurs de précision admises pour chaque liste (« address » = 4ᵉ et dernière valeur, accord codeur-site).
+_PRECISION_LOCALITE = frozenset({"commune", "county", "district"})
+_PRECISION_ADRESSE = frozenset({"address"})
 
 
 SEUIL_POSITION_M = 1.0   # sous le mètre, deux fiches désignent le même point, pas deux points
@@ -373,15 +386,19 @@ def _forme_normalisee(valeur: str) -> str:
 
 
 def precision_gate(paths: list[Path]) -> list[str]:
-    """GATE PRÉCISION — `identity.coordinates_precision` ⇔ `GEO_WAIVERS_LOCALITE`, dans les deux sens.
+    """GATE PRÉCISION — `identity.coordinates_precision` ⇔ dérogation DÉCLARÉE, dans les deux sens.
 
-    Une précision déclarée sans dérogation « localité » = une fiche qui se dit grossière sans que le
-    gate géo le sache (ou une fiche recalée qui a gardé sa mention : photo brute pour rien).
-    Une dérogation « localité » sans précision = une fiche recalée qui a perdu sa mention mais garde
-    sa dérogation (le gate géo ne la verrait plus si elle redevenait fabriquée), ou une fiche servie
-    sur un point de localité qui ne l'avoue pas (photo annotée autour d'un centre-ville)."""
+    Deux listes, chacune avec ses valeurs : GEO_WAIVERS_LOCALITE (commune|county|district) et
+    GEO_WAIVERS_ADRESSE (address). Le mode de rendu de la photo satellite (brute, sans annotation)
+    est DÉRIVÉ du champ (Franck 2026-12-10) ; ce gate garantit que champ et dérogation bougent ensemble.
+
+    Rouge si : une précision est déclarée hors des deux listes (fiche recalée qui a gardé sa mention :
+    photo brute pour rien) ; une fiche d'une liste n'a pas de précision (recalée sans retirer sa
+    dérogation, ou point grossier qui ne l'avoue pas : photo annotée autour d'un faux point) ; la
+    valeur ne correspond pas à la liste ; une liste déborde de GEO_WAIVERS."""
+    attendu = {**{f: _PRECISION_LOCALITE for f in GEO_WAIVERS_LOCALITE},
+               **{f: _PRECISION_ADRESSE for f in GEO_WAIVERS_ADRESSE}}
     problems = []
-    vus: set[str] = set()
     for p in paths:
         try:
             d = load_json(p)
@@ -389,18 +406,22 @@ def precision_gate(paths: list[Path]) -> list[str]:
             continue
         fid = d.get("id") or p.stem
         prec = (d.get("identity") or {}).get("coordinates_precision")
-        if fid in GEO_WAIVERS_LOCALITE:
-            vus.add(fid)
+        if fid in attendu:
             if prec is None:
-                problems.append(f"GATE PRÉCISION: {fid!r} a une dérogation « localité » (GEO_WAIVERS_LOCALITE) "
-                                f"mais pas de identity.coordinates_precision — recalée ? retirer la dérogation ; "
-                                f"sinon déclarer la précision")
+                problems.append(f"GATE PRÉCISION: {fid!r} a une dérogation déclarée (GEO_WAIVERS_LOCALITE/"
+                                f"ADRESSE) mais pas de identity.coordinates_precision — recalée ? retirer la "
+                                f"dérogation ; sinon déclarer la précision")
+            elif prec not in attendu[fid]:
+                problems.append(f"GATE PRÉCISION: {fid!r} déclare coordinates_precision={prec!r}, attendu "
+                                f"{sorted(attendu[fid])} pour sa liste de dérogation")
         elif prec is not None:
             problems.append(f"GATE PRÉCISION: {fid!r} déclare coordinates_precision={prec!r} sans dérogation "
-                            f"« localité » (GEO_WAIVERS_LOCALITE) — l'inscrire, ou retirer le champ si la fiche "
-                            f"a été recalée sur son bâtiment")
-    for fid in sorted(GEO_WAIVERS_LOCALITE - set(GEO_WAIVERS)):
-        problems.append(f"GATE PRÉCISION: {fid!r} est dans GEO_WAIVERS_LOCALITE mais pas dans GEO_WAIVERS")
+                            f"déclarée (GEO_WAIVERS_LOCALITE/ADRESSE) — l'inscrire, ou retirer le champ si la "
+                            f"fiche a été recalée sur son bâtiment")
+    for fid in sorted((GEO_WAIVERS_LOCALITE | GEO_WAIVERS_ADRESSE) - set(GEO_WAIVERS)):
+        problems.append(f"GATE PRÉCISION: {fid!r} est dans une liste de précision mais pas dans GEO_WAIVERS")
+    for fid in sorted(GEO_WAIVERS_LOCALITE & GEO_WAIVERS_ADRESSE):
+        problems.append(f"GATE PRÉCISION: {fid!r} est à la fois dans LOCALITE et ADRESSE")
     return problems
 
 

@@ -843,3 +843,18 @@ def test_precision_et_derogation_localite_coincident_vert(tmp_path):
     fid = sorted(GEO_WAIVERS_LOCALITE)[0]
     assert precision_gate([_fiche_precision(tmp_path, fid, "commune"),
                            _fiche_precision(tmp_path, "us-zz-batiment", None)]) == []
+
+
+def test_precision_address_coherente_avec_sa_liste(tmp_path):
+    from engine.validate import precision_gate, GEO_WAIVERS_ADRESSE, GEO_WAIVERS_LOCALITE, GEO_WAIVERS
+    assert GEO_WAIVERS_ADRESSE <= set(GEO_WAIVERS) and not (GEO_WAIVERS_ADRESSE & GEO_WAIVERS_LOCALITE)
+    adr, loc = sorted(GEO_WAIVERS_ADRESSE)[0], sorted(GEO_WAIVERS_LOCALITE)[0]
+    assert precision_gate([_fiche_precision(tmp_path, adr, "address")]) == []
+    # mauvaise valeur pour la liste = rouge, dans les deux sens
+    out = precision_gate([_fiche_precision(tmp_path, adr, "commune")])
+    assert len(out) == 1 and "attendu" in out[0] and adr in out[0]
+    out = precision_gate([_fiche_precision(tmp_path, loc, "address")])
+    assert len(out) == 1 and "attendu" in out[0] and loc in out[0]
+    # « address » sans dérogation = rouge
+    out = precision_gate([_fiche_precision(tmp_path, "us-zz-hors-liste", "address")])
+    assert len(out) == 1 and "sans dérogation" in out[0]
