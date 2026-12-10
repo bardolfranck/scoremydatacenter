@@ -21,7 +21,7 @@
 // Une requête de préchargement (Sec-Purpose: prefetch) n'est jamais comptée : verrouillée.
 
 import type { LangueDeclaree } from "../src/content/langues.ts";
-import { VERROU } from "../src/content/verrou.ts";
+import { OFFRE_PRO, VERROU } from "../src/content/verrou.ts";
 import { accesActif, sessionDe, type Session } from "../functions/_shared/acces.ts";
 import {
   MAX_SHEET_DEFAUT, compterFiche, couleur, maxSheet, siteDeFiche, type Decompte, type EnvQuota,
@@ -67,13 +67,34 @@ export function ligneConnecte(lang: LangueDeclaree, q: Decompte | null = null, c
   return `<p class="verrou-connecte" id="acces">✓ ${esc(v.connecte)}${compte ? pastille(lang, q) : ""}<button type="button" data-verrou-deconnexion>${esc(v.deconnexion)}</button></p>`;
 }
 
-/** Quota atteint : remplace l'encadré sur une fiche NOUVELLE (valeurs non réinsérées). */
-export function encadreQuota(lang: LangueDeclaree, q: Decompte, siteId: string): string {
+/** Le mois en cours, décliné pour la phrase : « de décembre », « d'avril », « December ». */
+export function moisCourant(maintenant: number, lang: LangueDeclaree): string {
+  const m = new Intl.DateTimeFormat(LOCALE[lang], { month: "long", timeZone: "UTC" }).format(new Date(maintenant));
+  if (lang === "fr") return /^[aeiouyàâéèêîïôûh]/i.test(m) ? `d'${m}` : `de ${m}`;
+  return m;
+}
+
+const CONTACT = "contact@scoremydatacenter.org";
+
+/** Quota atteint : remplace l'encadré sur une fiche NOUVELLE (valeurs non réinsérées).
+ * Texte retenu par Franck 2026-12-10 : fiches du mois, portrait ouvert à tous, retour le 1er,
+ * offre Pro (fiches/mois, prix), au-delà contact. */
+export function encadreQuota(
+  lang: LangueDeclaree, q: Decompte, siteId: string, pathname: string, maintenant = Date.now(),
+): string {
   const v = VERROU[lang];
   const date = dateRemise(q.remise, lang);
+  // Le portrait est la fiche technique sans « tech/ » (lot 2 : /fr/dc/x/ ↔ /fr/dc/x/tech/),
+  // dérivé de l'adresse demandée plutôt que d'une seconde table de routes.
+  const portrait = `<a href="${esc(pathname.replace(/tech\/$/, ""))}">${esc(v.quotaPortrait)}</a>`;
+  const contact = `<a href="mailto:${CONTACT}?subject=${encodeURIComponent("ScoreMyDataCenter Pro")}">${esc(v.quotaContact)}</a>`;
+  // Les gabarits sont échappés AVANT d'y poser les deux liens (seul HTML admis).
+  const corps = remplir(esc(v.quotaCorps), { date: esc(date), portrait });
+  const offre = remplir(esc(v.quotaOffre), { pro: OFFRE_PRO.fiches, prix: esc(OFFRE_PRO.prix[lang]), contact });
   return `<div class="verrou-encadre verrou-encadre-quota" id="acces">
-<p class="verrou-encadre-titre">${pastille(lang, q)} ${esc(remplir(v.quotaTitre, { max: q.max }))}</p>
-<p class="verrou-encadre-corps">${esc(remplir(v.quotaCorps, { date }))}</p>
+<p class="verrou-encadre-titre">${pastille(lang, q)} ${esc(remplir(v.quotaTitre, { max: q.max, mois: moisCourant(maintenant, lang) }))}</p>
+<p class="verrou-encadre-corps">${corps}</p>
+<p class="verrou-encadre-corps">${offre}</p>
 <button type="button" class="verrou-pro" data-verrou-pro data-site="${esc(siteId)}" data-merci="${esc(v.proMerci)}" data-erreur="${esc(v.proErreur)}">${esc(v.quotaPro)}</button>
 <p class="verrou-msg" role="status" aria-live="polite" hidden></p>
 <p class="verrou-connecte"><button type="button" data-verrou-deconnexion>${esc(v.deconnexion)}</button></p>
@@ -102,9 +123,11 @@ function verrouillee(page: Response, env: EnvVerrou): Response {
 }
 
 /** Quota atteint : la page reste verrouillée, l'encadré devient l'écran « quota atteint ». */
-function quotaAtteint(page: Response, lang: LangueDeclaree, q: Decompte, siteId: string, session: Session): Response {
+function quotaAtteint(
+  page: Response, lang: LangueDeclaree, q: Decompte, siteId: string, pathname: string, session: Session,
+): Response {
   const r = new HTMLRewriter()
-    .on("[data-verrou-encadre]", { element: (e) => e.replace(encadreQuota(lang, q, siteId), { html: true }) })
+    .on("[data-verrou-encadre]", { element: (e) => e.replace(encadreQuota(lang, q, siteId, pathname), { html: true }) })
     .transform(page);
   return prive(r, session);
 }
@@ -188,7 +211,7 @@ export async function servirFiche(request: Request, env: EnvVerrou, url: URL): P
     } catch {
       return verrouillee(page, env);
     }
-    if (!q.ouvert) return quotaAtteint(page, lang, q, siteId, session);
+    if (!q.ouvert) return quotaAtteint(page, lang, q, siteId, url.pathname, session);
   }
 
   let valeurs: Valeurs | null = null;

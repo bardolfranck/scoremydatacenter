@@ -49,8 +49,15 @@ export type TextesVerrou = {
   /** Admin (GARDE_ADMINS) : non compté. */
   quotaAdmin: string;
   /** Quota atteint : remplace l'encadré sur une fiche nouvelle. */
+  /** `{mois}` = mois en cours, déjà décliné (« de décembre », « d'avril », « December »). */
   quotaTitre: string;
+  /** `{portrait}` = lien vers le portrait du site (texte : quotaPortrait), `{date}` = remise. */
   quotaCorps: string;
+  quotaPortrait: string;
+  /** Offre Pro validée par Franck 2026-12-10 : `{pro}` fiches/mois, `{prix}` par an,
+   * `{contact}` = lien e-mail (texte : quotaContact). */
+  quotaOffre: string;
+  quotaContact: string;
   quotaPro: string;
   proMerci: string;
   proErreur: string;
@@ -76,9 +83,12 @@ export const VERROU: Record<LangueDeclaree, TextesVerrou> = {
     quotaBulle: "Vous avez consulté {n} fiches techniques ce mois-ci, sur {max}. Compteur remis à zéro le {date}.",
     quotaAria: "Fiches techniques consultées ce mois-ci",
     quotaAdmin: "admin : non compté",
-    quotaTitre: "Vous avez utilisé vos {max} fiches techniques du mois.",
-    quotaCorps: "Elles se rechargent le {date}. Les fiches déjà ouvertes ce mois-ci restent lisibles.",
-    quotaPro: "Besoin de plus ? Offre Pro →",
+    quotaTitre: "Vous avez ouvert vos {max} fiches techniques {mois}.",
+    quotaCorps: "{portrait} reste ouvert à tous. Vos fiches gratuites reviennent le {date}.",
+    quotaPortrait: "Le portrait de ce site",
+    quotaOffre: "Besoin de plus ? Pro : {pro} fiches techniques par mois, {prix} par an. Au-delà, {contact}.",
+    quotaContact: "contactez-nous",
+    quotaPro: "Offre Pro →",
     proMerci: "Demande enregistrée. Nous revenons vers vous par e-mail.",
     proErreur: "La demande n'a pas pu être enregistrée. Écrivez-nous : contact@scoremydatacenter.org",
   },
@@ -101,9 +111,12 @@ export const VERROU: Record<LangueDeclaree, TextesVerrou> = {
     quotaBulle: "You have opened {n} of your {max} technical sheets this month. The counter resets on {date}.",
     quotaAria: "Technical sheets opened this month",
     quotaAdmin: "admin: not counted",
-    quotaTitre: "You have used your {max} technical sheets for this month.",
-    quotaCorps: "They renew on {date}. The sheets you already opened this month stay readable.",
-    quotaPro: "Need more? Pro offer →",
+    quotaTitre: "You have opened your {max} technical sheets for {mois}.",
+    quotaCorps: "{portrait} remains open to everyone. Your free sheets come back on {date}.",
+    quotaPortrait: "This site's portrait",
+    quotaOffre: "Need more? Pro: {pro} technical sheets per month, {prix} per year. Beyond that, {contact}.",
+    quotaContact: "contact us",
+    quotaPro: "Pro offer →",
     proMerci: "Request received. We will get back to you by email.",
     proErreur: "Your request could not be saved. Write to us: contact@scoremydatacenter.org",
   },
@@ -126,9 +139,12 @@ export const VERROU: Record<LangueDeclaree, TextesVerrou> = {
     quotaBulle: "U hebt deze maand {n} van uw {max} technische fiches geopend. De teller wordt op {date} op nul gezet.",
     quotaAria: "Technische fiches geopend deze maand",
     quotaAdmin: "admin: niet geteld",
-    quotaTitre: "U hebt uw {max} technische fiches voor deze maand gebruikt.",
-    quotaCorps: "Ze worden op {date} aangevuld. De fiches die u deze maand al opende, blijven leesbaar.",
-    quotaPro: "Meer nodig? Pro-aanbod →",
+    quotaTitre: "U hebt uw {max} technische fiches van {mois} geopend.",
+    quotaCorps: "{portrait} blijft voor iedereen open. Uw gratis fiches komen terug op {date}.",
+    quotaPortrait: "Het portret van deze site",
+    quotaOffre: "Meer nodig? Pro: {pro} technische fiches per maand, {prix} per jaar. Daarboven: {contact}.",
+    quotaContact: "neem contact met ons op",
+    quotaPro: "Pro-aanbod →",
     proMerci: "Aanvraag ontvangen. We nemen per e-mail contact met u op.",
     proErreur: "Uw aanvraag kon niet worden opgeslagen. Schrijf ons: contact@scoremydatacenter.org",
   },
@@ -151,9 +167,12 @@ export const VERROU: Record<LangueDeclaree, TextesVerrou> = {
     quotaBulle: "Sie haben diesen Monat {n} von {max} technischen Datenblättern geöffnet. Der Zähler wird am {date} zurückgesetzt.",
     quotaAria: "Diesen Monat geöffnete technische Datenblätter",
     quotaAdmin: "Admin: nicht gezählt",
-    quotaTitre: "Sie haben Ihre {max} technischen Datenblätter für diesen Monat aufgebraucht.",
-    quotaCorps: "Sie werden am {date} erneuert. Die diesen Monat bereits geöffneten Datenblätter bleiben lesbar.",
-    quotaPro: "Mehr benötigt? Pro-Angebot →",
+    quotaTitre: "Sie haben Ihre {max} technischen Datenblätter für {mois} geöffnet.",
+    quotaCorps: "{portrait} bleibt für alle offen. Ihre kostenlosen Datenblätter kommen am {date} zurück.",
+    quotaPortrait: "Das Porträt dieses Standorts",
+    quotaOffre: "Mehr benötigt? Pro: {pro} technische Datenblätter pro Monat, {prix} pro Jahr. Darüber hinaus: {contact}.",
+    quotaContact: "kontaktieren Sie uns",
+    quotaPro: "Pro-Angebot →",
     proMerci: "Anfrage erhalten. Wir melden uns per E-Mail bei Ihnen.",
     proErreur: "Ihre Anfrage konnte nicht gespeichert werden. Schreiben Sie uns: contact@scoremydatacenter.org",
   },
@@ -168,3 +187,11 @@ export const BALISE_VERROU = "smdc-v";
  * la page construite. La valeur EN VIGUEUR est le réglage MAX_SHEET du Worker, qui réécrit
  * le chiffre de l'encadré ([data-quota-max]) s'il diffère. Jamais de quota en dur ailleurs. */
 export const MAX_SHEET_DEFAUT = 10;
+
+/** OFFRE PRO validée par Franck le 2026-12-10 (15-business/offre-pro-humains.md) : 490 € HT
+ * par an et par personne, sans mensuel, 50 fiches techniques par mois ; au-delà, contact.
+ * Annoncée sur l'écran « quota atteint ». Le prix est écrit par langue (usage typographique). */
+export const OFFRE_PRO = {
+  fiches: 50,
+  prix: { fr: "490 € HT", en: "€490 excl. VAT", nl: "€ 490 excl. btw", de: "490 € zzgl. MwSt." },
+} as const satisfies { fiches: number; prix: Record<LangueDeclaree, string> };
