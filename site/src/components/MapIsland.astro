@@ -131,7 +131,7 @@ const MOTS_SOURCE = Object.fromEntries(LANGUES_DECLAREES.map((lg) => [lg, {
     // La même règle que `cheminDeFiche`, côté navigateur : les ids arrivent en JSON.
     const lien = (quoi: "fiche" | "portrait", id: string): string => {
       const r = labels.regles;
-      if (!r) return `/dc/${id}/${quoi === "portrait" ? "portrait/" : ""}`;
+      if (!r) return `/dc/${id}/${quoi === "portrait" ? "" : "tech/"}`;
       const couvert = !r.prefixes || r.prefixes.includes(String(id).split("-")[0]);
       return (couvert ? r[quoi].couvert : r[quoi].repli).replace(":id", String(id));
     };

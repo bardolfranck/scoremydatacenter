@@ -779,8 +779,9 @@ def test_le_portrait_n_expose_jamais_un_code_d_indicateur():
         "le portrait rend un identifiant d'indicateur : " + ", ".join(sorted(set(fuites)))
     )
 
-    for page in (REPO_ROOT / "site" / "src" / "pages" / "fr" / "dc" / "[id]" / "portrait.astro",
-                 REPO_ROOT / "site" / "src" / "pages" / "dc" / "[id]" / "portrait.astro"):
+    # Lot 2 (2026-12-10) : le portrait est la page principale, `dc/[id].astro`.
+    for page in (REPO_ROOT / "site" / "src" / "pages" / "fr" / "dc" / "[id].astro",
+                 REPO_ROOT / "site" / "src" / "pages" / "dc" / "[id].astro"):
         texte = page.read_text()
         for aveu in ("indicateur du dossier", "named beside", "comes from one measure"):
             assert aveu not in texte, (

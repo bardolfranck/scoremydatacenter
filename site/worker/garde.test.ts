@@ -51,7 +51,7 @@ test("revoir un site déjà compté ne coûte rien", () => {
 });
 
 test("fiche, portrait, détail carte et toutes les langues d'un même site = 1 unité", () => {
-  const chemins = ["/dc/fr-a/", "/fr/dc/fr-a/", "/fr/dc/fr-a/portrait/", "/nl/dc/fr-a/portret/", "/de/dc/fr-a/portraet/", "/de/dc/fr-a/", "/dc/fr-a/technique/", "/api/carte/site?t=0", "/api/carte/site/?id=fr-a"];
+  const chemins = ["/dc/fr-a/", "/fr/dc/fr-a/", "/fr/dc/fr-a/portrait/", "/nl/dc/fr-a/portret/", "/de/dc/fr-a/portraet/", "/de/dc/fr-a/", "/dc/fr-a/tech/", "/api/carte/site?t=0", "/api/carte/site/?id=fr-a"];
   const cles = new Set(chemins.map((c) => cle(c)));
   assert.deepEqual([...cles], ["fr-a"]);
   let e = ETAT_VIDE;

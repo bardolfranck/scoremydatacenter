@@ -71,9 +71,13 @@ export const FAMILLES: FamilleDeRoutes[] = [
   // Découvert en comparant les deux rendus octet à octet : la table « corrigeait » ces
   // quatre pages vers index↔index, ce qui aurait déclaré à Google que les chiffres
   // européens sont la version anglaise des chiffres français.
-  { id: "fiche", chemins: { en: "/dc/:id/", fr: "/fr/dc/:id/", nl: "/nl/dc/:id/", de: "/de/dc/:id/" } },
-  { id: "portrait", chemins: {
-    en: "/dc/:id/portrait/", fr: "/fr/dc/:id/portrait/", nl: "/nl/dc/:id/portret/", de: "/de/dc/:id/portraet/" } },
+  // Lot 2 (Franck 2026-12-10) : le PORTRAIT prend l'adresse principale du site, la fiche
+  // technique passe en sous-page `tech/`, même mot dans toutes les langues. Les liens ne
+  // changent pas de cible : chaque appelant nomme déjà « fiche » ou « portrait ». Les
+  // anciennes adresses du portrait redirigent en 301 (public/_redirects).
+  { id: "fiche", chemins: {
+    en: "/dc/:id/tech/", fr: "/fr/dc/:id/tech/", nl: "/nl/dc/:id/tech/", de: "/de/dc/:id/tech/" } },
+  { id: "portrait", chemins: { en: "/dc/:id/", fr: "/fr/dc/:id/", nl: "/nl/dc/:id/", de: "/de/dc/:id/" } },
   { id: "portrait-explainer", chemins: {
     en: "/site-portrait/", fr: "/fr/portrait-du-site/", nl: "/nl/portret-van-de-site/", de: "/de/standortportraet/" } },
   { id: "acceptabilite", chemins: {

@@ -9,9 +9,11 @@ import fs from 'node:fs';
 // date du build. Un lastmod qui change à chaque build annoncerait 1 438 pages modifiées
 // tous les jours — Google finit par l'ignorer, et on perdrait exactement ce qu'on cherche :
 // déclencher un recrawl quand une note bouge vraiment (cas vécu : Fouju E→D).
-// Date de MISE EN LIGNE des portraits. Ce n'est pas une date de contenu : c'est le jour où
-// ces 6 566 URL ont commencé à exister. Constante, donc stable d'un build à l'autre.
-const PORTRAITS_PUBLIES = "2026-10-25";
+// Date de l'ÉCHANGE D'ADRESSES (lot 2) : le portrait passe à /dc/<id>/, la fiche technique à
+// /dc/<id>/tech/. Les deux adresses changent de contenu ce jour-là (l'une naît, l'autre change
+// de page). Ce n'est pas une date de contenu ; constante, donc stable d'un build à l'autre.
+// Elle remplace la borne « portraits publiés le 2026-10-25 », qu'elle dépasse.
+const ADRESSES_ECHANGEES = "2026-12-10";
 
 const lastmodById = Object.fromEntries(
   fs.readdirSync('public/data/dc')
@@ -39,10 +41,10 @@ export default defineConfig({
   integrations: [sitemap({
     serialize(item) {
       // Le portrait lit le MÊME artefact que la fiche : il bouge quand elle bouge, donc il
-      // porte la même date. Sans ce `(?:portrait\/)?`, les 6 566 portraits partaient sans
+      // porte la même date. Sans ce `(?:tech\/)?` (hier `portrait\/`), une des deux pages partait sans
       // lastmod — soit la moitié du site, et justement la moitié toute neuve, celle qu'on a
       // le plus besoin de faire explorer.
-      const m = item.url.match(/\/dc\/([^/]+)\/(?:portrait\/)?$/) ?? item.url.match(/\/dc\/([^/]+)$/);
+      const m = item.url.match(/\/dc\/([^/]+)\/(?:tech\/)?$/) ?? item.url.match(/\/dc\/([^/]+)$/);
       let when = m && lastmodById[m[1]];
       // 🔴 UNE PAGE NEUVE NE PEUT PAS PORTER UNE VIEILLE DATE. Un portrait hérite de la date
       // de CONTENU de sa fiche — c'est juste pour ses données, et faux pour son existence :
@@ -52,8 +54,8 @@ export default defineConfig({
       // confiance à cette date ne redemande jamais le sitemap, et les pages neuves attendent.
       // La borne s'efface d'elle-même : dès qu'une fiche bouge après cette date, c'est sa
       // date de contenu qui reprend la main.
-      if (m && item.url.includes("/portrait/") && (!when || when < PORTRAITS_PUBLIES)) {
-        when = PORTRAITS_PUBLIES;
+      if (m && (!when || when < ADRESSES_ECHANGEES)) {
+        when = ADRESSES_ECHANGEES;
       }
       if (when) item.lastmod = new Date(`${when}T00:00:00Z`).toISOString();
       return item;

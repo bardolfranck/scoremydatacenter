@@ -26,7 +26,7 @@ PAGE = (
 
 def _dist(tmp: Path, page: str = PAGE) -> tuple[Path, Path]:
     dist, sortie = tmp / "dist", tmp / ".verrou"
-    f = dist / "fr" / "dc" / "x" / "index.html"
+    f = dist / "fr" / "dc" / "x" / "tech" / "index.html"
     f.parent.mkdir(parents=True)
     f.write_text(page, encoding="utf-8")
     (dist / "index.html").write_text("<html>accueil</html>", encoding="utf-8")
@@ -36,10 +36,10 @@ def _dist(tmp: Path, page: str = PAGE) -> tuple[Path, Path]:
 def test_extraction_vide_dist_et_range_les_valeurs(tmp_path):
     dist, sortie = _dist(tmp_path)
     assert verrou_extraire.main(dist, sortie) == 0
-    servi = (dist / "fr/dc/x/index.html").read_text(encoding="utf-8")
+    servi = (dist / "fr/dc/x/tech/index.html").read_text(encoding="utf-8")
     assert "17,6" not in servi
     assert '<smdc-v k="syn-site" data-astro-cid-abc></smdc-v>' in servi
-    valeurs = json.loads((sortie / "fr/dc/x.json").read_text(encoding="utf-8"))
+    valeurs = json.loads((sortie / "fr/dc/x/tech.json").read_text(encoding="utf-8"))
     assert valeurs["syn-site"] == f"<p>{SYNTH}</p>"
     assert "17,6 gCO2e/kWh" in valeurs["ind-E1-v"]
     assert check_verrou_servi.verifier(dist, sortie) == []
@@ -48,9 +48,24 @@ def test_extraction_vide_dist_et_range_les_valeurs(tmp_path):
 def test_relancer_ne_remplace_jamais_les_valeurs_par_du_vide(tmp_path):
     dist, sortie = _dist(tmp_path)
     verrou_extraire.main(dist, sortie)
-    avant = (sortie / "fr/dc/x.json").read_text(encoding="utf-8")
+    avant = (sortie / "fr/dc/x/tech.json").read_text(encoding="utf-8")
     verrou_extraire.main(dist, sortie)
-    assert (sortie / "fr/dc/x.json").read_text(encoding="utf-8") == avant
+    assert (sortie / "fr/dc/x/tech.json").read_text(encoding="utf-8") == avant
+
+
+def test_une_page_qui_n_est_plus_servie_perd_ses_valeurs(tmp_path):
+    """Lot 2 : la fiche passe de /fr/dc/x/ à /fr/dc/x/tech/. L'ancien fichier de valeurs ne
+    doit pas survivre au build, sinon verrou_publier le repousserait sous une clé morte."""
+    dist, sortie = _dist(tmp_path)
+    perime = sortie / "fr" / "dc" / "x.json"
+    perime.parent.mkdir(parents=True)
+    perime.write_text('{"syn-site":"ancien"}', encoding="utf-8")
+    verrou_extraire.main(dist, sortie)
+    assert not perime.exists()
+    assert (sortie / "fr/dc/x/tech.json").is_file()
+    # relance sur un dist déjà vidé : la page servie garde ses valeurs
+    verrou_extraire.main(dist, sortie)
+    assert (sortie / "fr/dc/x/tech.json").is_file()
 
 
 def test_la_barriere_refuse_une_valeur_partie_en_clair(tmp_path):

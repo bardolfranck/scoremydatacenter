@@ -18,8 +18,9 @@ import type { LangueDeclaree } from "../src/content/langues.ts";
 import { VERROU } from "../src/content/verrou.ts";
 import { accesActif, sessionDe, type EnvAcces, type Session } from "../functions/_shared/acces.ts";
 
-/** /dc/x/, /fr/dc/x/, /nl/dc/x/, /de/dc/x/ — la fiche technique, pas ses sous-pages. */
-export const FICHE = /^\/(?:(fr|nl|de)\/)?dc\/[^/]+\/$/;
+/** /dc/x/tech/, /fr/dc/x/tech/, /nl/dc/x/tech/, /de/dc/x/tech/ — la fiche technique (lot 2 :
+ * le portrait a pris /dc/x/). */
+export const FICHE = /^\/(?:(fr|nl|de)\/)?dc\/[^/]+\/tech\/$/;
 
 export type EnvVerrou = EnvAcces & { ASSETS: Fetcher; VERROU: KVNamespace };
 export type Valeurs = Record<string, string>;
@@ -85,12 +86,16 @@ export async function servirFiche(request: Request, env: EnvVerrou, url: URL): P
 
   // Une page à ouvrir est demandée SANS en-têtes conditionnels : un 304 ferait réafficher au
   // navigateur la version verrouillée qu'il a en cache.
+  // 🔴 `redirect: "manual"` : une Request neuve SUIT les redirections par défaut. L'ancienne
+  // adresse d'une fiche fusionnée (`/dc/vieux/*` → `/dc/neuf/:splat`, _redirects) servait
+  // alors la page de la survivante en 200 SOUS L'ANCIENNE ADRESSE, verrouillée (ses valeurs
+  // sont rangées sous la nouvelle) — au lieu du 301. Trouvé au test local du lot 2.
   let req = request;
   if (aOuvrir) {
     const h = new Headers(request.headers);
     h.delete("if-none-match");
     h.delete("if-modified-since");
-    req = new Request(request.url, { method: "GET", headers: h });
+    req = new Request(request.url, { method: "GET", headers: h, redirect: "manual" });
   }
   const page = await env.ASSETS.fetch(req);
   const type = page.headers.get("content-type") || "";

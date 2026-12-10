@@ -2,47 +2,27 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
 // https://scoremydatacenter.org · independent data center acceptability-risk score
-// DE fiche (portillon) — reprise de la page NL : thin page — the template lives in DcFiche.astro (shared FR/EN, i18n §13),
-// this file only carries the route. The copy used to live here as a 127-key `t` literal,
-// with its English twin in the EN page: two hand-held copies of one list. It now lives once,
-// in content/fiche.ts, where a test checks the parity instead of hoping for it.
+// Portrait du site, FR : page mince — le gabarit vit dans SitePortrait.astro.
 import { editionOuverte } from "../../../config/previz";
-import DcFiche from "../../../components/DcFiche.astro";
-import { FICHE } from "../../../content/fiche";
+import SitePortrait from "../../../components/SitePortrait.astro";
 import { DE_NAV } from "../../../config/nav";
+import { PORTRAIT } from "../../../content/portrait";
 import { fichesDeLaLangue } from "../../../content/langues";
-import { toLite, buildRelated, coordsFromGeojson, type Related } from "../../../config/related";
-import fs from "node:fs";
 
 export async function getStaticPaths() {
   // 🔴 PORTILLON : `[]` tant que `de` n'est pas vivante (config/previz.ts, `editionOuverte`).
   if (!editionOuverte("de")) return [];
   const modules = import.meta.glob("../../../../public/data/dc/*.json", { eager: true });
-  // 🔴 L'ÉDITION NÉERLANDAISE COUVRE LES FICHES NÉERLANDAISES, pas le corpus mondial.
-  // Sans ce filtre, le build sortait 3 292 pages néerlandaises — dont 1 702 américaines,
-  // en prose anglaise sous une adresse néerlandaise, déclarées à Google par le sitemap —
-  // et `dist` dépassait les 20 000 fichiers de Cloudflare Pages, qui refusait TOUTE la
-  // publication. Le périmètre est déclaré dans `content/langues.ts`, avec les langues.
-  //
-  // `lite` en dérive, donc les fiches comparables d'une fiche néerlandaise restent DANS
-  // l'édition : un voisin hors périmètre donnerait un lien vers une page qui n'existe pas.
+  // 🔴 LE PORTRAIT EST UNE SECONDE ROUTE, et elle énumère le corpus comme la première.
+  // Le 2026-11-06 le filtre de périmètre n'a été posé que sur la fiche : le portrait a
+  // continué de sortir 3 292 pages néerlandaises, et le plafond de fichiers est resté
+  // franchi. Un périmètre ne tient pas par page, il tient par ROUTE — toute route qui globe
+  // `public/data/dc/*.json` doit lire la déclaration.
   const dcs = fichesDeLaLangue("de", Object.values(modules).map((m: any) => m.default));
-  // map.geojson est lu au build (JSON brut, pas un module) — coords publiques arrondies ~1 km
-  const coords = coordsFromGeojson(JSON.parse(fs.readFileSync("public/data/map.geojson", "utf-8")));
-  const lite = dcs.map((d: any) => toLite(d, coords));
-  return dcs.map((dc: any) => ({
-    params: { id: dc.id },
-    // La coordonnée PUBLIQUE (déjà arrondie ~1 km dans map.geojson) voyage jusqu'à la
-    // fiche pour le balisage `geo`. 🔴 Surtout pas celle du corpus : l'arrondi est une
-    // décision d'exposition, et republier la position exacte dans les données structurées
-    // la défairait en silence — la machine lirait ce que la carte refuse de montrer.
-    props: { dc, related: buildRelated(lite, toLite(dc, coords)), geo: coords[dc.id] ?? null },
-  }));
+  return dcs.map((dc: any) => ({ params: { id: dc.id }, props: { dc } }));
 }
+const { dc } = Astro.props as { dc: any };
 
-const { dc, related, geo } = Astro.props as { dc: any; related: Related[]; geo: [number, number] | null };
-
-const t = FICHE.de;
+const t = PORTRAIT.de;
 ---
-
-<DcFiche geo={geo} dc={dc} related={related} lang="de" t={t} nav={DE_NAV} />
+<SitePortrait dc={dc} lang="de" t={t} nav={DE_NAV} />

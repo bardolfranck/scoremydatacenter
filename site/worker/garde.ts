@@ -9,7 +9,7 @@
 //
 // Règle, PAR IP — v2 (Franck, 2026-12-09 : « les mêmes règles partout ») :
 //  - on compte des SITES DISTINCTS, pas des pages : la fiche, le portrait, toute autre
-//    sous-page (/technique/ à venir), le détail carte (/api/carte/site, /api/veille/site) et
+//    sous-page (/tech/, la fiche technique), le détail carte (/api/carte/site, /api/veille/site) et
 //    TOUTES les langues d'un même identifiant font UNE unité ; revoir un site déjà compté
 //    dans les 24 h ne coûte rien ;
 //  - 15 sites distincts par heure, 30 par jour ;

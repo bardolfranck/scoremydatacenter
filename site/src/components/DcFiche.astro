@@ -1302,7 +1302,7 @@ const seoDesc = seoLead
           prefixes: string[] | null; fiche: { couvert: string; repli: string };
         } | null;
         const lienDeFiche = (id: string) => {
-          if (!R) return `/dc/${id}/`;
+          if (!R) return `/dc/${id}/tech/`;
           const couvert = !R.prefixes || R.prefixes.includes(id.split("-")[0]);
           return (couvert ? R.fiche.couvert : R.fiche.repli).replace(":id", id);
         };

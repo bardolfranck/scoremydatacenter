@@ -41,7 +41,7 @@ const FR = {
     "L'état de chaque mesure : mesurée, annoncée, absente du dossier",
     "Les sites comparables, notés sur la même grille",
   ],
-  demoPortraitHref: "/fr/dc/fr-campus-ia-fouju/portrait/",
+  demoPortraitHref: cheminDePortrait("fr", "fr-campus-ia-fouju"),
   demoPortraitLabel: "Voir un portrait : Campus IA Fouju →",
   demoSheetHref: "/fr/dc/fr-campus-ia-fouju/",
   demoSheetLabel: "La fiche du même site →",
@@ -84,9 +84,9 @@ const FR = {
   rankLabel: "Parcourir le classement →",
   examplesIntro: "Trois exemples, trois situations différentes :",
   examples: [
-    { href: "/fr/dc/fr-campus-ia-fouju/portrait/", name: "Campus IA Fouju", why: "projet en instruction en Seine-et-Marne : la fenêtre d'observation est ouverte, et la procédure française est lue en entier." },
-    { href: "/dc/us-stamp-data-center/portrait/", name: "STAMP Data Center (New York)", why: "projet annoncé aux États-Unis : audience obligatoire de l'agence de développement, examen SEQRA, recours à quatre mois." },
-    { href: "/dc/us-microsoft-hoffman-estates-campus/portrait/", name: "Hoffman Estates (Illinois)", why: "un État dont nous n'avons pas encore lu la loi : le portrait dit ce qui reste vrai, et quoi demander à la place." },
+    { href: cheminDePortrait("fr", "fr-campus-ia-fouju"), name: "Campus IA Fouju", why: "projet en instruction en Seine-et-Marne : la fenêtre d'observation est ouverte, et la procédure française est lue en entier." },
+    { href: cheminDePortrait("en", "us-stamp-data-center"), name: "STAMP Data Center (New York)", why: "projet annoncé aux États-Unis : audience obligatoire de l'agence de développement, examen SEQRA, recours à quatre mois." },
+    { href: cheminDePortrait("en", "us-microsoft-hoffman-estates-campus"), name: "Hoffman Estates (Illinois)", why: "un État dont nous n'avons pas encore lu la loi : le portrait dit ce qui reste vrai, et quoi demander à la place." },
   ],
 };
 
@@ -114,7 +114,7 @@ const EN: typeof FR = {
     "The state of each measure: measured, announced, absent from the file",
     "Comparable sites, graded on the same grid",
   ],
-  demoPortraitHref: "/dc/us-stamp-data-center/portrait/",
+  demoPortraitHref: cheminDePortrait("en", "us-stamp-data-center"),
   demoPortraitLabel: "See a portrait: STAMP Data Center →",
   demoSheetHref: "/dc/us-stamp-data-center/",
   demoSheetLabel: "The same site's technical sheet →",
@@ -157,9 +157,9 @@ const EN: typeof FR = {
   rankLabel: "Browse the ranking →",
   examplesIntro: "Three examples, three different situations:",
   examples: [
-    { href: "/fr/dc/fr-campus-ia-fouju/portrait/", name: "Campus IA Fouju (France)", why: "a project under review: the comment window is open, and the French procedure is read in full." },
-    { href: "/dc/us-stamp-data-center/portrait/", name: "STAMP Data Center (New York)", why: "an announced US project: a mandatory development-agency hearing, SEQRA review, a four-month challenge window." },
-    { href: "/dc/us-microsoft-hoffman-estates-campus/portrait/", name: "Hoffman Estates (Illinois)", why: "a state whose law we have not read yet: the portrait says what remains true, and what to ask for instead." },
+    { href: cheminDePortrait("fr", "fr-campus-ia-fouju"), name: "Campus IA Fouju (France)", why: "a project under review: the comment window is open, and the French procedure is read in full." },
+    { href: cheminDePortrait("en", "us-stamp-data-center"), name: "STAMP Data Center (New York)", why: "an announced US project: a mandatory development-agency hearing, SEQRA review, a four-month challenge window." },
+    { href: cheminDePortrait("en", "us-microsoft-hoffman-estates-campus"), name: "Hoffman Estates (Illinois)", why: "a state whose law we have not read yet: the portrait says what remains true, and what to ask for instead." },
   ],
 };
 
@@ -199,7 +199,7 @@ const NL: typeof FR = {
   // adresse néerlandaise qui n'existe plus depuis que l'édition couvre son pays. Eurofiber
   // Nedzone est la meilleure note SITE du corpus néerlandais (83,9 — B), et c'est un site EN
   // SERVICE : il montre la situation que les deux autres exemples ne montrent pas.
-  demoPortraitHref: "/nl/dc/nl-eurofiber-datacenter-nedzone/portret/",
+  demoPortraitHref: cheminDePortrait("nl", "nl-eurofiber-datacenter-nedzone"),
   demoPortraitLabel: "Bekijk een portret: Eurofiber Datacenter Nedzone →",
   demoSheetHref: "/nl/dc/nl-eurofiber-datacenter-nedzone/",
   demoSheetLabel: "De fiche van dezelfde site →",
@@ -242,9 +242,9 @@ const NL: typeof FR = {
   rankLabel: "Door de ranglijst bladeren →",
   examplesIntro: "Drie voorbeelden, drie verschillende situaties:",
   examples: [
-    { href: "/nl/dc/nl-eurofiber-datacenter-nedzone/portret/", name: "Eurofiber Datacenter Nedzone (Nederland)", why: "een site in bedrijf, en het hoogste SITE-cijfer van het Nederlandse corpus: geen inspraakperiode meer — het portret zegt wat er dan nog te vragen valt." },
-    { href: "/dc/us-stamp-data-center/portrait/", name: "STAMP Data Center (New York)", why: "een aangekondigd project in de Verenigde Staten: verplichte hoorzitting van het ontwikkelingsagentschap, SEQRA-toetsing, beroep binnen vier maanden." },
-    { href: "/dc/us-microsoft-hoffman-estates-campus/portrait/", name: "Hoffman Estates (Illinois)", why: "een staat waarvan we de wet nog niet hebben gelezen: het portret zegt wat waar blijft, en wat u in de plaats kunt vragen." },
+    { href: cheminDePortrait("nl", "nl-eurofiber-datacenter-nedzone"), name: "Eurofiber Datacenter Nedzone (Nederland)", why: "een site in bedrijf, en het hoogste SITE-cijfer van het Nederlandse corpus: geen inspraakperiode meer — het portret zegt wat er dan nog te vragen valt." },
+    { href: cheminDePortrait("en", "us-stamp-data-center"), name: "STAMP Data Center (New York)", why: "een aangekondigd project in de Verenigde Staten: verplichte hoorzitting van het ontwikkelingsagentschap, SEQRA-toetsing, beroep binnen vier maanden." },
+    { href: cheminDePortrait("en", "us-microsoft-hoffman-estates-campus"), name: "Hoffman Estates (Illinois)", why: "een staat waarvan we de wet nog niet hebben gelezen: het portret zegt wat waar blijft, en wat u in de plaats kunt vragen." },
   ],
 };
 
@@ -325,8 +325,8 @@ const DE: typeof FR = {
   examplesIntro: "Drei Beispiele, drei unterschiedliche Situationen:",
   examples: [
     { href: `${cheminDePortrait("de", "fr-campus-ia-fouju")}`, name: "Campus IA Fouju", why: "Projekt im Genehmigungsverfahren in Seine-et-Marne: Das Fenster für Stellungnahmen ist offen, und das französische Verfahren ist vollständig im Gesetzestext ausgewertet." },
-    { href: "/dc/us-stamp-data-center/portrait/", name: "STAMP Data Center (New York)", why: "angekündigtes Projekt in den Vereinigten Staaten: verpflichtende Anhörung der Wirtschaftsförderungsagentur, SEQRA-Prüfung, Rechtsbehelf innerhalb von vier Monaten." },
-    { href: "/dc/us-microsoft-hoffman-estates-campus/portrait/", name: "Hoffman Estates (Illinois)", why: "ein Bundesstaat, dessen Gesetz wir noch nicht ausgewertet haben: Das Porträt sagt, was wahr bleibt, und was man stattdessen erfragen sollte." },
+    { href: cheminDePortrait("en", "us-stamp-data-center"), name: "STAMP Data Center (New York)", why: "angekündigtes Projekt in den Vereinigten Staaten: verpflichtende Anhörung der Wirtschaftsförderungsagentur, SEQRA-Prüfung, Rechtsbehelf innerhalb von vier Monaten." },
+    { href: cheminDePortrait("en", "us-microsoft-hoffman-estates-campus"), name: "Hoffman Estates (Illinois)", why: "ein Bundesstaat, dessen Gesetz wir noch nicht ausgewertet haben: Das Porträt sagt, was wahr bleibt, und was man stattdessen erfragen sollte." },
   ],
 };
 

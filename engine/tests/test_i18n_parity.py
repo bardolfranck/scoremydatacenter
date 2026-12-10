@@ -77,7 +77,7 @@ PAIRS = [
     ("fr/index.astro", "index.astro", False),
     # La copie de la fiche a quitté les deux pages pour `content/fiche.ts` (2026-10-29) :
     # sa parité se vérifie entre blocs de langue, par le test des tables partagées.
-    ("fr/dc/[id].astro", "dc/[id].astro", False),
+    ("fr/dc/[id]/tech.astro", "dc/[id]/tech.astro", False),
     ("fr/classement.astro", "ranking.astro", True),
     ("fr/carte.astro", "map.astro", False),          # inline labels, no t object
     ("fr/methodologie.astro", "methodology.astro", False),
@@ -103,7 +103,7 @@ PAIRS = [
     ("fr/sources.astro", "sources.astro", False),
     # Copie sortie des deux pages vers `content/portrait.ts` (2026-10-29) : sa parité se
     # vérifie entre blocs de langue, par le test des tables partagées.
-    ("fr/dc/[id]/portrait.astro", "dc/[id]/portrait.astro", False),
+    ("fr/dc/[id].astro", "dc/[id].astro", False),
     ("fr/indices.astro", "indices.astro", False),         # gabarit IndicesPage, pas d'objet t
     ("fr/comparer.astro", "compare.astro", False),        # gabarit ComparerPage, pas d'objet t
     ("fr/chiffres/index.astro", "figures/index.astro", False),        # gabarit StatsPage
@@ -133,8 +133,8 @@ COPIE_EN_MODULE: dict[str, str] = {
     "fr/sources.astro": "sources.ts",
     "fr/comprendre.astro": "comprendre.ts",
     "fr/methodologie.astro": "methodologie.ts",
-    "fr/dc/[id].astro": "fiche.ts",
-    "fr/dc/[id]/portrait.astro": "portrait.ts",
+    "fr/dc/[id]/tech.astro": "fiche.ts",
+    "fr/dc/[id].astro": "portrait.ts",
 }
 
 # Pages sans jumelle, et pourquoi. Toute autre page doit figurer dans PAIRS — c'est le test
@@ -2530,7 +2530,7 @@ def test_le_releve_de_la_table_de_routes_voit_bien_les_familles():
     familles = _familles()
     assert len(familles) >= 30, f"{len(familles)} familles relevées — le relevé ne lit plus routes.ts"
     assert familles["fiche"] == {
-        "en": "/dc/:id/", "fr": "/fr/dc/:id/", "nl": "/nl/dc/:id/", "de": "/de/dc/:id/"
+        "en": "/dc/:id/tech/", "fr": "/fr/dc/:id/tech/", "nl": "/nl/dc/:id/tech/", "de": "/de/dc/:id/tech/"
     }, familles.get("fiche")
     # une famille volontairement à deux langues doit sortir SANS néerlandais
     assert "nl" not in familles["rapport-france"], familles["rapport-france"]
