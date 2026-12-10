@@ -1,4 +1,5 @@
 ---
+import { legendePrecision } from "../content/precision";
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
 // https://scoremydatacenter.org · independent data center acceptability-risk score
@@ -834,6 +835,9 @@ const seoDesc = seoLead
               )}
             </a>
             <figcaption>
+              {legendePrecision(lang as LangueDeclaree, dc.coordinates_precision) && (
+                <span class="fiche-sat-precision">{legendePrecision(lang as LangueDeclaree, dc.coordinates_precision)}</span>
+              )}
               {(t as any).satCaption?.replace("{municipality}", dc.municipality ?? "")} {dc.satellite_image.credit}
               {enProjet(dc.project_status) && (t as any).satStatusNote && (
                 <> — {(t as any).satStatusNote}</>

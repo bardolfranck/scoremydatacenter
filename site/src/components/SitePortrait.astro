@@ -32,6 +32,7 @@ import { libelleValeur, uniteAffichee } from "../config/indicatorValues";
 import { questionsPour } from "../content/questions-derivees";
 import { resolveProcedure, windowFor, deadlinesFor, documentsFor } from "../content/procedure";
 import { procedureAbsente } from "../content/procedure/absente";
+import { legendePrecision } from "../content/precision";
 
 import printer from "@phosphor-icons/core/assets/regular/printer.svg?raw";
 import shareNetwork from "@phosphor-icons/core/assets/regular/share-network.svg?raw";
@@ -166,6 +167,11 @@ const photoCredit = dc.context_map?.credit ?? dc.satellite_image?.credit ?? null
 // zonage réglementaire. Elle n'était pas affichée — une image annotée sans sa mise en garde
 // se lit comme une carte officielle.
 const photoCaveat = L(dc.context_map?.caveat) ?? null;
+// Photo BRUTE (pas de carte annotée) : le texte alternatif ne promet ni emprise ni distances.
+const photoAnnotee = !!donnee(dc.context_map?.urls, lang);
+const photoAltTexte = (photoAnnotee ? t.photoAlt : t.photoAltBrute).replace("{name}", dc.name);
+// Coordonnée grossière déclarée (Franck 2026-12-10) : la légende le dit sous la photo.
+const photoPrecision = legendePrecision(lang as LangueDeclaree, dc.coordinates_precision);
 
 const ficheHref = cheminDeFiche(lang as LangueDeclaree, dc.id);
 // Le pied de page affichait le seul chemin (« /fr/dc/ch-cdrom-le-noirmont/ »). Un portrait
@@ -283,11 +289,12 @@ const seoTitle = [
               tactile et pour qui veut l'examiner vraiment. */}
           <a class="pt-photo-zone" href={photo} target="_blank" rel="noopener"
              data-zoom={photo} aria-label={t.photoOpen}>
-            <img src={photo} alt={t.photoAlt.replace("{name}", dc.name)} loading="lazy" />
+            <img src={photo} alt={photoAltTexte} loading="lazy" />
             <span class="pt-lens" aria-hidden="true"></span>
             <span class="pt-photo-hint" aria-hidden="true">{t.photoHint}</span>
           </a>
           <figcaption>
+            {photoPrecision && <span class="pt-photo-precision">{photoPrecision}</span>}
             {photoCaveat && <span class="pt-photo-caveat">{photoCaveat}</span>}
             {photoCredit}
           </figcaption>
@@ -568,6 +575,7 @@ const seoTitle = [
   .pt-photo figcaption { font-size: .62rem; color: var(--muted, #78879a); padding: .2rem .35rem;
                          border-top: 1px solid var(--line, #eef2f6); }
   .pt-photo-caveat { display: block; color: var(--ink2, #5a6b7d); margin-bottom: .1rem; }
+  .pt-photo-precision { display: block; color: var(--ink2, #5a6b7d); font-style: italic; margin-bottom: .1rem; }
 
   .pt h2 { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em;
            color: var(--muted, #5a6b7d); margin: 1.4rem 0 .5rem; padding-bottom: .25rem;
