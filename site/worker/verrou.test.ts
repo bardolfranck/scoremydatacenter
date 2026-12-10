@@ -12,7 +12,7 @@ import { DatabaseSync } from "node:sqlite";
 import { LANGUES_DECLAREES } from "../src/content/langues.ts";
 import { VERROU, BALISE_VERROU } from "../src/content/verrou.ts";
 import { sha256 } from "../functions/_shared/acces.ts";
-import { FICHE, dateRemise, langueDeFiche, servirFiche } from "./verrou.ts";
+import { FICHE, dateRemise, langueDeFiche, moisCourant, servirFiche } from "./verrou.ts";
 import { couleur, moisDe } from "../functions/_shared/quota.ts";
 
 const ORIGIN = "https://scoremydatacenter.org";
@@ -224,7 +224,10 @@ test("quota : il voit la 10e, la 11e reste verrouillée avec « Offre Pro », le
   const { r, html } = await sers(get("/fr/dc/s11/tech/", { cookie }));
   assert.ok(!html.includes("17,6"), "11e : aucune valeur");
   assert.ok(html.includes("data-verrou-pro") && html.includes('data-site="s11"'));
-  assert.ok(html.includes(VERROU.fr.quotaPro) && html.includes("Vous avez utilisé vos 10 fiches techniques du mois."));
+  assert.ok(html.includes(VERROU.fr.quotaPro));
+  assert.match(html, /Vous avez ouvert vos 10 fiches techniques d(e |')[a-zéû]+\./);
+  assert.ok(html.includes('<a href="/fr/dc/s11/">Le portrait de ce site</a> reste ouvert à tous.'), "lien vers le portrait");
+  assert.ok(html.includes("Pro : 50 fiches techniques par mois, 490 € HT par an. Au-delà, <a href=\"mailto:contact@scoremydatacenter.org"));
   assert.ok(!html.includes("data-verrou-encadre"), "pas de formulaire d'inscription pour un inscrit");
   assert.equal(r.headers.get("cache-control"), "private, no-store");
   assert.equal((db.prepare("SELECT COUNT(*) AS n FROM quota_refus").get() as any).n, 1);
@@ -308,5 +311,17 @@ test("quota : date de remise à zéro dans chaque langue", () => {
   for (const l of LANGUES_DECLAREES) {
     for (const k of ["quotaBulle", "quotaTitre", "quotaCorps", "quotaPro", "infobulle"] as const) assert.ok(VERROU[l][k], `${l}.${k}`);
     assert.ok(VERROU[l].corps.includes("{n}"), `${l}.corps`);
+  }
+});
+
+test("quota : le mois se décline (« de décembre », « d'avril », « d'août »)", () => {
+  assert.equal(moisCourant(Date.UTC(2026, 11, 10), "fr"), "de décembre");
+  assert.equal(moisCourant(Date.UTC(2027, 3, 2), "fr"), "d'avril");
+  assert.equal(moisCourant(Date.UTC(2027, 7, 2), "fr"), "d'août");
+  assert.equal(moisCourant(Date.UTC(2027, 9, 2), "fr"), "d'octobre");
+  assert.equal(moisCourant(Date.UTC(2026, 11, 10), "en"), "December");
+  assert.equal(moisCourant(Date.UTC(2026, 11, 10), "de"), "Dezember");
+  for (const l of LANGUES_DECLAREES) for (const k of ["quotaOffre", "quotaCorps"] as const) {
+    assert.ok(VERROU[l][k].includes(k === "quotaOffre" ? "{contact}" : "{portrait}"), `${l}.${k}`);
   }
 });
