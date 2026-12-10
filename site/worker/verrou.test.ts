@@ -227,7 +227,7 @@ test("quota : il voit la 10e, la 11e reste verrouillée avec « Offre Pro », le
   assert.ok(html.includes(VERROU.fr.quotaPro));
   assert.match(html, /Vous avez ouvert vos 10 fiches techniques d(e |')[a-zéû]+\./);
   assert.ok(html.includes('<a href="/fr/dc/s11/">Le portrait de ce site</a> reste ouvert à tous.'), "lien vers le portrait");
-  assert.ok(html.includes("Pro : 50 fiches techniques par mois, 490 € HT par an. Au-delà, <a href=\"mailto:contact@scoremydatacenter.org"));
+  assert.ok(html.includes("Abonnement Pro : 50 fiches techniques par mois, 490 € HT par an. Au-delà, <a href=\"mailto:contact@scoremydatacenter.org"));
   assert.ok(!html.includes("data-verrou-encadre"), "pas de formulaire d'inscription pour un inscrit");
   assert.equal(r.headers.get("cache-control"), "private, no-store");
   assert.equal((db.prepare("SELECT COUNT(*) AS n FROM quota_refus").get() as any).n, 1);
