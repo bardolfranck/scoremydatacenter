@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+# https://scoremydatacenter.org · independent data center acceptability-risk score
 """Précision déclarée d'une coordonnée (Franck 2026-12-10) : chaque valeur admise par le schéma
 a une légende dans CHAQUE langue déclarée, et l'artefact servi porte le champ."""
 import json
