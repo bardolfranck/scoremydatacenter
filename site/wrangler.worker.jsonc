@@ -48,6 +48,11 @@
       "database_id": "de530c8a-bb62-4094-bc78-3d582a2839bc"
     }
   ],
+  // Fiche technique sous inscription (lot 3) : les valeurs verrouillées, sorties de dist/ par
+  // scripts/verrou_extraire.py et poussées par scripts/verrou_publier.py. Clé « v1:<chemin> ».
+  "kv_namespaces": [
+    { "binding": "VERROU", "id": "b0b324635d2149c9a89da4a3e3c7d223" }
+  ],
   "r2_buckets": [
     {
       "binding": "REPORTS_BUCKET",

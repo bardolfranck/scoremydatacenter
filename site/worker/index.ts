@@ -38,6 +38,7 @@ import * as accesSupprimer from "../functions/api/acces/supprimer";
 import { estAdmin } from "../functions/_shared/acces";
 import { siteDe, moteurVerifie, pageLimite } from "./garde";
 import { siteParRang, veilleParRang } from "../functions/_shared/carte";
+import { servirFiche } from "./verrou";
 export { GardeIp } from "./garde-do";
 
 type Env = {
@@ -55,6 +56,8 @@ type Env = {
   // E-mails admin exemptés de la garde quand leur session est valide (décision Franck
   // 2026-12-09, « solution 2 » : tient sous VPN, là où une IP fixe ne tient pas).
   GARDE_ADMINS?: string;
+  // Fiche technique sous inscription (lot 3) : valeurs verrouillées, clé « v1:<chemin> ».
+  VERROU: KVNamespace;
 };
 
 // GARDE ANTI-ASPIRATION (2026-11-22, v2 2026-12-09, voir garde.ts) : les SITES DISTINCTS
@@ -133,6 +136,10 @@ export default {
     const { pathname } = url;
     const mur = await garde(request, env, url);
     if (mur) return mur;
+    // Fiche technique (lot 3) : ouverte pour une session, ou pour tous tant que ACCES_ACTIF
+    // est éteint ; verrouillée sinon. Voir worker/verrou.ts.
+    const fiche = await servirFiche(request, env, url);
+    if (fiche) return fiche;
     // Pages : casse ignorée, une barre finale tolérée, pas plus.
     const cle = pathname.toLowerCase().replace(/(?<=.)\/$/, "");
     const handler = ROUTES[cle]?.[METHODES[request.method]] as Handler | undefined;
