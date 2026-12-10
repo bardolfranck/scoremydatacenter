@@ -1079,6 +1079,14 @@
             "string",
             "null"
           ]
+        },
+        "coordinates_precision": {
+          "enum": [
+            "commune",
+            "county",
+            "district"
+          ],
+          "description": "Précision DÉCLARÉE d'une coordonnée qui n'est PAS au niveau du bâtiment : le point est celui de la localité (commune), du comté ou du district, faute d'adresse de site. Absent = coordonnée au niveau du bâtiment. Décision Franck 2026-12-10 (fiches US tracker gardées, « localisation à l'échelle de la commune »). Ce n'est pas « coordonnée juste » : c'est « coordonnée grossière connue comme telle ». Aucune autre valeur sans accord de codeur-site."
         }
       }
     },
