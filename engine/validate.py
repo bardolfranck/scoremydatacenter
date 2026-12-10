@@ -178,7 +178,72 @@ GEO_WAIVERS = {
                                                 "à 42 m du centroïde GeoNames du townland Bogland, qui est "
                                                 "le townland du site ; pas de bâtiment à ce jour. Levée = "
                                                 "point sur le premier bâtiment construit",
+    # US TRACKER, 2026-12-10 : 18 fiches de signal (vague3-us, familles fights/watchlist) dont la
+    # coordonnée est le point GNIS/GeoNames de la LOCALITÉ (aucune adresse de site, ≤ 4 décimales).
+    # Rendues visibles par GeoNames US (newsroom #15) ; le 12-04 était un faux négatif de l'oracle.
+    # Décision Franck 2026-12-10 (relayée par R&D) : on GARDE les fiches et on déclare la précision
+    # (`identity.coordinates_precision`). Ce n'est PAS « coordonnée juste » : c'est « coordonnée
+    # grossière connue comme telle ». Carte de contexte : en attente de Franck.
+    "us-ardmore": "2026-12-10 — point de localité confirmé (Ardmore, 5.2 m GeoNames), localisation à l'échelle de la commune ; signal watchlist (opposition), aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-coachella-valley-technology-campus": "2026-12-10 — point de localité confirmé (Coachella, 0.9 m GeoNames), localisation à l'échelle de la commune ; signal tracker, aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-frankfort": "2026-12-10 — point de localité confirmé (Frankfort, 4.7 m GeoNames), localisation à l'échelle de la commune ; signal watchlist (opposition), aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-harper-road-technology-park": "2026-12-10 — point de localité confirmé (Peculiar, 74.6 m GeoNames), localisation à l'échelle de la commune ; signal watchlist (opposition, pétition), aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-lordstown-ai-data-center": "2026-12-10 — point de localité confirmé (Lordstown, 90.9 m GeoNames), localisation à l'échelle de la commune ; signal tracker, aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-marietta-campus-data-center": "2026-12-10 — point de localité confirmé (Cobb County, 64.1 m GeoNames), localisation à l'échelle du comté ; signal tracker, aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-mooringsport-caddo-parish": "2026-12-10 — point de localité confirmé (Mooringsport, 138.4 m GeoNames), localisation à l'échelle de la commune ; signal watchlist (opposition), aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-muskie-data-campus": "2026-12-10 — point de localité confirmé (Boyd County, 63.4 m GeoNames), localisation à l'échelle du comté ; signal tracker, aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-nesquehoning-borough": "2026-12-10 — point de localité confirmé (Nesquehoning, 101.2 m GeoNames), localisation à l'échelle de la commune ; signal watchlist (opposition), aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-new-orleans-eans-2": "2026-12-10 — point de localité confirmé (New Orleans, 81.5 m GeoNames), localisation à l'échelle de la commune ; signal watchlist (moratoire), aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-on3": "2026-12-10 — point de localité confirmé (Brookdale, 22.8 m GeoNames), localisation à l'échelle de la commune ; signal tracker, aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-osawatomie": "2026-12-10 — point de localité confirmé (Osawatomie, 60.1 m GeoNames), localisation à l'échelle de la commune ; signal watchlist (opposition), aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-pekin": "2026-12-10 — point de localité confirmé (Pekin, 5.6 m GeoNames), localisation à l'échelle de la commune ; signal watchlist (opposition, pétition), aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-project-liberty": "2026-12-10 — point de localité confirmé (Marion, 131.2 m GeoNames), localisation à l'échelle de la commune ; signal tracker, aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-project-lightning": "2026-12-10 — point de localité confirmé (district de paroisse (Rapides), 119.9 m GeoNames), localisation à l'échelle du district ; signal tracker, aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-project-loon": "2026-12-10 — point de localité confirmé (Hermantown, 41.9 m GeoNames), localisation à l'échelle de la commune ; signal tracker, aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-project-ruby": "2026-12-10 — point de localité confirmé (Phenix City, 2.4 m GeoNames), localisation à l'échelle de la commune ; signal tracker, aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    "us-warrenton": "2026-12-10 — point de localité confirmé (Warrenton, 26.9 m GeoNames), localisation à l'échelle de la commune ; signal watchlist (opposition), aucune adresse de site ; fiche gardée, décision Franck 2026-12-10 (relayée par R&D). Levée = parcelle sourcée (acte, permis, presse nommant le terrain), par le gate POSITION",
+    # US ADRESSE, 2026-12-10 : FAUX POSITIFS MESURÉS. Point = géocodage d'ADRESSE (ECHO/Census ou
+    # coordonnée PeeringDB déclarée), adresse vérifiée par Nominatim ; la proximité GeoNames vient
+    # d'un lieu-dit codé PPL. off_building = point à quelques dizaines de m de l'empreinte OSM.
+    "us-ibm-annapolis-data-center": "2026-12-10 — faux positif : adresse ECHO 2500 Riva Road, Annapolis (AIR MD0000002400300230) ; reverse z18 = n° 2500 Riva Road ; bâtiment OSM le plus proche way/436586565 à 27 m ; proximité GeoNames = lieu-dit Parole (18 m). NB statut : ECHO « Permanently Closed », à verser au chantier statut. Levée = point sur l'empreinte bâtiment du site",
+    "us-lufkin-paper-mill": "2026-12-10 — faux positif : adresse ECHO 3201 Atkinson Dr, Lufkin (AIR TX0000004800500003) ; géocodage de l'adresse à 3 m du point ; bâtiment OSM le plus proche way/1145359274 à 40 m ; proximité GeoNames = lieu-dit Herty (10 m). Fonction (papeterie sous NAICS 518210) à vérifier à part. Levée = point sur l'empreinte bâtiment du site",
+    "us-citynet-charleston": "2026-12-10 — faux positif : point = coordonnée déclarée par l'opérateur (PeeringDB fac 7740, 233 Virginia Street East) ; géocodage de l'adresse à 26 m ; bâtiment OSM le plus proche way/1517729421 à 26 m ; proximité GeoNames = East Side (127 m). Levée = point sur l'empreinte bâtiment du site",
+    # US ADRESSE NON RÉSOLUE AU BÂTIMENT, 2026-12-10 (verdict R&D) : provenance = géocodage d'adresse,
+    # PAS un nom de commune ; l'adresse ne se résout qu'à une interpolation (~150-230 m). On ne recale
+    # rien sur une interpolation. Note servie ; carte de contexte retenue (coord-hold `carte`, newsroom).
+    "us-nissan-n-america-nissan-data-center": "2026-12-10 — géocodage d'adresse, précision ~150-230 m, bâtiment non individualisé : adresse ECHO 106 Inverness Cir E (AIR CO0000000800501720), numéro absent d'OSM ; point sur le bâtiment du 88 Inverness Cir E (voisin probable) ; proximité GeoNames = Inverness CDP (22 m). Levée = empreinte bâtiment ou autre source du site",
+    "us-jp-morgan-chase-bear-christiana-road": "2026-12-10 — géocodage d'adresse, précision ~150-230 m, bâtiment non individualisé : adresse ECHO 501 Bear Christiana Road (AIR DE0000001000300687), numéro seulement sur une interpolation à 153 m ; point sur la chaussée ; proximité GeoNames = Christiana Landing/Bear (144 m). Levée = empreinte bâtiment ou autre source du site",
+    "us-sfn-ia-emery": "2026-12-10 — géocodage d'adresse, précision ~150-230 m, bâtiment non individualisé : point = coordonnée PeeringDB déclarée (fac 6480, 16455 Lark Ave), tombe sur une piste cyclable ; numéro seulement sur une interpolation à 229 m ; proximité GeoNames = Emery (143 m). Levée = empreinte bâtiment ou autre source du site",
 }
+
+# DÉROGATIONS « LOCALITÉ » — le sous-ensemble de GEO_WAIVERS où la coordonnée EST, et reste, le point
+# de la localité (commune, comté, district), DÉCLARÉ comme tel sur la fiche par
+# `identity.coordinates_precision` (décision Franck 2026-12-10 : « on garde les fiches […] on dit juste
+# que la localisation à l'échelle de la commune »). Cette liste et le champ des fiches DOIVENT coïncider :
+# c'est `precision_gate` qui le vérifie, dans les deux sens. Raison (Franck, même jour) : le mode de
+# rendu de la photo satellite (brute, sans annotation) est DÉRIVÉ de ce champ ; le jour où une fiche est
+# recalée, elle doit perdre le champ ET sortir d'ici — un recalage à moitié fait serait une photo brute
+# oubliée, ou une photo annotée autour d'un centre-ville.
+GEO_WAIVERS_LOCALITE = frozenset({
+    "us-ardmore",
+    "us-coachella-valley-technology-campus",
+    "us-frankfort",
+    "us-harper-road-technology-park",
+    "us-lordstown-ai-data-center",
+    "us-marietta-campus-data-center",
+    "us-mooringsport-caddo-parish",
+    "us-muskie-data-campus",
+    "us-nesquehoning-borough",
+    "us-new-orleans-eans-2",
+    "us-on3",
+    "us-osawatomie",
+    "us-pekin",
+    "us-project-liberty",
+    "us-project-lightning",
+    "us-project-loon",
+    "us-project-ruby",
+    "us-warrenton",
+})
 
 
 SEUIL_POSITION_M = 1.0   # sous le mètre, deux fiches désignent le même point, pas deux points
@@ -305,6 +370,38 @@ def _forme_normalisee(valeur: str) -> str:
     sans_accent = unicodedata.normalize("NFD", valeur.strip().lower())
     sans_accent = "".join(c for c in sans_accent if unicodedata.category(c) != "Mn")
     return re.sub(r"\s+", " ", sans_accent)
+
+
+def precision_gate(paths: list[Path]) -> list[str]:
+    """GATE PRÉCISION — `identity.coordinates_precision` ⇔ `GEO_WAIVERS_LOCALITE`, dans les deux sens.
+
+    Une précision déclarée sans dérogation « localité » = une fiche qui se dit grossière sans que le
+    gate géo le sache (ou une fiche recalée qui a gardé sa mention : photo brute pour rien).
+    Une dérogation « localité » sans précision = une fiche recalée qui a perdu sa mention mais garde
+    sa dérogation (le gate géo ne la verrait plus si elle redevenait fabriquée), ou une fiche servie
+    sur un point de localité qui ne l'avoue pas (photo annotée autour d'un centre-ville)."""
+    problems = []
+    vus: set[str] = set()
+    for p in paths:
+        try:
+            d = load_json(p)
+        except Exception:  # noqa: BLE001 — l'illisibilité est signalée ailleurs
+            continue
+        fid = d.get("id") or p.stem
+        prec = (d.get("identity") or {}).get("coordinates_precision")
+        if fid in GEO_WAIVERS_LOCALITE:
+            vus.add(fid)
+            if prec is None:
+                problems.append(f"GATE PRÉCISION: {fid!r} a une dérogation « localité » (GEO_WAIVERS_LOCALITE) "
+                                f"mais pas de identity.coordinates_precision — recalée ? retirer la dérogation ; "
+                                f"sinon déclarer la précision")
+        elif prec is not None:
+            problems.append(f"GATE PRÉCISION: {fid!r} déclare coordinates_precision={prec!r} sans dérogation "
+                            f"« localité » (GEO_WAIVERS_LOCALITE) — l'inscrire, ou retirer le champ si la fiche "
+                            f"a été recalée sur son bâtiment")
+    for fid in sorted(GEO_WAIVERS_LOCALITE - set(GEO_WAIVERS)):
+        problems.append(f"GATE PRÉCISION: {fid!r} est dans GEO_WAIVERS_LOCALITE mais pas dans GEO_WAIVERS")
+    return problems
 
 
 def operator_gate(paths: list[Path]) -> list[str]:
@@ -1585,6 +1682,7 @@ def run_gates(data_dir: Path = DATA_DIR, today: date | None = None) -> list[str]
             seen_watch_ids.add(entry["id"])
 
     problems += geo_gate(data_dir)
+    problems += precision_gate(datacenter_paths(data_dir))
     problems += statut_gate(data_dir)
     problems += hors_service_gate(data_dir)
     problems += nom_et_statut_gate(data_dir)
