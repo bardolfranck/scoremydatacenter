@@ -95,6 +95,29 @@ const [avant, apres] = t.phrase.split("{wsa}");
     transform: rotate(-3deg);
     transform-origin: left center;
     transition: transform 0.2s ease;
+    /* Animation sobre (Franck 2026-12-11) : le cachet se POSE une fois au chargement, puis un
+       reflet lumineux le traverse toutes les 7 s. Rien si le visiteur réduit les animations. */
+    position: relative;
+    overflow: hidden;
+    animation: wsa-pose 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.3s backwards;
+  }
+  .wsa-tampon::after {
+    content: "";
+    position: absolute;
+    inset: -20% auto -20% -60%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+    transform: skewX(-18deg) translateX(0);
+    pointer-events: none;
+    animation: wsa-reflet 7s ease-in-out 1.2s infinite;
+  }
+  @keyframes wsa-pose {
+    from { opacity: 0; transform: rotate(-10deg) scale(1.12); }
+    to   { opacity: 1; transform: rotate(-3deg) scale(1); }
+  }
+  @keyframes wsa-reflet {
+    0%, 82% { transform: skewX(-18deg) translateX(0); }
+    100%    { transform: skewX(-18deg) translateX(480%); }
   }
   .wsa-tampon:hover, .wsa-tampon:focus-visible, .is-open .wsa-tampon { transform: rotate(0deg); }
   .wsa-bulle {
@@ -132,7 +155,7 @@ const [avant, apres] = t.phrase.split("{wsa}");
   }
   .wsa-l { display: block; }
   .wsa-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (prefers-reduced-motion: reduce) { .wsa-tampon, .wsa-bulle { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .wsa-tampon, .wsa-bulle { transition: none; animation: none; } .wsa-tampon::after { animation: none; display: none; } }
   @media (max-width: 520px) {
     .wsa-tampon { max-width: calc(100% - 14px); transform: rotate(-2deg); }
     .wsa-tampon img { width: 84px; }
