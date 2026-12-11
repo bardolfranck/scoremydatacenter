@@ -16,6 +16,7 @@ import { COUNTRY_NAMES } from "../config/stats";
 import { autresLangues } from "../config/routes";
 import { PREVIZ } from "../config/previz";
 import { CHROME } from "../content/chrome";
+import SuivreReseaux from "../components/SuivreReseaux.astro";
 
 interface Props {
   lang: LangueDeclaree;
@@ -234,6 +235,7 @@ const groupActive = (n: NavNode) => isGroup(n) && n.children.some((c) => isActiv
              aria-label={l.apercu ? `${l.etiquette} — ${l.apercu}` : undefined}>{l.etiquette}{l.apercu &&
             <span class="lang-apercu" lang={lang} aria-hidden="true">{l.apercu}</span>}</a>
         ))}
+        <SuivreReseaux libelles={c.suivre} variante="entete" />
       </nav>
       <script>
         // Progressive enhancement over native <details> (which already gives
@@ -271,6 +273,7 @@ const groupActive = (n: NavNode) => isGroup(n) && n.children.some((c) => isActiv
         <span class="footer-name">Score<span class="brand-my">My</span>DataCenter</span>
         <p class="footer-devise">{c.devise}</p>
         <p>{c.baseline}</p>
+        <SuivreReseaux libelles={c.suivre} variante="pied" />
         <p class="footer-lic">{c.licences}<br/>© 2026 Franck Bardol and contributors</p>
       </div>
       {c.footer.map(({ heading, links }) => (
