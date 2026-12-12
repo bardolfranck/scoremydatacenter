@@ -1017,7 +1017,7 @@ def geo_gate(data_dir: Path) -> list[str]:
 #   · le sidecar hebdomadaire de preuve de statut dit `verified` — des réseaux sont
 #     interconnectés DANS ce bâtiment (PeeringDB) ; c'est une preuve intrinsèque d'exploitation ;
 #   · la fiche porte un `project_status_provenance` qui justifie `operational` avec sa source.
-STATUT_NON_SOURCE = 1152  # 2026-11-23 : 4 fusions FR (Franck « oui A ») + fusion fr-opcore → fr-montereau-aion — deux fiches retirées affirmaient « en service » sans source
+STATUT_NON_SOURCE = 1151  # 2026-12-12 : us-colossus-data-center sourcée (prospectus SEC de l'exploitant, ménage Colossus, GO Franck) ; avant : 1152 (2026-11-23, fusions FR + fr-opcore)
 
 
 def statut_gate(data_dir: Path) -> list[str]:
