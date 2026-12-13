@@ -274,7 +274,7 @@ const groupActive = (n: NavNode) => isGroup(n) && n.children.some((c) => isActiv
         <p class="footer-devise">{c.devise}</p>
         <p>{c.baseline}</p>
         <SuivreReseaux libelles={c.suivre} variante="pied" />
-        <p class="footer-lic">{c.licences}<br/>© 2026 Franck Bardol and contributors</p>
+        <p class="footer-lic">{c.licences}<br/>© {new Date().getFullYear()} Franck Bardol and contributors</p>
       </div>
       {c.footer.map(({ heading, links }) => (
         <div class="footer-col">
