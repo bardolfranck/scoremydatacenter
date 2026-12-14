@@ -774,6 +774,51 @@ def patch_status_check() -> int:
     return patched
 
 
+def patch_operator_live() -> int:
+    """« État en direct (exploitant) » (Franck 2026-12-14, « fais 2 ») : une fiche EN SERVICE
+    dont le bâtiment figure, au code EXACT, sur la liste en direct de son exploitant (OVHcloud
+    VMS, Scaleway status) reçoit `operator_live` — le code, le lien vers la page de
+    l'exploitant, la date du relevé, et pour OVH le nombre de baies et celles au vert (lv0).
+    INFORMATIONNEL, jamais noté. Un niveau OVH lv1…lv6 compte des serveurs CLIENTS qui ne
+    répondent plus, pas une panne du data center : on ne publie que le compte au vert, le
+    libellé est porté par la page. Absent de la liste / sans code → rien (ce n'est jamais un
+    vote). Pas de sidecar → rien."""
+    sidecar = CAL / "status-proof" / "operator_live.json"
+    if not sidecar.is_file():
+        return 0
+    from engine.core import write_json
+    data = json.loads(sidecar.read_text())
+    releve = (data.get("meta") or {}).get("releve_le")
+    fiches = data.get("fiches", {})
+    patched = 0
+    for f in sorted((ARTIFACTS_DIR / "dc").glob("*.json")):
+        d = json.loads(f.read_text())
+        v = fiches.get(d["id"]) or {}
+        off = v.get("officiel") or {}
+        if (d.get("project_status") != "operational" or v.get("verdict") != "surveille_en_direct"
+                or not off or not releve):
+            if d.pop("operator_live", None) is not None:
+                write_json(f, d)
+            continue
+        exploitant = v.get("exploitant")
+        if exploitant == "ovh":
+            page = off.get("page")
+            baies = off.get("baies")
+            au_vert = (off.get("niveaux") or {}).get("0", 0)
+            extra = {"baies": baies, "baies_au_vert": au_vert} if isinstance(baies, int) and baies > 0 else {}
+        elif exploitant == "scaleway":
+            page, extra = "https://status.scaleway.com/", {}
+        else:
+            continue
+        if not page:
+            continue
+        d["operator_live"] = {"exploitant": exploitant, "code": off.get("libelle"),
+                              "page": page, "releve_le": releve, **extra}
+        write_json(f, d)
+        patched += 1
+    return patched
+
+
 def main() -> int:
     if not (CAL / "datacenters").is_dir():
         raise SystemExit(f"newsroom calibration not found at {CAL} — clone smdc-newsroom or set NEWSROOM_CAL")
@@ -831,6 +876,8 @@ def main() -> int:
     checked = patch_status_check()
     print(f"prod-artifacts: status_check on {checked} operational fiches"
           if checked else "prod-artifacts: status_check skipped (no status-proof sidecar — run make status-proof)")
+    live = patch_operator_live()
+    print(f"prod-artifacts: operator_live on {live} fiches (liste en direct de l'exploitant)")
     patched = patch_satellite_images()
     if patched:
         print(f"prod-artifacts: satellite_image patched on {patched} fiches (media env configured)")

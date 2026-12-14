@@ -1,0 +1,50 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+// https://scoremydatacenter.org · independent data center acceptability-risk score
+//
+// « État en direct (exploitant) » — fiche technique, Franck 2026-12-14 (« fais 2 »).
+// Source : `operator_live`, posé par scripts/build_prod_artifacts.py depuis
+// calibration/status-proof/operator_live.json (job hebdo, data-pipeline-FR). Servi seulement si
+// le bâtiment est sur la liste de l'exploitant au code EXACT ; sinon le bloc n'existe pas.
+// 🔴 Informationnel, jamais noté. Une baie pas au vert = serveurs CLIENTS qui ne répondent plus,
+// jamais « panne du datacenter » — la phrase est dans content/etat-en-direct.ts, pas ici.
+import { ETAT_EN_DIRECT, EXPLOITANT_LIVE } from "../content/etat-en-direct";
+import { LOCALE, type LangueDeclaree } from "../content/langues";
+
+interface Props {
+  live?: { exploitant: string; code?: string | null; page: string; releve_le: string;
+           baies?: number; baies_au_vert?: number } | null;
+  lang?: string;
+}
+const { live, lang = "fr" } = Astro.props;
+const t = ETAT_EN_DIRECT[lang as LangueDeclaree] ?? ETAT_EN_DIRECT.fr;
+const locale = LOCALE[lang as LangueDeclaree] ?? "fr-FR";
+const exploitant = live ? (EXPLOITANT_LIVE[live.exploitant] ?? live.exploitant) : "";
+const date = live?.releve_le && /^\d{4}-\d{2}-\d{2}$/.test(live.releve_le)
+  ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+      .format(new Date(`${live.releve_le}T12:00:00Z`))
+  : null;
+const total = live?.baies ?? 0;
+const vert = live?.baies_au_vert ?? 0;
+const pct = total > 0
+  ? new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(vert / total)
+  : "";
+---
+{live && live.page && (
+  <section class="fiche-docs fiche-live" aria-labelledby="live-title">
+    <h2 id="live-title" class="fiche-docs-kicker">{t.titre}</h2>
+    <p class="fiche-docs-intro">{t.intro}</p>
+    <ul class="fiche-docs-list">
+      <li>{t.batiment.replace("{code}", live.code ?? "").replace("{exploitant}", exploitant)}</li>
+      {total > 0 && (
+        <li>{t.baies.replace("{vert}", new Intl.NumberFormat(locale).format(vert))
+                    .replace("{total}", new Intl.NumberFormat(locale).format(total))
+                    .replace("{pct}", pct)}
+          <span class="fiche-docs-sup">{t.baiesNote}</span></li>
+      )}
+      <li><a href={live.page} target="_blank" rel="noopener">{t.lien}</a>
+        {date && <span class="fiche-docs-date">{t.releve.replace("{date}", date)}</span>}</li>
+    </ul>
+  </section>
+)}
