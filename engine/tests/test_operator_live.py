@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+# https://scoremydatacenter.org · independent data center acceptability-risk score
 """« État en direct (exploitant) » (Franck 2026-12-14) : seul un bâtiment EN SERVICE, au code
 exact sur la liste de son exploitant, reçoit `operator_live` ; l'absence n'écrit rien (ce n'est
 jamais un vote) ; un champ périmé est retiré ; seule la part au vert (lv0) est publiée."""
