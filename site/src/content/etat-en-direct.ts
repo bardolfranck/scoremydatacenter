@@ -15,6 +15,8 @@ const FR = {
   baiesNote: "Une baie qui n'est pas au vert signale des serveurs clients qui ne répondent plus, pas une panne du data center.",
   lien: "Voir la page en direct de l'exploitant",
   releve: "Relevé le {date}, mis à jour chaque semaine.",
+  // Élision : « de Scaleway », mais « d'OVHcloud » (voyelle ; pas de h : « de Hetzner »).
+  elision: (s: string): string => s.replace(/\bde ([AEIOUYaeiouyÉÈÊé])/u, "d'$1"),
 };
 
 const EN: typeof FR = {
@@ -25,6 +27,7 @@ const EN: typeof FR = {
   baiesNote: "A rack that is not in the green reports customer servers that stopped responding, not a data center outage.",
   lien: "See the operator's live page",
   releve: "Read on {date}, updated every week.",
+  elision: (s: string): string => s,
 };
 
 const NL: typeof FR = {
@@ -35,6 +38,7 @@ const NL: typeof FR = {
   baiesNote: "Een rack dat niet in het groen staat, meldt klantservers die niet meer reageren, geen storing van het datacenter.",
   lien: "Bekijk de livepagina van de exploitant",
   releve: "Afgelezen op {date}, elke week bijgewerkt.",
+  elision: (s: string): string => s,
 };
 
 const DE: typeof FR = {
@@ -45,6 +49,7 @@ const DE: typeof FR = {
   baiesNote: "Ein Rack außerhalb des grünen Bereichs meldet Kundenserver, die nicht mehr antworten, keinen Ausfall des Rechenzentrums.",
   lien: "Live-Seite des Betreibers ansehen",
   releve: "Abgelesen am {date}, wöchentlich aktualisiert.",
+  elision: (s: string): string => s,
 };
 
 export const ETAT_EN_DIRECT: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };

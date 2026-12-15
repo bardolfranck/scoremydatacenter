@@ -25,9 +25,7 @@ const date = live?.releve_le && /^\d{4}-\d{2}-\d{2}$/.test(live.releve_le)
   ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
       .format(new Date(`${live.releve_le}T12:00:00Z`))
   : null;
-// Élision française : « de Scaleway », mais « d'OVHcloud » (voyelle après « de » ; pas de h : « de Hetzner »).
-const batimentBrut = t.batiment.replace("{code}", live?.code ?? "").replace("{exploitant}", exploitant);
-const batiment = lang === "fr" ? batimentBrut.replace(/\bde ([AEIOUYaeiouyÉÈÊé])/u, "d'$1") : batimentBrut;
+const batiment = t.elision(t.batiment.replace("{code}", live?.code ?? "").replace("{exploitant}", exploitant));
 const total = live?.baies ?? 0;
 const vert = live?.baies_au_vert ?? 0;
 const pct = total > 0
