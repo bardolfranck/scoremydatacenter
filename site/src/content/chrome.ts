@@ -85,6 +85,7 @@ const FR = {
   // une phrase de huit mots. Mettre la liste après un deux-points supprime le besoin — et
   // vaut pour un pays comme pour cinq. Trouvé en REGARDANT la page, pas par un test.
   apercuEdition: "Fiches et pages d'explication\u202f: {pays}. Ailleurs, l'anglais.",
+  langueMenu: "Langue",
   consent: {
     aria: "Consentement à la mesure d'audience",
     text: "Mesure d'audience : nous utilisons Google Analytics pour compter les visites et comprendre ce qui est lu. Aucun cookie n'est déposé sans votre accord.",
@@ -131,6 +132,7 @@ const EN: typeof FR = {
     ] },
   ],
   apercuEdition: "Sites and explainer pages: {pays}. Elsewhere, English.",
+  langueMenu: "Language",
   consent: {
     aria: "Audience-measurement consent",
     text: "Audience measurement: we use Google Analytics to count visits and understand what gets read. No cookie is set without your consent.",
@@ -183,6 +185,7 @@ const NL: typeof FR = {
     ] },
   ],
   apercuEdition: "Datacenters en uitlegpagina's: {pays}. Elders Engels.",
+  langueMenu: "Taal",
   consent: {
     aria: "Toestemming voor bezoekersstatistieken",
     text: "Bezoekersstatistieken: we gebruiken Google Analytics om bezoeken te tellen en te begrijpen wat er wordt gelezen. Zonder uw toestemming wordt geen cookie geplaatst.",
@@ -234,6 +237,7 @@ const DE: typeof FR = {
     ] },
   ],
   apercuEdition: "Diese Sprachausgabe: Profile und Erläuterungsseiten nur für {pays}, sonst auf Englisch.",
+  langueMenu: "Sprache",
   consent: {
     aria: "Einwilligung zur Reichweitenmessung",
     text: "Reichweitenmessung: Wir verwenden Google Analytics, um Besuche zu zählen und zu verstehen, was gelesen wird. Ohne Ihre Einwilligung wird kein Cookie gesetzt.",

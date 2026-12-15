@@ -10,6 +10,7 @@ import {
   LANGUES_DECLAREES,
   listeDeMots,
   paysDeLEdition,
+  NOM_NATIF,
   type LangueDeclaree,
 } from "../content/langues";
 import { COUNTRY_NAMES } from "../config/stats";
@@ -230,11 +231,28 @@ const groupActive = (n: NavNode) => isGroup(n) && n.children.some((c) => isActiv
             Deux normalisations pour une même valeur, c'est une de trop. La valeur vient
             maintenant de `config/routes.ts`, et la normalisation est faite UNE fois, ici,
             pour le lien visible comme pour le cluster hreflang. */}
-        {liens.map((l) => (
-          <a class="lang-switch" href={l.href} lang={l.langue} hreflang={l.langue}
-             aria-label={l.apercu ? `${l.etiquette} — ${l.apercu}` : undefined}>{l.etiquette}{l.apercu &&
-            <span class="lang-apercu" lang={lang} aria-hidden="true">{l.apercu}</span>}</a>
-        ))}
+        {/* Menu des langues (Franck 2026-12-15 : « les langues prennent trop de place »).
+            Un seul bouton « FR ▾ » ; la liste donne chaque langue dans SA langue, et l'aperçu
+            d'une édition de pays s'y lit EN CLAIR, sous le nom — plus de bulle au survol.
+            Même <details> que les groupes de la barre : clic, clavier et sans JS. Les liens
+            restent ceux du cluster hreflang (même `href`, normalisé une fois plus haut). */}
+        <details class="nav-group lang-menu" data-nav-group>
+          <summary class="nav-summary lang-summary" aria-label={`${c.langueMenu} : ${NOM_NATIF[lang as LangueDeclaree] ?? lang}`}>
+            <span lang={lang}>{lang.toUpperCase()}</span>
+            <svg class="nav-caret" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
+              <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
+          <div class="nav-menu lang-list">
+            <span class="lang-courante" lang={lang} aria-current="true">{NOM_NATIF[lang as LangueDeclaree] ?? lang.toUpperCase()}</span>
+            {liens.map((l) => (
+              <a class="lang-switch" href={l.href} lang={l.langue} hreflang={l.langue}>
+                {NOM_NATIF[l.langue] ?? l.etiquette}
+                {l.apercu && <span class="lang-apercu" lang={lang}>{l.apercu}</span>}
+              </a>
+            ))}
+          </div>
+        </details>
         <SuivreReseaux libelles={c.suivre} variante="entete" />
       </nav>
       <script>
