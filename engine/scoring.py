@@ -289,6 +289,25 @@ def _citable_quote(site: dict, project_process: dict, pillar_details: dict, meth
     return _phrase("deux_notes", lettre=site_grade, projet=pp)
 
 
+def citable_quote_probable(result: dict, methodology: dict, band: dict | None,
+                           pillar_bands: dict | None) -> dict:
+    """LA PHRASE SUIT LA LETTRE AFFICHÉE (2026-12-16, fr-pipa-dc1-h-dc-blyes : le bandeau
+    disait « note probable C », la phrase dessous « Noté D sur le site, mais E sur Énergie »).
+    Quand une bande publie une note probable, la fiche et le portrait montrent SA lettre
+    centrale, et les piliers leur sous-note probable : la phrase citable est refaite sur ces
+    mêmes lettres, avec la même règle d'assise. Sans bande : la phrase d'origine, inchangée."""
+    central = (band or {}).get("central")
+    if not (isinstance(central, str) and central in _GRADE_ORDER):
+        return result["citable_quote"]
+    site = {**result["grades"]["site"], "grade": central}
+    piliers = {}
+    for pid, d in result["pillars"].items():
+        pc = ((pillar_bands or {}).get(pid) or {}).get("central")
+        piliers[pid] = {**d, "grade": pc} if isinstance(pc, str) and pc in _GRADE_ORDER else d
+    return _citable_quote(site, result["grades"]["project_process"], piliers, methodology,
+                          assise=result.get("_citable_assise"))
+
+
 def score_datacenter(dc: dict, methodology: dict) -> dict:
     """Compute the full scoring result for one data center (pure function, no I/O)."""
     params = methodology["parameters"]
@@ -441,6 +460,9 @@ def score_datacenter(dc: dict, methodology: dict) -> dict:
             _confidence(entries, defs, pillar_weights, methodology)
         )
 
+    assise = {pilier: sum(1 for d in definitions
+                          if d["pillar"] == pilier and scored[d["id"]] is not None)
+              for pilier in pillar_weights}
     return {
         "grades": {"site": site, "project_process": project_process},
         "confidence": _confidence(entries, definitions, pillar_weights, methodology),
@@ -449,11 +471,11 @@ def score_datacenter(dc: dict, methodology: dict) -> dict:
         # moyenne (`scored`), pas ceux qui comptent dans la couverture : un indicateur inerte
         # est présent sans porter la note, et le titre doit parler de ce qui la porte.
         "citable_quote": _citable_quote(
-            site, project_process, pillar_details, methodology,
-            assise={pilier: sum(1 for d in definitions
-                                if d["pillar"] == pilier and scored[d["id"]] is not None)
-                    for pilier in pillar_weights},
+            site, project_process, pillar_details, methodology, assise=assise,
         ),
+        # Interne (jamais publié : `_summary` choisit ses champs) — sert à refaire la phrase
+        # sur la note PROBABLE quand une bande existe (artifacts.citation_sur_la_bande).
+        "_citable_assise": assise,
         # Tous les indicateurs mvp, y compris un `not_applicable` (sous-score None) : l'artefact
         # publie chaque ligne, et un sans objet doit se LIRE sur la fiche, pas disparaître.
         "indicators": {
