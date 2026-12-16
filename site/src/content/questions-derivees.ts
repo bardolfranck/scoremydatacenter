@@ -30,6 +30,7 @@ export type StadeProjet =
   | "under_construction"
   | "operational"
   | "withdrawn"
+  | "decommissioned"
   | "unknown";
 
 // `de` (2026-12-01) : l'allemand EN PRÉPARATION, rédigé par l'agent natif (livraison
@@ -120,6 +121,15 @@ export const VERBES: Record<StadeProjet, { fr: string; en: string; nl?: string; 
     en: "to raise again if the project returns — it was refused or withdrawn, and a new application would start from scratch",
     nl: "opnieuw te stellen als het project terugkomt — het is geweigerd of ingetrokken, en een nieuw dossier begint dan opnieuw",
     de: "erneut zu stellen, falls das Projekt zurückkehrt – es wurde abgelehnt oder zurückgezogen, und ein neuer Antrag finge von vorn an",
+  },
+  // 2026-12-16 : site MIS HORS SERVICE (première fiche : fr-ovhcloud-sbg-1). Le repli sur
+  // `unknown` disait « rien de public ne dit où en est ce site » — faux pour un site dont la
+  // fermeture est sourcée. Ce qui reste opposable, c'est le dossier de cessation d'activité.
+  decommissioned: {
+    fr: "à demander à l'autorité, au dossier de cessation d'activité — le site est fermé, la question porte sur son exploitation passée et la remise en état du terrain",
+    en: "to ask the authority, in the closure file — the site is shut, the question concerns its past operation and the restoration of the land",
+    nl: "te vragen aan de autoriteit, in het dossier van bedrijfsbeëindiging — de site is gesloten, de vraag gaat over de vroegere exploitatie en het herstel van het terrein",
+    de: "bei der Behörde zu erfragen, in den Unterlagen zur Betriebseinstellung – der Standort ist geschlossen, die Frage betrifft den früheren Betrieb und die Wiederherstellung des Geländes",
   },
   // 🔴 Le stade n'est pas établi : on ne dit donc NI « le site fonctionne » NI « le chantier
   // a commencé ». On dit à qui demander, et quoi.
