@@ -213,6 +213,7 @@ GEO_WAIVERS = {
     # rien sur une interpolation. Note servie ; photo brute (coordinates_precision « address », Franck 2026-12-10).
     "us-nissan-n-america-nissan-data-center": "2026-12-10 — géocodage d'adresse, précision ~150-230 m, bâtiment non individualisé : adresse ECHO 106 Inverness Cir E (AIR CO0000000800501720), numéro absent d'OSM ; point sur le bâtiment du 88 Inverness Cir E (voisin probable) ; proximité GeoNames = Inverness CDP (22 m). Levée = empreinte bâtiment ou autre source du site",
     "us-jp-morgan-chase-bear-christiana-road": "2026-12-10 — géocodage d'adresse, précision ~150-230 m, bâtiment non individualisé : adresse ECHO 501 Bear Christiana Road (AIR DE0000001000300687), numéro seulement sur une interpolation à 153 m ; point sur la chaussée ; proximité GeoNames = Christiana Landing/Bear (144 m). Levée = empreinte bâtiment ou autre source du site",
+    "fr-evp-novation-villargondran": "2026-12-16 — point de RUE géocodé (Géoplateforme/BAN, « Rue de l'Artisan », Villargondran) : la BAN n'a aucun numéro sur la voie et la friche de 10 000 m² n'est pas localisée à la parcelle (projet annoncé, France 3 / Clubic 18/11/2026). Levée = parcelle cadastrale du projet (permis, délibération ou dossier)",
     "us-sfn-ia-emery": "2026-12-10 — géocodage d'adresse, précision ~150-230 m, bâtiment non individualisé : point = coordonnée PeeringDB déclarée (fac 6480, 16455 Lark Ave), tombe sur une piste cyclable ; numéro seulement sur une interpolation à 229 m ; proximité GeoNames = Emery (143 m). Levée = empreinte bâtiment ou autre source du site",
 }
 
@@ -253,6 +254,7 @@ GEO_WAIVERS_ADRESSE = frozenset({
     "us-jp-morgan-chase-bear-christiana-road",
     "us-nissan-n-america-nissan-data-center",
     "us-sfn-ia-emery",
+    "fr-evp-novation-villargondran",
 })
 # Valeurs de précision admises pour chaque liste (« address » = 4ᵉ et dernière valeur, accord codeur-site).
 _PRECISION_LOCALITE = frozenset({"commune", "county", "district"})
