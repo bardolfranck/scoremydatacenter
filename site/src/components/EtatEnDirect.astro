@@ -25,6 +25,7 @@ const date = live?.releve_le && /^\d{4}-\d{2}-\d{2}$/.test(live.releve_le)
   ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
       .format(new Date(`${live.releve_le}T12:00:00Z`))
   : null;
+const batiment = t.elision(t.batiment.replace("{code}", live?.code ?? "").replace("{exploitant}", exploitant));
 const total = live?.baies ?? 0;
 const vert = live?.baies_au_vert ?? 0;
 const pct = total > 0
@@ -36,7 +37,7 @@ const pct = total > 0
     <h2 id="live-title" class="fiche-docs-kicker">{t.titre}</h2>
     <p class="fiche-docs-intro">{t.intro}</p>
     <ul class="fiche-docs-list">
-      <li>{t.batiment.replace("{code}", live.code ?? "").replace("{exploitant}", exploitant)}</li>
+      <li>{batiment}</li>
       {total > 0 && (
         <li>{t.baies.replace("{vert}", new Intl.NumberFormat(locale).format(vert))
                     .replace("{total}", new Intl.NumberFormat(locale).format(total))

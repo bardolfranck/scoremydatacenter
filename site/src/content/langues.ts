@@ -194,6 +194,15 @@ export function fichesDeLaLangue<T extends { id: string }>(
 // Déclarer le format PAR LANGUE le rend vrai pour la langue suivante sans qu'on y pense, et
 // c'est ce que le ternaire ne peut pas faire. `test_langues_ts_declare_chaque_langue` refuse
 // une table de cette section qui oublierait une langue déclarée.
+// Nom de chaque langue DANS cette langue (endonyme), pour le menu des langues de l'en-tête
+// (Franck 2026-12-15) : un lecteur cherche « Deutsch », pas « Allemand » ni « DE ».
+export const NOM_NATIF: Record<LangueDeclaree, string> = {
+  fr: "Français",
+  en: "English",
+  nl: "Nederlands",
+  de: "Deutsch",
+};
+
 export const LOCALE: Record<LangueDeclaree, string> = {
   fr: "fr-FR",
   en: "en-GB",
