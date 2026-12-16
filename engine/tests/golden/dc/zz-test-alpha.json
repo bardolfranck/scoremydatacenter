@@ -138,10 +138,10 @@
     }
   },
   "citable_quote": {
-    "fr": "Noté B sur le site, mais D sur « Impact local ».",
-    "en": "Rated B on site, but D on “Local impact”.",
-    "nl": "Beoordeeld met B op de site, maar D op ‘Lokale impact’.",
-    "de": "Bewertung B für den Standort, aber D bei „Lokale Auswirkungen“."
+    "fr": "Noté B sur le site, mais C sur « Impact local ».",
+    "en": "Rated B on site, but C on “Local impact”.",
+    "nl": "Beoordeeld met B op de site, maar C op ‘Lokale impact’.",
+    "de": "Bewertung B für den Standort, aber C bei „Lokale Auswirkungen“."
   },
   "publication_status": "published",
   "provisional_band": {

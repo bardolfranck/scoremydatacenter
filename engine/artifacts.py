@@ -17,7 +17,7 @@ from .esg import esg_fields
 # (scores.json/audit.json are arrays: adding a key would break consumers;
 # the site footer and the fiche pages carry the credit for those).
 CREDIT = "scoremydatacenter.org · data: licence by source (ODbL, Licence Ouverte…) · methodology CC BY-SA 4.0"
-from .scoring import score_datacenter
+from .scoring import citable_quote_probable, score_datacenter
 from .stats import build_stats
 from .indices import build_indices, update_history
 from .showcase import build_showcase
@@ -326,6 +326,11 @@ def build_artifacts(datacenters: dict[str, dict], methodology: dict,
         pbands = _pillar_bands(dc_id, dc) if band else {}
         band_field = {"provisional_band": band, **({"pillar_bands": pbands} if pbands else {})} \
             if band else {}
+        if band:
+            # La phrase citable dit la MÊME lettre que le bandeau (note probable) — voir
+            # scoring.citable_quote_probable. `result` est réécrit ici, une fois, pour que
+            # toutes les surfaces (classement, fiche, portrait, image de partage) suivent.
+            result["citable_quote"] = citable_quote_probable(result, methodology, band, pbands)
         # La bande voyage DÉSORMAIS avec la ligne de classement (Franck, 2026-10-16, option A).
         # Elle vivait seulement sur dc/{id}.json « jusqu'à ce qu'on le demande » ; c'est demandé.
         # Raison : sous la règle C-bis la FICHE publie une note probable, et une surface qui ne
