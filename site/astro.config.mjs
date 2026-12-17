@@ -47,6 +47,7 @@ export default defineConfig({
       'https://scoremydatacenter.org/fr/enquetes/colossus-2/annexes/',
       'https://scoremydatacenter.org/investigations/colossus-2/',
       'https://scoremydatacenter.org/investigations/colossus-2/full/',
+      'https://scoremydatacenter.org/investigations/colossus-2/full/annexes/',
     ],
     serialize(item) {
       // Le portrait lit le MÊME artefact que la fiche : il bouge quand elle bouge, donc il

@@ -47,6 +47,7 @@ PAGES = {
     "teaser-V3/teaser-colossus-2-charte-SMDC-EN.html": ("investigations/colossus-2/index.html", "en"),
     # Enquête complète anglaise (Franck 2026-12-17), puis ses annexes.
     "Enquete-V2/enquete-charte-SMDC-EN.html": ("investigations/colossus-2/full/index.html", "en"),
+    "Enquete-V2/annexes-charte-SMDC-EN.html": ("investigations/colossus-2/full/annexes/index.html", "en"),
 }
 MEDIA = {
     "Enquete-V2/animation.mp4": "animation.mp4",
