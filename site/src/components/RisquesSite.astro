@@ -1,0 +1,118 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+// https://scoremydatacenter.org · independent data center acceptability-risk score
+//
+// Bloc « Risques » — fiche technique, GO d'affichage Franck 2026-12-17 (spec agent-RD).
+// Source : `risques`, posé par scripts/build_prod_artifacts.py (patch_risques) depuis
+// calibration/risques/fr-risques.json (data-pipeline-FR, champs publics seuls).
+// 🔴 Informationnel, poids 0, jamais noté. Les libellés viennent de la donnée, MOT POUR MOT.
+// 🔴 Les VALEURS sont sous <smdc-v> (donnée pro, liste 🔒 du 09/12) ; les noms des aléas, les
+// titres et les mentions restent publics. Un <smdc-v> ne s'emboîte jamais dans un autre.
+// 🔴 Affiché seulement dans la langue de la donnée (`risques.langue`) ET si la table existe.
+import { RISQUES } from "../content/risques";
+import { VERROU } from "../content/verrou";
+import { LOCALE, type LangueDeclaree } from "../content/langues";
+
+interface Props { risques?: any; lang?: string }
+const { risques, lang = "fr" } = Astro.props;
+const t = RISQUES[lang as LangueDeclaree];
+const vt = VERROU[lang as LangueDeclaree] ?? VERROU.fr;
+const locale = LOCALE[lang as LangueDeclaree] ?? "fr-FR";
+const montre = !!(t && risques && risques.langue === lang && (risques.subi?.length || risques.porte?.length));
+const nombre = (q: string) => {
+  const n = Number(q);
+  return Number.isFinite(n) ? new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(n) : q;
+};
+const date = risques?.lu_le && /^\d{4}-\d{2}-\d{2}$/.test(risques.lu_le)
+  ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+      .format(new Date(`${risques.lu_le}T12:00:00Z`))
+  : null;
+const majuscule = (s: string) => (s ? s.charAt(0).toLocaleUpperCase(locale) + s.slice(1) : s);
+// La couleur suit l'état que la donnée écrit ; elle ne dit rien de plus que le libellé.
+const etat = (a: string) =>
+  /^Risque existant/.test(a) ? "risq-exp" : /^(Non évaluable|Inconnu)/.test(a) ? "risq-nev" : "";
+const ligne = (d: any) => t!.detail
+  .replace("{rubrique}", d.rubrique ?? "").replace("{nature}", d.nature ?? "")
+  .replace("{quantite}", nombre(String(d.quantite ?? ""))).replace("{unite}", d.unite ?? "")
+  .replace("{regime}", d.regime ?? "");
+const cle = (s: string) => s.normalize("NFD").replace(/[^\w]+/g, "-").toLowerCase();
+---
+{montre && (
+  <section class="fiche-docs fiche-risques" aria-labelledby="risques-title">
+    <h2 id="risques-title" class="fiche-docs-kicker">{t!.titre}</h2>
+    <div class="risq-cols">
+      <div>
+        <h3>{t!.subit}</h3>
+        <table class="risq-table">
+          <tbody>
+            {(risques.subi ?? []).map((l: any) => (
+              <tr>
+                <th scope="row">{l.libelle_source}</th>
+                <td><smdc-v k={`risq-s-${cle(l.alea)}`}><span class={`risq-val ${etat(l.affichage)}`}>{l.affichage}</span>{l.info_bulle && (
+                  <span class="risq-info" tabindex="0" role="note" aria-label={l.info_bulle}>i<span class="risq-tip" aria-hidden="true">{l.info_bulle}</span></span>
+                )}{l.note && <small class="risq-note">{l.note}</small>}</smdc-v><smdc-p class="verrou-cellule" title={vt.cellule} aria-label={vt.cellule}>🔒</smdc-p></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {risques.catnat?.libelle && (
+          <p class="risq-catnat"><smdc-v k="risq-catnat">{risques.catnat.libelle}</smdc-v><smdc-p class="verrou-cellule" title={vt.cellule} aria-label={vt.cellule}>🔒</smdc-p></p>
+        )}
+      </div>
+      <div>
+        <h3>{t!.porte}</h3>
+        <table class="risq-table">
+          <tbody>
+            {(risques.porte ?? []).map((p: any, i: number) => (
+              <tr>
+                <th scope="row">{majuscule(p.famille)}</th>
+                <td><smdc-v k={`risq-p-${i}`}><span class="risq-val">{p.libelle}</span>{(p.detail ?? []).map((d: any) => (
+                  <small class="risq-note">{ligne(d)}</small>
+                ))}</smdc-v><smdc-p class="verrou-cellule" title={vt.cellule} aria-label={vt.cellule}>🔒</smdc-p></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {risques.mention_porte && <p class="risq-mention">{risques.mention_porte}</p>}
+      </div>
+    </div>
+    <div class="risq-pied">
+      {risques.position?.libelle && (
+        <p><smdc-v k="risq-pos">{risques.position.libelle}{risques.rapport_public && (
+          <> · <a href={risques.rapport_public} target="_blank" rel="noopener">{t!.rapport}</a></>
+        )}</smdc-v><smdc-p class="verrou-cellule" title={vt.cellule} aria-label={vt.cellule}>🔒</smdc-p></p>
+      )}
+      {risques.sources?.length > 0 && (
+        <p>{t!.sources} : {risques.sources.map((s: any, i: number) => (
+          <>{i > 0 && " · "}<a href={s.url} target="_blank" rel="noopener">{s.nom}</a></>
+        ))}{date && <>, {t!.luLe.replace("{date}", date)}</>}.</p>
+      )}
+      {risques.mention_note && <p class="risq-hors-note">{risques.mention_note}</p>}
+    </div>
+  </section>
+)}
+
+<style>
+  /* Même cadre que la lecture ESG, juste en dessous. */
+  .fiche-risques { margin: 0 32px 14px; }
+  @media (max-width: 640px) { .fiche-risques { margin: 0 16px 14px; } }
+  .risq-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 760px) { .risq-cols { grid-template-columns: 1fr; } }
+  .risq-cols h3 { font-size: 0.95rem; margin: 0.4rem 0 0.5rem; }
+  .risq-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .risq-table th, .risq-table td { padding: 0.35rem 0.25rem; border-top: 1px solid var(--line); vertical-align: top; text-align: left; }
+  .risq-table th { width: 42%; font-weight: 400; color: var(--muted, #5b6472); }
+  .risq-val { font-weight: 600; }
+  .risq-val.risq-exp { color: #b4532a; }
+  .risq-val.risq-nev { color: #6b7280; font-weight: 500; }
+  .risq-note { display: block; color: var(--muted, #5b6472); font-size: 0.8rem; }
+  .risq-catnat { margin-top: 0.75rem; font-size: 0.85rem; background: var(--paper, #fff); border-radius: 6px; padding: 0.5rem 0.65rem; }
+  .risq-mention { margin-top: 0.75rem; font-size: 0.8rem; color: var(--muted, #5b6472); }
+  .risq-pied { margin-top: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--line, #e3e6ea); font-size: 0.8rem; color: var(--muted, #5b6472); }
+  .risq-pied p { margin: 0.25rem 0; }
+  .risq-hors-note { font-weight: 600; }
+  .risq-info { position: relative; display: inline-grid; place-items: center; width: 15px; height: 15px; margin-left: 5px; border-radius: 50%; border: 1px solid #8a929e; color: #5b6472; font: italic 600 10px/1 Georgia, serif; cursor: help; vertical-align: 1px; }
+  .risq-tip { display: none; position: absolute; z-index: 5; left: 50%; bottom: 20px; transform: translateX(-50%); width: 250px; background: #1d2430; color: #fff; font: 400 12.5px/1.4 system-ui, sans-serif; font-style: normal; padding: 8px 10px; border-radius: 6px; text-align: left; }
+  .risq-info:hover .risq-tip, .risq-info:focus .risq-tip { display: block; }
+</style>
