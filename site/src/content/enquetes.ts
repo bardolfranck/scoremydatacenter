@@ -25,6 +25,8 @@ export interface Enquete {
   image: string;
   titre: Partial<Record<LangueDeclaree, string>>;
   chapo: Partial<Record<LangueDeclaree, string>>;
+  /** Le bouton de la vignette d'accueil, propre à chaque enquête (il mène à la version courte). */
+  appel?: Partial<Record<LangueDeclaree, string>>;
 }
 
 export const ENQUETES: Enquete[] = [
@@ -43,6 +45,7 @@ export const ENQUETES: Enquete[] = [
       fr: "Une frontière, 69 turbines et un panache qui grandit. Un an de pollution observé depuis l’espace, près de Memphis.",
       en: "A state line, 69 turbines and a growing plume. One year of pollution observed from space, near Memphis.",
     },
+    appel: { fr: "Voir le panache →", en: "See the plume →" },
   },
 ];
 
@@ -59,6 +62,8 @@ export interface MotsEnquetes {
   locale: string;
   aLaUne: string;
   toutes: string;
+  /** Lien direct vers l'enquête longue, sous le bouton de la vignette d'accueil. */
+  ouComplete: string;
   footLine: string;
 }
 
@@ -77,6 +82,7 @@ export const MOTS_ENQUETES: Partial<Record<LangueDeclaree, MotsEnquetes>> = {
     locale: "fr-FR",
     aLaUne: "À la une · enquête",
     toutes: "Toutes les enquêtes →",
+    ouComplete: "ou l’enquête complète",
     footLine: "Les enquêtes · ScoreMyDataCenter · méthodologie ouverte · données ODbL · scoremydatacenter.org",
   },
   en: {
@@ -93,6 +99,7 @@ export const MOTS_ENQUETES: Partial<Record<LangueDeclaree, MotsEnquetes>> = {
     locale: "en-GB",
     aLaUne: "Featured · investigation",
     toutes: "All investigations →",
+    ouComplete: "or the full investigation",
     footLine: "Investigations · ScoreMyDataCenter · open methodology · ODbL data · scoremydatacenter.org",
   },
 };

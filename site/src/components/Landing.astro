@@ -217,6 +217,9 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
   altLabel={t.altLabel}
   nav={t.nav}
 >
+  {/* À la une (Franck 2026-12-17) : la dernière enquête, TOUT EN HAUT, avant le héros. */}
+  <ALaUne lang={lang} />
+
   <section class="hero hero-v2">
     <div class="hero-copy">
       {/* Nomination WSA (Franck, 2026-12-09) : le tampon, lien vers le bloc complet de qui-sommes-nous. */}
@@ -265,8 +268,6 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
       empty space there, and let the strips lead over the big satellite wall). Newly flagged
       PIPELINE projects "en veille" (link to the map; no note here — the band/loupe lives on
       scored fiches) + latest sector news. Both self-hide when empty. */}
-  {/* À la une (Franck 2026-12-17) : la dernière enquête, juste sous le héros. */}
-  <ALaUne lang={lang} />
   <ProjectsStrip lang={lang} />
   <ActuStrip lang={lang} />
 

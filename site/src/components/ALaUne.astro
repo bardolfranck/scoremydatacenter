@@ -3,7 +3,15 @@
 // Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
 // https://scoremydatacenter.org · independent data center acceptability-risk score
 //
-// « À LA UNE » DE L'ACCUEIL (Franck, 2026-12-17) : la dernière enquête, une carte, un lien.
+// « À LA UNE » — TOUT EN HAUT DE L'ACCUEIL (Franck, 2026-12-17) : la dernière enquête, en
+// grande vignette, pour donner envie de cliquer. Le bouton mène à la VERSION COURTE (faite
+// pour accrocher, elle finit sur l'enquête longue) ; un lien direct mène à l'enquête complète
+// pour qui la veut tout de suite.
+//
+// La vignette « vibre » : une petite secousse toutes les 8 s, TROIS fois au plus, puis elle
+// se tait. Une animation sans fin fait publicité et finit par agacer. Elle s'arrête dès qu'on
+// la survole ou qu'on y met le focus, et n'existe pas pour qui a demandé moins d'animations.
+//
 // Lit `content/enquetes.ts`. Une langue sans mots dans `MOTS_ENQUETES` n'affiche rien — pas
 // de bloc vers une page-liste qui n'existe pas dans cette langue.
 import type { LangueDeclaree } from "../content/langues";
@@ -15,54 +23,100 @@ const m = MOTS_ENQUETES[lang];
 const liste = LISTE_ENQUETES[lang];
 const e = enquetesRecentes()[0];
 if (!m || !liste || !e) return;
+const cible = e.hrefCourt ?? e.href;
+const autreLangue = e.langue !== lang ? e.langue : undefined;
 ---
 
-<section class="section alu-section" aria-label={m.aLaUne}>
+<section class="alu-section" aria-label={m.aLaUne}>
   <div class="section-inner">
-    <article class="alu">
-      <a class="alu-image" href={e.href} tabindex="-1" aria-hidden="true">
-        <img src={e.image} alt="" width="1200" height="630" loading="lazy" decoding="async" />
+    <article class="alu" data-alu>
+      <a class="alu-image" href={cible} hreflang={autreLangue} tabindex="-1" aria-hidden="true">
+        <img src={e.image} alt="" width="1200" height="630" fetchpriority="high" decoding="async" />
       </a>
       <div class="alu-corps">
         <p class="alu-kicker">
           {m.aLaUne}
-          {e.langue !== lang && m.enLangue[e.langue] && <span class="alu-langue">{m.enLangue[e.langue]}</span>}
+          {autreLangue && m.enLangue[autreLangue] && <span class="alu-langue">{m.enLangue[autreLangue]}</span>}
         </p>
         <h2 class="alu-titre">
-          <a href={e.href} hreflang={e.langue !== lang ? e.langue : undefined}>{e.titre[lang] ?? e.titre[e.langue]}</a>
+          <a href={cible} hreflang={autreLangue}>{e.titre[lang] ?? e.titre[e.langue]}</a>
         </h2>
         <p class="alu-chapo">{e.chapo[lang] ?? e.chapo[e.langue]}</p>
         <p class="alu-actions">
-          <a class="alu-lire" href={e.href}>{m.lire}</a>
-          {e.hrefCourt && <a href={e.hrefCourt}>{m.court}</a>}
-          <a href={liste}>{m.toutes}</a>
+          <a class="alu-bouton" href={cible} hreflang={autreLangue}>{e.appel?.[lang] ?? m.lire}</a>
+          {e.hrefCourt && <a href={e.href} hreflang={autreLangue}>{m.ouComplete}</a>}
         </p>
+        <p class="alu-toutes"><a href={liste}>{m.toutes}</a></p>
       </div>
     </article>
   </div>
 </section>
 
-<style>
-  .alu-section { padding-block: clamp(1rem, 3vw, 2rem); }
-  .alu {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.4rem;
-    align-items: center; padding: 14px; border-radius: 14px; color: #fff;
-    background: radial-gradient(130% 130% at 0% 0%, #16233a 0%, #1e3a5f 100%);
+<script>
+  // Trois secousses, espacées de 8 s, puis plus rien. Aucune si l'appareil demande moins
+  // d'animations, ou dès que le lecteur s'est approché de la vignette.
+  const bloc = document.querySelector<HTMLElement>("[data-alu]");
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (bloc && !reduit) {
+    const image = bloc.querySelector<HTMLElement>(".alu-image");
+    let restantes = 3;
+    const arreter = () => { restantes = 0; clearInterval(minuteur); };
+    const secouer = () => {
+      if (!image || restantes <= 0 || document.hidden) return;
+      restantes -= 1;
+      image.classList.remove("alu-secoue");
+      void image.offsetWidth; // relancer l'animation CSS
+      image.classList.add("alu-secoue");
+      if (restantes <= 0) clearInterval(minuteur);
+    };
+    const minuteur = window.setInterval(secouer, 8000);
+    window.setTimeout(secouer, 2500);
+    bloc.addEventListener("pointerenter", arreter, { once: true });
+    bloc.addEventListener("focusin", arreter, { once: true });
   }
-  @media (max-width: 720px) { .alu { grid-template-columns: 1fr; } }
-  .alu-image img { display: block; width: 100%; height: auto; border-radius: 10px; }
+</script>
+
+<style>
+  .alu-section { padding-block: clamp(0.8rem, 2.4vw, 1.6rem) 0; }
+  .alu {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1rem, 3vw, 2.2rem);
+    align-items: center; padding: clamp(12px, 2vw, 20px); border-radius: 16px; color: #fff;
+    background: radial-gradient(130% 130% at 0% 0%, #16233a 0%, #1e3a5f 100%);
+    box-shadow: 0 22px 48px -30px rgba(14, 22, 38, 0.75);
+  }
+  @media (max-width: 820px) { .alu { grid-template-columns: 1fr; } }
+  .alu-image { display: block; border-radius: 12px; transform-origin: 50% 60%; }
+  .alu-image img {
+    display: block; width: 100%; height: auto; border-radius: 12px;
+    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.7);
+    transition: transform 0.18s ease;
+  }
+  .alu-image:hover img { transform: scale(1.015); }
+  .alu-secoue { animation: alu-secousse 0.7s ease-in-out; }
+  @keyframes alu-secousse {
+    0%, 100% { transform: rotate(0) scale(1); }
+    15% { transform: rotate(-1.4deg) scale(1.025); }
+    35% { transform: rotate(1.2deg) scale(1.025); }
+    55% { transform: rotate(-0.8deg) scale(1.015); }
+    75% { transform: rotate(0.5deg) scale(1.01); }
+  }
+  @media (prefers-reduced-motion: reduce) { .alu-secoue { animation: none; } }
   .alu-kicker {
-    display: flex; gap: 10px; align-items: baseline; margin: 0 0 0.4rem;
-    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em;
+    display: flex; gap: 10px; align-items: baseline; margin: 0 0 0.5rem;
+    font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em;
     text-transform: uppercase; font-weight: 700; color: #8ac14b;
   }
   .alu-langue { padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,0.14); color: #fff; }
-  .alu-titre { margin: 0 0 0.5rem; font-size: clamp(1.3rem, 2.6vw, 1.8rem); line-height: 1.12; letter-spacing: -0.01em; }
+  .alu-titre { margin: 0 0 0.6rem; font-size: clamp(1.45rem, 3vw, 2.2rem); line-height: 1.08; letter-spacing: -0.015em; font-weight: 900; }
   .alu-titre a { color: #fff; text-decoration: none; }
   .alu-titre a:hover { text-decoration: underline; }
-  .alu-chapo { margin: 0 0 0.9rem; color: rgba(255,255,255,0.84); line-height: 1.5; }
-  .alu-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin: 0; font-size: 0.92rem; }
-  .alu-actions a { color: rgba(255,255,255,0.84); }
-  .alu-actions .alu-lire { color: #fff; font-weight: 700; text-decoration: none; }
-  .alu-actions .alu-lire:hover { text-decoration: underline; }
+  .alu-chapo { margin: 0 0 1.1rem; color: rgba(255,255,255,0.86); line-height: 1.5; font-size: 1.02rem; }
+  .alu-actions { display: flex; flex-wrap: wrap; gap: 0.7rem 1.1rem; align-items: center; margin: 0 0 0.8rem; }
+  .alu-bouton {
+    display: inline-block; padding: 0.7rem 1.15rem; border-radius: 10px;
+    background: #af3024; color: #fff; font-weight: 800; text-decoration: none;
+  }
+  .alu-bouton:hover { background: #c13a2d; }
+  .alu-actions a:not(.alu-bouton), .alu-toutes a { color: rgba(255,255,255,0.84); font-size: 0.92rem; }
+  .alu-toutes { margin: 0; }
 </style>
