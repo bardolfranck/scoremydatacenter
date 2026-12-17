@@ -1,0 +1,68 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+// https://scoremydatacenter.org · independent data center acceptability-risk score
+//
+// « À LA UNE » DE L'ACCUEIL (Franck, 2026-12-17) : la dernière enquête, une carte, un lien.
+// Lit `content/enquetes.ts`. Une langue sans mots dans `MOTS_ENQUETES` n'affiche rien — pas
+// de bloc vers une page-liste qui n'existe pas dans cette langue.
+import type { LangueDeclaree } from "../content/langues";
+import { MOTS_ENQUETES, LISTE_ENQUETES, enquetesRecentes } from "../content/enquetes";
+
+interface Props { lang: LangueDeclaree; }
+const { lang } = Astro.props;
+const m = MOTS_ENQUETES[lang];
+const liste = LISTE_ENQUETES[lang];
+const e = enquetesRecentes()[0];
+if (!m || !liste || !e) return;
+---
+
+<section class="section alu-section" aria-label={m.aLaUne}>
+  <div class="section-inner">
+    <article class="alu">
+      <a class="alu-image" href={e.href} tabindex="-1" aria-hidden="true">
+        <img src={e.image} alt="" width="1200" height="630" loading="lazy" decoding="async" />
+      </a>
+      <div class="alu-corps">
+        <p class="alu-kicker">
+          {m.aLaUne}
+          {e.langue !== lang && m.enLangue[e.langue] && <span class="alu-langue">{m.enLangue[e.langue]}</span>}
+        </p>
+        <h2 class="alu-titre">
+          <a href={e.href} hreflang={e.langue !== lang ? e.langue : undefined}>{e.titre[lang] ?? e.titre[e.langue]}</a>
+        </h2>
+        <p class="alu-chapo">{e.chapo[lang] ?? e.chapo[e.langue]}</p>
+        <p class="alu-actions">
+          <a class="alu-lire" href={e.href}>{m.lire}</a>
+          {e.hrefCourt && <a href={e.hrefCourt}>{m.court}</a>}
+          <a href={liste}>{m.toutes}</a>
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .alu-section { padding-block: clamp(1rem, 3vw, 2rem); }
+  .alu {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.4rem;
+    align-items: center; padding: 14px; border-radius: 14px; color: #fff;
+    background: radial-gradient(130% 130% at 0% 0%, #16233a 0%, #1e3a5f 100%);
+  }
+  @media (max-width: 720px) { .alu { grid-template-columns: 1fr; } }
+  .alu-image img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .alu-kicker {
+    display: flex; gap: 10px; align-items: baseline; margin: 0 0 0.4rem;
+    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em;
+    text-transform: uppercase; font-weight: 700; color: #8ac14b;
+  }
+  .alu-langue { padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,0.14); color: #fff; }
+  .alu-titre { margin: 0 0 0.5rem; font-size: clamp(1.3rem, 2.6vw, 1.8rem); line-height: 1.12; letter-spacing: -0.01em; }
+  .alu-titre a { color: #fff; text-decoration: none; }
+  .alu-titre a:hover { text-decoration: underline; }
+  .alu-chapo { margin: 0 0 0.9rem; color: rgba(255,255,255,0.84); line-height: 1.5; }
+  .alu-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin: 0; font-size: 0.92rem; }
+  .alu-actions a { color: rgba(255,255,255,0.84); }
+  .alu-actions .alu-lire { color: #fff; font-weight: 700; text-decoration: none; }
+  .alu-actions .alu-lire:hover { text-decoration: underline; }
+</style>

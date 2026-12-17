@@ -29,6 +29,7 @@ import showcaseData from "../../public/data/home_showcase.json";
 import SatelliteWall from "./SatelliteWall.astro";
 import ProjectsStrip from "./ProjectsStrip.astro";
 import ActuStrip from "./ActuStrip.astro";
+import ALaUne from "./ALaUne.astro";
 import CountryRing from "./CountryRing.astro";
 import { COUNTRY_NAMES, countryFlag } from "../config/indices";
 import { fmtPct } from "../config/stats";
@@ -264,6 +265,8 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
       empty space there, and let the strips lead over the big satellite wall). Newly flagged
       PIPELINE projects "en veille" (link to the map; no note here — the band/loupe lives on
       scored fiches) + latest sector news. Both self-hide when empty. */}
+  {/* À la une (Franck 2026-12-17) : la dernière enquête, juste sous le héros. */}
+  <ALaUne lang={lang} />
   <ProjectsStrip lang={lang} />
   <ActuStrip lang={lang} />
 
