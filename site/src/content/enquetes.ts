@@ -70,10 +70,11 @@ export interface MotsEnquetes {
 export const MOTS_ENQUETES: Partial<Record<LangueDeclaree, MotsEnquetes>> = {
   fr: {
     // Titre et description portent les termes OSINT (Franck, 2026-12-17, via agent-comm) :
-    // « OSINT environnemental », « OSINT data center », ECOSINT. En clair, jamais caché.
+    // « OSINT environnemental », « OSINT data center » (la niche est vide), ECOSINT. Le titre
+    // de l'ENQUÊTE, lui, ne bouge pas : il est validé et vise le grand public.
     title: "Enquêtes OSINT environnemental sur les data centers — ScoreMyDataCenter",
     description:
-      "Les enquêtes de ScoreMyDataCenter : de l’OSINT environnemental (ECOSINT) appliqué aux data centers, à partir de registres publics et d’images satellite. Colossus 2, l’usine d’IA d’Elon Musk près de Memphis, vue depuis l’espace.",
+      "OSINT data center : les enquêtes de ScoreMyDataCenter appliquent l’OSINT environnemental (ECOSINT) aux data centers, à partir de registres publics et d’images satellite. Colossus 2, l’usine d’IA d’Elon Musk près de Memphis, vue depuis l’espace.",
     tagline: "Observatoire indépendant",
     heading: "Les enquêtes",
     lead:
@@ -90,7 +91,7 @@ export const MOTS_ENQUETES: Partial<Record<LangueDeclaree, MotsEnquetes>> = {
   en: {
     title: "Environmental OSINT investigations into data centers — ScoreMyDataCenter",
     description:
-      "ScoreMyDataCenter investigations: environmental OSINT (ECOSINT) applied to data centers, from public registers and satellite imagery. Colossus 2, Elon Musk’s AI factory near Memphis, seen from space (in French).",
+      "Data center OSINT: ScoreMyDataCenter investigations apply environmental OSINT (ECOSINT) to data centers, from public registers and satellite imagery. Colossus 2, Elon Musk’s AI factory near Memphis, seen from space (in French).",
     tagline: "Independent observatory",
     heading: "Investigations",
     lead:
