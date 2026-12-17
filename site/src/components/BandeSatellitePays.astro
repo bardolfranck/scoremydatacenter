@@ -1,0 +1,142 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+// https://scoremydatacenter.org · independent data center acceptability-risk score
+//
+// LA BANDE DU HÉROS (Franck, 2026-12-17) — remplace l'anneau de drapeaux, jugé trop gros pour
+// des drapeaux trop petits. Au lieu d'une liste de pays, de VRAIS sites vus du ciel : une
+// vignette satellite par pays, un grand drapeau, la note A–E. Elle dit la même chose que
+// l'anneau (la portée de l'observatoire) et le prouve en même temps.
+//
+// 🔴 QUI APPARAÎT N'EST PAS CHOISI ICI. L'ordre vient du moteur (`home_showcase.json`,
+// `wall_candidates` : tourniquet lettre-puis-pays, la règle de neutralité de l'accueil). Ce
+// composant prend, dans CET ordre, le premier site de chaque pays qui a une image — rien
+// d'autre. Pas de « belle » vignette retenue à la main : on ne pointe personne.
+//
+// Mouvement : deux rangées en sens opposés, translation CSS, jeu dupliqué pour boucler sans
+// couture. Survol = pause ; moins d'animations demandé = bande figée et défilable au doigt.
+import showcaseData from "../../public/data/home_showcase.json";
+import { flagInner, COUNTRY_NAME } from "../config/flags";
+import { cheminDeFiche } from "../config/routes";
+import { ACCUEIL } from "../content/accueil";
+import type { Langue, LangueDeclaree } from "../content/langues";
+
+interface Props {
+  lang: LangueDeclaree;
+  dcById: Record<string, any>;
+  /** Nombre de pays SUIVIS (notés + veille) — la statistique que portait l'anneau. */
+  nPays: number;
+  pays: string[];
+}
+const { lang, dcById, nPays, pays } = Astro.props;
+const L = ACCUEIL[lang as Langue].blocs.pays;
+const nomPays = (iso: string) => (COUNTRY_NAME[iso] as Record<string, string> | undefined)?.[lang] ?? iso;
+
+const vus = new Set<string>();
+const vignettes = ((showcaseData as any).wall_candidates as string[])
+  .map((id) => dcById[id])
+  .filter((dc: any) => dc?.satellite_image?.thumb && dc.country)
+  .filter((dc: any) => (vus.has(dc.country) ? false : (vus.add(dc.country), true)))
+  .map((dc: any) => ({
+    id: dc.id,
+    nom: dc.name,
+    iso: String(dc.country).toUpperCase(),
+    note: dc.grades?.site?.grade,
+    thumb: dc.satellite_image.thumb,
+  }));
+// Deux rangées : une vignette sur deux dans chacune, pour que les pays voisins dans
+// l'ordre ne se suivent pas sur la même ligne.
+const rangees = [0, 1].map((r) => vignettes.filter((_, i) => i % 2 === r)).filter((r) => r.length);
+---
+
+{vignettes.length > 0 && (
+  <div class="bsp" aria-label={L.aria.replace("{n}", String(nPays)).replace("{pays}", pays.map(nomPays).join(", "))}>
+    <p class="bsp-compte"><b>{nPays}</b> {L.label}</p>
+    <div class="bsp-rangees">
+      {rangees.map((rangee, i) => (
+        <div class="bsp-rangee">
+          <div class={`bsp-piste bsp-piste-${i}`}>
+            {[0, 1].map((passe) => rangee.map((v, j) => (
+              <a class="bsp-v" href={cheminDeFiche(lang, v.id)} title={`${v.nom} · ${nomPays(v.iso)}`}
+                tabindex={passe === 0 ? 0 : -1} aria-hidden={passe === 1 ? "true" : undefined}>
+                <img src={v.thumb} alt="" width="400" height="267" decoding="async"
+                  loading={passe === 0 && j < 3 ? "eager" : "lazy"} />
+                {flagInner(v.iso) ? (
+                  <svg class="bsp-drapeau" viewBox="0 0 30 20" width="42" height="28" aria-hidden="true">
+                    <g set:html={flagInner(v.iso)}></g>
+                    <rect x="0.4" y="0.4" width="29.2" height="19.2" rx="2.4" fill="none"
+                      stroke="rgba(0,0,0,.25)" stroke-width="0.8" />
+                  </svg>
+                ) : (
+                  <span class="bsp-drapeau bsp-iso">{v.iso}</span>
+                )}
+                {/^[A-E]$/.test(v.note ?? "") && (
+                  <span class={`bsp-note grade-${v.note.toLowerCase()}`}>{v.note}</span>
+                )}
+                <span class="bsp-nom">{v.nom}<small>{nomPays(v.iso)}</small></span>
+              </a>
+            )))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+
+<style>
+  .bsp { width: 100%; }
+  .bsp-compte {
+    margin: 0 0 10px; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .bsp-compte b { font-family: var(--font-sans, inherit); font-size: 1.6rem; color: var(--ink); letter-spacing: -0.01em; margin-right: 4px; }
+  .bsp-rangees { display: grid; gap: 10px; }
+  .bsp-rangee {
+    overflow: hidden; border-radius: 10px;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  /* padding = gap : le jeu dupliqué fait alors exactement 2 × un jeu, la boucle n'a pas de saut. */
+  .bsp-piste { display: flex; gap: 10px; padding-right: 10px; width: max-content; }
+  .bsp-v {
+    position: relative; flex: 0 0 auto; width: 168px; aspect-ratio: 400 / 267;
+    border-radius: 9px; overflow: hidden; display: block; background: #1e3a5f;
+  }
+  .bsp-v img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
+  .bsp-v:hover img, .bsp-v:focus-visible img { transform: scale(1.06); }
+  .bsp-drapeau {
+    position: absolute; top: 7px; left: 7px; border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.45);
+  }
+  .bsp-iso {
+    width: 42px; height: 28px; display: grid; place-items: center; background: #fff; color: var(--ink);
+    font: 700 0.72rem var(--font-mono);
+  }
+  .bsp-note {
+    position: absolute; top: 7px; right: 7px; width: 26px; height: 26px; border-radius: 7px;
+    display: grid; place-items: center; font-weight: 900; font-size: 0.9rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  }
+  /* Palette A–E du site : encre foncée sur B/C/D, blanc sur A/E (contraste AA). */
+  .bsp-note.grade-a { background: var(--grade-a); color: #fff; }
+  .bsp-note.grade-b { background: var(--grade-b); color: var(--ink); }
+  .bsp-note.grade-c { background: var(--grade-c); color: var(--ink); }
+  .bsp-note.grade-d { background: var(--grade-d); color: var(--ink); }
+  .bsp-note.grade-e { background: var(--grade-e); color: #fff; }
+  .bsp-nom {
+    position: absolute; inset: auto 0 0 0; padding: 18px 8px 6px; color: #fff; font-size: 0.72rem;
+    font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: linear-gradient(180deg, transparent, rgba(10,18,30,.82));
+  }
+  .bsp-nom small { display: block; font-weight: 400; opacity: .85; font-size: 0.66rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bsp-piste-0 { animation: bsp-gauche 70s linear infinite; }
+    .bsp-piste-1 { animation: bsp-droite 80s linear infinite; }
+    .bsp:hover .bsp-piste, .bsp:focus-within .bsp-piste { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bsp-rangee { overflow-x: auto; mask-image: none; }
+  }
+  @keyframes bsp-gauche { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes bsp-droite { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @media (max-width: 640px) { .bsp-v { width: 140px; } }
+</style>
