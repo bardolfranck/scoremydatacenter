@@ -55,8 +55,10 @@ MEDIA = {
     "Enquete-V2/population.csv": "population.csv",
     # La carte de partage à la charte (2026-12-17) : l'og:image des trois pages.
     "teaser-V3/colossus-2-partage-charte.jpg": "colossus-2-partage-charte.jpg",
+    # Sa version anglaise (Franck 2026-12-17) : l'og:image de /investigations/colossus-2/.
+    "teaser-V3/colossus-2-share-charte.jpg": "colossus-2-share-charte.jpg",
 }
-PARTAGE = {"colossus-2-partage-charte.jpg"}
+PARTAGE = {"colossus-2-partage-charte.jpg", "colossus-2-share-charte.jpg"}
 MEDIA_CITE = re.compile(r"/fr/enquetes/colossus-2/media/([^\"'#?) ]+)")
 PLAFOND_PARTAGE = 300 * 1024
 
