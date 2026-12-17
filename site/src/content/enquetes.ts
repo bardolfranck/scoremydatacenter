@@ -24,7 +24,11 @@ export interface Enquete {
    *  (Colossus 2 : anglais, Franck 2026-12-17) ; les autres retombent sur celle de la langue
    *  de l'enquête, annoncée comme telle. */
   hrefCourt?: Partial<Record<LangueDeclaree, string>>;
-  image: string;
+  /** Carte de partage (1200×630, titre DANS l'image), par langue : og:image et vignette
+   *  d'accueil, où le titre n'est écrit qu'en lecteur d'écran. */
+  image: Partial<Record<LangueDeclaree, string>>;
+  /** La même carte SANS texte (600×630), pour la page Enquêtes, qui écrit déjà le titre. */
+  vignette: Partial<Record<LangueDeclaree, string>>;
   titre: Partial<Record<LangueDeclaree, string>>;
   chapo: Partial<Record<LangueDeclaree, string>>;
   /** Le bouton de la vignette d'accueil, propre à chaque enquête (il mène à la version courte). */
@@ -38,7 +42,14 @@ export const ENQUETES: Enquete[] = [
     langue: "fr",
     href: "/fr/enquetes/colossus-2/",
     hrefCourt: { fr: "/fr/enquetes/colossus-2/en-bref/", en: "/investigations/colossus-2/" },
-    image: "/fr/enquetes/colossus-2/media/colossus-2-partage-charte.jpg",
+    image: {
+      fr: "/fr/enquetes/colossus-2/media/colossus-2-partage-charte.jpg",
+      en: "/fr/enquetes/colossus-2/media/colossus-2-share-charte.jpg",
+    },
+    vignette: {
+      fr: "/fr/enquetes/colossus-2/media/colossus-2-vignette-fr.jpg",
+      en: "/fr/enquetes/colossus-2/media/colossus-2-vignette-en.jpg",
+    },
     titre: {
       fr: "Le nuage de l’usine d’IA d’Elon Musk vu de l’espace",
       en: "The cloud over Elon Musk’s AI factory, seen from space",

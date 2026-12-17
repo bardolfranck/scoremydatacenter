@@ -41,7 +41,7 @@ const langueComplete = e.langue !== lang ? e.langue : undefined;
   <div class="section-inner">
     <article class="alu" data-alu>
       <a class="alu-image" href={cible} hreflang={langueCible} tabindex="-1" aria-hidden="true">
-        <img src={e.image} alt="" width="1200" height="630" fetchpriority="high" decoding="async" />
+        <img src={e.image[lang] ?? e.image[e.langue]} alt="" width="1200" height="630" fetchpriority="high" decoding="async" />
       </a>
       <div class="alu-corps">
         <p class="alu-kicker">

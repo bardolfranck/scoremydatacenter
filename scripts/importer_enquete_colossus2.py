@@ -59,6 +59,13 @@ MEDIA = {
     "teaser-V3/colossus-2-share-charte.jpg": "colossus-2-share-charte.jpg",
 }
 PARTAGE = {"colossus-2-partage-charte.jpg", "colossus-2-share-charte.jpg"}
+# Vignettes de la page Enquêtes (Franck 2026-12-17 : « le titre figure 2 fois »). La carte de
+# partage PORTE le titre en image ; posée à côté du titre de la carte, il se lisait deux fois.
+# La vignette est sa moitié droite — la carte seule, sans texte —, une par langue.
+VIGNETTES = {
+    "colossus-2-partage-charte.jpg": "colossus-2-vignette-fr.jpg",
+    "colossus-2-share-charte.jpg": "colossus-2-vignette-en.jpg",
+}
 MEDIA_CITE = re.compile(r"/fr/enquetes/colossus-2/media/([^\"'#?) ]+)")
 PLAFOND_PARTAGE = 300 * 1024
 
@@ -133,6 +140,14 @@ def compresser(png: Path) -> None:
         raise SystemExit(f"{png.name} : {taille // 1024} Ko après compression (> 300 Ko)")
 
 
+def vignette(carte: Path, dest: Path) -> None:
+    from PIL import Image
+    with Image.open(carte) as im:
+        if im.size != (1200, 630):
+            raise SystemExit(f"{carte.name} : {im.size}, attendu 1200×630 — la découpe suppose ce format")
+        im.crop((600, 0, 1200, 630)).convert("RGB").save(dest, "JPEG", quality=85, optimize=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--source", required=True, type=Path, help="dossier _GPT-Colossus-2")
@@ -152,6 +167,9 @@ def main(argv: list[str] | None = None) -> int:
         shutil.copyfile(a.source / rel, dest)
         if nom in PARTAGE:
             compresser(dest)
+        if nom in VIGNETTES:
+            vignette(dest, CIBLE / "media" / VIGNETTES[nom])
+            print(f"media {(CIBLE / 'media' / VIGNETTES[nom]).relative_to(REPO_ROOT)} (vignette)")
         print(f"media {dest.relative_to(REPO_ROOT)} ({dest.stat().st_size // 1024} Ko)")
     return 0
 

@@ -25,7 +25,7 @@ const site = "https://scoremydatacenter.org";
   description={m.description}
   tagline={m.tagline}
   nav={nav}
-  ogImage={`${site}${enquetes[0].image}`}
+  ogImage={`${site}${enquetes[0].image[lang] ?? enquetes[0].image[enquetes[0].langue]}`}
 >
   <header class="lib-masthead">
     <h1 class="lib-title">{m.heading}</h1>
@@ -39,7 +39,7 @@ const site = "https://scoremydatacenter.org";
     {enquetes.map((e) => (
       <article class="enq-carte">
         <a class="enq-image" href={e.href} tabindex="-1" aria-hidden="true">
-          <img src={e.image} alt="" width="1200" height="630" loading="lazy" decoding="async" />
+          <img src={e.vignette[lang] ?? e.vignette[e.langue]} alt="" width="600" height="630" loading="lazy" decoding="async" />
         </a>
         <div class="enq-corps">
           <p class="enq-meta">
