@@ -29,6 +29,7 @@ import showcaseData from "../../public/data/home_showcase.json";
 import SatelliteWall from "./SatelliteWall.astro";
 import ProjectsStrip from "./ProjectsStrip.astro";
 import ActuStrip from "./ActuStrip.astro";
+import ALaUne from "./ALaUne.astro";
 import BandeSatellitePays from "./BandeSatellitePays.astro";
 import { COUNTRY_NAMES, countryFlag } from "../config/indices";
 import { fmtPct } from "../config/stats";
@@ -216,6 +217,9 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
   altLabel={t.altLabel}
   nav={t.nav}
 >
+  {/* À la une (Franck 2026-12-17) : la dernière enquête, TOUT EN HAUT, avant le héros. */}
+  <ALaUne lang={lang} />
+
   <section class="hero hero-v2">
     <div class="hero-copy">
       {/* Nomination WSA (Franck, 2026-12-09) : le tampon, lien vers le bloc complet de qui-sommes-nous. */}

@@ -1,0 +1,1305 @@
+﻿rang,EPA_ID,installation,NOx_short_tons_jan_aout_2026,kg_h
+1,2167,New Madrid Power Plant,8829.962,1373.527
+2,8042,Belews Creek,8189.894,1273.962
+3,3470,W A Parish,5763.928,896.596
+4,6264,Mountaineer (1301),5424.936,843.865
+5,6146,Martin Lake,5298.926,824.264
+6,2823,Milton R Young,5276.96,820.847
+7,6165,Hunter,5172.329,804.571
+8,2712,Roxboro,5104.589,794.034
+9,2727,Marshall,5047.336,785.128
+10,1403,Ninemile Point,4877.202,758.663
+11,983,Clifty Creek,4806.223,747.622
+12,6257,Scherer,4753.107,739.36
+13,703,Bowen,4752.412,739.252
+14,298,Limestone,4743.101,737.803
+15,3943,Fort Martin Power Station,4681.007,728.144
+16,1356,Ghent,4611.276,717.298
+17,2103,Labadie,4424.684,688.273
+18,2168,Thomas Hill Energy Center,4401.749,684.705
+19,1364,Mill Creek,4367.737,679.414
+20,6641,Independence,4268.952,664.048
+21,6002,James H Miller Jr,4225.89,657.35
+22,2832,Miami Fort Power Station,4038.89,628.261
+23,8102,Gen J M Gavin,3959.211,615.867
+24,8069,Huntington,3894.991,605.877
+25,6179,Sam Seymour,3879.648,603.491
+26,6076,Colstrip,3861.155,600.614
+27,3944,Harrison Power Station,3761.263,585.076
+28,3399,Cumberland,3710.796,577.225
+29,6030,Coal Creek,3707.425,576.701
+30,1082,Walter Scott Jr. Energy Center,3697.63,575.177
+31,6113,Gibson,3685.787,573.335
+32,6204,Laramie River,3680.849,572.567
+33,6705,Alcoa Allowance Management Inc,3623.969,563.719
+34,8222,Coyote,3552.953,552.672
+35,3935,John E Amos,3540.093,550.672
+36,6077,Gerald Gentleman Station,3449.888,536.64
+37,2817,Leland Olds,3447.73,536.305
+38,1001,Cayuga,3430.056,533.555
+39,628,Crystal River,3390.934,527.47
+40,1379,Shawnee,3387.393,526.919
+41,1733,Monroe,3264.403,507.787
+42,6096,Nebraska City Station,3092.89,481.108
+43,2107,Sioux,3020.825,469.898
+44,6034,Belle River,2975.15,462.793
+45,6166,Rockport,2872.159,446.773
+46,564,Curtis H. Stanton Energy Center,2856.986,444.413
+47,6180,Oak Grove,2853.517,443.873
+48,6190,Brame Energy Center,2686.039,417.821
+49,2049,Watson Electric Generating Plant,2673.845,415.924
+50,6469,Antelope Valley,2656.276,413.192
+51,6090,Sherburne County,2649.835,412.19
+52,55856,Prairie State Generating Station,2574.199,400.424
+53,6068,Jeffrey Energy Center,2567.503,399.383
+54,4158,Dave Johnston,2552.842,397.102
+55,6664,Louisa,2513.67,391.009
+56,2828,Cardinal,2495.581,388.195
+57,130,Cross,2380.893,370.355
+58,6018,East Bend,2373.343,369.18
+59,6139,Welsh Power Plant,2361.396,367.322
+60,6041,H L Spurlock,2289.113,356.078
+61,10745,Midland Cogeneration Venture,2267.998,352.794
+62,7097,J K Spruce,2150.241,334.476
+63,2442,Four Corners Steam Elec Station,2037.531,316.944
+64,3140,"Brunner Island, LLC",2033.999,316.395
+65,994,IPL - Petersburg Generating Station,2000.819,311.233
+66,8223,Springerville Generating Station,1973.403,306.969
+67,2876,Kyger Creek,1957.03,304.422
+68,1241,La Cygne,1934.927,300.984
+69,8066,Jim Bridger,1882.888,292.889
+70,6138,Flint Creek Power Plant,1871.353,291.094
+71,6249,Winyah,1867.506,290.496
+72,1571,Chalk Point,1857.631,288.96
+73,56177,Nebo Power Station,1856.504,288.785
+74,2277,Sheldon,1805.034,280.778
+75,6017,Newton,1803.07,280.473
+76,6004,Pleasants Power Station,1794.735,279.176
+77,1893,Boswell Energy Center,1788.623,278.226
+78,667,Northside,1761.093,273.943
+79,2291,North Omaha Station,1719.885,267.533
+80,6073,Daniel Electric Generating Plant,1719.429,267.462
+81,3130,Seward,1717.716,267.196
+82,3611,O W Sommers,1713.309,266.51
+83,6101,Wyodak,1670.819,259.901
+84,3298,Williams,1640.451,255.177
+85,2721,Cliffside,1637.771,254.76
+86,6009,White Bluff,1637.387,254.7
+87,2952,Muskogee,1619.582,251.931
+88,56068,Elm Road Generating Station,1608.832,250.259
+89,8023,Columbia,1560.972,242.814
+90,6250,Mayo,1546.558,240.572
+91,6021,Craig,1506.866,234.397
+92,879,Powerton,1487.726,231.42
+93,602,Brandon Shores,1453.661,226.121
+94,7213,Clover Power Station,1433.094,222.922
+95,3954,Mount Storm Power Station,1403.39,218.301
+96,1091,George Neal North,1387.048,215.759
+97,3148,"Martins Creek, LLC",1351.476,210.226
+98,6178,Coleto Creek,1321.384,205.545
+99,1710,J H Campbell,1314.77,204.516
+100,889,Baldwin Energy Complex,1297.194,201.782
+101,1393,R S Nelson,1268.163,197.266
+102,3149,"Montour, LLC",1252.44,194.821
+103,2956,Seminole (2956),1224.036,190.402
+104,3403,Gallatin,1212.193,188.56
+105,26,E C Gaston,1210.223,188.254
+106,6071,Trimble County,1210.159,188.244
+107,6194,Tolk Station,1200.954,186.812
+108,3459,Sabine,1200.162,186.689
+109,7030,Twin Oaks,1199.418,186.573
+110,7343,George Neal South,1184.064,184.185
+111,6065,Iatan,1175.394,182.836
+112,4940,Riverside (4940),1146.49,178.34
+113,6095,Sooner,1144.904,178.093
+114,3948,Mitchell (WV),1141.717,177.597
+115,1402,Little Gypsy,1137.652,176.965
+116,3118,Conemaugh,1117.436,173.82
+117,3490,Graham,1113.263,173.171
+118,10151,Grant Town Power Plant,1108.577,172.442
+119,8054,Gerald Andrus,1102.471,171.493
+120,6823,D B Wilson,1102.323,171.47
+121,2963,Northeastern,1099.781,171.074
+122,3297,Wateree,1070.74,166.557
+123,3482,Jones Station,1069.103,166.302
+124,50481,Eastman Chemical Company,1068.729,166.244
+125,2516,Northport,1062.845,165.329
+126,56671,Longview Power,1051.578,163.576
+127,7790,Bonanza,1033.525,160.768
+128,3136,Keystone,1028.45,159.978
+129,8224,North Valmy,1012.428,157.486
+130,3407,Kingston,994.806,154.745
+131,990,IPL - Harding Street Station (EW Stout),989.499,153.919
+132,3484,Nichols Station,971.97,151.193
+133,8048,Anclote,964.3,150.0
+134,6213,Merom,950.335,147.827
+135,6772,Hugo,938.161,145.934
+136,10865,Archer Daniels Midland Co.,924.728,143.844
+137,55076,Red Hills Generation Facility,899.421,139.908
+138,645,Big Bend,894.726,139.177
+139,470,Comanche (470),886.966,137.97
+140,55480,Forney Power Plant,865.112,134.571
+141,136,Seminole (136),853.284,132.731
+142,165,Grand River Dam Authority,847.276,131.796
+143,108,Holcomb,826.567,128.575
+144,1250,Lawrence Energy Center,806.026,125.38
+145,641,Gulf Clean Energy Center,804.736,125.179
+146,3797,Chesterfield Power Station,804.659,125.167
+147,8219,Ray D Nixon,774.662,120.501
+148,1391,Louisiana 1,771.176,119.959
+149,54349,Nevada Cogeneration Associates #2,766.1,119.169
+150,3494,Permian Basin,764.91,118.984
+151,1353,Big Sandy,761.288,118.421
+152,6035,Greenwood,743.737,115.69
+153,126,Irvington Generating Station,742.543,115.505
+154,3456,Newman Power Station,738.101,114.814
+155,4078,Weston,735.054,114.34
+156,56456,Plum Point Energy Station,718.645,111.787
+157,2454,Cunningham,715.953,111.369
+158,620,Sanford,715.083,111.233
+159,1012,F B Culley Generating Station,711.464,110.67
+160,3478,Wilkes Power Plant,701.625,109.14
+161,6064,Nearman Creek,684.544,106.483
+162,2500,Ravenswood Generating Station,683.915,106.385
+163,2709,H F Lee Steam Electric Plant,683.898,106.382
+164,6183,San Miguel,682.413,106.151
+165,50900,WestRock Virginia Corp Covington Ops,667.481,103.829
+166,10671,River Valley,656.009,102.044
+167,612,Fort Myers,648.443,100.867
+168,1004,Edwardsport Generating Station,628.925,97.831
+169,10633,Hopewell Cogeneration Facility,628.522,97.768
+170,2444,Rio Grande,628.307,97.735
+171,6254,Ottumwa,626.8,97.501
+172,2625,Bowline Generating Station,606.44,94.334
+173,55714,Magnet Cove Generating Station,599.324,93.227
+174,6177,Coronado Generating Station,592.826,92.216
+175,3460,Cedar Bayou,587.266,91.351
+176,6761,Rawhide Energy Station,584.13,90.863
+177,634,P L Bartow,581.332,90.428
+178,2964,Southwestern,579.487,90.141
+179,6195,John Twitty Energy Center,578.099,89.925
+180,4162,Naughton,575.296,89.489
+181,160,Apache Station,570.341,88.718
+182,55117,R S Cogen LLC,549.36,85.455
+183,6193,Harrington Station,544.277,84.664
+184,2240,Lon D Wright Power Plant,536.047,83.384
+185,997,Michigan City Generating Station,529.097,82.303
+186,6098,Big Stone,527.283,82.02
+187,3,Barry,526.443,81.89
+188,6768,Sikeston,523.616,81.45
+189,7210,Cope Station,518.784,80.698
+190,55153,Guadalupe Generating Station,517.256,80.461
+191,2493,East River,511.634,79.586
+192,55215,Odessa Ector Generating Station,509.983,79.329
+193,2446,Maddox,507.838,78.996
+194,4041,South Oak Creek,503.886,78.381
+195,55501,Tenaska Kiamichi Generating Station,495.252,77.038
+196,55097,Lamar Power Plant,491.55,76.462
+197,55088,Dearborn Industrial Generation,482.606,75.071
+198,52019,Doswell Limited Partnership,479.201,74.541
+199,60,Gerald Whelan Energy Center,477.198,74.23
+200,1167,Muscatine,466.019,72.491
+201,1355,E W Brown,456.94,71.078
+202,2490,Arthur Kill,455.287,70.821
+203,56,Charles R Lowman,448.137,69.709
+204,170,Lake Catherine,444.629,69.163
+205,10,Greene County,444.111,69.083
+206,3548,Decker Creek,440.959,68.592
+207,6055,Big Cajun 2,439.128,68.308
+208,55276,Ceredo Generating Station,438.579,68.222
+209,50835,TES Filer City Station,437.756,68.094
+210,2511,E F Barrett,436.557,67.908
+211,2079,Hawthorn,435.009,67.667
+212,56808,Virginia City Hybrid Energy Center,430.486,66.963
+213,1378,Paradise,428.085,66.59
+214,55062,Tenaska Frontier Generating Station,423.41,65.863
+215,663,Deerhaven,421.487,65.564
+216,1554,Herbert A Wagner,419.518,65.257
+217,7805,Richmond County Plant,417.627,64.963
+218,55089,Taft Cogeneration Facility,417.419,64.931
+219,55380,Union Power Station,416.874,64.846
+220,1384,John S. Cooper,411.696,64.041
+221,56609,Dry Fork Station,411.335,63.984
+222,2713,L V Sutton,407.842,63.441
+223,55226,Freestone Power Generation,407.632,63.408
+224,7158,Woodsdale,405.734,63.113
+225,55401,Rolling Hills Generating LLC,404.89,62.982
+226,7504,Neil Simpson II,402.847,62.664
+227,2336,Tracy,402.61,62.627
+228,50397,Pixelle Specialty Solutions,402.363,62.589
+229,55225,Oneta Energy Center,397.572,61.843
+230,1915,Allen S King,381.384,59.325
+231,56564,John W. Turk Jr. Power Plant,375.944,58.479
+232,2706,Asheville,374.393,58.238
+233,3131,Shawville,373.39,58.082
+234,728,Yates,371.492,57.787
+235,7153,Hay Road,367.885,57.226
+236,3476,Knox Lee Power Plant,366.213,56.966
+237,6043,Martin,363.93,56.61
+238,8056,Waterford 1 & 2,346.924,53.965
+239,2330,Fort Churchill,335.437,52.178
+240,55063,Batesville Generation Facility,335.342,52.163
+241,2450,Reeves Generating Station,334.987,52.108
+242,2081,Northeast Generating Station,332.362,51.7
+243,2878,Bay Shore,332.194,51.674
+244,56407,West County Energy Center,332.12,51.662
+245,55286,Oleander Power Project,329.292,51.222
+246,710,Jack McDonough,329.0,51.177
+247,55479,Wygen I,325.838,50.685
+248,55132,Tenaska Gateway Generating Station,322.837,50.218
+249,55176,Eastman Cogeneration Facility,322.479,50.163
+250,2723,Dan River,316.768,49.274
+251,55221,Oswald Generating Station,316.574,49.244
+252,55270,Jackson Generating Station,316.011,49.156
+253,6248,Pawnee,314.795,48.967
+254,3601,Sim Gideon,313.987,48.842
+255,8006,Roseton Generating LLC,313.574,48.777
+256,50491,Axiall Corporation Natrium Plant,313.128,48.708
+257,55091,Midlothian Energy,310.901,48.362
+258,59,Platte,308.914,48.052
+259,141,Agua Fria Generating Station,306.268,47.641
+260,3628,R W Miller,305.421,47.509
+261,10113,Gilberton Power Company,305.019,47.447
+262,4271,J P Madgett,303.755,47.25
+263,8906,Astoria Generating Station,302.654,47.079
+264,55087,Zeeland Generating Station,301.783,46.943
+265,7302,Hines Energy Complex,300.74,46.781
+266,6085,R M Schahfer Generating Station,299.352,46.565
+267,50006,Linden Cogeneration Facility,296.949,46.191
+268,3504,Stryker Creek,293.265,45.618
+269,55064,Blackhawk Station,289.742,45.07
+270,976,Marion,288.655,44.901
+271,4050,Edgewater (4050),288.435,44.867
+272,1363,Cane Run,287.513,44.723
+273,880086,"Alto Central, LLC",286.938,44.634
+274,1507,William F Wyman,285.664,44.436
+275,3485,Plant X,284.575,44.266
+276,55116,Rockingham County Combustion Turbine,276.486,43.008
+277,6074,Greenwood Energy Center,275.065,42.787
+278,55419,Plaquemine Cogen Facility,274.159,42.646
+279,55047,Pasadena Power Plant,270.875,42.135
+280,50974,Scrubgrass Generating Plant,266.003,41.378
+281,7834,John S. Rainey Generating Station,265.279,41.265
+282,880067,Wood River Refinery,264.599,41.159
+283,50815,"Odyssey Energy Altura Cogen, LLC",262.529,40.837
+284,2951,Horseshoe Lake,259.007,40.289
+285,643,Lansing Smith Generating Plant,258.561,40.22
+286,525,Hayden,258.163,40.158
+287,1396,Coughlin Power Station,253.551,39.441
+288,54547,Independence,250.594,38.981
+289,7380,Midulla Generating Station,246.418,38.331
+290,55065,Mustang Station,246.227,38.301
+291,55137,"Rio Nogales Power Project, LP",244.884,38.092
+292,7710,Plant H. Allen Franklin,243.708,37.909
+293,54634,St. Nicholas Cogeneration Project,242.911,37.786
+294,7757,Chouteau Power Plant,241.435,37.556
+295,6042,Manatee,241.293,37.534
+296,7826,Plant Rowan County,238.452,37.092
+297,55146,"Green Country Energy, LLC",236.621,36.807
+298,7762,Calpine Hidalgo Energy Center,236.524,36.792
+299,3295,Urquhart,230.937,35.923
+300,55404,Carville Energy Center,230.853,35.91
+301,2869,West Lorain,230.357,35.833
+302,6112,Fort St. Vrain,228.89,35.605
+303,3452,Lake Hubbard,228.362,35.522
+304,6639,R D Green,228.274,35.509
+305,55402,Renaissance Power,227.741,35.426
+306,963,Dallman,226.767,35.274
+307,10298,Air Liquide Bayport Complex,226.575,35.244
+308,3406,Johnsonville,225.766,35.119
+309,10143,Colver Green Energy,224.928,34.988
+310,55206,Corpus Christi Energy Center,223.839,34.819
+311,7873,Bayside Power Station,222.766,34.652
+312,55251,Gleason Combustion Turbine Plant,222.042,34.539
+313,1556,Perryman,221.842,34.508
+314,3507,Trinidad,221.711,34.488
+315,52088,Texas City Cogeneration,221.324,34.428
+316,54099,Ticonderoga Mill,219.37,34.124
+317,55283,Front Range Power Plant,219.26,34.107
+318,3287,McMeekin,218.758,34.028
+319,56326,Mustang Station (56326),216.73,33.713
+320,1913,Inver Hills,211.235,32.858
+321,55015,Sweeny Cogeneration Facility,202.959,31.571
+322,55144,Hays Energy Facility,202.621,31.518
+323,55736,Hanging Rock Power Company LLC,200.092,31.125
+324,55464,Deer Park Energy Center,200.069,31.121
+325,10774,Southampton Power Station,200.062,31.12
+326,55139,Wolf Hollow Generating Station,199.894,31.094
+327,6253,Germantown Power Plant,199.326,31.006
+328,876,Kincaid Generating Station,196.039,30.494
+329,1416,Arsenal Hill Power Plant,192.252,29.905
+330,3775,Clinch River,191.888,29.849
+331,50707,J M Shafer,189.947,29.547
+332,55187,Channelview Cogeneration Facility,188.821,29.372
+333,3612,V H Braunig,188.186,29.273
+334,10773,Altavista Power Station,185.667,28.881
+335,55470,South Houston Green Power Site,184.784,28.744
+336,992,C. C. Perry K Steam Plant,184.644,28.722
+337,10525,Craven County Wood Energy,184.265,28.663
+338,6081,Stony Brook Energy Center,184.097,28.637
+339,55306,Gila River Power Station,183.895,28.605
+340,55172,Bosque County Power Plant,183.069,28.477
+341,55467,Ouachita Plant,182.159,28.335
+342,54,Smith Generating Facility,182.136,28.332
+343,55166,Broad River Energy Center,181.988,28.309
+344,3457,Lewis Creek,181.616,28.251
+345,2965,Tulsa,179.979,27.996
+346,56224,TS Power Plant,179.743,27.96
+347,3982,Bay Front,178.986,27.842
+348,55382,Thomas A. Smith Energy Facility,176.56,27.464
+349,55358,Cottonwood Energy Project,176.372,27.435
+350,52087,Elizabeth River Combustion Turbine Sta,175.391,27.283
+351,10771,Hopewell Power Station,175.053,27.23
+352,7242,Polk,174.815,27.193
+353,1572,Dickerson,174.695,27.174
+354,55451,Magnolia Combined Cycle Plant,174.087,27.08
+355,3236,Manchester Street Station,173.281,26.954
+356,7212,Darbytown Combustion Turbine,171.069,26.61
+357,715,McManus,167.988,26.131
+358,7032,Gravel Neck Combustion Turbine,167.589,26.069
+359,57241,Deerhaven Renewable Energy Center,167.348,26.031
+360,1599,Canal Station,166.72,25.934
+361,55349,"Pleasants Energy, LLC",165.433,25.734
+362,7975,Pyramid Generating Station,165.294,25.712
+363,58001,Temple Power Station,163.924,25.499
+364,55502,Lawrenceburg Energy Facility,163.643,25.455
+365,469,Cherokee,161.727,25.157
+366,55965,Wansley CC (55965),159.215,24.766
+367,57029,Cleveland County Generating Facility,158.206,24.609
+368,55708,Nacogdoches Generating Facility,156.937,24.412
+369,56319,Wygen II,156.854,24.399
+370,50611,"Rausch Creek Generation, LLC",156.098,24.282
+371,62949,Guernsey Power Station,155.858,24.244
+372,55457,McClain Energy Facility,155.453,24.181
+373,1239,Riverton,155.342,24.164
+374,613,Lauderdale,154.762,24.074
+375,4040,Port Washington Generating Station,154.604,24.049
+376,10308,Sayreville Power LP,154.599,24.048
+377,2953,Mustang,154.473,24.029
+378,47,Colbert,154.44,24.024
+379,2098,Lake Road,153.068,23.81
+380,4042,Valley (WEPCO),152.893,23.783
+381,55415,Vandolah Power Project,152.725,23.757
+382,55801,"Marcus Hook Energy, LP",152.076,23.656
+383,55298,Fairless Energy Center,151.751,23.605
+384,55438,"Elgin Energy Center, LLC",151.733,23.603
+385,56786,Spiritwood Station,151.525,23.57
+386,880041,Ascend (Decatur Plant),151.317,23.538
+387,56502,Emporia Energy Center,150.312,23.381
+388,56241,Cannon Falls Energy Center,149.353,23.232
+389,55248,Tait Electric Generating Station,149.038,23.183
+390,55168,Bastrop Clean Energy Center,147.425,22.932
+391,7813,Sewell Creek Energy,147.02,22.869
+392,55198,Riverside Generating Company,146.17,22.737
+393,55503,Waterford Plant,145.706,22.665
+394,54041,Lockport,144.653,22.501
+395,50729,US Steel (Clairton Coke),144.452,22.47
+396,54785,Grays Ferry Cogen Partnership,144.04,22.406
+397,7763,Henry County Generating Station,143.981,22.397
+398,10603,Ebensburg Power Company,143.877,22.38
+399,60345,Okeechobee Clean Energy Center,143.593,22.336
+400,55075,Pine Bluff Energy Center,143.333,22.296
+401,55347,"Armstrong Power, LLC",142.93,22.233
+402,2594,Oswego Harbor Power,142.381,22.148
+403,55269,Southaven Combined Cycle Plant,142.161,22.114
+404,55229,Montpelier Electric Gen Station,141.798,22.057
+405,2517,Port Jefferson Energy Center,141.722,22.045
+406,1417,Lieberman Power Plant,141.626,22.03
+407,1730,Hancock Peakers,141.332,21.985
+408,7846,Brandy Branch,140.959,21.927
+409,2503,59th Street,140.931,21.922
+410,55042,Bridgeport Energy,140.817,21.904
+411,56349,Quail Run Energy Center,140.151,21.801
+412,3138,New Castle,139.843,21.753
+413,1016,Butler-Warner Generation Plant,139.583,21.713
+414,3264,W S Lee,138.747,21.583
+415,6137,A B Brown Generating Station,137.918,21.454
+416,1007,Noblesville,137.754,21.428
+417,55481,Mesquite Generating Station,136.693,21.263
+418,55328,Hermiston Power Plant,136.514,21.235
+419,55463,Redbud Power Plant,135.939,21.146
+420,55128,Walton County Power,135.905,21.14
+421,55348,"Troy Energy, LLC",134.695,20.952
+422,57881,Pioneer Generating Station,134.691,20.952
+423,59913,Greensville County Power Station,134.519,20.925
+424,593,Edge Moor,134.442,20.913
+425,7838,Remington Combustion Turbine Station,133.944,20.835
+426,3393,Allen,133.932,20.834
+427,55320,"Wise County Power Company, LLC",133.787,20.811
+428,58124,Rothschild Biomass Cogeneration Facility,133.117,20.707
+429,58260,Brunswick County Power Station,132.521,20.614
+430,54415,Cadillac Renewable Energy,132.38,20.592
+431,55131,Kendall Energy Facility,132.291,20.578
+432,619,Riviera Beach Energy Center,131.98,20.53
+433,55197,Caledonia,130.932,20.367
+434,55110,Madison Generating Station,130.449,20.292
+435,55733,Bennett Mountain Power Project,129.243,20.104
+436,880042,Cleveland-Cliffs Steel - Middletown,129.193,20.096
+437,6156,New Haven Harbor,128.951,20.059
+438,676,C D McIntosh Jr Power Plant,128.007,19.912
+439,609,Cape Canaveral,127.592,19.847
+440,6061,R D Morrow Senior Generating Plant,127.57,19.844
+441,55524,York Energy Center,127.155,19.779
+442,10822,Grayling Generating Station,127.107,19.772
+443,55706,Choctaw County,126.613,19.695
+444,2398,Bergen Generating Station,126.567,19.688
+445,55375,Astoria Energy,126.43,19.667
+446,54751,Genesee Power Station,126.388,19.66
+447,621,Turkey Point,125.79,19.567
+448,55141,Hawk Road Energy Facility,124.924,19.432
+449,7238,Cane Island,124.092,19.303
+450,59926,Alpine Power Plant,124.032,19.294
+451,3006,Anadarko,123.997,19.288
+452,7897,E B Harris Generating Plant,123.704,19.243
+453,55327,Baytown Energy Center,123.649,19.234
+454,55322,Chuck Lenzie Generating Station,123.257,19.173
+455,50625,ExxonMobil Beaumont Refinery,123.245,19.171
+456,55224,Wheatland Generating Facility LLC,123.007,19.134
+457,60340,Albany Green Energy LLC,122.922,19.121
+458,3008,Mooreland,122.033,18.983
+459,7845,Lagoon Creek,121.873,18.958
+460,60368,Hummel Station,121.396,18.884
+461,56047,CPV Towantic Energy Center,121.109,18.839
+462,50558,Frontier Generating Station,120.787,18.789
+463,7277,Lincoln Combustion Turbine,120.202,18.698
+464,55440,Central Alabama Gen Station,120.083,18.679
+465,7872,Robert P Mone,119.904,18.651
+466,50292,Bethpage Energy Center,119.857,18.644
+467,50733,US Steel Corp - Gary Works,119.41,18.575
+468,56150,McIntosh Combined Cycle Facility,119.125,18.53
+469,55939,Warren County Power Station,119.073,18.522
+470,55242,Santa Rosa Energy Center,118.074,18.367
+471,57865,Antelope Elk Energy Center,118.033,18.36
+472,50109,Paris Energy Center,117.667,18.303
+473,617,Port Everglades,117.536,18.283
+474,60356,"South Field Energy, LLC",117.459,18.271
+475,54761,Hermiston,116.887,18.182
+476,55299,Channel Energy Center,116.804,18.169
+477,55223,"Ennis Power Company, LLC",116.597,18.137
+478,3469,T H Wharton,116.524,18.126
+479,1904,Black Dog,116.478,18.118
+480,55620,Perryville Power Station,115.903,18.029
+481,2499,Narrows Generating Station,115.728,18.002
+482,60927,Lake Charles Power Station,115.623,17.985
+483,55173,Acadia Power Station,115.445,17.958
+484,2047,Chevron Cogenerating Station,115.318,17.938
+485,54556,Ingredion Incorporated Argo Plant,115.102,17.904
+486,55391,Rockgen Energy Center,114.118,17.751
+487,54915,"DTE Michigan Power, LLC",113.967,17.728
+488,7837,Louisa Generation Facility,113.805,17.703
+489,55641,Riverside Energy Center,113.797,17.701
+490,533,McWilliams,113.178,17.605
+491,689,S O Purdom,112.789,17.545
+492,55799,"Otsego Paper, Inc.",112.539,17.506
+493,55337,Helix Ironwood LLC,112.13,17.442
+494,2292,Sarpy County Station,111.692,17.374
+495,55332,Washington County Power,111.251,17.305
+496,60925,Montgomery County Power Station,111.133,17.287
+497,55357,"Brazos Valley Energy, LP",110.462,17.183
+498,7839,Ladysmith Combustion Turbine Sta,110.38,17.17
+499,55694,Ackerman Combined Cycle Plant,110.269,17.153
+500,880079,Tate & Lyle-Loudon,110.258,17.151
+501,2504,74th Street,109.614,17.051
+502,52168,Riverbay Corp. - Co-Op City,109.117,16.973
+503,50888,Northampton Generating Plant,108.808,16.925
+504,3405,John Sevier,108.667,16.903
+505,880029,Marathon Petroleum Company LP,108.393,16.861
+506,56292,NCEMC Hamlet Plant,108.083,16.813
+507,55285,Wolf Hills Energy,108.019,16.803
+508,3648,Gadsby,107.784,16.766
+509,1912,High Bridge,107.516,16.724
+510,55664,Harrison County Power Project,107.48,16.719
+511,55297,Covert Generating Station,107.246,16.682
+512,55976,Hunterstown Combined Cycle,107.209,16.677
+513,8002,Newington,107.009,16.646
+514,55386,Columbia Energy Center (SC),106.155,16.513
+515,56237,Lake Side Power Plant,106.014,16.491
+516,7764,MPC Generating,105.642,16.433
+517,55154,Lost Pines 1,105.396,16.395
+518,59906,Moxie Freedom Generation Plant,105.096,16.348
+519,8049,Intercession City,104.295,16.223
+520,55178,Dogwood Energy Facility,103.869,16.157
+521,10307,Bellingham,103.352,16.077
+522,50240,Purdue University-Wade Utility,103.338,16.075
+523,1122,Ames,103.327,16.073
+524,117,APS West Phoenix Power Plant,102.944,16.013
+525,880088,Marathon Petroleum Company LP,102.502,15.944
+526,61028,Hickory Run Energy Station,102.069,15.877
+527,55701,Fremont Energy Center,101.893,15.85
+528,55455,Redhawk Generating Facility,101.519,15.792
+529,54844,Gordonsville Power Station,100.846,15.687
+530,57185,Cricket Valley Energy Center,100.55,15.641
+531,55718,Dean Peakers,100.488,15.631
+532,55284,Big Sandy Peaker Plant,100.343,15.609
+533,55183,Nelson Energy Center,99.576,15.489
+534,7699,Tiger Bay,99.557,15.486
+535,1897,Hibbard Energy Center,99.502,15.478
+536,4125,Manitowoc,99.379,15.459
+537,55218,Hinds Energy Facility,99.339,15.452
+538,55148,Worthington Generation,99.052,15.408
+539,2880,Richland Peaking Station,98.98,15.397
+540,880023,Kneeland Station,98.965,15.394
+541,7350,Coyote Springs,98.951,15.392
+542,2406,Linden Generating Station,98.848,15.376
+543,1573,Morgantown,98.655,15.346
+544,7836,Marsh Run Generation Facility,98.494,15.321
+545,55350,Dresden Energy Facility,97.846,15.22
+546,60357,Lackawanna Energy Center,97.741,15.204
+547,8012,Croydon Generating Station,97.294,15.134
+548,2092,Ralph Green Station,96.48,15.008
+549,55821,Stanton A,96.449,15.003
+550,10328,T B Simon Power Plant,96.429,15.0
+551,55216,"Morris Cogeneration, LLC",95.179,14.805
+552,2847,Frank M Tait Station,95.095,14.792
+553,3453,Mountain Creek Generating Station,94.965,14.772
+554,56350,Colorado Bend Energy Center,94.836,14.752
+555,56556,Paducah Power Systems Plant 1,94.21,14.655
+556,2720,Buck,93.805,14.592
+557,55334,Holland Energy Facility,93.676,14.572
+558,201,Thomas Fitzhugh,93.158,14.491
+559,55230,Jack County Generation Facility,92.725,14.424
+560,55111,Vermillion Generating Station,92.46,14.382
+561,55247,Darby Electric Generating Station,92.398,14.373
+562,58471,Ector County Energy Center,92.212,14.344
+563,55081,Brownsville Combustion Turbine Plant,91.953,14.304
+564,55927,Jasper County Generating Facility,91.938,14.301
+565,55233,Handsome Lake Energy,91.815,14.282
+566,7946,Wansley (7946),91.788,14.278
+567,55149,Lake Road Generating Company,91.454,14.226
+568,55231,Liberty Electric Power Plant,90.917,14.142
+569,50463,Procter & Gamble Paper Products,90.746,14.116
+570,55364,Sugar Creek Generating Station,90.594,14.092
+571,54149,Nissequogue Energy Center,90.478,14.074
+572,55516,Fayette Power Company LLC,90.234,14.036
+573,55199,Elwood Energy Facility,90.177,14.027
+574,55293,Morgan Energy Center,89.786,13.966
+575,55135,Neenah Energy Facility,89.611,13.939
+576,60464,Tenaska Westmoreland Generating Station,89.21,13.877
+577,55120,SRO Cogen Limited Partnership,88.504,13.767
+578,56013,Exira Station,88.32,13.738
+579,2831,Dicks Creek Power Company LLC,88.054,13.697
+580,58054,Burgess BioPower,87.882,13.67
+581,55412,Osprey Energy Center,87.181,13.561
+582,8068,Santan,86.942,13.524
+583,7953,Evander Andrews Power Complex,86.925,13.521
+584,7345,University of Florida,86.792,13.501
+585,55294,Westbrook Energy Center,86.538,13.461
+586,55690,Bethlehem Power Plant,86.377,13.436
+587,60926,St. Charles Power Station,86.299,13.424
+588,55220,Attala Generating Plant,86.218,13.411
+589,56596,Wygen III,86.04,13.384
+590,55170,Granite Ridge Energy,85.972,13.373
+591,51030,Ocean State Power,85.802,13.347
+592,57037,David M Ratcliffe,85.608,13.317
+593,55250,University Park Energy,84.982,13.219
+594,1295,Quindaro,84.196,13.097
+595,492,Martin Drake,83.95,13.059
+596,55279,Aurora,82.866,12.89
+597,1702,Dan E Karn,82.493,12.832
+598,7697,Washington County Cogen (Olin),82.41,12.819
+599,55397,Washington Power Company LLC,81.9,12.74
+600,3491,Handley Generating Station,81.748,12.716
+601,7916,Talbot Energy Facility,81.614,12.695
+602,58420,Hamilton Liberty Generation Plant,81.379,12.659
+603,55098,Frontera Generation Facility,81.343,12.653
+604,55667,"Lower Mount Bethel Energy, LLC",81.138,12.621
+605,7917,Chattahoochee Energy Facility,80.827,12.573
+606,7296,State Line (MO),80.473,12.518
+607,56238,Groton Generating Station,80.421,12.51
+608,56151,South Harper Peaking Facility,80.31,12.492
+609,1564,Vienna,80.002,12.445
+610,55124,Griffith Energy Project,79.971,12.44
+611,57842,Wabash River Highland Plant,79.941,12.435
+612,59764,Oregon Clean Energy Center,79.786,12.411
+613,58426,Hamilton Patriot Generation Plant,79.222,12.323
+614,56031,Fox Energy Center,79.173,12.316
+615,57794,St. Joseph Energy Center LLC,79.069,12.299
+616,7759,Georgetown Substation,78.508,12.212
+617,2161,James River,78.289,12.178
+618,1336,Garden City,78.157,12.158
+619,55460,Indeck-Niles Energy Center,77.907,12.119
+620,9,Copper Station,77.82,12.105
+621,55392,Zion Energy Center,77.307,12.025
+622,56799,Greenland Energy Center,76.955,11.971
+623,55835,Rocky Mountain Energy Center,76.513,11.902
+624,55409,Calhoun Generating Facility,76.477,11.896
+625,7270,Paris,76.329,11.873
+626,7314,Richard M Flynn (Holtsville),76.312,11.871
+627,55102,Livingston Generating Station,75.373,11.724
+628,55672,AL Sandersville Energy Facility,75.361,11.723
+629,60376,"Clean Energy Future - Lordstown, LLC",75.289,11.711
+630,6481,Intermountain,75.108,11.683
+631,62926,"Jackson Generation, LLC",74.694,11.619
+632,55039,Rio Bravo Generating Station,74.644,11.611
+633,59773,Carroll County Energy,74.613,11.606
+634,1206,Summit Lake,74.562,11.598
+635,54238,DTE Stockton,74.07,11.522
+636,55340,Dell Power Plant,73.79,11.478
+637,4005,French Island,73.697,11.464
+638,546,Montville,73.373,11.413
+639,56166,Sheboygan Falls Energy Facility,73.298,11.402
+640,1230,Cimarron River,73.209,11.388
+641,63931,CPV Three Rivers Energy Center,73.159,11.38
+642,55129,Desert Basin Generating Station,72.918,11.343
+643,55165,Calcasieu Plant,72.78,11.321
+644,2226,Canaday,72.766,11.319
+645,7063,McIntosh (7063),72.026,11.204
+646,7159,Concord,71.829,11.173
+647,2539,Bethlehem Energy Center (Albany),71.575,11.134
+648,7765,Dahlberg (Jackson County),71.533,11.127
+649,260,Moss Landing Power Plant,70.596,10.981
+650,389,El Centro,70.074,10.9
+651,54832,Brandywine Power Facility,69.912,10.875
+652,6223,Empire District Elec Co Energy Ctr,69.911,10.875
+653,60122,Colorado Bend II,69.901,10.873
+654,7900,Sand Hill Energy Center,69.422,10.799
+655,10025,"RED-Rochester, LLC-Eastman Business Park",69.261,10.774
+656,64854,Primient,69.225,10.768
+657,3992,Blount Street,68.955,10.726
+658,50732,US Steel (Edgar Thomson),68.668,10.682
+659,56196,Poletti 500 MW CC,68.41,10.641
+660,8007,Holtsville Facility,68.373,10.636
+661,7948,Hoosier Energy Lawrence Co Station,68.199,10.609
+662,3804,Possum Point Power Station,67.974,10.574
+663,59812,Wolf Hollow II,67.964,10.572
+664,55654,Chambersburg Units 12 & 13,67.943,10.569
+665,55405,Athens Generating Company,67.895,10.561
+666,7325,San Jacinto Steam Electric Station,67.627,10.52
+667,55239,"Red Oak Power, LLC",67.594,10.514
+668,56798,Kleen Energy Systems Project,67.473,10.496
+669,60387,Invenergy Nelson Expansion LLC,67.362,10.478
+670,2290,Jones Street,67.236,10.459
+671,55841,Silverhawk Generating Station,67.073,10.433
+672,55259,"Whiting Clean Energy, Inc.",66.547,10.352
+673,7604,St. Francis Power Plant,66.519,10.347
+674,55418,Hot Spring Energy Facility,66.511,10.346
+675,589,J C McNeil,66.423,10.332
+676,55267,Edward L Addison Generating Plant,66.156,10.291
+677,55662,Chehalis Generation Facility,65.513,10.191
+678,55237,Shelby County,65.238,10.148
+679,1891,Laskin Energy Center,65.222,10.145
+680,7843,Pleasant Valley Station,64.438,10.024
+681,10805,"E F Kenilworth, Inc.",63.955,9.948
+682,7082,Harry Allen,63.933,9.945
+683,56940,Valley Energy Center,63.794,9.923
+684,6124,McIntosh (6124),63.735,9.914
+685,55127,Manchief Generating Station,63.612,9.895
+686,59073,Cove Point LNG Terminal,63.29,9.845
+687,56104,Mankato Energy Center,63.23,9.836
+688,6258,Allen B Wilson Combustion Turbine Plant,63.194,9.83
+689,7237,Angus Anson,63.102,9.816
+690,7964,Peno Creek Energy Center,63.035,9.805
+691,60302,Keys Energy Center,62.99,9.798
+692,55710,Springdale Generating Station (55710),62.895,9.784
+693,7425,Interstate,62.381,9.704
+694,2070,Moselle Generation Complex,61.888,9.627
+695,55177,"South Point Energy Center, LLC",61.775,9.609
+696,66918,Trumbull Energy Center,61.588,9.58
+697,62192,Blue Water Energy Center,61.441,9.557
+698,8029,Sycamore Combustion Turbine,61.44,9.557
+699,1660,Potter,61.41,9.553
+700,4939,Barney M. Davis,61.362,9.545
+701,55126,Milford Power Company LLC,61.173,9.516
+702,7947,Solway Plant,60.721,9.445
+703,2122,Chillicothe,60.716,9.445
+704,3441,Nueces Bay,60.7,9.442
+705,54081,"Spruance Operating Services, LLC",60.544,9.418
+706,8063,Decordova,60.515,9.413
+707,59220,Wildcat Point Generation Facility,60.452,9.403
+708,1040,Whitewater Valley,60.381,9.392
+709,55333,"Delta Energy Center, LLC",60.176,9.361
+710,8027,Blue Lake Generating Plant,60.157,9.358
+711,55292,Decatur Energy Center,59.939,9.324
+712,991,IPL - Eagle Valley Generating Station,59.842,9.309
+713,58005,Rayburn Energy Station,59.73,9.291
+714,54805,"Milford Power, LLC",59.7,9.287
+715,54817,Johnson County Generation Facility,59.599,9.271
+716,55381,Commonwealth Chesapeake,58.816,9.149
+717,52176,C. R. Wing Cogeneration Plant,58.788,9.145
+718,54854,Sun Peak Generating Station,58.749,9.139
+719,55211,Bellingham Power Generation LLC,58.512,9.102
+720,55406,Bobby C. Smith Jr. Energy Facility,58.307,9.07
+721,56328,Harry D. Mattison Power Plant,58.298,9.068
+722,55687,Walter M. Higgins III Generating Station,58.239,9.059
+723,56458,Hobbs Generating Station,57.899,9.006
+724,3785,Tasley Energy Center,57.52,8.947
+725,54131,"World Generation X, LLC",57.49,8.943
+726,55193,Ontelaunee Energy Center,57.475,8.94
+727,7749,Essex Power Plant,57.444,8.936
+728,1464,Big Cajun 1,57.232,8.903
+729,7336,Anderson,57.094,8.881
+730,55661,Newington Energy,56.778,8.832
+731,56806,Cedar Bayou 4,55.781,8.677
+732,3443,Victoria Power Station,55.045,8.562
+733,55343,Luna Energy Facility,55.008,8.557
+734,56807,Bear Garden Generating Station,55.004,8.556
+735,7698,SABIC Innovative Plastics - Burkville,54.878,8.536
+736,56102,Currant Creek Power Project,54.788,8.522
+737,688,Arvah B Hopkins,54.64,8.499
+738,4076,West Marinette,54.446,8.469
+739,6046,Debary,54.432,8.467
+740,1240,Gordon Evans Energy Center,54.316,8.449
+741,60589,"CPV Fairview, LLC",54.15,8.423
+742,55282,Arlington Valley Energy Facility,54.149,8.423
+743,55317,Fore River Energy Center,54.085,8.413
+744,52149,Merck & Company - West Point,53.892,8.383
+745,7989,Sylvarena Generating Plant,53.425,8.31
+746,203,McClellan,53.21,8.277
+747,55086,Gregory Power Facility,53.185,8.273
+748,55217,"Los Medanos Energy Center, LLC",53.129,8.264
+749,55439,Tenaska Virginia Generating Station,52.899,8.229
+750,3492,Morgan Creek,52.711,8.199
+751,55123,Magic Valley Generating Station,52.69,8.196
+752,7335,Richmond (IN),52.497,8.166
+753,880004,GSA Central Heating,52.197,8.119
+754,56606,Culbertson Station,51.859,8.067
+755,56227,Port Westward,51.829,8.062
+756,7972,Sumpter Plant,51.713,8.044
+757,55514,Apex Generating Station,51.533,8.016
+758,59325,Kings Mountain Energy Center,51.33,7.985
+759,55372,New Harquahala Generating Company,51.296,7.979
+760,55164,Bluegrass Generating Station,50.96,7.927
+761,56259,"Empire Generating Co, LLC",50.841,7.908
+762,55414,Shady Hills,50.834,7.907
+763,7863,Elk Mound Generating Station,50.699,7.886
+764,7456,Rathdrum Combustion Turbine Project,50.646,7.878
+765,8031,Emery Station,50.145,7.8
+766,55061,Tenaska Georgia Generating Station,49.865,7.757
+767,7203,South Fond Du Lac,49.677,7.727
+768,58236,Marshalltown Generating Station,49.629,7.72
+769,1728,Delray,49.374,7.68
+770,67500,Pin Oak Creek Energy Center,49.199,7.653
+771,61144,Astoria Station,49.021,7.625
+772,6063,Electrifarm,49.003,7.623
+773,58427,Lansing BWL REO Town Plant,48.854,7.599
+774,55212,Blackstone Power Generation LLC,48.61,7.561
+775,57839,Woodbridge Energy Center,48.46,7.538
+776,54114,KIAC Cogeneration,48.276,7.509
+777,886,Fisk,48.095,7.481
+778,59326,Middletown Energy Center,47.936,7.457
+779,55308,"DTE Calvert City, LLC",47.903,7.451
+780,568,Bridgeport Harbor Station,47.86,7.445
+781,59004,"Potomac Energy Center, LLC",47.826,7.439
+782,1595,Kendall Green Energy LLC,47.818,7.438
+783,55656,Pastoria Energy Facility,47.544,7.396
+784,4937,T C Ferguson Power Plant,46.995,7.31
+785,50776,Panther Creek Energy Facility,46.537,7.239
+786,50555,Rosemary Power Station,45.854,7.133
+787,55179,"Rathdrum Power, LLC",45.383,7.059
+788,67005,Magnolia Power Generating Station Unit 1,45.345,7.054
+789,55640,"LSP University Park, LLC",45.039,7.006
+790,55103,Klamath Cogeneration Project,44.863,6.979
+791,55228,Greenville Electric Gen Station,44.562,6.932
+792,7848,Holden Power Plant,44.395,6.906
+793,55411,Hillabee Energy Center,44.256,6.884
+794,55068,Maine Independence Station,44.044,6.851
+795,54914,Brooklyn Navy Yard Cogeneration,44.001,6.844
+796,58079,Newark Energy Center,43.433,6.756
+797,2527,Greenidge Generation LLC,43.298,6.735
+798,55210,Afton Generating Station,43.207,6.721
+799,55970,Cosumnes Power Plant,43.178,6.716
+800,56846,CPV St. Charles Energy Center,43.086,6.702
+801,7835,Rock Springs Generating Facility,42.856,6.666
+802,1068,Marshalltown CTs,42.705,6.643
+803,7981,Mill Creek Combustion Turbine Station,42.692,6.641
+804,62565,Hill Top Energy Center,42.636,6.632
+805,7985,Greater Des Moines Energy Center,42.258,6.573
+806,6243,Roland C. Dansby Power Plant,42.172,6.56
+807,3250,Darlington County,41.945,6.525
+808,55453,Fountain Valley Power Plant,41.912,6.52
+809,55518,High Desert Power Project,41.687,6.485
+810,3168,Richmond,41.444,6.447
+811,1366,Paddy's Run,41.117,6.396
+812,55234,Audrain Power Plant,41.032,6.383
+813,52193,Delaware City Refinery,40.992,6.376
+814,54426,Mulberry Cogeneration Facility,40.939,6.368
+815,60264,Bacliff Generating Station,40.848,6.354
+816,63259,Delta Energy Park,40.818,6.349
+817,55504,Limon Generating Station,40.621,6.319
+818,58503,Carty Generating Station,40.516,6.302
+819,50458,Indeck-Corinth Energy Center,40.51,6.301
+820,61035,Birdsboro Power,40.13,6.242
+821,61322,Long Ridge Energy Generation,39.966,6.217
+822,70454,Hartwell Energy Facility,39.733,6.181
+823,55400,Elk Hills Power,39.679,6.172
+824,55304,Baconton Power,39.558,6.153
+825,6650,Mexico,39.46,6.138
+826,56445,Spindle Hill Energy Center,39.189,6.096
+827,52089,Celanese Acetate LLC,38.497,5.988
+828,55645,Blue Spruce Energy Center,37.623,5.852
+829,64547,Turtle Creek Station,37.49,5.832
+830,7760,Tilton Power Station,37.483,5.831
+831,55048,"Tiverton Power, LLC",37.463,5.827
+832,56610,Deer Creek Station,36.892,5.739
+833,50561,Eagle Point Power Generation,36.421,5.665
+834,7145,Pleasant Hill Energy Center,36.06,5.609
+835,58562,Montana Power Station,35.92,5.587
+836,3464,Greens Bayou,35.632,5.543
+837,55107,Rhode Island State Energy Center,35.629,5.542
+838,10725,Selkirk Cogen Partners,35.416,5.509
+839,55109,"Rocky Road Power, LLC",35.367,5.501
+840,55100,Rumford Power,34.953,5.437
+841,56674,Winchester Power Park,34.741,5.404
+842,7984,Kalkaska CT Project #1,34.53,5.371
+843,3111,Mountain,34.407,5.352
+844,55433,Bayou Cove Peaking Power Plant,34.11,5.306
+845,55192,Osceola,34.047,5.296
+846,10190,"Castleton Power, LLC",33.943,5.28
+847,56476,Gateway Generating Station,33.745,5.249
+848,55029,Depere Energy Center,33.732,5.247
+849,56505,City Water & Light - City of Jonesboro,33.387,5.193
+850,56604,Hardin County Peaking Facility,33.269,5.175
+851,58933,Shell Chemical Appalachia LLC,32.993,5.132
+852,2411,Sewaren Generating Station,32.911,5.119
+853,56234,Caithness Long Island Energy Center,32.866,5.112
+854,56963,West Deptford Energy Station,32.63,5.076
+855,1073,Prairie Creek,32.53,5.06
+856,55188,Cordova Energy Company,32.34,5.031
+857,666,J D Kennedy,32.316,5.027
+858,1233,Fort Dodge aka Judson Large,32.116,4.996
+859,7754,Nodaway Power Plant,31.982,4.975
+860,3285,Hagood,31.932,4.967
+861,7929,West Gardner Generating Station,31.421,4.888
+862,54640,Lakewood,30.983,4.819
+863,55043,Cherokee County Cogen,30.743,4.782
+864,55377,Gans Generating Facility,30.712,4.777
+865,2399,Burlington Generating Station,30.657,4.769
+866,880107,ETMT Marcus Hook Terminal,30.59,4.758
+867,56603,San Jacinto County Peaking Facility,30.453,4.737
+868,3161,Eddystone Generating Station,30.106,4.683
+869,7721,Theodore Cogeneration,30.097,4.682
+870,1248,Hutchinson Energy Center,30.017,4.669
+871,55101,Kalamazoo River Generating Station,29.736,4.626
+872,54350,Nevada Cogeneration Associates #1,29.542,4.595
+873,55196,Springdale Generating Station (55196),29.522,4.592
+874,50744,Sterling Power Plant,29.441,4.58
+875,2131,Higginsville Municipal Power Plant,29.099,4.526
+876,2966,Weleetka,29.046,4.518
+877,2790,R M Heskett,28.957,4.504
+878,3338,Aberdeen Generating Station,28.922,4.499
+879,55112,Calpine Sutter Energy Center,28.781,4.477
+880,400,Haynes Generating Station,28.554,4.442
+881,55200,Arapahoe Combustion Turbine Facility,28.368,4.413
+882,7903,McCartney Generating Station,28.315,4.404
+883,880007,AdvanSix Resins & Chemicals LLC,28.085,4.369
+884,57349,Garrison Energy Center,28.01,4.357
+885,54537,Ferndale Generating Station,27.962,4.35
+886,50450,Indeck-Oswego Energy Center,27.946,4.347
+887,2682,S A Carlson,27.872,4.336
+888,7146,Wading River Facility,27.793,4.323
+889,10870,Hazleton Generation,27.552,4.286
+890,55241,Hog Bayou Energy Center,27.524,4.281
+891,56078,Walnut Energy Center,27.406,4.263
+892,54466,Orlando CoGen,27.252,4.239
+893,56467,Russell City Energy Company LLC,27.118,4.218
+894,1305,McPherson 2,27.051,4.208
+895,57028,Langley Gulch Power Plant,27.043,4.207
+896,50627,Exxonmobil Oil Corporation,26.992,4.199
+897,6373,Rokeby,26.935,4.19
+898,55010,Cottage Grove Cogeneration,26.41,4.108
+899,50865,Salinas River Cogeneration Facility,26.31,4.093
+900,1235,Great Bend Station aka Arthur Mullergren,26.177,4.072
+901,10761,Las Vegas Generating Station,26.164,4.07
+902,675,Charles Larsen Memorial Power Plant,26.1,4.06
+903,55447,Columbia Energy Center (MO),26.093,4.059
+904,55486,Washington Parish Energy Center,26.087,4.058
+905,55079,Millennium Power,26.055,4.053
+906,55393,Metcalf Energy Center,25.959,4.038
+907,2514,Glenwood,25.813,4.015
+908,59093,Holland Energy Park,25.71,3.999
+909,55202,Pinckneyville Power Plant,25.675,3.994
+910,54638,"Domtar Paper Company, LLC",25.463,3.961
+911,63559,MMWEC Simple Cycle Gas Turbine,25.441,3.957
+912,10682,Brush Power Projects,25.069,3.9
+913,7288,Sherman Avenue,24.971,3.884
+914,7825,Fulton,24.803,3.858
+915,54276,University of NC Chapel Hill,24.775,3.854
+916,55802,Valencia Power Plant,24.717,3.845
+917,8059,Comanche (8059),24.712,3.844
+918,2082,Fairgrounds,24.607,3.828
+919,56964,Bayonne Energy Center,24.532,3.816
+920,50451,Indeck-Yerkes Energy Center,24.238,3.77
+921,2494,Gowanus Generating Station,24.142,3.755
+922,7960,Kemper County,24.137,3.755
+923,57943,Lonesome Creek Station,23.94,3.724
+924,55977,Bluffview Power Plant,23.899,3.718
+925,55182,Sunrise Power Company,23.732,3.692
+926,55271,Lindsay Hill Generating Station,23.475,3.652
+927,55096,Portside Energy,23.455,3.648
+928,147,Kyrene Generating Station,23.342,3.631
+929,55077,Desert Star Energy Center,23.284,3.622
+930,50279,PEI Power Corporation,23.166,3.604
+931,880108,Grain Processing Corporation,22.939,3.568
+932,56018,AMEA Sylacauga Plant,22.902,3.562
+933,7829,Smarr Energy Facility,22.712,3.533
+934,55938,Ocean Peaking Power,22.499,3.5
+935,1268,Chanute 2,22.448,3.492
+936,56803,Panoche Energy Center,22.274,3.465
+937,2039,Elk River,22.184,3.451
+938,56998,Pueblo Airport Generating Station,22.171,3.449
+939,335,AES Huntington Beach,22.13,3.442
+940,55040,Mid-Georgia Cogeneration,22.129,3.442
+941,54795,"American Sugar Refining, Inc.",22.044,3.429
+942,10726,MASSPOWER,22.001,3.422
+943,883,Waukegan,21.617,3.363
+944,56532,Colusa Generating Station,21.453,3.337
+945,55933,Tracy Combined Cycle Power Plant,21.45,3.337
+946,5083,Cumberland Energy Center,21.319,3.316
+947,2038,Cambridge Station,21.275,3.309
+948,6652,Moreau,21.01,3.268
+949,880076,Lemont Refinery,20.756,3.229
+950,7768,Sowega Power Project,20.755,3.229
+951,7258,48th Street Peaking Station,20.449,3.181
+952,404,Scattergood Generating Station,20.38,3.17
+953,880045,University of Michigan,20.364,3.168
+954,63688,Topaz Generating,20.363,3.168
+955,7818,Alsey Station,20.289,3.156
+956,7988,Silver Creek Generating Plant,20.143,3.133
+957,10866,"BioUrja Renewables - Peoria, IL",20.06,3.12
+958,56164,Faribault Energy Park,19.978,3.108
+959,8000,Beatrice,19.921,3.099
+960,7925,Lakefield Junction Generating,19.899,3.095
+961,358,Mountainview Generating Station,19.611,3.051
+962,55201,"Gibson City Energy Center, LLC",19.41,3.019
+963,4014,Wheaton Generating Plant,19.332,3.007
+964,1592,Medway Station,19.258,2.996
+965,56908,Dave Gates Generating Station,19.018,2.958
+966,56283,Hargis-Hebert Electric Generating Statio,19.004,2.956
+967,7348,Robins,18.911,2.942
+968,56400,Treasure Coast Energy Center,18.777,2.921
+969,56668,NIH Cogeneration Facility,18.749,2.916
+970,880083,Lima Refinery,18.715,2.911
+971,50137,New Gulf Power Facility,18.701,2.909
+972,55345,"Otay Mesa Energy Center, LLC",18.672,2.904
+973,54574,"Saranac Power Partners, LP",18.623,2.897
+974,55622,West Valley Power Plant,18.525,2.882
+975,7999,Grays Harbor Energy Center,18.281,2.844
+976,7605,River Road,18.219,2.834
+977,55151,La Paloma Generating Plant,18.2,2.831
+978,60903,Salem Harbor Station NGCC,17.82,2.772
+979,2393,Gilbert Generating Station,17.615,2.74
+980,7013,East 12th Street,17.574,2.734
+981,880093,AdvanSix Resins and Chemicals - Hopewell,17.538,2.728
+982,56026,Donald Von Raesfeld,17.414,2.709
+983,55236,"Lee County Generating Station, LLC",17.073,2.656
+984,65372,Mark One Power Station,17.046,2.652
+985,116,Ocotillo Power Plant,16.57,2.578
+986,55041,Berkshire Power,16.479,2.563
+987,1104,Burlington (IA),16.422,2.554
+988,3631,Sam Rayburn Plant,16.416,2.554
+989,58325,Charles D Lamb Energy Center,16.096,2.504
+990,408,Valley Generating Station,15.647,2.434
+991,544,Devon,15.592,2.425
+992,315,AES Alamitos,15.36,2.389
+993,3318,Hilton Head Gas Turbine Site,15.358,2.389
+994,2404,Kearny Generating Station,15.347,2.387
+995,1682,Cleary Flood,15.18,2.361
+996,56482,Black Mountain Generating Station,15.055,2.342
+997,55985,Palomar Energy Center,15.049,2.341
+998,2271,McCook Peaking,14.921,2.321
+999,56046,Magnolia Power Project,14.806,2.303
+1000,55700,Mint Farm Generating Station,14.733,2.292
+1001,2848,O H Hutchings,14.648,2.279
+1002,3176,Hunlock Creek Generating LLC,14.609,2.272
+1003,56108,T J Labbe Electric Generating Station,14.141,2.2
+1004,50151,UCC South Charleston Plant,14.113,2.195
+1005,55238,Rockford Energy Center,14.01,2.179
+1006,55478,Lange,13.992,2.176
+1007,54324,Ocean State Power II,13.964,2.172
+1008,56397,Hunlock Unit 4,13.936,2.168
+1009,63335,HO Clarke Generating,13.911,2.164
+1010,55505,Frank Knutson Station,13.783,2.144
+1011,7870,Encogen Generating Station,13.735,2.137
+1012,55011,Whitewater Cogeneration Facility,13.412,2.086
+1013,50243,Bucksport Generation LLC,13.168,2.048
+1014,55936,Rockford II Energy Center,13.076,2.034
+1015,54365,Orange Cogeneration Facility,12.975,2.018
+1016,55818,Frederickson Power LP,12.942,2.013
+1017,2480,Danskammer Generating Station,12.726,1.98
+1018,54271,Saguaro,12.72,1.979
+1019,55482,Goldendale Generating Station,12.646,1.967
+1020,7991,West Campus Cogeneration Facility,12.57,1.955
+1021,66604,Remy Jade Power Station,12.345,1.92
+1022,880006,Vicinity Energy Philadelphia Edison Sta,12.277,1.91
+1023,10751,"Camden Plant Holding, LLC",12.054,1.875
+1024,2322,Clark,11.736,1.826
+1025,2390,Sayreville,11.729,1.824
+1026,8037,Clifton Station,11.728,1.824
+1027,4195,Power Lane Steam Plant,11.48,1.786
+1028,3609,Leon Creek,11.398,1.773
+1029,58478,LEPA Unit No. 1,11.37,1.769
+1030,56480,Marshfield Utilities Combustion Turbine,11.298,1.757
+1031,55972,Cass County Station,11.273,1.754
+1032,50449,Indeck-Silver Springs Energy Center,11.25,1.75
+1033,3116,Tolna,11.129,1.731
+1034,55295,Blythe Energy,10.855,1.689
+1035,3132,Warren,10.786,1.678
+1036,7551,Procter and Gamble Power Plant,10.696,1.664
+1037,2716,W H Weatherspoon,10.351,1.61
+1038,10567,"Ahlstrom Power Windsor Locks, LLC",10.304,1.603
+1039,6741,Rock Lake Station,10.264,1.597
+1040,57703,Cheyenne Prairie Generating Station,10.25,1.594
+1041,880038,"Catlettsburg Refining, LLC",10.139,1.577
+1042,54605,"Pratt & Whitney, East Hartford",10.031,1.56
+1043,56948,Coolidge Generating Station,9.953,1.548
+1044,880030,Ohio Refining Company LLC,9.934,1.545
+1045,762,Ponca,9.869,1.535
+1046,2042,Maple Lake Station,9.739,1.515
+1047,2512,East Hampton Facility,9.701,1.509
+1048,683,Indian River (683),9.667,1.504
+1049,55232,Marshall County,9.644,1.5
+1050,3096,Brunot Island Power Station,9.436,1.468
+1051,7552,Campbell Power Plant,9.408,1.463
+1052,7869,Glenwood Landing Energy Center,9.361,1.456
+1053,3576,Ray Olinger,9.352,1.455
+1054,64383,Braes Bayou Plant,9.247,1.438
+1055,68386,Mountain Peak Power Station,9.21,1.433
+1056,55847,Feather River Energy Center,9.148,1.423
+1057,2176,Glendive Generating Station,9.13,1.42
+1058,56249,NCEMC Anson Plant,8.952,1.393
+1059,3320,Myrtle Beach Gas Turbine Site,8.933,1.39
+1060,60468,Tejas Power Generation Unit 1,8.875,1.381
+1061,6584,Stock Island,8.861,1.378
+1062,880109,Pratt Paper (OH),8.856,1.378
+1063,55558,McKinley Paper and Packaging Company,8.844,1.376
+1064,7844,Minnesota River Station,8.795,1.368
+1065,65373,Brotman Power Station,8.735,1.359
+1066,55522,Sundance Power Plant,8.662,1.347
+1067,55651,Spring Creek Power Plant,8.284,1.289
+1068,10030,Energy Center Dover LLC,8.252,1.284
+1069,3113,Portland,7.973,1.24
+1070,57482,"Sentinel Energy Center, LLC",7.952,1.237
+1071,54476,Sumas Generating Station,7.914,1.231
+1072,54034,Rensselaer Cogen,7.776,1.21
+1073,7887,Terry Bundy Generating Station,7.648,1.19
+1074,10176,MBTA South Boston Power Facility,7.592,1.181
+1075,56041,Malburg Generating Station,7.327,1.14
+1076,7515,McPherson Municipal Power Plant #3,7.256,1.129
+1077,1678,Waters River,7.198,1.12
+1078,57978,Lodi Energy Center,7.136,1.11
+1079,591,Christiana Substation,7.118,1.107
+1080,55253,Crete Energy Park,7.066,1.099
+1081,55395,Crossroads Energy Center (CPU),6.914,1.075
+1082,55477,Neil Simpson II (CT2),6.779,1.054
+1083,52026,Dartmouth Power,6.778,1.054
+1084,55244,Doyle Energy Facility,6.767,1.053
+1085,2861,Niles,6.65,1.034
+1086,2001,New Ulm,6.528,1.015
+1087,302,Cabrillo Power I Encina Power Station,6.49,1.01
+1088,10349,Yuba City Energy Center,6.484,1.009
+1089,10034,"Calpine Gilroy Cogen, LP",6.459,1.005
+1090,7315,Almond Power Plant,6.428,1.0
+1091,50949,Hardee Power Station,6.406,0.996
+1092,7909,Vernon Boulevard,6.369,0.991
+1093,880025,Trainer Refinery,6.335,0.985
+1094,50978,Carr Street Generating Station,6.27,0.975
+1095,58378,Carbon Capture Plant,6.247,0.972
+1096,56298,Roseville Energy Park,6.223,0.968
+1097,2265,Hallam Peaking,6.158,0.958
+1098,7266,Woodland Generation Station,5.993,0.932
+1099,913,Venice,5.935,0.923
+1100,59882,Exelon West Medway II,5.863,0.912
+1101,7928,Osawatomie Generating Station,5.75,0.894
+1102,55026,Dighton,5.735,0.892
+1103,7914,Harlem River Yard,5.73,0.891
+1104,4266,Spencer,5.65,0.879
+1105,7318,Van Sant,5.646,0.878
+1106,50479,"GP Big Island, LLC",5.642,0.878
+1107,2521,West Babylon Facility,5.623,0.875
+1108,7155,Lime Creek,5.534,0.861
+1109,880053,Altivia Services Institute Facility,5.507,0.857
+1110,55207,Valmont Combustion Turbine Facility,5.462,0.85
+1111,2266,Hebron Peaking,5.386,0.838
+1112,1594,Blackstone,5.119,0.796
+1113,4072,Pulliam,5.104,0.794
+1114,50472,Covanta Niagara,4.926,0.766
+1115,7138,Forked River Power,4.863,0.756
+1116,56189,"Waterside Power, LLC",4.592,0.714
+1117,55703,"Valero Refining Company-Tennessee, LLC",4.592,0.714
+1118,55517,"Wallingford Energy, LLC",4.492,0.699
+1119,55836,Island Street Peaking Plant,4.469,0.695
+1120,57027,Canyon Power Plant,4.467,0.695
+1121,7913,Hell Gate,4.435,0.69
+1122,10294,King City Power Plant,4.391,0.683
+1123,118,APS Saguaro Power Plant,4.212,0.655
+1124,6651,Moberly,4.201,0.653
+1125,10621,"Syracuse, LLC",4.095,0.637
+1126,7962,Warren F. Sam Beasley Pwr Station,3.988,0.62
+1127,1131,Streeter Station,3.982,0.619
+1128,2364,Merrimack,3.907,0.608
+1129,7910,23rd and 3rd,3.881,0.604
+1130,2369,White Lake,3.816,0.594
+1131,55365,LaPorte Generating Station,3.814,0.593
+1132,2707,Blewett,3.709,0.577
+1133,55748,Los Esteros Critical Energy Facility,3.64,0.566
+1134,55810,"Gilroy Energy Center, LLC",3.562,0.554
+1135,10619,Allegany Station No. 133,3.491,0.543
+1136,54076,Indeck-Olean Energy Center,3.282,0.511
+1137,1217,Earl F Wisdom,3.27,0.509
+1138,3559,Silas Ray,3.222,0.501
+1139,7967,Lordsburg Generating Station,3.179,0.495
+1140,55969,"Hawkeye Energy Greenport, LLC",3.105,0.483
+1141,61242,Victoria Port Peaking Facility,2.967,0.462
+1142,880089,"INEOS Joliet, LLC",2.965,0.461
+1143,58235,Clayville,2.895,0.45
+1144,6635,Alfred L Pierce Generating Station,2.894,0.45
+1145,50607,Vicinity Energy Philadelphia- Schuylkill,2.862,0.445
+1146,56253,Millcreek Power,2.848,0.443
+1147,50002,Pittsfield Generating,2.838,0.441
+1148,880110,Holston Army Ammunition Plant,2.81,0.437
+1149,66600,Bushy Park Combustion Turbine Facility,2.799,0.435
+1150,56032,Equus  Power I,2.733,0.425
+1151,57555,Pio Pico Energy Center LLC,2.709,0.421
+1152,50368,Cornell University Ithaca Campus,2.695,0.419
+1153,54593,Batavia Energy,2.678,0.417
+1154,597,West Substation,2.598,0.404
+1155,57515,Walnut Creek Energy Park,2.59,0.403
+1156,330,El Segundo,2.585,0.402
+1157,55699,Bayswater Peaking Facility,2.551,0.397
+1158,10620,Carthage Energy,2.531,0.394
+1159,3991,Fitchburg Generating Station,2.435,0.379
+1160,3291,Parr Combustion Turbine Facility,2.425,0.377
+1161,55204,Kinmundy Power Plant,2.412,0.375
+1162,7912,Brentwood,2.386,0.371
+1163,594,Indian River,2.295,0.357
+1164,120,Yucca Power Plant,2.268,0.353
+1165,124,De Moss Petrie Generating Station,2.258,0.351
+1166,399,Harbor Generating Station,2.214,0.344
+1167,422,Glenarm,2.183,0.34
+1168,54694,Yuma Cogeneration Associates,2.148,0.334
+1169,3439,Laredo,2.145,0.334
+1170,55222,Lincoln Generating Facility,2.116,0.329
+1171,57483,Mariposa Energy Project,1.947,0.303
+1172,55296,"Calumet Energy Team, LLC",1.916,0.298
+1173,56569,Niland Gas Turbine Plant,1.873,0.291
+1174,10649,Bear Mountain Limited,1.847,0.287
+1175,55786,Edgewood Energy,1.806,0.281
+1176,58413,Copper Crossing Energy & Research Center,1.752,0.273
+1177,60460,"Chamon Power, LLC",1.609,0.25
+1178,7915,North 1st,1.558,0.242
+1179,57074,Ivanpah 1,1.547,0.241
+1180,8053,Pouch Terminal,1.506,0.234
+1181,56143,Riverside Energy Resource Center,1.483,0.231
+1182,2123,Columbia,1.414,0.22
+1183,63628,Tinker,1.349,0.21
+1184,62548,SJRR Power Peaking Facility,1.348,0.21
+1185,10617,"Beaver Falls, LLC",1.339,0.208
+1186,55496,Goose Creek Power Plant,1.33,0.207
+1187,55542,Larkspur Energy Facility,1.259,0.196
+1188,2434,Howard M Down,1.171,0.182
+1189,350,"Ormond Beach Power, LLC.",1.168,0.182
+1190,56232,Miramar Energy Facility,1.162,0.181
+1191,61966,Victoria Port Power II Peaking Facility,1.124,0.175
+1192,55963,Riverview Energy Center,1.113,0.173
+1193,2241,C W Burdick,1.109,0.173
+1194,592,Delaware City,1.106,0.172
+1195,1586,Framingham Station,1.026,0.16
+1196,2367,Schiller,1.005,0.156
+1197,2048,Sweatt Electric Generating Plant,1.0,0.156
+1198,341,Long Beach Generating Station,0.98,0.152
+1199,57001,El Cajon Energy Center,0.967,0.15
+1200,56629,Waterbury Generation,0.961,0.149
+1201,2679,Freeport Power Plant No. 2,0.941,0.146
+1202,7307,Redding Power Plant,0.914,0.142
+1203,7987,Lake,0.902,0.14
+1204,56914,Orange Grove Project,0.886,0.138
+1205,57267,Marsh Landing Generating Station,0.871,0.135
+1206,7527,Carson Power Plant,0.87,0.135
+1207,2628,Hillburn,0.84,0.131
+1208,57075,Ivanpah 3,0.837,0.13
+1209,7782,Omega JV2 Hamilton,0.788,0.123
+1210,61241,Victoria City Peaking Facility,0.78,0.121
+1211,55541,Indigo Generation Facility,0.774,0.12
+1212,1271,Coffeyville,0.765,0.119
+1213,55512,Cuyamaca Peak Energy,0.746,0.116
+1214,60459,Port Comfort Peaking Facility,0.722,0.112
+1215,562,Middletown,0.712,0.111
+1216,2362,Lost Nation,0.705,0.11
+1217,55627,Goose Haven Energy Center,0.704,0.11
+1218,54749,Goal Line,0.698,0.109
+1219,542,Cos Cob,0.698,0.109
+1220,10823,Deer Island Treatment,0.694,0.108
+1221,10743,Morgantown Energy Facility,0.67,0.104
+1222,55855,Wolfskill Energy Center,0.639,0.099
+1223,55626,Lambie Energy Center,0.609,0.095
+1224,50612,McKittrick Limited,0.578,0.09
+1225,55787,Shoreham Energy,0.554,0.086
+1226,561,Franklin Drive,0.547,0.085
+1227,56639,Midway Peaking,0.539,0.084
+1228,2632,Shoemaker,0.538,0.084
+1229,58284,La Luz Energy Center,0.53,0.082
+1230,10776,E. F. Oxnard Energy Facility,0.528,0.082
+1231,55510,CalPeak Power - Border,0.502,0.078
+1232,54592,Massena Energy Facility,0.487,0.076
+1233,57073,Ivanpah 2,0.486,0.076
+1234,55264,AMP-Ohio Gas Turbines Napoleon,0.441,0.069
+1235,56471,McGrath Generating Station,0.437,0.068
+1236,54768,Live Oak Limited,0.425,0.066
+1237,607,Fredonia Generating Station,0.411,0.064
+1238,55263,AMP-Ohio Gas Turbines Galion,0.407,0.063
+1239,55262,AMP-Ohio Gas Turbines Bowling Green,0.406,0.063
+1240,2250,J Street,0.389,0.061
+1241,55538,"Escondido Energy Center, LLC",0.386,0.06
+1242,10169,Carson Cogeneration Company,0.38,0.059
+1243,56239,Malaga Power,0.372,0.058
+1244,56135,Ripon Generation Station,0.37,0.058
+1245,55544,Klamath Generation Peakers,0.367,0.057
+1246,55625,Creed Energy Center,0.361,0.056
+1247,565,Torrington Terminal,0.339,0.053
+1248,56474,Barre Generating Station,0.335,0.052
+1249,7783,Omega JV2 Bowling Green,0.33,0.051
+1250,10650,Badger Creek Limited,0.33,0.051
+1251,6463,Dayton Avenue Substation,0.318,0.049
+1252,55417,Raccoon Creek Power Plant,0.314,0.049
+1253,1400,Teche Power Station,0.305,0.047
+1254,8016,Factory Gas Turbine,0.298,0.046
+1255,377,Grayson Power Plant,0.29,0.045
+1256,664,J R Kelly,0.277,0.043
+1257,55499,CalPeak Power - Vaca Dixon,0.274,0.043
+1258,56475,Center Generating Station,0.264,0.041
+1259,56473,Mira Loma Generating Station,0.257,0.04
+1260,55540,Chula Vista Energy Center,0.247,0.038
+1261,56472,Grapeland Generating Station,0.232,0.036
+1262,10405,Kingsburg Cogen Facility,0.228,0.035
+1263,55138,Walton Discover Power Facility,0.217,0.034
+1264,58122,"Delano Energy Center, LLC",0.209,0.033
+1265,55807,Henrietta Peaker Plant,0.203,0.032
+1266,540,Branford,0.194,0.03
+1267,55951,Agua Mansa Power,0.194,0.03
+1268,55513,CalPeak Power - Enterprise,0.192,0.03
+1269,60698,Stanton Energy Reliability Center,0.16,0.025
+1270,55698,Hanford Energy Park Peaker,0.156,0.024
+1271,10343,Mt. Carmel Cogeneration,0.133,0.021
+1272,55508,CalPeak Power - Panoche,0.108,0.017
+1273,57564,Algonquin Power Sanger,0.108,0.017
+1274,880031,Corteva Agriscience LLC,0.083,0.013
+1275,10156,"Fresno Cogeneration Partners, LP",0.029,0.005
+1276,113,Cholla,0,0.0
+1277,202,Carl Bailey,0,0.0
+1278,1383,Robert Reid,0,0.0
+1279,1439,Houma,0,0.0
+1280,1866,Wyandotte,0,0.0
+1281,1927,Riverside (1927),0,0.0
+1282,3734,Berlin 5,0,0.0
+1283,3754,Penny Lane Gas Turbine,0,0.0
+1284,3845,Centralia,0,0.0
+1285,6013,Olive,0,0.0
+1286,6288,Healy Power Plant,0,0.0
+1287,6358,Hutchinson - Plant 2,0,0.0
+1288,6824,St. Bonifacius Station,0,0.0
+1289,7449,NCPA Combustion Turbine Project #2,0,0.0
+1290,10788,Chemours Belle Plant,0,0.0
+1291,10803,AG - Energy,0,0.0
+1292,50030,Nelson Industrial Steam Company,0,0.0
+1293,50044,McCracken Power House,0,0.0
+1294,50951,Sunnyside Cogeneration Associates,0,0.0
+1295,55738,Buchanan Units 1 & 2,0,0.0
+1296,55749,Hardin Generating Station,0,0.0
+1297,56015,Walton Bainbridge Power Facility,0,0.0
+1298,56188,Pinelawn Power,0,0.0
+1299,56611,Sandy Creek Energy Station,0,0.0
+1300,60910,NET Power La Porte Station,0,0.0
+1301,880071,Armagh Compressor Station,0,0.0
+1302,880072,Entriken Compressor Station,0,0.0
+1303,880100,Ravenswood Steam Plant,0,0.0
+1304,880102,"AES Puerto Rico, LP",0,0.0

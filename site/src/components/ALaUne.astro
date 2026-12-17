@@ -1,0 +1,119 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
+// https://scoremydatacenter.org · independent data center acceptability-risk score
+//
+// « À LA UNE » — TOUT EN HAUT DE L'ACCUEIL (Franck, 2026-12-17) : la dernière enquête, en
+// grande vignette, pour donner envie de cliquer. Le bouton mène à la VERSION COURTE (faite
+// pour accrocher, elle finit sur l'enquête longue) ; un lien direct mène à l'enquête complète
+// pour qui la veut tout de suite.
+//
+// Retouche Franck (même jour) : plus petite, INCLINÉE comme le tampon WSA — mais vers la
+// DROITE, à l'inverse du tampon, pour qu'on lise deux pièces et pas un doublon — une pièce
+// rapportée, provisoire, la tête de gondole du moment. Le titre n'est plus écrit en clair :
+// l'image le porte déjà en gros ; il reste pour les lecteurs d'écran et les moteurs. Pas de
+// lien « toutes les enquêtes » tant qu'il n'y en a qu'une (le menu y mène déjà).
+//
+// La vignette « vibre » : une petite secousse toutes les 8 s, TROIS fois au plus, puis elle
+// se tait. Une animation sans fin fait publicité et finit par agacer. Elle s'arrête dès qu'on
+// la survole ou qu'on y met le focus, et n'existe pas pour qui a demandé moins d'animations.
+//
+// Lit `content/enquetes.ts`. Une langue sans mots dans `MOTS_ENQUETES` n'affiche rien — pas
+// de bloc vers une page-liste qui n'existe pas dans cette langue.
+import type { LangueDeclaree } from "../content/langues";
+import { MOTS_ENQUETES, LISTE_ENQUETES, enquetesRecentes } from "../content/enquetes";
+
+interface Props { lang: LangueDeclaree; }
+const { lang } = Astro.props;
+const m = MOTS_ENQUETES[lang];
+const liste = LISTE_ENQUETES[lang];
+const e = enquetesRecentes()[0];
+if (!m || !liste || !e) return;
+const cible = e.hrefCourt ?? e.href;
+const autreLangue = e.langue !== lang ? e.langue : undefined;
+---
+
+<section class="section alu-section" aria-label={m.aLaUne}>
+  <div class="section-inner">
+    <article class="alu" data-alu>
+      <a class="alu-image" href={cible} hreflang={autreLangue} tabindex="-1" aria-hidden="true">
+        <img src={e.image} alt="" width="1200" height="630" fetchpriority="high" decoding="async" />
+      </a>
+      <div class="alu-corps">
+        <p class="alu-kicker">
+          {m.aLaUne}
+          {autreLangue && m.enLangue[autreLangue] && <span class="alu-langue">{m.enLangue[autreLangue]}</span>}
+        </p>
+        <h2 class="sr-only">{e.titre[lang] ?? e.titre[e.langue]}</h2>
+        <p class="alu-chapo">{e.chapo[lang] ?? e.chapo[e.langue]}</p>
+        <p class="alu-actions">
+          <a class="alu-bouton" href={cible} hreflang={autreLangue}>{e.appel?.[lang] ?? m.lire}</a>
+          {e.hrefCourt && <a href={e.href} hreflang={autreLangue}>{m.ouComplete}</a>}
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  // Trois secousses, espacées de 8 s, puis plus rien. Aucune si l'appareil demande moins
+  // d'animations, ou dès que le lecteur s'est approché de la vignette.
+  const bloc = document.querySelector<HTMLElement>("[data-alu]");
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (bloc && !reduit) {
+    const image = bloc.querySelector<HTMLElement>(".alu-image");
+    let restantes = 3;
+    const arreter = () => { restantes = 0; clearInterval(minuteur); };
+    const secouer = () => {
+      if (!image || restantes <= 0 || document.hidden) return;
+      restantes -= 1;
+      image.classList.remove("alu-secoue");
+      void image.offsetWidth; // relancer l'animation CSS
+      image.classList.add("alu-secoue");
+      if (restantes <= 0) clearInterval(minuteur);
+    };
+    const minuteur = window.setInterval(secouer, 8000);
+    window.setTimeout(secouer, 2500);
+    bloc.addEventListener("pointerenter", arreter, { once: true });
+    bloc.addEventListener("focusin", arreter, { once: true });
+  }
+</script>
+
+<style>
+  .alu-section { padding-block: clamp(1rem, 2.6vw, 1.8rem) 0.2rem; }
+  .alu {
+    display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 1.1rem;
+    align-items: center; max-width: 690px; padding: 12px; border-radius: 14px; color: #fff;
+    background: radial-gradient(130% 130% at 0% 0%, #16233a 0%, #1e3a5f 100%);
+    box-shadow: 0 18px 40px -26px rgba(14, 22, 38, 0.8);
+    transform: rotate(1.2deg); transition: transform 0.2s ease;
+  }
+  .alu:hover, .alu:focus-within { transform: rotate(0); }
+  @media (max-width: 640px) { .alu { grid-template-columns: 1fr; transform: rotate(0.6deg); } }
+  @media (prefers-reduced-motion: reduce) { .alu { transition: none; } }
+  .alu-image { display: block; border-radius: 10px; transform-origin: 50% 60%; }
+  .alu-image img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .alu-secoue { animation: alu-secousse 0.7s ease-in-out; }
+  @keyframes alu-secousse {
+    0%, 100% { transform: rotate(0) scale(1); }
+    15% { transform: rotate(-1.6deg) scale(1.03); }
+    35% { transform: rotate(1.4deg) scale(1.03); }
+    55% { transform: rotate(-0.9deg) scale(1.02); }
+    75% { transform: rotate(0.5deg) scale(1.01); }
+  }
+  @media (prefers-reduced-motion: reduce) { .alu-secoue { animation: none; } }
+  .alu-kicker {
+    display: flex; gap: 8px; align-items: baseline; margin: 0 0 0.4rem;
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+    text-transform: uppercase; font-weight: 700; color: #8ac14b;
+  }
+  .alu-langue { padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,0.14); color: #fff; }
+  .alu-chapo { margin: 0 0 0.8rem; color: rgba(255,255,255,0.9); line-height: 1.45; font-size: 0.95rem; }
+  .alu-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; margin: 0; }
+  .alu-bouton {
+    display: inline-block; padding: 0.55rem 0.95rem; border-radius: 9px;
+    background: #af3024; color: #fff; font-weight: 800; text-decoration: none; font-size: 0.95rem;
+  }
+  .alu-bouton:hover { background: #c13a2d; }
+  .alu-actions a:not(.alu-bouton) { color: rgba(255,255,255,0.84); font-size: 0.86rem; }
+</style>

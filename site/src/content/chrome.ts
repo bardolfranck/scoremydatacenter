@@ -54,6 +54,7 @@ const FR = {
     { heading: "Ressources", links: [
       { label: "Méthodologie", href: "/fr/methodologie/" },
       { label: "Modèle ouvert", href: "/fr/#open" },
+      { label: "Enquêtes", href: "/fr/enquetes/" },
       { label: "Rapports", href: "/fr/bibliotheque/" },
       { label: "API développeurs", href: "/fr/developpeurs/" },
       { label: "FAQ", href: "/fr/#faq" },
@@ -120,6 +121,7 @@ const EN: typeof FR = {
     { heading: "Resources", links: [
       { label: "Methodology", href: "/methodology/" },
       { label: "Open model", href: "/#open" },
+      { label: "Investigations", href: "/investigations/" },
       { label: "Reports", href: "/intelligence/" },
       { label: "Developer API", href: "/developers/" },
       { label: "FAQ", href: "/#faq" },

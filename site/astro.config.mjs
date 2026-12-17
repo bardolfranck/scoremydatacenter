@@ -39,6 +39,13 @@ export default defineConfig({
   // during reviews; nobody here uses it. Dev-only — production never has it.
   devToolbar: { enabled: false },
   integrations: [sitemap({
+    // Les enquêtes sont des documents autonomes servis depuis public/ : Astro ne les voit pas
+    // comme des pages, il faut donc les déclarer pour qu'elles entrent au sitemap.
+    customPages: [
+      'https://scoremydatacenter.org/fr/enquetes/colossus-2/',
+      'https://scoremydatacenter.org/fr/enquetes/colossus-2/en-bref/',
+      'https://scoremydatacenter.org/fr/enquetes/colossus-2/annexes/',
+    ],
     serialize(item) {
       // Le portrait lit le MÊME artefact que la fiche : il bouge quand elle bouge, donc il
       // porte la même date. Sans ce `(?:tech\/)?` (hier `portrait\/`), une des deux pages partait sans

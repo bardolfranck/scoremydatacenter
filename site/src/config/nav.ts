@@ -70,11 +70,13 @@ export const FR_NAV: NavNode[] = [
   // changer la page ni son adresse canonique. À retirer quand ces caches auront expiré.
   { href: "/fr/comparer/?v=2", label: "Comparer" },
   { href: "/fr/actu/", label: "Actu" },
-  { label: "Rapports", children: [
-    { href: "/fr/rapports/france/", label: "Rapport — La France" },
-    { href: "/fr/rapports/big-tech/", label: "Rapport Big Tech-AI" },
-    { href: "/fr/rapports/banques/", label: "Rapport — Les banques" },
-    { href: "/fr/bibliotheque/", label: "Tous les rapports" },
+  // « Publications » (Franck 2026-12-17) : DEUX entrées fixes, deux pages-listes. Une enquête
+  // ou un rapport de plus s'ajoute à sa page, jamais au menu — quatre langues à rouvrir à
+  // chaque parution, c'est comme ça qu'un menu se désynchronise. Les rapports gardent
+  // l'adresse /fr/bibliotheque/ : liens déjà partagés et référencement.
+  { label: "Publications", children: [
+    { href: "/fr/enquetes/", label: "Enquêtes" },
+    { href: "/fr/bibliotheque/", label: "Rapports" },
   ]},
   { label: "L'observatoire", children: [
     { href: "/fr/qui-sommes-nous/", label: "Qui sommes-nous ?" },
@@ -109,11 +111,11 @@ export const EN_NAV: NavNode[] = [
   // Remise au menu le 2026-10-16 avec le retour du comparateur en production — voir FR.
   { href: "/compare/", label: "Compare" },
   { href: "/news/", label: "News" },
-  { label: "Reports", children: [
-    { href: "/reports/france/", label: "France report" },
-    { href: "/reports/big-tech/", label: "Big Tech-AI report" },
-    { href: "/reports/banks/", label: "The banks report" },
-    { href: "/intelligence/", label: "All reports" },
+  // Same two fixed entries as FR. The investigations are written in French for now: the
+  // English list page says so on each card rather than pretending to a translation.
+  { label: "Publications", children: [
+    { href: "/investigations/", label: "Investigations" },
+    { href: "/intelligence/", label: "Reports" },
   ]},
   { label: "Observatory", children: [
     { href: "/who-we-are/", label: "Who we are" },

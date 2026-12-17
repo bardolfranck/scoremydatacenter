@@ -104,6 +104,9 @@ export const FAMILLES: FamilleDeRoutes[] = [
   { id: "actu", chemins: { en: "/news/", fr: "/fr/actu/" } },
   { id: "bibliotheque", chemins: {
     en: "/intelligence/", fr: "/fr/bibliotheque/", nl: "/nl/bibliotheek/", de: "/de/bibliothek/" } },
+  // Les enquêtes (2026-12-17) : la page-liste existe en français et en anglais ; les enquêtes
+  // elles-mêmes sont des documents autonomes servis depuis `public/fr/enquetes/`, en français.
+  { id: "enquetes", chemins: { en: "/investigations/", fr: "/fr/enquetes/" } },
   { id: "developpeurs", chemins: {
     en: "/developers/", fr: "/fr/developpeurs/" } },
   { id: "cle", chemins: {
