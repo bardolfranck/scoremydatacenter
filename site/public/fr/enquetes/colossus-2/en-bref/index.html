@@ -186,7 +186,7 @@ async function copyText(value,label){try{await navigator.clipboard.writeText(val
 function alertNotice(label){const t=document.createElement('div');t.textContent=label;t.style='position:fixed;bottom:15px;left:5%;max-width:90%;padding:12px;background:#102a43;color:white;border-radius:6px';document.body.append(t);setTimeout(()=>t.remove(),3000)}
 document.querySelector('#copy').onclick=()=>copyText(document.querySelector('#quote').textContent+(url?' '+url:''),'Citation copiée');
 
-const SMDC_URL=live?location.origin+location.pathname:'https://scoremydatacenter.org/fr/enquetes/colossus-2/';
+const SMDC_URL=live?location.origin+location.pathname:'https://scoremydatacenter.org/fr/enquetes/colossus-2/en-bref/';
 const SMDC_TXT='Près de 3 fois Paris pour les NOx ? À 13 h 30, ScoreMyDataCenter estime les rejets des turbines de Colossus 2 à 1,3 t/h (0,3 à 2,3), contre 0,48 t/h en moyenne sur 24 h à Paris en 2022. Découvrez la carte.';
 const encU=encodeURIComponent, icoP=(p,r)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"${r?' fill-rule="evenodd"':''}/></svg>`;
 const ICOS={mail:'M3 5h18v14H3zM4.5 6.5 12 12l7.5-5.5v1.8L12 13.8 4.5 8.3z',lien:'M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.2 4.2l-2 2-1.4-1.4 2-2a1 1 0 1 0-1.4-1.4l-3.5 3.5a1 1 0 0 1-1.4 0zM13.4 10.6a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.2-4.2l2-2 1.4 1.4-2 2a1 1 0 1 0 1.4 1.4l3.5-3.5a1 1 0 0 1 1.4 0z',part:'M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z'};

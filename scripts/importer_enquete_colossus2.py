@@ -41,14 +41,13 @@ MEDIA = {
     "Enquete-V2/animation.mp4": "animation.mp4",
     "Enquete-V2/carte.png": "carte.png",
     "Enquete-V2/chronologie.png": "chronologie.png",
-    "Enquete-V2/partage.png": "partage.png",
     "Enquete-V2/emissions.csv": "emissions.csv",
     "Enquete-V2/epa.csv": "epa.csv",
     "Enquete-V2/population.csv": "population.csv",
     # La carte de partage à la charte (2026-12-17) : l'og:image des trois pages.
     "teaser-V3/colossus-2-partage-charte.jpg": "colossus-2-partage-charte.jpg",
 }
-PARTAGE = {"partage.png", "colossus-2-partage-charte.jpg"}
+PARTAGE = {"colossus-2-partage-charte.jpg"}
 MEDIA_CITE = re.compile(r"/fr/enquetes/colossus-2/media/([^\"'#?) ]+)")
 PLAFOND_PARTAGE = 300 * 1024
 
