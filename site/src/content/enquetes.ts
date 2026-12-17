@@ -54,7 +54,9 @@ export interface MotsEnquetes {
   description: string;
   tagline: string;
   heading: string;
-  lead: string;
+  /** Introduction, en trois morceaux : le terme du milieu porte une infobulle (Franck,
+   *  2026-12-17). Le lien vers la FAQ OSINT viendra avec ses deux entrées. */
+  lead: { avant: string; terme: string; bulle: string; apres: string };
   lire: string;
   court: string;
   /** Étiquette posée sur une enquête écrite dans une autre langue que la page. */
@@ -77,8 +79,12 @@ export const MOTS_ENQUETES: Partial<Record<LangueDeclaree, MotsEnquetes>> = {
       "OSINT data center : les enquêtes de ScoreMyDataCenter appliquent l’OSINT environnemental (ECOSINT) aux data centers, à partir de registres publics et d’images satellite. Colossus 2, l’usine d’IA d’Elon Musk près de Memphis, vue depuis l’espace.",
     tagline: "Observatoire indépendant",
     heading: "Les enquêtes",
-    lead:
-      "Une enquête part d’un site et d’une question, et va chercher la réponse dans des données ouvertes. Chacune publie ses sources, sa méthode et ses données brutes en annexe.",
+    lead: {
+      avant: "Une enquête d’",
+      terme: "OSINT environnemental",
+      bulle: "Renseignement en sources ouvertes : uniquement des informations publiques (registres officiels, images satellite, données de l’État).",
+      apres: " part d’un site et d’une question, et va chercher la réponse dans des données ouvertes. Chacune publie ses sources, sa méthode et ses données brutes en annexe.",
+    },
     lire: "Lire l’enquête →",
     court: "La version courte",
     enLangue: {},
@@ -94,8 +100,12 @@ export const MOTS_ENQUETES: Partial<Record<LangueDeclaree, MotsEnquetes>> = {
       "Data center OSINT: ScoreMyDataCenter investigations apply environmental OSINT (ECOSINT) to data centers, from public registers and satellite imagery. Colossus 2, Elon Musk’s AI factory near Memphis, seen from space (in French).",
     tagline: "Independent observatory",
     heading: "Investigations",
-    lead:
-      "An investigation starts from one site and one question, and looks for the answer in open data. Each one publishes its sources, its method and its raw data in an appendix.",
+    lead: {
+      avant: "An ",
+      terme: "environmental OSINT",
+      bulle: "Open-source intelligence: public information only (official registers, satellite imagery, government data).",
+      apres: " investigation starts from one site and one question, and looks for the answer in open data. Each one publishes its sources, its method and its raw data in an appendix.",
+    },
     lire: "Read the investigation →",
     court: "The short version",
     enLangue: { fr: "In French" },
