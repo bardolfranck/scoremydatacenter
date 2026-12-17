@@ -8,7 +8,8 @@
 // pour accrocher, elle finit sur l'enquête longue) ; un lien direct mène à l'enquête complète
 // pour qui la veut tout de suite.
 //
-// Retouche Franck (même jour) : plus petite, INCLINÉE comme le tampon WSA — une pièce
+// Retouche Franck (même jour) : plus petite, INCLINÉE comme le tampon WSA — mais vers la
+// DROITE, à l'inverse du tampon, pour qu'on lise deux pièces et pas un doublon — une pièce
 // rapportée, provisoire, la tête de gondole du moment. Le titre n'est plus écrit en clair :
 // l'image le porte déjà en gros ; il reste pour les lecteurs d'écran et les moteurs. Pas de
 // lien « toutes les enquêtes » tant qu'il n'y en a qu'une (le menu y mène déjà).
@@ -85,10 +86,10 @@ const autreLangue = e.langue !== lang ? e.langue : undefined;
     align-items: center; max-width: 690px; padding: 12px; border-radius: 14px; color: #fff;
     background: radial-gradient(130% 130% at 0% 0%, #16233a 0%, #1e3a5f 100%);
     box-shadow: 0 18px 40px -26px rgba(14, 22, 38, 0.8);
-    transform: rotate(-1.2deg); transition: transform 0.2s ease;
+    transform: rotate(1.2deg); transition: transform 0.2s ease;
   }
   .alu:hover, .alu:focus-within { transform: rotate(0); }
-  @media (max-width: 640px) { .alu { grid-template-columns: 1fr; transform: rotate(-0.6deg); } }
+  @media (max-width: 640px) { .alu { grid-template-columns: 1fr; transform: rotate(0.6deg); } }
   @media (prefers-reduced-motion: reduce) { .alu { transition: none; } }
   .alu-image { display: block; border-radius: 10px; transform-origin: 50% 60%; }
   .alu-image img { display: block; width: 100%; height: auto; border-radius: 10px; }
