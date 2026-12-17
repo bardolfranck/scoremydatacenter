@@ -30,7 +30,7 @@ import SatelliteWall from "./SatelliteWall.astro";
 import ProjectsStrip from "./ProjectsStrip.astro";
 import ActuStrip from "./ActuStrip.astro";
 import ALaUne from "./ALaUne.astro";
-import CountryRing from "./CountryRing.astro";
+import BandeSatellitePays from "./BandeSatellitePays.astro";
 import { COUNTRY_NAMES, countryFlag } from "../config/indices";
 import { fmtPct } from "../config/stats";
 import { etiquetteDoc } from "../content/documentation";
@@ -242,7 +242,9 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
     </div>
     <aside class="hero-corpus hero-ring-aside" aria-label={t.corpus.aria}>
       <p class="corpus-label">{t.corpus.label}</p>
-      <CountryRing countries={ringCountries} lang={lang} />
+      {/* L'anneau de drapeaux est remplacé par une bande de vraies vignettes satellite, un site
+          par pays, grand drapeau et note (Franck 2026-12-17). Choix des sites : le moteur. */}
+      <BandeSatellitePays lang={lang} dcById={dcById} nPays={nCountries} pays={ringCountries} />
       <div class="corpus-stats corpus-strip">
         {heroStrip.map((stat) => (
           <div class="stat">
