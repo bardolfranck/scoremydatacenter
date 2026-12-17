@@ -53,6 +53,9 @@ MEDIA = {
     "Enquete-V2/animation.mp4": "animation.mp4",
     "Enquete-V2/carte.png": "carte.png",
     "Enquete-V2/chronologie.png": "chronologie.png",
+    # Leurs versions anglaises (Franck 2026-12-17), citées par les annexes EN.
+    "Enquete-V2/carte-en.png": "carte-en.png",
+    "Enquete-V2/chronologie-en.png": "chronologie-en.png",
     "Enquete-V2/emissions.csv": "emissions.csv",
     "Enquete-V2/epa.csv": "epa.csv",
     "Enquete-V2/population.csv": "population.csv",
