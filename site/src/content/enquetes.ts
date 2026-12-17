@@ -57,6 +57,8 @@ export interface MotsEnquetes {
   /** Introduction, en trois morceaux : le terme du milieu porte une infobulle (Franck,
    *  2026-12-17). Le lien vers la FAQ OSINT viendra avec ses deux entrées. */
   lead: { avant: string; terme: string; bulle: string; apres: string };
+  /** Lien vers l'entrée de FAQ qui définit le terme (Franck 2026-12-17). */
+  faq: { texte: string; href: string };
   lire: string;
   court: string;
   /** Étiquette posée sur une enquête écrite dans une autre langue que la page. */
@@ -85,6 +87,7 @@ export const MOTS_ENQUETES: Partial<Record<LangueDeclaree, MotsEnquetes>> = {
       bulle: "Renseignement en sources ouvertes : uniquement des informations publiques (registres officiels, images satellite, données de l’État).",
       apres: " part d’un site et d’une question, et va chercher la réponse dans des données ouvertes. Chacune publie ses sources, sa méthode et ses données brutes en annexe.",
     },
+    faq: { texte: "Qu’est-ce que l’OSINT environnemental ? →", href: "/fr/#faq-osint" },
     lire: "Lire l’enquête →",
     court: "La version courte",
     enLangue: {},
@@ -106,6 +109,7 @@ export const MOTS_ENQUETES: Partial<Record<LangueDeclaree, MotsEnquetes>> = {
       bulle: "Open-source intelligence: public information only (official registers, satellite imagery, government data).",
       apres: " investigation starts from one site and one question, and looks for the answer in open data. Each one publishes its sources, its method and its raw data in an appendix.",
     },
+    faq: { texte: "What is environmental OSINT? →", href: "/#faq-osint" },
     lire: "Read the investigation →",
     court: "The short version",
     enLangue: { fr: "In French" },

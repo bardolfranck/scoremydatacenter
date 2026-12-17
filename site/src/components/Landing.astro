@@ -603,7 +603,7 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
       </div>
       <div class="faq-list">
         {t.faq.map((item: any) => (
-          <details>
+          <details id={item.id}>
             <summary><span class="faq-q" set:html={item.q}></span></summary>
             <p set:html={item.a}></p>
           </details>
@@ -633,6 +633,17 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
 </Base>
 
 <script>
+  // Une ancre vers une entrée de FAQ (#faq-osint, depuis l'infobulle de la page Enquêtes)
+  // ouvre la question visée : un <details> ciblé resterait fermé.
+  const ouvrirFaq = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id ? document.getElementById(id) : null;
+    if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView({ block: "start" }); }
+  };
+  // Après le chargement complet : les images au-dessus décaleraient la cible.
+  if (document.readyState === "complete") ouvrirFaq(); else window.addEventListener("load", ouvrirFaq, { once: true });
+  window.addEventListener("hashchange", ouvrirFaq);
+
   // Count-up band (brief 2026-07-12 · motion is the data, not dressing): one pass on
   // scroll-in, 0→published value, ease-out cubes, ~160ms stagger. The HTML already
   // holds the final figures — this only replays them; reduced-motion never touches it.
