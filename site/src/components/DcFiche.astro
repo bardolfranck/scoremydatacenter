@@ -31,6 +31,7 @@ import DocumentsActeurs from "./DocumentsActeurs.astro";
 import DocumentsTiers from "./DocumentsTiers.astro";
 import Actualites from "./Actualites.astro";
 import EtatEnDirect from "./EtatEnDirect.astro";
+import RisquesSite from "./RisquesSite.astro";
 import LettresEnPastille from "./LettresEnPastille.astro";
 import { ESG, ESRS_PAR_PILIER } from "../content/esg";
 import methodologyData from "../../public/data/methodology.json";
@@ -1056,6 +1057,11 @@ const seoDesc = seoLead
       {/* « État en direct (exploitant) » (Franck 2026-12-14) : la page d'état publique de
           l'exploitant, quand le bâtiment y figure au code exact. Hors note, comme l'actualité. */}
       <EtatEnDirect live={dc.project_status === "operational" ? (dc as any).operator_live : null} lang={lang} />
+
+      {/* « Risques » (GO d'affichage Franck 2026-12-17) : ce que le site subit (Géorisques à
+          l'adresse) et ce qu'il fait porter (registre ICPE). Hors note ; valeurs sous 🔒 ;
+          libellés de la donnée mot pour mot ; seulement dans la langue de la donnée. */}
+      <RisquesSite risques={(dc as any).risques} lang={lang} />
 
       {/* Lecture ESG — une correspondance THÉMATIQUE, hors note, après le dossier et avant
           le tableau des indicateurs (même place que tout ce qui se lit À CÔTÉ de la note). */}

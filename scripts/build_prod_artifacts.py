@@ -819,6 +819,37 @@ def patch_operator_live() -> int:
     return patched
 
 
+def patch_risques() -> int:
+    """Bloc « Risques » (GO d'affichage Franck 2026-12-17, spec agent-RD) : une fiche FR présente
+    dans calibration/risques/fr-risques.json (data-pipeline-FR, champs PUBLICS seuls) reçoit
+    `risques` — ce que le site SUBIT (aléas Géorisques à l'adresse), ce qu'il fait PORTER
+    (registre ICPE), la phrase de portrait éventuelle, la position, les sources et la date.
+    INFORMATIONNEL, poids 0, jamais noté. Les libellés sont ceux de la donnée, mot pour mot :
+    le front ne les réécrit pas. FR seulement (`langue`) : une autre langue ne les affiche pas
+    tant que Franck n'a pas décidé de leur traduction. Absente du fichier → rien. Pas de
+    fichier → rien."""
+    sidecar = CAL / "risques" / "fr-risques.json"
+    from engine.core import write_json
+    data = json.loads(sidecar.read_text()) if sidecar.is_file() else {}
+    sites = data.get("sites") or {}
+    commun = {"langue": "fr", "sources": data.get("sources") or [],
+              "mention_porte": data.get("mention_porte"), "mention_note": data.get("mention_note")}
+    patched = 0
+    for f in sorted((ARTIFACTS_DIR / "dc").glob("*.json")):
+        d = json.loads(f.read_text())
+        v = sites.get(d["id"])
+        if d.get("country") != "FR" or not v:
+            if d.pop("risques", None) is not None:
+                write_json(f, d)
+            continue
+        d["risques"] = {**commun, "lu_le": v.get("lu_le") or data.get("lu_le"),
+                        **{k: v.get(k) for k in ("portrait", "subi", "catnat", "porte",
+                                                 "position", "rapport_public")}}
+        write_json(f, d)
+        patched += 1
+    return patched
+
+
 def main() -> int:
     if not (CAL / "datacenters").is_dir():
         raise SystemExit(f"newsroom calibration not found at {CAL} — clone smdc-newsroom or set NEWSROOM_CAL")
@@ -878,6 +909,8 @@ def main() -> int:
           if checked else "prod-artifacts: status_check skipped (no status-proof sidecar — run make status-proof)")
     live = patch_operator_live()
     print(f"prod-artifacts: operator_live on {live} fiches (liste en direct de l'exploitant)")
+    risques = patch_risques()
+    print(f"prod-artifacts: risques on {risques} fiches FR (Géorisques + registre ICPE, hors note)")
     patched = patch_satellite_images()
     if patched:
         print(f"prod-artifacts: satellite_image patched on {patched} fiches (media env configured)")

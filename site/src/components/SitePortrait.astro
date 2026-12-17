@@ -56,6 +56,8 @@ interface Props {
   altLabel: string;
 }
 const { dc, lang, t, nav, altHref, altLabel } = Astro.props as Props;
+// Phrase « Risques » (Franck 2026-12-17) : posée par patch_risques, servie dans la langue de la donnée.
+const risquePortrait: string | null = (dc as any).risques?.langue === lang ? ((dc as any).risques?.portrait || null) : null;
 const cm = COMMUN[lang];
 // 🔴 LE REPLI DE LANGUE DE LA DONNÉE, DÉCLARÉ. Ces objets viennent du PIPELINE, pas des
 // tables du site : il les émet en `fr`/`en`. Le ternaire d'avant (`lang === "fr" ? o.fr :
@@ -387,6 +389,9 @@ const seoTitle = [
         </div>
       </div>
     </div>
+    {/* Bloc « Risques » (Franck 2026-12-17) : UNE phrase, seulement si la donnée l'écrit (inondation
+        à l'adresse), dans la langue de la donnée. Jamais le porté, jamais « non évaluable ». */}
+    {risquePortrait && <p class="pt-risque"><span class="pt-risque-ico" aria-hidden="true">!</span>{risquePortrait}</p>}
     <p class="pt-note">{t.healthDisclaimer}</p>
 
     <div class="pt-two">
@@ -603,6 +608,8 @@ const seoTitle = [
   .pt-rule { display: block; font-size: .68rem; color: var(--muted, #8b98a8); margin-top: .15rem; }
 
   .pt-note { font-size: .78rem; color: var(--muted, #78879a); margin: .4rem 0 0; }
+  .pt-risque { display: flex; align-items: center; gap: .6rem; margin: .9rem 0 0; font-size: .95rem; }
+  .pt-risque-ico { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fbefe8; color: #b4532a; font-weight: 700; }
   .pt-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
   .pt-unknown { margin: 0; padding-left: 1.1rem; }
 
