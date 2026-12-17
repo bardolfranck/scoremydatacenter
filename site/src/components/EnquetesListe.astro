@@ -9,7 +9,7 @@ import Base from "../layouts/Base.astro";
 import FeedbackBand from "./FeedbackBand.astro";
 import type { NavNode } from "../config/nav";
 import type { LangueDeclaree } from "../content/langues";
-import { MOTS_ENQUETES, enquetesRecentes } from "../content/enquetes";
+import { MOTS_ENQUETES, enquetesRecentes, versionCourte } from "../content/enquetes";
 
 interface Props { lang: LangueDeclaree; nav: NavNode[]; }
 const { lang, nav } = Astro.props;
@@ -25,7 +25,7 @@ const site = "https://scoremydatacenter.org";
   description={m.description}
   tagline={m.tagline}
   nav={nav}
-  ogImage={`${site}${enquetes[0].image}`}
+  ogImage={`${site}${enquetes[0].image[lang] ?? enquetes[0].image[enquetes[0].langue]}`}
 >
   <header class="lib-masthead">
     <h1 class="lib-title">{m.heading}</h1>
@@ -39,7 +39,7 @@ const site = "https://scoremydatacenter.org";
     {enquetes.map((e) => (
       <article class="enq-carte">
         <a class="enq-image" href={e.href} tabindex="-1" aria-hidden="true">
-          <img src={e.image} alt="" width="1200" height="630" loading="lazy" decoding="async" />
+          <img src={e.vignette[lang] ?? e.vignette[e.langue]} alt="" width="600" height="630" loading="lazy" decoding="async" />
         </a>
         <div class="enq-corps">
           <p class="enq-meta">
@@ -54,7 +54,7 @@ const site = "https://scoremydatacenter.org";
           <p class="enq-chapo">{e.chapo[lang] ?? e.chapo[e.langue]}</p>
           <p class="enq-actions">
             <a class="enq-lire" href={e.href}>{m.lire}</a>
-            {e.hrefCourt && <a class="enq-court" href={e.hrefCourt}>{m.court}</a>}
+            {versionCourte(e, lang) && <a class="enq-court" href={versionCourte(e, lang)!.href}>{m.court}</a>}
           </p>
         </div>
       </article>

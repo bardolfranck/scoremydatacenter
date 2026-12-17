@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Franck Bardol and contributors — ScoreMyDataCenter
 # https://scoremydatacenter.org · independent data center acceptability-risk score
-"""Importe l'enquête Colossus 2 (fichiers chartés) dans `site/public/fr/enquetes/colossus-2/`.
+"""Importe l'enquête Colossus 2 (fichiers chartés) dans `site/public/fr/enquetes/colossus-2/`
+et sa version courte anglaise dans `site/public/investigations/colossus-2/`.
 
 Les trois pages sont des documents AUTONOMES, écrits et relus hors du dépôt (agent rapports,
 BAT de Franck le 2026-12-17). On les sert tels quels, à trois retouches près, toutes
@@ -11,6 +12,11 @@ mécaniques et vérifiées ici :
    site (`/fonts/`). Aucune requête vers un tiers : c'est la règle A-09 du site entier.
 2. Adresse canonique ajoutée si la page n'en porte pas.
 3. Images de partage compressées sous 300 Ko (aperçus WhatsApp), avec pngquant.
+
+4. Version anglaise : les liens du pied de page vers les pages FRANÇAISES du site
+   (accueil, contact, presse, qui sommes-nous) sont remappés vers leurs équivalents
+   anglais (Franck 2026-12-17). Seul le lien vers l'enquête complète, annoncée « in
+   French », reste en français.
 
 Et deux refus : une page sans la mention Copernicus exacte, ou qui dit encore « à paraître »,
 n'est pas importée. Relancer après chaque nouvelle version des fichiers :
@@ -28,14 +34,17 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-CIBLE = REPO_ROOT / "site" / "public" / "fr" / "enquetes" / "colossus-2"
+PUBLIC = REPO_ROOT / "site" / "public"
+CIBLE = PUBLIC / "fr" / "enquetes" / "colossus-2"
 SITE = "https://scoremydatacenter.org"
 
-# fichier source (relatif au dossier source) → chemin servi (relatif à CIBLE)
+# fichier source (relatif au dossier source) → (chemin servi relatif à site/public, langue)
 PAGES = {
-    "Enquete-V2/enquete-charte-SMDC.html": "index.html",
-    "Enquete-V2/annexes-charte-SMDC.html": "annexes/index.html",
-    "teaser-V3/teaser-colossus-2-charte-SMDC.html": "en-bref/index.html",
+    "Enquete-V2/enquete-charte-SMDC.html": ("fr/enquetes/colossus-2/index.html", "fr"),
+    "Enquete-V2/annexes-charte-SMDC.html": ("fr/enquetes/colossus-2/annexes/index.html", "fr"),
+    "teaser-V3/teaser-colossus-2-charte-SMDC.html": ("fr/enquetes/colossus-2/en-bref/index.html", "fr"),
+    # Version courte anglaise (Franck 2026-12-17) : traduite de la version courte FR en ligne.
+    "teaser-V3/teaser-colossus-2-charte-SMDC-EN.html": ("investigations/colossus-2/index.html", "en"),
 }
 MEDIA = {
     "Enquete-V2/animation.mp4": "animation.mp4",
@@ -46,12 +55,39 @@ MEDIA = {
     "Enquete-V2/population.csv": "population.csv",
     # La carte de partage à la charte (2026-12-17) : l'og:image des trois pages.
     "teaser-V3/colossus-2-partage-charte.jpg": "colossus-2-partage-charte.jpg",
+    # Sa version anglaise (Franck 2026-12-17) : l'og:image de /investigations/colossus-2/.
+    "teaser-V3/colossus-2-share-charte.jpg": "colossus-2-share-charte.jpg",
 }
-PARTAGE = {"colossus-2-partage-charte.jpg"}
+PARTAGE = {"colossus-2-partage-charte.jpg", "colossus-2-share-charte.jpg"}
+# Vignettes de la page Enquêtes (Franck 2026-12-17 : « le titre figure 2 fois »). La carte de
+# partage PORTE le titre en image ; posée à côté du titre de la carte, il se lisait deux fois.
+# La vignette est sa moitié droite — la carte seule, sans texte —, une par langue.
+VIGNETTES = {
+    "colossus-2-partage-charte.jpg": "colossus-2-vignette-fr.jpg",
+    "colossus-2-share-charte.jpg": "colossus-2-vignette-en.jpg",
+}
 MEDIA_CITE = re.compile(r"/fr/enquetes/colossus-2/media/([^\"'#?) ]+)")
 PLAFOND_PARTAGE = 300 * 1024
 
-COPERNICUS = "Contient des données Copernicus Sentinel modifiées"
+# Ce que chaque page doit porter (la mention Copernicus de SA langue) et ne plus dire. Ce ne
+# sont pas des champs servis par langue : deux pages, deux contrôles.
+COPERNICUS_FR = "Contient des données Copernicus Sentinel modifiées"
+COPERNICUS_EN = "Contains modified Copernicus Sentinel data"
+A_PARAITRE_FR = ("à paraître",)
+A_PARAITRE_EN = ("à paraître", "forthcoming", "coming soon")
+
+
+def exigences(langue: str) -> tuple[str, tuple[str, ...]]:
+    if langue == "en":
+        return COPERNICUS_EN, A_PARAITRE_EN
+    return COPERNICUS_FR, A_PARAITRE_FR
+# Pied de page de la version anglaise : page française → son équivalent anglais.
+LIENS_EN = {
+    f'"{SITE}/fr/contact/"': f'"{SITE}/contact/"',
+    f'"{SITE}/fr/presse/"': f'"{SITE}/press/"',
+    f'"{SITE}/fr/qui-sommes-nous/"': f'"{SITE}/who-we-are/"',
+    f'"{SITE}/fr/"': f'"{SITE}/"',
+}
 GOOGLE_FONTS = re.compile(
     r'[ \t]*<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?', re.I)
 POLICES = """<style>
@@ -61,17 +97,27 @@ POLICES = """<style>
 """
 
 
-def retoucher(html: str, servi: str) -> str:
-    if COPERNICUS not in html:
+def retoucher(html: str, servi: str, langue: str = "fr") -> str:
+    copernicus, a_paraitre = exigences(langue)
+    if copernicus not in html:
         raise SystemExit(f"{servi} : mention Copernicus absente — import refusé")
-    if "à paraître" in html:
-        raise SystemExit(f"{servi} : « à paraître » encore présent — import refusé")
+    for mot in a_paraitre:
+        if mot in html.lower():
+            raise SystemExit(f"{servi} : « {mot} » encore présent — import refusé")
+    if langue == "en":
+        if f'<html lang="en"' not in html:
+            raise SystemExit(f"{servi} : la page anglaise ne déclare pas lang=\"en\"")
+        for fr, en in LIENS_EN.items():
+            html = html.replace(fr, en)
+        restants = re.findall(rf'"{re.escape(SITE)}/fr/(?!enquetes/colossus-2/)[^"]*"', html)
+        if restants:
+            raise SystemExit(f"{servi} : lien vers une page française restant : {restants}")
     if not GOOGLE_FONTS.search(html):
         raise SystemExit(f"{servi} : lien Google Fonts introuvable — la page a changé, relire")
     html = GOOGLE_FONTS.sub("", html)
     html = html.replace("</head>", POLICES + "</head>", 1)
     if 'rel="canonical"' not in html:
-        url = f"{SITE}/fr/enquetes/colossus-2/" + servi.removesuffix("index.html")
+        url = f"{SITE}/" + servi.removesuffix("index.html")
         html = html.replace("</title>", f'</title>\n<link rel="canonical" href="{url}">', 1)
     servis = set(MEDIA.values())
     manquants = sorted(set(MEDIA_CITE.findall(html)) - servis)
@@ -94,6 +140,14 @@ def compresser(png: Path) -> None:
         raise SystemExit(f"{png.name} : {taille // 1024} Ko après compression (> 300 Ko)")
 
 
+def vignette(carte: Path, dest: Path) -> None:
+    from PIL import Image
+    with Image.open(carte) as im:
+        if im.size != (1200, 630):
+            raise SystemExit(f"{carte.name} : {im.size}, attendu 1200×630 — la découpe suppose ce format")
+        im.crop((600, 0, 1200, 630)).convert("RGB").save(dest, "JPEG", quality=85, optimize=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--source", required=True, type=Path, help="dossier _GPT-Colossus-2")
@@ -101,10 +155,10 @@ def main(argv: list[str] | None = None) -> int:
     for rel in [*PAGES, *MEDIA]:
         if not (a.source / rel).is_file():
             raise SystemExit(f"introuvable : {a.source / rel}")
-    for rel, servi in PAGES.items():
-        dest = CIBLE / servi
+    for rel, (servi, langue) in PAGES.items():
+        dest = PUBLIC / servi
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(retoucher((a.source / rel).read_text(encoding="utf-8"), servi),
+        dest.write_text(retoucher((a.source / rel).read_text(encoding="utf-8"), servi, langue),
                         encoding="utf-8")
         print(f"page  {dest.relative_to(REPO_ROOT)}")
     (CIBLE / "media").mkdir(parents=True, exist_ok=True)
@@ -113,6 +167,9 @@ def main(argv: list[str] | None = None) -> int:
         shutil.copyfile(a.source / rel, dest)
         if nom in PARTAGE:
             compresser(dest)
+        if nom in VIGNETTES:
+            vignette(dest, CIBLE / "media" / VIGNETTES[nom])
+            print(f"media {(CIBLE / 'media' / VIGNETTES[nom]).relative_to(REPO_ROOT)} (vignette)")
         print(f"media {dest.relative_to(REPO_ROOT)} ({dest.stat().st_size // 1024} Ko)")
     return 0
 

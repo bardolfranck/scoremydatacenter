@@ -125,3 +125,8 @@
 /fr/dc/:id/portrait/  /fr/dc/:id/  301
 /nl/dc/:id/portret/   /nl/dc/:id/  301
 /de/dc/:id/portraet/  /de/dc/:id/  301
+
+# Colossus 2, version courte anglaise (2026-12-17) : le site anglais n'a pas de préfixe /en/,
+# mais l'adresse /en/… a circulé avant la mise en ligne. Un 301 plutôt qu'un 404 pour la presse.
+/en/investigations/colossus-2/  /investigations/colossus-2/  301
+/en/investigations/             /investigations/             301
