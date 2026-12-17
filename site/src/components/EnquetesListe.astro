@@ -31,7 +31,7 @@ const site = "https://scoremydatacenter.org";
     <h1 class="lib-title">{m.heading}</h1>
     <p class="enq-lead">
       {m.lead.avant}<span class="enq-terme" tabindex="0" aria-describedby="enq-bulle">{m.lead.terme}<span
-        class="info-tip" id="enq-bulle" role="tooltip">{m.lead.bulle}</span></span>{m.lead.apres}
+        class="info-tip" id="enq-bulle" role="tooltip">{m.lead.bulle}</span></span>{m.lead.apres} <a class="enq-faq" href={m.faq.href}>{m.faq.texte}</a>
     </p>
   </header>
 
@@ -72,6 +72,7 @@ const site = "https://scoremydatacenter.org";
      tap sur mobile (le tabindex rend le terme focalisable, le tap le focalise). */
   .enq-terme { position: relative; border-bottom: 1px dotted currentColor; cursor: help; font-weight: 700; color: var(--ink); outline-offset: 2px; }
   .enq-terme:hover .info-tip, .enq-terme:focus .info-tip, .enq-terme:focus-within .info-tip { opacity: 1; visibility: visible; transform: translateY(0); }
+  .enq-faq { white-space: nowrap; font-weight: 600; }
   .enq-terme .info-tip { width: 260px; max-width: 70vw; text-align: left; }
   .enq-liste { display: grid; gap: 1.4rem; margin: 0 0 1.6rem; }
   .enq-carte {

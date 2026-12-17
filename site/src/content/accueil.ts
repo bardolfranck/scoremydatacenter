@@ -364,6 +364,17 @@ const FR = {
       q: "Qui êtes-vous, et comment restez-vous indépendants ?",
       a: "Un observatoire indépendant fondé par Franck Bardol. La méthode est ouverte, les entités notées ne paient pas, et notre fonctionnement est détaillé dans la section <a href='#open'>Modèle ouvert</a>.",
     },
+    // FAQ OSINT (textes validés par Franck le 2026-12-17, via agent-comm ; deux phrases corrigées par Franck le même jour pour ne pas contredire la FAQ : la note juge aussi l'opérateur, et le déclaratif existe). `id` = ancre, ciblée par l'infobulle de la page Enquêtes.
+    {
+      id: "faq-osint",
+      q: "Qu'est-ce que l'OSINT environnemental, et quel rapport avec les data centers ?",
+      a: "OSINT veut dire renseignement en sources ouvertes, c'est-à-dire uniquement des informations publiques. Nous l'appliquons à l'environnement : registres officiels, images satellite, données de l'État. Pour chaque data center, nous croisons ces informations pour juger son lieu : eau, énergie, risques, impact local. Tout est public, et ce qui n'est que déclaré par l'exploitant est signalé comme tel.",
+    },
+    {
+      id: "faq-ecosint",
+      q: "ScoreMyDataCenter est-il un outil d'ECOSINT, utilisable pour une enquête ou une vérification préalable ?",
+      a: "Oui. ScoreMyDataCenter pratique l'ECOSINT, ou OSINT environnemental (<i lang='en'>environmental OSINT</i>), appliqué aux data centers : registres officiels, imagerie satellite dans l'esprit du GEOINT, données publiques. Journalistes, analystes, acheteurs et collectivités s'en servent pour enquêter, vérifier un hébergeur avant de signer ou instruire un dossier. Notre note juge d'abord le lieu, et chaque fiche cite ses sources. Exemple : <a href='/fr/enquetes/colossus-2/'>notre enquête Colossus 2</a>, la pollution d'un data center mesurée par satellite. Usage professionnel : <a href='#contact'>nous contacter</a>.",
+    },
   ],
   contactTitle: "Suggérer un projet, ou joindre l'observatoire.",
   contactCta: "Contact",
@@ -671,6 +682,17 @@ const EN: typeof FR = {
     {
       q: "Who are you, and how do you stay independent?",
       a: "An independent observatory founded by Franck Bardol. The method is open, scored entities do not pay, and how we operate is detailed in the <a href='#open'>Open model section</a>.",
+    },
+    // FAQ OSINT (textes validés par Franck le 2026-12-17, via agent-comm ; deux phrases corrigées par Franck le même jour pour ne pas contredire la FAQ : la note juge aussi l'opérateur, et le déclaratif existe). `id` = ancre, ciblée par l'infobulle de la page Enquêtes.
+    {
+      id: "faq-osint",
+      q: "What is environmental OSINT, and what does it have to do with data centers?",
+      a: "OSINT stands for open-source intelligence: public information only. We apply it to the environment: official registers, satellite imagery, government data. For each data center, we cross-check this information to assess its location: water, energy, risks, local impact. Everything is public, and anything only declared by the operator is flagged as such.",
+    },
+    {
+      id: "faq-ecosint",
+      q: "Is ScoreMyDataCenter an ECOSINT tool, usable for an investigation or due diligence?",
+      a: "Yes. ScoreMyDataCenter practices ECOSINT, or environmental OSINT, applied to data centers: official registers, satellite imagery in the spirit of GEOINT, public data. Journalists, analysts, buyers and local authorities use it to investigate, vet a hosting provider before signing, or build a case file. Our rating judges the location first, and every fiche cites its sources. Example: <a href='/investigations/'>our Colossus 2 investigation</a> (in French), a data center's pollution measured by satellite. Professional use: <a href='#contact'>contact us</a>.",
     },
   ],
   contactTitle: "Suggest a project, or reach the observatory.",
@@ -987,6 +1009,17 @@ const NL: typeof FR = {
       q: "Wie zijn jullie, en hoe blijven jullie onafhankelijk?",
       a: "Een onafhankelijk observatorium, opgericht door Franck Bardol. De methode is open, beoordeelde partijen betalen niet, en onze werking staat beschreven in de sectie <a href='#open'>Open model</a>.",
     },
+    // FAQ OSINT (textes validés par Franck le 2026-12-17, via agent-comm ; deux phrases corrigées par Franck le même jour pour ne pas contredire la FAQ : la note juge aussi l'opérateur, et le déclaratif existe). `id` = ancre, ciblée par l'infobulle de la page Enquêtes.
+    {
+      id: "faq-osint",
+      q: "Wat is environmental OSINT, en wat heeft het met datacenters te maken?",
+      a: "OSINT staat voor open-source intelligence: uitsluitend openbare informatie. Wij passen het toe op het milieu: officiële registers, satellietbeelden, overheidsgegevens. Voor elk datacenter combineren wij die informatie om de locatie te beoordelen: water, energie, risico's, lokale impact. Alles is openbaar, en wat alleen door de exploitant is opgegeven, wordt als zodanig vermeld.",
+    },
+    {
+      id: "faq-ecosint",
+      q: "Is ScoreMyDataCenter een ECOSINT-instrument, bruikbaar voor een onderzoek of due diligence?",
+      a: "Ja. ScoreMyDataCenter past ECOSINT, of environmental OSINT, toe op datacenters: officiële registers, satellietbeelden in de geest van GEOINT, openbare gegevens. Journalisten, analisten, inkopers en overheden gebruiken het om onderzoek te doen, een hostingpartij te toetsen vóór ondertekening of een dossier op te bouwen. Onze score beoordeelt eerst de locatie, en elke fiche vermeldt haar bronnen. Voorbeeld: ons onderzoek naar Colossus 2 (in het Frans), de vervuiling van een datacenter gemeten vanuit de ruimte. Professioneel gebruik: <a href='#contact'>neem contact op</a>.",
+    },
   ],
   contactTitle: "Stel een project voor, of bereik het observatorium.",
   contactCta: "Contact",
@@ -1302,6 +1335,17 @@ const DE: typeof FR = {
     {
       q: "Wer sind Sie, und wie bleiben Sie unabhängig?",
       a: "Eine unabhängige Beobachtungsstelle, gegründet von Franck Bardol. Die Methode ist offen, bewertete Einrichtungen bezahlen nicht, und unsere Arbeitsweise ist im Abschnitt <a href='#open'>Offenes Modell</a> beschrieben.",
+    },
+    // FAQ OSINT (textes validés par Franck le 2026-12-17, via agent-comm ; deux phrases corrigées par Franck le même jour pour ne pas contredire la FAQ : la note juge aussi l'opérateur, et le déclaratif existe). `id` = ancre, ciblée par l'infobulle de la page Enquêtes.
+    {
+      id: "faq-osint",
+      q: "Was ist environmental OSINT, und was hat das mit Rechenzentren zu tun?",
+      a: "OSINT steht für Open Source Intelligence: ausschließlich öffentliche Informationen. Wir wenden es auf die Umwelt an: amtliche Register, Satellitenbilder, staatliche Daten. Für jedes Rechenzentrum führen wir diese Informationen zusammen, um seinen Standort zu beurteilen: Wasser, Energie, Risiken, lokale Auswirkungen. Alles ist öffentlich, und was nur vom Betreiber angegeben wurde, ist als solches gekennzeichnet.",
+    },
+    {
+      id: "faq-ecosint",
+      q: "Ist ScoreMyDataCenter ein ECOSINT-Werkzeug, nutzbar für eine Recherche oder eine Due-Diligence-Prüfung?",
+      a: "Ja. ScoreMyDataCenter betreibt ECOSINT, also environmental OSINT, angewandt auf Rechenzentren: amtliche Register, Satellitenbilder im Sinne von GEOINT, öffentliche Daten. Journalisten, Analysten, Einkäufer und Kommunen nutzen es, um zu recherchieren, einen Hosting-Anbieter vor Vertragsabschluss zu prüfen oder ein Verfahren vorzubereiten. Unsere Bewertung beurteilt zuerst den Standort, und jedes Profil nennt seine Quellen. Beispiel: unsere Recherche zu Colossus 2 (auf Französisch), die Luftverschmutzung eines Rechenzentrums, gemessen per Satellit. Professionelle Nutzung: <a href='#contact'>kontaktieren Sie uns</a>.",
     },
   ],
   contactTitle: "Ein Projekt vorschlagen oder die Beobachtungsstelle kontaktieren.",
