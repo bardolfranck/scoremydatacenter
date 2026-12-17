@@ -21,7 +21,7 @@
 // Lit `content/enquetes.ts`. Une langue sans mots dans `MOTS_ENQUETES` n'affiche rien — pas
 // de bloc vers une page-liste qui n'existe pas dans cette langue.
 import type { LangueDeclaree } from "../content/langues";
-import { MOTS_ENQUETES, LISTE_ENQUETES, enquetesRecentes, versionCourte } from "../content/enquetes";
+import { MOTS_ENQUETES, LISTE_ENQUETES, enquetesRecentes, versionCourte, versionComplete } from "../content/enquetes";
 
 interface Props { lang: LangueDeclaree; }
 const { lang } = Astro.props;
@@ -30,11 +30,12 @@ const liste = LISTE_ENQUETES[lang];
 const e = enquetesRecentes()[0];
 if (!m || !liste || !e) return;
 const court = versionCourte(e, lang);
-const cible = court?.href ?? e.href;
+const complete = versionComplete(e, lang);
+const cible = court?.href ?? complete.href;
 // La langue de ce vers quoi mène le bouton (la version courte, ou à défaut l'enquête), et
 // celle de l'enquête complète : elles diffèrent quand la version courte est traduite.
-const langueCible = (court?.langue ?? e.langue) !== lang ? (court?.langue ?? e.langue) : undefined;
-const langueComplete = e.langue !== lang ? e.langue : undefined;
+const langueCible = (court ?? complete).langue !== lang ? (court ?? complete).langue : undefined;
+const langueComplete = complete.langue !== lang ? complete.langue : undefined;
 ---
 
 <section class="section alu-section" aria-label={m.aLaUne}>
@@ -52,7 +53,7 @@ const langueComplete = e.langue !== lang ? e.langue : undefined;
         <p class="alu-chapo">{e.chapo[lang] ?? e.chapo[e.langue]}</p>
         <p class="alu-actions">
           <a class="alu-bouton" href={cible} hreflang={langueCible}>{e.appel?.[lang] ?? m.lire}</a>
-          {court && <a href={e.href} hreflang={langueComplete}>{m.ouComplete}{langueComplete && !langueCible && m.enLangue[langueComplete] && ` (${m.enLangue[langueComplete].charAt(0).toLowerCase()}${m.enLangue[langueComplete].slice(1)})`}</a>}
+          {court && <a href={complete.href} hreflang={langueComplete}>{m.ouComplete}{langueComplete && !langueCible && m.enLangue[langueComplete] && ` (${m.enLangue[langueComplete].charAt(0).toLowerCase()}${m.enLangue[langueComplete].slice(1)})`}</a>}
         </p>
       </div>
     </article>
