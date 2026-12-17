@@ -34,7 +34,7 @@ export const ENQUETES: Enquete[] = [
     langue: "fr",
     href: "/fr/enquetes/colossus-2/",
     hrefCourt: "/fr/enquetes/colossus-2/en-bref/",
-    image: "/fr/enquetes/colossus-2/media/partage.png",
+    image: "/fr/enquetes/colossus-2/media/colossus-2-partage-charte.jpg",
     titre: {
       fr: "Le nuage de l’usine d’IA d’Elon Musk vu de l’espace",
       en: "The cloud over Elon Musk’s AI factory, seen from space",

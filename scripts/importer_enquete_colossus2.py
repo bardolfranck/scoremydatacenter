@@ -45,9 +45,11 @@ MEDIA = {
     "Enquete-V2/emissions.csv": "emissions.csv",
     "Enquete-V2/epa.csv": "epa.csv",
     "Enquete-V2/population.csv": "population.csv",
-    "colossus-2-partage.png": "colossus-2-partage.png",
+    # La carte de partage à la charte (2026-12-17) : l'og:image des trois pages.
+    "teaser-V3/colossus-2-partage-charte.jpg": "colossus-2-partage-charte.jpg",
 }
-PARTAGE = {"partage.png", "colossus-2-partage.png"}
+PARTAGE = {"partage.png", "colossus-2-partage-charte.jpg"}
+MEDIA_CITE = re.compile(r"/fr/enquetes/colossus-2/media/([^\"'#?) ]+)")
 PLAFOND_PARTAGE = 300 * 1024
 
 COPERNICUS = "Contient des données Copernicus Sentinel modifiées"
@@ -72,6 +74,10 @@ def retoucher(html: str, servi: str) -> str:
     if 'rel="canonical"' not in html:
         url = f"{SITE}/fr/enquetes/colossus-2/" + servi.removesuffix("index.html")
         html = html.replace("</title>", f'</title>\n<link rel="canonical" href="{url}">', 1)
+    servis = set(MEDIA.values())
+    manquants = sorted(set(MEDIA_CITE.findall(html)) - servis)
+    if manquants:
+        raise SystemExit(f"{servi} : média cité mais pas servi : {', '.join(manquants)}")
     if re.search(r"googleapis|gstatic", html):
         raise SystemExit(f"{servi} : appel Google restant après retouche")
     return html
@@ -80,6 +86,8 @@ def retoucher(html: str, servi: str) -> str:
 def compresser(png: Path) -> None:
     if png.stat().st_size <= PLAFOND_PARTAGE:
         return
+    if png.suffix != ".png":
+        raise SystemExit(f"{png.name} : {png.stat().st_size // 1024} Ko (> 300 Ko)")
     subprocess.run(["pngquant", "--force", "--skip-if-larger", "--quality", "70-95",
                     "--output", str(png), str(png)], check=True)
     taille = png.stat().st_size
