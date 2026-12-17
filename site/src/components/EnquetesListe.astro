@@ -9,7 +9,7 @@ import Base from "../layouts/Base.astro";
 import FeedbackBand from "./FeedbackBand.astro";
 import type { NavNode } from "../config/nav";
 import type { LangueDeclaree } from "../content/langues";
-import { MOTS_ENQUETES, enquetesRecentes } from "../content/enquetes";
+import { MOTS_ENQUETES, enquetesRecentes, versionCourte } from "../content/enquetes";
 
 interface Props { lang: LangueDeclaree; nav: NavNode[]; }
 const { lang, nav } = Astro.props;
@@ -54,7 +54,7 @@ const site = "https://scoremydatacenter.org";
           <p class="enq-chapo">{e.chapo[lang] ?? e.chapo[e.langue]}</p>
           <p class="enq-actions">
             <a class="enq-lire" href={e.href}>{m.lire}</a>
-            {e.hrefCourt && <a class="enq-court" href={e.hrefCourt}>{m.court}</a>}
+            {versionCourte(e, lang) && <a class="enq-court" href={versionCourte(e, lang)!.href}>{m.court}</a>}
           </p>
         </div>
       </article>
