@@ -1018,7 +1018,7 @@ const NL: typeof FR = {
     {
       id: "faq-ecosint",
       q: "Is ScoreMyDataCenter een ECOSINT-instrument, bruikbaar voor een onderzoek of due diligence?",
-      a: "Ja. ScoreMyDataCenter past ECOSINT, of environmental OSINT, toe op datacenters: officiële registers, satellietbeelden in de geest van GEOINT, openbare gegevens. Journalisten, analisten, inkopers en overheden gebruiken het om onderzoek te doen, een hostingpartij te toetsen vóór ondertekening of een dossier op te bouwen. Onze score beoordeelt eerst de locatie, en elke fiche vermeldt haar bronnen. Voorbeeld: ons onderzoek naar Colossus 2 (in het Frans), de vervuiling van een datacenter gemeten vanuit de ruimte. Professioneel gebruik: <a href='#contact'>neem contact op</a>.",
+      a: "Ja. ScoreMyDataCenter past ECOSINT, of environmental OSINT, toe op datacenters: officiële registers, satellietbeelden in de geest van GEOINT, openbare gegevens. Journalisten, analisten, inkopers en overheden gebruiken het om onderzoek te doen, een hostingpartij te toetsen vóór ondertekening of een dossier op te bouwen. Ons cijfer beoordeelt eerst de locatie, en elke fiche vermeldt haar bronnen. Voorbeeld: ons onderzoek naar Colossus 2 (in het Frans), de vervuiling van een datacenter gemeten vanuit de ruimte. Professioneel gebruik: <a href='#contact'>neem contact op</a>.",
     },
   ],
   contactTitle: "Stel een project voor, of bereik het observatorium.",
