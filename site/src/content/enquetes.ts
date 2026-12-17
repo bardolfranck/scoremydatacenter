@@ -19,7 +19,9 @@ export interface Enquete {
   date: string;
   /** Langue dans laquelle l'enquête est écrite. */
   langue: LangueDeclaree;
-  href: string;
+  /** L'enquête complète, par langue (Colossus 2 : traduite en anglais, Franck 2026-12-17).
+   *  Une langue sans la sienne retombe sur celle de la langue de l'enquête, annoncée. */
+  href: Partial<Record<LangueDeclaree, string>>;
   /** Version courte (le « teaser »), par langue : une langue qui a SA version courte y mène
    *  (Colossus 2 : anglais, Franck 2026-12-17) ; les autres retombent sur celle de la langue
    *  de l'enquête, annoncée comme telle. */
@@ -40,7 +42,7 @@ export const ENQUETES: Enquete[] = [
     slug: "colossus-2",
     date: "2026-12-17",
     langue: "fr",
-    href: "/fr/enquetes/colossus-2/",
+    href: { fr: "/fr/enquetes/colossus-2/", en: "/investigations/colossus-2/full/" },
     hrefCourt: { fr: "/fr/enquetes/colossus-2/en-bref/", en: "/investigations/colossus-2/" },
     image: {
       fr: "/fr/enquetes/colossus-2/media/colossus-2-partage-charte.jpg",
@@ -64,11 +66,20 @@ export const ENQUETES: Enquete[] = [
 
 /** La version courte à proposer dans `lang` : la sienne si elle existe, sinon celle de la
  *  langue de l'enquête. `langue` dit dans quelle langue elle est écrite (pour `hreflang`). */
-export function versionCourte(e: Enquete, lang: LangueDeclaree): { href: string; langue: LangueDeclaree } | null {
-  const propre = e.hrefCourt?.[lang];
+type Version = { href: string; langue: LangueDeclaree };
+function version(table: Partial<Record<LangueDeclaree, string>> | undefined, e: Enquete,
+                 lang: LangueDeclaree): Version | null {
+  const propre = table?.[lang];
   if (propre) return { href: propre, langue: lang };
-  const origine = e.hrefCourt?.[e.langue];
+  const origine = table?.[e.langue];
   return origine ? { href: origine, langue: e.langue } : null;
+}
+export function versionCourte(e: Enquete, lang: LangueDeclaree): Version | null {
+  return version(e.hrefCourt, e, lang);
+}
+/** L'enquête complète à proposer dans `lang` — elle existe toujours dans sa langue d'origine. */
+export function versionComplete(e: Enquete, lang: LangueDeclaree): Version {
+  return version(e.href, e, lang)!;
 }
 
 export interface MotsEnquetes {
@@ -122,7 +133,7 @@ export const MOTS_ENQUETES: Partial<Record<LangueDeclaree, MotsEnquetes>> = {
   en: {
     title: "Environmental OSINT investigations into data centers — ScoreMyDataCenter",
     description:
-      "Data center OSINT: ScoreMyDataCenter investigations apply environmental OSINT (ECOSINT) to data centers, from public registers and satellite imagery. Colossus 2, Elon Musk’s AI factory near Memphis, seen from space (in French).",
+      "Data center OSINT: ScoreMyDataCenter investigations apply environmental OSINT (ECOSINT) to data centers, from public registers and satellite imagery. Colossus 2, Elon Musk’s AI factory near Memphis, seen from space.",
     tagline: "Independent observatory",
     heading: "Investigations",
     lead: {

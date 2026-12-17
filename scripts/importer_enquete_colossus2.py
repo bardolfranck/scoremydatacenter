@@ -45,6 +45,8 @@ PAGES = {
     "teaser-V3/teaser-colossus-2-charte-SMDC.html": ("fr/enquetes/colossus-2/en-bref/index.html", "fr"),
     # Version courte anglaise (Franck 2026-12-17) : traduite de la version courte FR en ligne.
     "teaser-V3/teaser-colossus-2-charte-SMDC-EN.html": ("investigations/colossus-2/index.html", "en"),
+    # Enquête complète anglaise (Franck 2026-12-17), puis ses annexes.
+    "Enquete-V2/enquete-charte-SMDC-EN.html": ("investigations/colossus-2/full/index.html", "en"),
 }
 MEDIA = {
     "Enquete-V2/animation.mp4": "animation.mp4",
@@ -109,6 +111,8 @@ def retoucher(html: str, servi: str, langue: str = "fr") -> str:
             raise SystemExit(f"{servi} : la page anglaise ne déclare pas lang=\"en\"")
         for fr, en in LIENS_EN.items():
             html = html.replace(fr, en)
+        # Une fiche citée en français → la même fiche en anglais (/dc/<id>/ existe pour toutes).
+        html = re.sub(rf'"{re.escape(SITE)}/fr/dc/([a-z0-9-]+)/"', rf'"{SITE}/dc/\1/"', html)
         restants = re.findall(rf'"{re.escape(SITE)}/fr/(?!enquetes/colossus-2/)[^"]*"', html)
         if restants:
             raise SystemExit(f"{servi} : lien vers une page française restant : {restants}")
