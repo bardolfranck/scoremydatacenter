@@ -8,6 +8,11 @@
 // pour accrocher, elle finit sur l'enquête longue) ; un lien direct mène à l'enquête complète
 // pour qui la veut tout de suite.
 //
+// Retouche Franck (même jour) : plus petite, INCLINÉE comme le tampon WSA — une pièce
+// rapportée, provisoire, la tête de gondole du moment. Le titre n'est plus écrit en clair :
+// l'image le porte déjà en gros ; il reste pour les lecteurs d'écran et les moteurs. Pas de
+// lien « toutes les enquêtes » tant qu'il n'y en a qu'une (le menu y mène déjà).
+//
 // La vignette « vibre » : une petite secousse toutes les 8 s, TROIS fois au plus, puis elle
 // se tait. Une animation sans fin fait publicité et finit par agacer. Elle s'arrête dès qu'on
 // la survole ou qu'on y met le focus, et n'existe pas pour qui a demandé moins d'animations.
@@ -27,7 +32,7 @@ const cible = e.hrefCourt ?? e.href;
 const autreLangue = e.langue !== lang ? e.langue : undefined;
 ---
 
-<section class="alu-section" aria-label={m.aLaUne}>
+<section class="section alu-section" aria-label={m.aLaUne}>
   <div class="section-inner">
     <article class="alu" data-alu>
       <a class="alu-image" href={cible} hreflang={autreLangue} tabindex="-1" aria-hidden="true">
@@ -38,15 +43,12 @@ const autreLangue = e.langue !== lang ? e.langue : undefined;
           {m.aLaUne}
           {autreLangue && m.enLangue[autreLangue] && <span class="alu-langue">{m.enLangue[autreLangue]}</span>}
         </p>
-        <h2 class="alu-titre">
-          <a href={cible} hreflang={autreLangue}>{e.titre[lang] ?? e.titre[e.langue]}</a>
-        </h2>
+        <h2 class="sr-only">{e.titre[lang] ?? e.titre[e.langue]}</h2>
         <p class="alu-chapo">{e.chapo[lang] ?? e.chapo[e.langue]}</p>
         <p class="alu-actions">
           <a class="alu-bouton" href={cible} hreflang={autreLangue}>{e.appel?.[lang] ?? m.lire}</a>
           {e.hrefCourt && <a href={e.href} hreflang={autreLangue}>{m.ouComplete}</a>}
         </p>
-        <p class="alu-toutes"><a href={liste}>{m.toutes}</a></p>
       </div>
     </article>
   </div>
@@ -77,46 +79,40 @@ const autreLangue = e.langue !== lang ? e.langue : undefined;
 </script>
 
 <style>
-  .alu-section { padding-block: clamp(0.8rem, 2.4vw, 1.6rem) 0; }
+  .alu-section { padding-block: clamp(1rem, 2.6vw, 1.8rem) 0.2rem; }
   .alu {
-    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1rem, 3vw, 2.2rem);
-    align-items: center; padding: clamp(12px, 2vw, 20px); border-radius: 16px; color: #fff;
+    display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 1.1rem;
+    align-items: center; max-width: 690px; padding: 12px; border-radius: 14px; color: #fff;
     background: radial-gradient(130% 130% at 0% 0%, #16233a 0%, #1e3a5f 100%);
-    box-shadow: 0 22px 48px -30px rgba(14, 22, 38, 0.75);
+    box-shadow: 0 18px 40px -26px rgba(14, 22, 38, 0.8);
+    transform: rotate(-1.2deg); transition: transform 0.2s ease;
   }
-  @media (max-width: 820px) { .alu { grid-template-columns: 1fr; } }
-  .alu-image { display: block; border-radius: 12px; transform-origin: 50% 60%; }
-  .alu-image img {
-    display: block; width: 100%; height: auto; border-radius: 12px;
-    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.7);
-    transition: transform 0.18s ease;
-  }
-  .alu-image:hover img { transform: scale(1.015); }
+  .alu:hover, .alu:focus-within { transform: rotate(0); }
+  @media (max-width: 640px) { .alu { grid-template-columns: 1fr; transform: rotate(-0.6deg); } }
+  @media (prefers-reduced-motion: reduce) { .alu { transition: none; } }
+  .alu-image { display: block; border-radius: 10px; transform-origin: 50% 60%; }
+  .alu-image img { display: block; width: 100%; height: auto; border-radius: 10px; }
   .alu-secoue { animation: alu-secousse 0.7s ease-in-out; }
   @keyframes alu-secousse {
     0%, 100% { transform: rotate(0) scale(1); }
-    15% { transform: rotate(-1.4deg) scale(1.025); }
-    35% { transform: rotate(1.2deg) scale(1.025); }
-    55% { transform: rotate(-0.8deg) scale(1.015); }
+    15% { transform: rotate(-1.6deg) scale(1.03); }
+    35% { transform: rotate(1.4deg) scale(1.03); }
+    55% { transform: rotate(-0.9deg) scale(1.02); }
     75% { transform: rotate(0.5deg) scale(1.01); }
   }
   @media (prefers-reduced-motion: reduce) { .alu-secoue { animation: none; } }
   .alu-kicker {
-    display: flex; gap: 10px; align-items: baseline; margin: 0 0 0.5rem;
-    font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em;
+    display: flex; gap: 8px; align-items: baseline; margin: 0 0 0.4rem;
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
     text-transform: uppercase; font-weight: 700; color: #8ac14b;
   }
   .alu-langue { padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,0.14); color: #fff; }
-  .alu-titre { margin: 0 0 0.6rem; font-size: clamp(1.45rem, 3vw, 2.2rem); line-height: 1.08; letter-spacing: -0.015em; font-weight: 900; }
-  .alu-titre a { color: #fff; text-decoration: none; }
-  .alu-titre a:hover { text-decoration: underline; }
-  .alu-chapo { margin: 0 0 1.1rem; color: rgba(255,255,255,0.86); line-height: 1.5; font-size: 1.02rem; }
-  .alu-actions { display: flex; flex-wrap: wrap; gap: 0.7rem 1.1rem; align-items: center; margin: 0 0 0.8rem; }
+  .alu-chapo { margin: 0 0 0.8rem; color: rgba(255,255,255,0.9); line-height: 1.45; font-size: 0.95rem; }
+  .alu-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; margin: 0; }
   .alu-bouton {
-    display: inline-block; padding: 0.7rem 1.15rem; border-radius: 10px;
-    background: #af3024; color: #fff; font-weight: 800; text-decoration: none;
+    display: inline-block; padding: 0.55rem 0.95rem; border-radius: 9px;
+    background: #af3024; color: #fff; font-weight: 800; text-decoration: none; font-size: 0.95rem;
   }
   .alu-bouton:hover { background: #c13a2d; }
-  .alu-actions a:not(.alu-bouton), .alu-toutes a { color: rgba(255,255,255,0.84); font-size: 0.92rem; }
-  .alu-toutes { margin: 0; }
+  .alu-actions a:not(.alu-bouton) { color: rgba(255,255,255,0.84); font-size: 0.86rem; }
 </style>
