@@ -472,6 +472,31 @@ def _hote_dans(hote: str, hotes) -> bool:
     return any(hote == h or hote.endswith("." + h) for h in hotes)
 
 
+# Autorités publiques (Franck 2026-12-18 : « les doc officiels .gouv .gov public entrent sans
+# friction »). Un suffixe dont l'enregistrement est RÉSERVÉ à l'administration ouvre d'office les
+# documents officiels de son pays, sans entrée du dictionnaire hôte par hôte. Par pays : un .gov
+# américain ne s'ouvre pas sur une fiche française. `*` = supranational. Un pays dont les
+# administrations n'ont pas de suffixe réservé (DE, NL, ES…) passe toujours par le dictionnaire.
+# Les acteurs du projet et les tiers gardent leur GO : seuls les champs officiels en profitent,
+# et le `match` (rattachement au site) reste exigé.
+_SUFFIXES_AUTORITES = {
+    "US": ("gov",),
+    "FR": ("gouv.fr",),
+    "GB": ("gov.uk",),
+    "IE": ("gov.ie",),
+    "AU": ("gov.au",),
+    "NZ": ("govt.nz",),
+    "CA": ("gc.ca", "canada.ca", "gouv.qc.ca", "gov.bc.ca"),
+    "SG": ("gov.sg",),
+    "CH": ("admin.ch",),
+    "*": ("europa.eu",),
+}
+
+
+def _hote_autorite_publique(hote: str, pays: str) -> bool:
+    return _hote_dans(hote, _SUFFIXES_AUTORITES.get(pays, ()) + _SUFFIXES_AUTORITES["*"])
+
+
 def _url_ouverte(url: str, ouverts) -> bool:
     """Un hôte déclaré SEUL ouvre tout l'hôte ; déclaré AVEC un chemin (« data.over-blog-kiwi.com/
     1/39/22/77/ »), il n'ouvre que ce préfixe. Un CDN partagé par mille blogs (Overblog, FNE 77,
@@ -685,7 +710,8 @@ def documents_dictionary_gate(paths: list[Path], dico_dir: Path, catalogue: Path
     Décision Franck 2026-11-21 : pas de moisson freestyle. Les documents d'un site se cherchent
     là où le dictionnaire du pays dit de chercher (analysis/sources/dictionnaire/<cc>.json,
     newsroom, spec SPEC-DICTIONNAIRE-DOCUMENTS.md). Un lien officiel dont l'hôte n'appartient à
-    aucune entrée validée du pays de la fiche est refusé ; un document d'acteur l'est si le
+    aucune entrée validée du pays de la fiche est refusé, sauf hôte d'autorité publique (suffixe
+    réservé à l'administration du pays, Franck 2026-12-18) ; un document d'acteur l'est si le
     rôle de son auteur n'a pas d'entrée validée dans ce pays. Seule exception : l'héritage,
     nommé document par document. Déterministe, aucun réseau (le contrôle des liens est à part :
     scripts/controle_liens.py)."""
@@ -756,7 +782,8 @@ def documents_dictionary_gate(paths: list[Path], dico_dir: Path, catalogue: Path
                         f"— il doit désigner cette fiche seule")
             hote = (urlparse(url).hostname or "").lower()
             ouverts = set(dico["officiel"].get(pays, ())) | set(dico["officiel"].get("*", ()))
-            if _hote_dans(hote, ouverts) or (p.stem, url) in dico["heritage"]:
+            if (_hote_dans(hote, ouverts) or _hote_autorite_publique(hote, pays)
+                    or (p.stem, url) in dico["heritage"]):
                 continue
             problems.append(
                 f"GATE DICTIONNAIRE: {p.name}: {champ}[{i}]: {hote or url!r} n'est la source "
