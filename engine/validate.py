@@ -493,7 +493,15 @@ _SUFFIXES_AUTORITES = {
 }
 
 
+# Aux États-Unis, les administrations locales ont aussi l'espace de localité .us, plus ancien
+# que .gov (Franck 2026-12-18 : « possible aussi aux USA ») : state.az.us, co.cochise.az.us,
+# ci.tucson.az.us, et le fédéral fed.us. Les préfixes de ce motif désignent l'administration.
+_US_LOCALITE = re.compile(r"(?:^|\.)(?:(?:state|co|ci|city|town|cty|county)\.(?:[a-z0-9-]+\.)?[a-z]{2}|fed)\.us$")
+
+
 def _hote_autorite_publique(hote: str, pays: str) -> bool:
+    if pays == "US" and _US_LOCALITE.search(hote):
+        return True
     return _hote_dans(hote, _SUFFIXES_AUTORITES.get(pays, ()) + _SUFFIXES_AUTORITES["*"])
 
 

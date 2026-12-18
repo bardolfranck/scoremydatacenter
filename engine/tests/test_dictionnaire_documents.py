@@ -154,6 +154,10 @@ def test_une_autorite_publique_entre_sans_entree(tmp_path):
     f.write_text(json.dumps({"identity": {"country": "FR", "official_documents": [
         {**DOC, "url": "https://www.seine-et-marne.gouv.fr/arrete.pdf"}]}}))
     assert documents_dictionary_gate([f], d, cat) == []
+    for url in ("https://www.co.cochise.az.us/x.pdf", "https://www.state.az.us/x",
+                "https://ci.tucson.az.us/x", "https://www.fs.fed.us/x"):
+        assert documents_dictionary_gate(_fiches(tmp_path, official_documents=[{**DOC, "url": url}]),
+                                         d, cat) == [], url
 
 
 def test_l_autorite_publique_reste_dans_son_pays(tmp_path):
@@ -163,7 +167,8 @@ def test_l_autorite_publique_reste_dans_son_pays(tmp_path):
     f.write_text(json.dumps({"identity": {"country": "FR", "official_documents": [
         {**DOC, "url": "https://www.epa.gov/x"}]}}))
     assert documents_dictionary_gate([f], d, cat)
-    for url in ("https://gov.example.com/x", "https://www.notgov/x", "https://gouv.fr.evil.com/x"):
+    for url in ("https://gov.example.com/x", "https://www.notgov/x", "https://gouv.fr.evil.com/x",
+                "https://www.dupont.az.us/x", "https://co.az.us.evil.com/x"):
         assert documents_dictionary_gate(_fiches(tmp_path, official_documents=[{**DOC, "url": url}]), d, cat), url
 
 
