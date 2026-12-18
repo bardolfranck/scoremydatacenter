@@ -127,15 +127,60 @@ def test_une_source_validee_ouvre_son_hote(tmp_path):
 
 def test_une_source_non_validee_n_ouvre_rien(tmp_path):
     """candidate ou temoin_ok : la reconnaissance est faite, le GO de Franck manque."""
+    # Hôte hors suffixe d'autorité (un .gov s'ouvre d'office depuis le 2026-12-18).
     for statut in ("candidate", "temoin_ok", "retiree", "en_panne"):
-        d, cat = _dico(tmp_path, [_entree(statut)])
-        assert documents_dictionary_gate(_fiches(tmp_path, official_documents=[DOC]), d, cat), statut
+        e = _entree(statut, pays="IE", sources=[{"rang": 1, "source_id": "ie-epa-leap"}])
+        d, cat = _dico(tmp_path, [e])
+        f = tmp_path / "ie-x.json"
+        f.write_text(json.dumps({"identity": {"country": "IE", "official_documents": [
+            {**DOC, "url": "https://data.epa.ie/leap/doc.pdf"}]}}))
+        assert documents_dictionary_gate([f], d, cat), statut
 
 
 def test_un_hote_hors_dictionnaire_est_refuse_meme_officiel(tmp_path):
     d, cat = _dico(tmp_path, [_entree()])
-    autre = {**DOC, "url": "https://www.loudoun.gov/permit/1"}
+    autre = {**DOC, "url": "https://www.loudouncounty-permits.com/permit/1"}
     assert documents_dictionary_gate(_fiches(tmp_path, official_documents=[autre]), d, cat)
+
+
+def test_une_autorite_publique_entre_sans_entree(tmp_path):
+    """Franck 2026-12-18 : « les doc officiels .gouv .gov public entrent sans friction »."""
+    d, cat = _dico(tmp_path, [])
+    gov = {**DOC, "url": "https://www.cochise.az.gov/DocumentCenter/View/29425"}
+    assert documents_dictionary_gate(_fiches(tmp_path, official_documents=[gov]), d, cat) == []
+    assert documents_dictionary_gate(_fiches(tmp_path, official_documents=[
+        {**DOC, "url": "https://eur-lex.europa.eu/x"}]), d, cat) == []
+    f = tmp_path / "fr-x.json"
+    f.write_text(json.dumps({"identity": {"country": "FR", "official_documents": [
+        {**DOC, "url": "https://www.seine-et-marne.gouv.fr/arrete.pdf"}]}}))
+    assert documents_dictionary_gate([f], d, cat) == []
+    for url in ("https://www.co.cochise.az.us/x.pdf", "https://www.state.az.us/x",
+                "https://ci.tucson.az.us/x", "https://www.fs.fed.us/x"):
+        assert documents_dictionary_gate(_fiches(tmp_path, official_documents=[{**DOC, "url": url}]),
+                                         d, cat) == [], url
+
+
+def test_l_autorite_publique_reste_dans_son_pays(tmp_path):
+    """Un .gov américain ne s'ouvre pas sur une fiche française ; un faux suffixe non plus."""
+    d, cat = _dico(tmp_path, [])
+    f = tmp_path / "fr-x.json"
+    f.write_text(json.dumps({"identity": {"country": "FR", "official_documents": [
+        {**DOC, "url": "https://www.epa.gov/x"}]}}))
+    assert documents_dictionary_gate([f], d, cat)
+    for url in ("https://gov.example.com/x", "https://www.notgov/x", "https://gouv.fr.evil.com/x",
+                "https://www.dupont.az.us/x", "https://co.az.us.evil.com/x"):
+        assert documents_dictionary_gate(_fiches(tmp_path, official_documents=[{**DOC, "url": url}]), d, cat), url
+
+
+def test_l_autorite_publique_n_ouvre_ni_acteurs_ni_match(tmp_path):
+    """Les acteurs gardent leur GO ; un acte .gov sans `match` reste refusé."""
+    d, cat = _dico(tmp_path, [])
+    acteur = {**ACTEUR, "url": "https://www.cochise.az.gov/letter.pdf"}
+    assert documents_dictionary_gate(_fiches(tmp_path, project_party_documents=[acteur]), d, cat)
+    sans_match = {k: v for k, v in DOC.items() if k != "match"}
+    sans_match["url"] = "https://www.cochise.az.gov/x"
+    assert any("match" in p for p in documents_dictionary_gate(
+        _fiches(tmp_path, official_documents=[sans_match]), d, cat))
 
 
 def test_les_hotes_de_documents_declares_comptent(tmp_path):
@@ -150,10 +195,10 @@ def test_les_hotes_de_documents_declares_comptent(tmp_path):
 
 
 def test_l_heritage_couvre_ce_qu_il_nomme_et_rien_d_autre(tmp_path):
-    autre = {**DOC, "url": "https://www.loudoun.gov/permit/1"}
+    autre = {**DOC, "url": "https://www.loudouncounty-permits.com/permit/1"}
     d, cat = _dico(tmp_path, [], heritage=[("us-x", autre["url"])])
     assert documents_dictionary_gate(_fiches(tmp_path, official_documents=[autre]), d, cat) == []
-    encore = {**DOC, "url": "https://www.loudoun.gov/permit/2"}
+    encore = {**DOC, "url": "https://www.loudouncounty-permits.com/permit/2"}
     assert documents_dictionary_gate(_fiches(tmp_path, official_documents=[autre, encore]), d, cat)
 
 
