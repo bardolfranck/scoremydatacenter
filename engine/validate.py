@@ -1054,7 +1054,7 @@ def geo_gate(data_dir: Path) -> list[str]:
 #   · le sidecar hebdomadaire de preuve de statut dit `verified` — des réseaux sont
 #     interconnectés DANS ce bâtiment (PeeringDB) ; c'est une preuve intrinsèque d'exploitation ;
 #   · la fiche porte un `project_status_provenance` qui justifie `operational` avec sa source.
-STATUT_NON_SOURCE = 1147  # 2026-12-16 : vérification hebdo status-proof du 2026-12-14 (newsroom 5a705759) ; avant 1150, 2026-12-14 : fr-ovhcloud-sbg-1 decommissioned (2021, lot FR, GO Franck) ; avant 1151, 2026-12-12 : us-colossus-data-center sourcée (prospectus SEC de l'exploitant, ménage Colossus, GO Franck) ; avant : 1152 (2026-11-23, fusions FR + fr-opcore)
+STATUT_NON_SOURCE = 1148  # 2026-12-21 : gb-bolton-customer-hosting-centre perd sa preuve (PeeringDB fac/4463 supprimée, 404 ; vérification hebdo newsroom 000c5206) — statut GARDÉ, aucune preuve de non-exploitation, décision Franck ; avant 1147, 2026-12-16 : vérification hebdo status-proof du 2026-12-14 (newsroom 5a705759) ; avant 1150, 2026-12-14 : fr-ovhcloud-sbg-1 decommissioned (2021, lot FR, GO Franck) ; avant 1151, 2026-12-12 : us-colossus-data-center sourcée (prospectus SEC de l'exploitant, ménage Colossus, GO Franck) ; avant : 1152 (2026-11-23, fusions FR + fr-opcore)
 
 
 def statut_gate(data_dir: Path) -> list[str]:
