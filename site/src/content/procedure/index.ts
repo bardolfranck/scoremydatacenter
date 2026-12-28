@@ -108,6 +108,11 @@ export const PROCEDURE: Record<string, ProcedureCountry | null> = {
   CZ: null,
   HU: null,
   RO: null,
+  // AE, SA (2026-12-28) : même trou déclaré que SG. Hors socle européen ; la procédure
+  // nationale (permis de construire émirati par émirat, régime saoudien des municipalités)
+  // n'a pas été lue au TEXTE, donc rien n'est déclaré.
+  AE: null,
+  SA: null,
 };
 
 /** Pays dont le bloc national complète le socle européen plutôt que de s'y substituer. */
