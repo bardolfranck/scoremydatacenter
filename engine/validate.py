@@ -215,6 +215,34 @@ GEO_WAIVERS = {
     "us-jp-morgan-chase-bear-christiana-road": "2026-12-10 — géocodage d'adresse, précision ~150-230 m, bâtiment non individualisé : adresse ECHO 501 Bear Christiana Road (AIR DE0000001000300687), numéro seulement sur une interpolation à 153 m ; point sur la chaussée ; proximité GeoNames = Christiana Landing/Bear (144 m). Levée = empreinte bâtiment ou autre source du site",
     "fr-evp-novation-villargondran": "2026-12-16 — point de RUE géocodé (Géoplateforme/BAN, « Rue de l'Artisan », Villargondran) : la BAN n'a aucun numéro sur la voie et la friche de 10 000 m² n'est pas localisée à la parcelle (projet annoncé, France 3 / Clubic 18/11/2026). Levée = parcelle cadastrale du projet (permis, délibération ou dossier)",
     "us-sfn-ia-emery": "2026-12-10 — géocodage d'adresse, précision ~150-230 m, bâtiment non individualisé : point = coordonnée PeeringDB déclarée (fac 6480, 16455 Lark Ave), tombe sur une piste cyclable ; numéro seulement sur une interpolation à 229 m ; proximité GeoNames = Emery (143 m). Levée = empreinte bâtiment ou autre source du site",
+    # GOLFE AE + SA, 2026-12-28 (décision Franck : fiches gardées, lettres servies, indicateurs du point
+    # tels quels — même règle que les US du 2026-12-10). PeeringDB ne déclare que la ville ou le quartier,
+    # ou une adresse de campus ; texte repris de `coordinates_precision_raison` (provenance de chaque fiche).
+    "ae-khazna-data-center-al-ain": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Al Ain » ; point = GeoNames Al Ain City (geonameid 292913, PPL, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "ae-khazna-data-center-dubai-design-district": "2026-12-28 — localisation à l'échelle du quartier (pas de coordonnées PeeringDB) : PeeringDB déclare l'adresse « Dubai Design District » ; point = Dubai Design District, OpenStreetMap way 404589107 (place=suburb), ODbL (https://www.openstreetmap.org/way/404589107) — décision Franck 2026-12-28. Levée = bâtiment sourcé, par le gate POSITION",
+    "ae-khazna-data-center-khalifa-city-auh3": "2026-12-28 — localisation à l'échelle du quartier (pas de coordonnées PeeringDB) : PeeringDB déclare l'adresse « Khalifa City » ; point = Khalifa City, GeoNames 12748080 (ADM3), CC-BY 4.0 (https://www.geonames.org/12748080) — décision Franck 2026-12-28. Levée = bâtiment sourcé, par le gate POSITION",
+    "ae-smarthub-fujairah": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Fujairah » ; point = GeoNames Fujairah (geonameid 292878, PPLA, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-dmm1-dammam": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Dammam » ; point = GeoNames Dammam (geonameid 110336, PPLA, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-dmm2-dammam": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Dammam » ; point = GeoNames Dammam (geonameid 110336, PPLA, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-elq1-buraydah": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Buraydah » ; point = GeoNames Buraydah (geonameid 107304, PPLA, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-jed1-jeddah": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Jeddah » ; point = GeoNames Jeddah (geonameid 105343, PPL, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-jed2-jeddah": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Jeddah » ; point = GeoNames Jeddah (geonameid 105343, PPL, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-jed3-jeddah": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Jeddah » ; point = GeoNames Jeddah (geonameid 105343, PPL, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-kbr1-al-khobar": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Al-Khobar » ; point = GeoNames Khobar (geonameid 109323, PPL, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-med1-madinah": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Madinah » ; point = GeoNames Madinah (geonameid 109223, PPLA, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-mkk1-makkah": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Mecca » ; point = GeoNames Makkah (geonameid 104515, PPLA, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-ruh1-riyadh": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Riyadh » ; point = GeoNames Riyadh (geonameid 108410, PPLC, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-ruh2-riyadh": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Riyadh » ; point = GeoNames Riyadh (geonameid 108410, PPLC, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-ruh3-riyadh": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Riyadh » ; point = GeoNames Riyadh (geonameid 108410, PPLC, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-ruh4-riyadh": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Riyadh » ; point = GeoNames Riyadh (geonameid 108410, PPLC, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-ruh5-riyadh": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Riyadh » ; point = GeoNames Riyadh (geonameid 108410, PPLC, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-center3-ruh6-riyadh": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Riyadh » ; point = GeoNames Riyadh (geonameid 108410, PPLC, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-digital-technology-co-ltd": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Jeddah » ; point = GeoNames Jeddah (geonameid 105343, PPL, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-nournet-dammam-data-centre-dam-dc-3": "2026-12-28 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Dammam » ; point = GeoNames Dammam (geonameid 110336, PPLA, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-quantum-switch-dmm-a": "2026-12-28 — localisation à l'échelle de la ville (coordonnée PeeringDB hors du pays, écartée) : PeeringDB ne déclare que la ville « Dammam » ; point = GeoNames Dammam (geonameid 110336, PPLA, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "ae-equinix-dx3-dubai": "2026-12-28 — Equinix DX3 : adresse « IMPZ » sans bâtiment, coordonnée à 4 décimales, à 44 m de DX1 (Building F90) — bâtiment propre non établi ; pages Equinix en 403",
+    "ae-khazna-data-center-ibn-battuta-dxb-3": "2026-12-28 — Khazna Ibn Battuta : DXB3 et DXB8 = deux fac PeeringDB distinctes sur la même coordonnée de campus (géocodage de l'adresse du campus, bâtiment non individualisé) ; verdict codeur-site 2026-12-28 confirmed_campus_distinct_facilities (position_adjudication). Levée = empreinte bâtiment sourcée de chaque hall",
+    "ae-khazna-data-center-ibn-battuta-dxb8": "2026-12-28 — Khazna Ibn Battuta : DXB3 et DXB8 = deux fac PeeringDB distinctes sur la même coordonnée de campus (géocodage de l'adresse du campus, bâtiment non individualisé) ; verdict codeur-site 2026-12-28 confirmed_campus_distinct_facilities (position_adjudication). Levée = empreinte bâtiment sourcée de chaque hall",
 }
 
 # DÉROGATIONS « LOCALITÉ » — le sous-ensemble de GEO_WAIVERS où la coordonnée EST, et reste, le point
@@ -244,6 +272,28 @@ GEO_WAIVERS_LOCALITE = frozenset({
     "us-project-loon",
     "us-project-ruby",
     "us-warrenton",
+    "ae-khazna-data-center-al-ain",
+    "ae-khazna-data-center-dubai-design-district",
+    "ae-khazna-data-center-khalifa-city-auh3",
+    "ae-smarthub-fujairah",
+    "sa-center3-dmm1-dammam",
+    "sa-center3-dmm2-dammam",
+    "sa-center3-elq1-buraydah",
+    "sa-center3-jed1-jeddah",
+    "sa-center3-jed2-jeddah",
+    "sa-center3-jed3-jeddah",
+    "sa-center3-kbr1-al-khobar",
+    "sa-center3-med1-madinah",
+    "sa-center3-mkk1-makkah",
+    "sa-center3-ruh1-riyadh",
+    "sa-center3-ruh2-riyadh",
+    "sa-center3-ruh3-riyadh",
+    "sa-center3-ruh4-riyadh",
+    "sa-center3-ruh5-riyadh",
+    "sa-center3-ruh6-riyadh",
+    "sa-digital-technology-co-ltd",
+    "sa-nournet-dammam-data-centre-dam-dc-3",
+    "sa-quantum-switch-dmm-a",
 })
 
 # DÉROGATIONS « ADRESSE » — coordonnée = géocodage d'ADRESSE qui ne se résout qu'à une interpolation
@@ -255,6 +305,9 @@ GEO_WAIVERS_ADRESSE = frozenset({
     "us-nissan-n-america-nissan-data-center",
     "us-sfn-ia-emery",
     "fr-evp-novation-villargondran",
+    "ae-equinix-dx3-dubai",
+    "ae-khazna-data-center-ibn-battuta-dxb-3",
+    "ae-khazna-data-center-ibn-battuta-dxb8",
 })
 # Valeurs de précision admises pour chaque liste (« address » = 4ᵉ et dernière valeur, accord codeur-site).
 _PRECISION_LOCALITE = frozenset({"commune", "county", "district"})
