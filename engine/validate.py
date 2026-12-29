@@ -243,6 +243,8 @@ GEO_WAIVERS = {
     "bh-global-zone-askar": "2026-12-29 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Askar » ; point = GeoNames ‘Askar (geonameid 290304, PPL, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     "qa-meeza-data-center-mv2": "2026-12-29 — localisation à l'échelle de la localité : fiche technique opérateur : Umm Garn ; point PeeringDB (QSTP, partagé avec MV3) contredit, écarté ; point = Umm Qarn (أم قرن, transcrit « Umm Garn » par l'opérateur), GeoNames 289532, PPL, CC-BY 4.0 — verdict codeur 2026-12-29. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     "qa-meeza-data-center-mv3": "2026-12-29 — localisation à l'échelle du quartier : point PeeringDB = Qatar Science & Technology Park (parc, pas un bâtiment) ; MV2, qui partageait ce point, est située ailleurs par la fiche technique opérateur — verdict codeur 2026-12-29. Levée = bâtiment sourcé, par le gate POSITION",
+    # Koweït (2026-12-29, miroir newsroom #71).
+    "kw-zain-cdc-kuwait": "2026-12-29 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : adresse PeeringDB = route (طريق الغزالي), pas un bâtiment ; ville déclarée Shuwaikh — verdict codeur 2026-12-29 ; point = GeoNames Ash Shuwaykh (geonameid 285713, PPLX, CC-BY 4.0) — règle des villes du Golfe (décision Franck 2026-12-28). Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     # Oman (2026-12-29, miroir newsroom #68).
     "om-equinix-mc1-muscat": "2026-12-29 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : adresse PeeringDB « Al Oqda Barka Al Batinah » ; ville déclarée « Muscat » contredite par l'adresse et par le communiqué Equinix (« data center in Barka, near Muscat ») ; point = GeoNames Barkā’ (geonameid 288789, PPLX, CC-BY 4.0) — verdict codeur 2026-12-29. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     "ae-equinix-dx3-dubai": "2026-12-28 — Equinix DX3 : adresse « IMPZ » sans bâtiment, coordonnée à 4 décimales, à 44 m de DX1 (Building F90) — bâtiment propre non établi ; pages Equinix en 403",
@@ -302,6 +304,7 @@ GEO_WAIVERS_LOCALITE = frozenset({
     "qa-meeza-data-center-mv2",
     "qa-meeza-data-center-mv3",
     "om-equinix-mc1-muscat",
+    "kw-zain-cdc-kuwait",
 })
 
 # DÉROGATIONS « ADRESSE » — coordonnée = géocodage d'ADRESSE qui ne se résout qu'à une interpolation
