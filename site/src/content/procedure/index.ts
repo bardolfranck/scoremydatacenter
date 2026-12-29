@@ -118,6 +118,9 @@ export const PROCEDURE: Record<string, ProcedureCountry | null> = {
   QA: null,
   BH: null,
   OM: null,
+  // KW (2026-12-29) : posé AVANT le versement. Même trou déclaré que AE/SA/QA/BH/OM :
+  // procédure nationale non lue au TEXTE, rien n'est déclaré.
+  KW: null,
 };
 
 /** Pays dont le bloc national complète le socle européen plutôt que de s'y substituer. */
