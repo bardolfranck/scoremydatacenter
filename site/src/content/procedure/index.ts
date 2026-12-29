@@ -113,6 +113,11 @@ export const PROCEDURE: Record<string, ProcedureCountry | null> = {
   // n'a pas été lue au TEXTE, donc rien n'est déclaré.
   AE: null,
   SA: null,
+  // QA, BH, OM (2026-12-29) : posés AVANT le versement (adaptateur newsroom #66). Même trou
+  // déclaré que AE/SA : procédure nationale non lue au TEXTE, rien n'est déclaré.
+  QA: null,
+  BH: null,
+  OM: null,
 };
 
 /** Pays dont le bloc national complète le socle européen plutôt que de s'y substituer. */
