@@ -243,6 +243,18 @@ GEO_WAIVERS = {
     "bh-global-zone-askar": "2026-12-29 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : PeeringDB ne déclare que la ville « Askar » ; point = GeoNames ‘Askar (geonameid 290304, PPL, CC-BY 4.0) — décision Franck 2026-12-28. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     "qa-meeza-data-center-mv2": "2026-12-29 — localisation à l'échelle de la localité : fiche technique opérateur : Umm Garn ; point PeeringDB (QSTP, partagé avec MV3) contredit, écarté ; point = Umm Qarn (أم قرن, transcrit « Umm Garn » par l'opérateur), GeoNames 289532, PPL, CC-BY 4.0 — verdict codeur 2026-12-29. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     "qa-meeza-data-center-mv3": "2026-12-29 — localisation à l'échelle du quartier : point PeeringDB = Qatar Science & Technology Park (parc, pas un bâtiment) ; MV2, qui partageait ce point, est située ailleurs par la fiche technique opérateur — verdict codeur 2026-12-29. Levée = bâtiment sourcé, par le gate POSITION",
+    # Golfe 4 hors PeeringDB : AE, OM, SA (2026-12-30, miroir newsroom #74).
+    "ae-khazna-auh4-mafraq": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Al Mafraq, GeoNames 389286 (PPL), CC-BY 4.0 — communiqué Khazna du 2025-04-21 : « AUH4 in Mafraq » ; MEED 2025-04-22 : Mafraq, distinct de Masdar ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "ae-khazna-qaj1-ajman": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Ajman, GeoNames 292932 (PPLA), CC-BY 4.0 — communiqué Khazna du 2026-12-08 : « its 100MW AI-optimized data center in Ajman » ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "ae-smarthub-dubai-jebel-ali": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Jebel Ali, GeoNames 11524601 (PPL), CC-BY 4.0 — Submarine Networks, 2021-05-29 : « SmartHub Dubai Data Center is located in Jebel Ali, Dubai » (presse spécialisée ; rue non documentée) ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "ae-smarthub-kalba": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Kalbā, GeoNames 291763 (PPL), CC-BY 4.0 — communiqué e& du 2022-05-26 : centre de Kalba (كلباء), émirat de Sharjah ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "om-ooredoo-oman-baushar-data-centre": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Bawshar, GeoNames 288764 (PPL), CC-BY 4.0 — communiqué Ooredoo du 2021-03-16 : « located in Baushar » (wilaya de Bawshar, Mascate) ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "om-ooredoo-oman-salalah-data-centre": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Şalālah, GeoNames 286621 (PPLA), CC-BY 4.0 — communiqué Ooredoo du 2025-08-17 : « Salalah Data centre and Submarine Cable Landing Station » ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "om-ooredoo-oman-sohar-data-centre": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Sohar, GeoNames 286282 (PPLA), CC-BY 4.0 — communiqué Ooredoo du 2024-11-03 : « data centre in Sohar » ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "om-salalah-al-khadra-digital": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Şalālah, GeoNames 286621 (PPLA), CC-BY 4.0 — YamnaCo, 2026-11-09 : « AI-ready data centre project in Salalah, Oman » (aucune parcelle publiée) ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-hexagon-data-center-riyadh": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Riyadh, GeoNames 108410 (PPLC), CC-BY 4.0 — SPA, 2026-01-01 : « in Riyadh » (aucune adresse ni parcelle publiée) ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-kaust-scientific-computing-center-building-1": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Thuwal, GeoNames 409682 (PPL), CC-BY 4.0 — KAUST (s.d.) : « This data center located in the KAUST campus » (campus de Thuwal) ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "sa-saudi-aramco-dammam-7-computing-center": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Dhahran, GeoNames 107797 (PPL), CC-BY 4.0 — TOP500, fiche du site (s.d.) : « City: Dharan » (Dhahran, siège d'Aramco) ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     # Koweït (2026-12-29, miroir newsroom #71).
     "kw-zain-cdc-kuwait": "2026-12-29 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB) : adresse PeeringDB = route (طريق الغزالي), pas un bâtiment ; ville déclarée Shuwaikh — verdict codeur 2026-12-29 ; point = GeoNames Ash Shuwaykh (geonameid 285713, PPLX, CC-BY 4.0) — règle des villes du Golfe (décision Franck 2026-12-28). Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     # Oman (2026-12-29, miroir newsroom #68).
@@ -305,6 +317,17 @@ GEO_WAIVERS_LOCALITE = frozenset({
     "qa-meeza-data-center-mv3",
     "om-equinix-mc1-muscat",
     "kw-zain-cdc-kuwait",
+    "ae-khazna-auh4-mafraq",
+    "ae-khazna-qaj1-ajman",
+    "ae-smarthub-dubai-jebel-ali",
+    "ae-smarthub-kalba",
+    "om-ooredoo-oman-baushar-data-centre",
+    "om-ooredoo-oman-salalah-data-centre",
+    "om-ooredoo-oman-sohar-data-centre",
+    "om-salalah-al-khadra-digital",
+    "sa-hexagon-data-center-riyadh",
+    "sa-kaust-scientific-computing-center-building-1",
+    "sa-saudi-aramco-dammam-7-computing-center",
 })
 
 # DÉROGATIONS « ADRESSE » — coordonnée = géocodage d'ADRESSE qui ne se résout qu'à une interpolation
