@@ -106,3 +106,41 @@ def test_indice_pays_compte_la_fiche_par_sa_lettre_basse(alpha, methodology):
     avec = build_indices(dcs, methodology, res, {"fr-t0": s0 - 30})["countries"][cc]
     assert sans["n"] == MIN_N - 1
     assert avec["n"] == MIN_N and avec["score"] < s0
+
+
+def test_indice_pays_publie_la_fourchette_et_reste_range_sur_la_lettre_basse(alpha, methodology):
+    """Franck 2026-12-31 : « fourchette pour les pays, classement sur lettre basse »."""
+    from engine.indices import MIN_N, build_indices
+    dcs, res = {}, {}
+    for i in range(MIN_N):
+        d = copy.deepcopy(alpha)
+        d["id"] = f"fr-t{i}"
+        d["identity"]["country"] = "FR"
+        dcs[d["id"]] = d
+        res[d["id"]] = score_datacenter(d, methodology)
+    s0 = res["fr-t0"]["grades"]["site"]["score"]
+    loc = {i: 0.0 for i in dcs}       # tout le pays au pire
+    top = {i: 100.0 for i in dcs}     # tout le pays au mieux
+    for i in dcs:
+        res[i]["grades"]["site"].pop("score")
+    e = build_indices(dcs, methodology, res, loc, top)["countries"]["FR"]
+    assert e["grade"] == "E" and e["score"] == 0.0          # rangé sur la lettre basse
+    assert e["locality_band"]["low"] == "E"
+    assert e["locality_band"]["high"] in "AB"
+    assert e["locality_band"]["band"].endswith("–E")
+    assert s0 is not None
+
+
+def test_l_historique_note_le_passage_en_fourchette(tmp_path):
+    import json as _json
+    from engine.indices import update_history
+    h = tmp_path / "h.json"
+    h.write_text(_json.dumps([{"country": "FR", "date": "2026-12-01", "event": "new_country",
+                               "from": {"grade": None},
+                               "to": {"grade": "D", "reserved_from": None, "eligible": True,
+                                      "score": 43.0, "n": 9}}]))
+    idx = {"computed_at": "2026-12-31", "countries": {"FR": {
+        "grade": "D", "reserved_from": None, "eligible": True, "score": 41.0, "n": 9,
+        "locality_band": {"low": "D", "high": "C", "band": "C–D", "n_locality": 3}}}}
+    ev = update_history(idx, h)[-1]
+    assert ev["event"] == "band_change" and ev["to"]["band"] == "C–D"

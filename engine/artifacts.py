@@ -538,7 +538,9 @@ def build_artifacts(datacenters: dict[str, dict], methodology: dict,
     # Country SITE index (brief 2026-07-18/19): artifact + append-only history.
     scores_bas = {i: b["score_low"] for i, b in locality_bands.items()
                   if isinstance(b.get("score_low"), (int, float))}
-    indices = build_indices(datacenters, methodology, results, scores_bas)
+    scores_haut = {i: b["score_high"] for i, b in locality_bands.items()
+                   if isinstance(b.get("score_high"), (int, float))}
+    indices = build_indices(datacenters, methodology, results, scores_bas, scores_haut)
     write_json(out_dir / "indices.json", indices)
     write_json(out_dir / "indices_history.json", update_history(indices, out_dir / "indices_history.json"))
     # Home showcase (2026-07-20): who appears on the front page is a RULE,

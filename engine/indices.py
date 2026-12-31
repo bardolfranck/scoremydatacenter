@@ -132,14 +132,21 @@ def _coverage_by_pillar(sites: list[dict], methodology: dict) -> dict[str, str |
 
 
 def build_indices(datacenters: dict[str, dict], methodology: dict,
-                  results: dict[str, dict], scores_bas: dict[str, float] | None = None) -> dict:
+                  results: dict[str, dict], scores_bas: dict[str, float] | None = None,
+                  scores_haut: dict[str, float] | None = None) -> dict:
     """The site_index artifact — computed by the ENGINE at build, never front-side.
 
     `scores_bas` : fiches en fourchette de localité (engine/locality.py). Elles n'ont pas de
     score publié ; elles entrent dans la moyenne par leur combinaison la plus sévère — la
     lettre basse, décision Franck 2026-12-31. Jamais exclues en silence.
+
+    FOURCHETTE PAYS (Franck, 2026-12-31) : avec `scores_haut`, l'indice est calculé une
+    seconde fois, ces fiches à leur meilleure position possible. Si la lettre diffère, le
+    pays publie la fourchette (`locality_band`) ; il reste CLASSÉ sur la lettre basse
+    (`grade`/`score`), comme les fiches.
     """
     scores_bas = scores_bas or {}
+    scores_haut = scores_haut or {}
 
     def _score(dc: dict, r: dict):
         s = r["grades"]["site"].get("score")
@@ -169,6 +176,18 @@ def build_indices(datacenters: dict[str, dict], methodology: dict,
             # Law 3 — the A-25 reserve INSIDE the aggregation, never at display.
             grade, reserved_from = "B", "A"
 
+        n_loc = sum(1 for dc, _ in published if dc["id"] in scores_haut)
+        band = None
+        if n_loc:
+            haut = [scores_haut.get(dc["id"], s) if dc["id"] in scores_haut else s
+                    for (dc, _), s in zip(published, scores)]
+            grade_high = _grade_for(round(sum(haut) / n, 1), thresholds)
+            if grade_high == "A" and not (_country_has_verification(c_sites) and site_a):
+                grade_high = "B"  # Law 3 vaut pour la borne haute aussi.
+            if grade_high != grade:
+                band = {"low": grade, "high": grade_high, "band": f"{grade_high}–{grade}",
+                        "n_locality": n_loc}
+
         # « doc site » = the SITE-axis documentation score (grades.site.
         # documentation.score), NOT the global documentary confidence — the
         # §1 ter reconciliation gate caught exactly this divergence on run 1.
@@ -186,6 +205,7 @@ def build_indices(datacenters: dict[str, dict], methodology: dict,
             "eligible": True,
             "n_operational": statuses.get("operational", 0),
             "n_announced": sum(statuses.get(s, 0) for s in _PIPELINE_STATUSES),
+            **({"locality_band": band} if band else {}),
         }
 
         mw_pairs = [(dc["identity"]["power_mw"], _score(dc, r))
@@ -219,6 +239,7 @@ def _state_of(entry: dict) -> dict:
         "grade": entry.get("grade"),
         "reserved_from": entry.get("reserved_from"),
         "eligible": entry.get("eligible", False),
+        "band": (entry.get("locality_band") or {}).get("band"),
     }
 
 
@@ -246,13 +267,15 @@ def update_history(indices: dict, history_path: Path) -> list[dict]:
             continue
         prev = last[cc]
         prev_state = {"grade": prev.get("grade"), "reserved_from": prev.get("reserved_from"),
-                      "eligible": prev.get("eligible", False)}
+                      "eligible": prev.get("eligible", False), "band": prev.get("band")}
         if prev_state == now:
             continue
         if prev_state["eligible"] != now["eligible"]:
             event = "eligibility_change"
         elif prev_state["grade"] != now["grade"]:
             event = "grade_change"
+        elif prev_state["band"] != now["band"]:
+            event = "band_change"
         else:
             event = "reserve_change"
         events.append({"country": cc, "date": date, "event": event,

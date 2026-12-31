@@ -460,11 +460,13 @@ const donutGradient = "conic-gradient(" + methodology.pillars.map((p: any) => {
       <div class="home-idx-rows">
         {idxTop5.map(([iso, e]) => (
             <a class="home-idx-row" href={`${t.chemins.indicesPays}${iso}`}>
-              <span class={`idx-chip idx-g${e.grade}`}>{e.grade}</span>
+              {e.locality_band
+                ? <span><span class={`idx-chip idx-g${e.locality_band.high}`}>{e.locality_band.high}</span><span class={`idx-chip idx-g${e.locality_band.low}`}>{e.locality_band.low}</span></span>
+                : <span class={`idx-chip idx-g${e.grade}`}>{e.grade}</span>}
               <span class="home-idx-name">{countryFlag(iso)} {(COUNTRY_NAMES as any)[iso]?.[lang] ?? iso}
                 <small>{e.reserved_from === "A" ? t.indices.reserve : ""}n = {e.n} · {etiquetteDoc(lang as LangueDeclaree, e.documentation.band)}</small>
               </span>
-              <span class="home-idx-score">{String(e.score).replace(".", t.formes.decimale)}</span>
+              <span class="home-idx-score">{e.locality_band ? "–" : String(e.score).replace(".", t.formes.decimale)}</span>
             </a>
         ))}
       </div>

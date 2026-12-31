@@ -77,6 +77,7 @@ const T = copie({
     veilleRow: "en veille — moyenne non calculée",
     veilleChoixRow: "en veille — notes non publiées, par décision de publication",
     reserved: "· A réservé",
+    localite: "{n} sites situés à la ville seulement",
     asOf: "Indice au",
     lastEvo: "dernière évolution :",
     // Ces deux chaînes vivaient en ternaire binaire dans le gabarit : le mot « méthodologie »
@@ -120,6 +121,7 @@ const T = copie({
     veilleRow: "on watch — no mean computed",
     veilleChoixRow: "on watch — grades not published, by publication decision",
     reserved: "· A reserved",
+    localite: "{n} sites located to the town only",
     asOf: "Index as of",
     lastEvo: "last change:",
     methodo: "methodology",
@@ -161,6 +163,7 @@ const T = copie({
     veilleRow: "gevolgd — geen gemiddelde berekend",
     veilleChoixRow: "gevolgd — cijfers niet gepubliceerd, bij publicatiebesluit",
     reserved: "· A voorbehouden",
+    localite: "{n} sites alleen op stadsniveau gelokaliseerd",
     asOf: "Index per",
     lastEvo: "laatste wijziging:",
     methodo: "methodologie",
@@ -203,6 +206,7 @@ const T = copie({
     veilleRow: "in Beobachtung – kein Mittelwert berechnet",
     veilleChoixRow: "in Beobachtung – Bewertungen nicht veröffentlicht, aufgrund einer Veröffentlichungsentscheidung",
     reserved: "· A nur mit Betriebsnachweis",
+    localite: "{n} Standorte nur auf Ortsebene bekannt",
     asOf: "Index zum",
     lastEvo: "letzte Änderung:",
     methodo: "Methodik",
@@ -319,8 +323,12 @@ const denomTotal = countries.reduce((acc, [, e]) => [acc[0] + (e.n_operational ?
                 <td>{flag(iso)} {name(iso)}</td>
                 {NOTE_PUBLIABLE(e) ? (
                   <>
-                    <td><span class={`idx-chip idx-g${e.grade}`}>{e.grade}</span>{e.reserved_from === "A" && <small> {T.reserved}</small>}</td>
-                    <td class="idx-num">{fmtScore(e.score)}</td>
+                    {/* Fourchette pays (Franck 2026-12-31) : deux lettres, aucun score — le pays reste
+                        rangé sur la lettre basse. */}
+                    <td>{e.locality_band
+                      ? <><span class={`idx-chip idx-g${e.locality_band.high}`}>{e.locality_band.high}</span>–<span class={`idx-chip idx-g${e.locality_band.low}`}>{e.locality_band.low}</span><small> {(T as any).localite.replace("{n}", String(e.locality_band.n_locality))}</small></>
+                      : <><span class={`idx-chip idx-g${e.grade}`}>{e.grade}</span>{e.reserved_from === "A" && <small> {T.reserved}</small>}</>}</td>
+                    <td class="idx-num">{e.locality_band ? "–" : fmtScore(e.score)}</td>
                     <td class="idx-num">{e.n}</td>
                     <td>{DOTS[e.documentation.band]} {bandeDoc(lang, e.documentation.band)}</td>
                     <td class="idx-cov">
@@ -341,7 +349,7 @@ const denomTotal = countries.reduce((acc, [, e]) => [acc[0] + (e.n_operational ?
                           : (T as any).cmp.absent}
                     </td>
                     <td class="idx-num">{e.n_operational} / {e.n_announced}</td>
-                    <td class="idx-ev">{ev && `→ ${ev.to.grade ?? "–"} · ${dateFmt(ev.date)}`}</td>
+                    <td class="idx-ev">{ev && `→ ${ev.to.band ?? ev.to.grade ?? "–"} · ${dateFmt(ev.date)}`}</td>
                   </>
                 ) : (
                   <>
