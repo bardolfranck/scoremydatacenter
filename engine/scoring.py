@@ -33,6 +33,28 @@ BLOCK_PROJECT = "project"
 BLOCKS_PROJECT_PROCESS = ("project", "process")
 INSUFFICIENT_DATA = "insufficient_data"
 
+# ÉLECTRICITÉ PRODUITE SUR PLACE (Franck Bardol, 2026-12-31). E1 lit le facteur carbone du
+# RÉSEAU ; un site dont l'alimentation PRINCIPALE est produite sur place (turbines, centrale
+# propre, charbon de déchets) n'en consomme pas l'électricité. Le facteur du réseau n'est alors
+# plus représentatif — et il peut se tromper dans les deux sens.
+#   - « Sur place » = alimentation PRINCIPALE, prouvée par un permis ou un rapport annuel
+#     (`identity.power_supply`, schéma). Les groupes électrogènes de SECOURS ne comptent pas :
+#     tout data center en a, et les compter retirerait E1 de tout le corpus.
+#   - Règle « on garde toujours la note la moins favorable » : la note du site (et le pilier
+#     Énergie) est calculée AVEC et SANS E1, et on retient le minimum. Mesuré le 2026-12-31 :
+#     retirer E1 aurait fait MONTER Colossus 2 (41,6 → 45,4), Granbury (66,4 → 78,0) et
+#     Scrubgrass (70,5 → 76,2) — produire son électricité au gaz ou au charbon ne doit jamais
+#     rapporter de points. Sur un réseau propre (Greenidge, NY : 48,5 → 38,6), le retrait joue.
+#   - La valeur reste PUBLIÉE sur la fiche, marquée « indicative » : une seule phrase, qui reste
+#     vraie que E1 porte la note ou non (la mécanique est sur la page Méthode, pas sur la fiche).
+POWER_ON_SITE = "on_site"
+GRID_CARBON_ID = "E1"
+
+
+def power_on_site(dc: dict) -> bool:
+    """Vrai quand l'alimentation PRINCIPALE du site est produite sur place, sur preuve."""
+    return ((dc.get("identity") or {}).get("power_supply") or {}).get("main") == POWER_ON_SITE
+
 
 def _mvp(methodology: dict) -> list[dict]:
     return [i for i in methodology["indicators"] if i["mvp"]]
@@ -357,6 +379,13 @@ def score_datacenter(dc: dict, methodology: dict) -> dict:
 
     verified = _operationally_verified(entries)
     site_score = _aggregate(scored, base_defs, pillar_weights)
+    # Production sur place : AVEC et SANS E1, on garde le moins favorable (voir POWER_ON_SITE).
+    sur_place = power_on_site(dc) and scored.get(GRID_CARBON_ID) is not None
+    scored_sans_reseau = {**scored, GRID_CARBON_ID: None} if sur_place else None
+    if sur_place:
+        sans = _aggregate(scored_sans_reseau, base_defs, pillar_weights)
+        if sans is not None:
+            site_score = min(site_score, sans)
     # L'ÉCHAPPATOIRE « DONNÉES INSUFFISANTES » VAUT AUSSI POUR L'AXE SITE (Franck, 2026-10-02).
     # Elle n'existait que pour l'axe projet depuis le 2026-07-09 — « un 0 pour quelque chose
     # qu'on n'a jamais lu serait aussi faux qu'un A de complaisance ». La même phrase vaut pour
@@ -442,6 +471,10 @@ def score_datacenter(dc: dict, methodology: dict) -> dict:
         filled_w = sum(d["weight_in_pillar"] for d in defs if per_indicator[d["id"]] is not None)
         pillar_coverage = filled_w / total_w
         combined = _aggregate(with_pp_zeroed, defs, {pillar: 1.0})
+        if sur_place and combined is not None and any(d["id"] == GRID_CARBON_ID for d in defs):
+            sans = _aggregate(scored_sans_reseau, defs, {pillar: 1.0})
+            if sans is not None:
+                combined = min(combined, sans)
         if combined is None:
             # RIEN À AGRÉGER — le seul cas où le tiret dit la vérité. Et la garde se pose ici,
             # sur l'agrégat, pas sur la couverture : les deux ensembles ne coïncident pas. Un

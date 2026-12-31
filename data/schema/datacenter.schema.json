@@ -217,6 +217,17 @@
           ],
           "description": "Documentation status of power_mw itself (the consumer contract for the fiche/ranking marker): measured = on record; announced = operator claim; estimated = internal model output (rendered '~X MW · estimé', never as a bare fact). Absent = legacy fill, treated as undisclosed provenance."
         },
+        "power_supply": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["main", "evidence", "source"],
+          "properties": {
+            "main": {"const": "on_site"},
+            "evidence": {"enum": ["permit", "annual_report"], "description": "Nature de la preuve : un permis (autorisation d'exploiter la centrale) ou un rapport annuel (10-K, rapport d'activité). Une page marketing ne suffit pas."},
+            "source": {"$ref": "#/$defs/source"}
+          },
+          "description": "OPTIONAL. Alimentation PRINCIPALE produite sur place (Franck, 2026-12-31). Absent = réseau, le cas général. « Sur place » veut dire l'alimentation principale (turbines, centrale propre), PROUVÉE par un permis ou un rapport annuel ; les groupes électrogènes de secours ne comptent pas. Effet : E1 (carbone du réseau) devient indicatif sur la fiche, et la note du site retient toujours le calcul le moins favorable, avec ou sans E1."
+        },
         "source": {
           "$ref": "#/$defs/source",
           "description": "Provenance de l'identité elle-même (ex. tag OSM de cycle de vie)."
