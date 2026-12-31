@@ -100,9 +100,15 @@ def locality_band(dc: dict, methodology: dict, table: dict) -> dict | None:
     if site is None:
         return None
     low, high = site
+    # Score de la combinaison la plus sévère : il ne s'affiche NULLE PART. Il sert seulement
+    # aux agrégats qui font une moyenne (indice pays, étalon de la vitrine), où la fiche entre
+    # par sa lettre basse (Franck, 2026-12-31).
+    scores = [r["grades"]["site"].get("score") for r in runs]
+    score_low = min((s for s in scores if isinstance(s, (int, float))), default=None)
     land = _span([(r["pillars"].get(LAND_PILLAR) or {}).get("grade") for r in runs])
     return {
         "kind": "locality",
+        "score_low": score_low,
         "low": low,
         "high": high,
         # Sens de lecture du site : du meilleur vers le pire (« D–E »), comme partout ailleurs.

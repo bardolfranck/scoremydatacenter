@@ -132,8 +132,18 @@ def _coverage_by_pillar(sites: list[dict], methodology: dict) -> dict[str, str |
 
 
 def build_indices(datacenters: dict[str, dict], methodology: dict,
-                  results: dict[str, dict]) -> dict:
-    """The site_index artifact — computed by the ENGINE at build, never front-side."""
+                  results: dict[str, dict], scores_bas: dict[str, float] | None = None) -> dict:
+    """The site_index artifact — computed by the ENGINE at build, never front-side.
+
+    `scores_bas` : fiches en fourchette de localité (engine/locality.py). Elles n'ont pas de
+    score publié ; elles entrent dans la moyenne par leur combinaison la plus sévère — la
+    lettre basse, décision Franck 2026-12-31. Jamais exclues en silence.
+    """
+    scores_bas = scores_bas or {}
+
+    def _score(dc: dict, r: dict):
+        s = r["grades"]["site"].get("score")
+        return s if isinstance(s, (int, float)) else scores_bas.get(dc["id"])
     thresholds = methodology["grade_thresholds"]
     sites = [dc for dc_id, dc in sorted(datacenters.items()) if not dc_id.startswith("zz-")]
     by_country: dict[str, list[dict]] = {}
@@ -143,15 +153,14 @@ def build_indices(datacenters: dict[str, dict], methodology: dict,
     countries: dict[str, dict] = {}
     for cc, c_sites in sorted(by_country.items()):
         scored = [(dc, results[dc["id"]]) for dc in c_sites if dc["id"] in results]
-        published = [(dc, r) for dc, r in scored
-                     if isinstance(r["grades"]["site"].get("score"), (int, float))]
+        published = [(dc, r) for dc, r in scored if isinstance(_score(dc, r), (int, float))]
         n = len(published)
         if n < MIN_N:
             # Law 2: below the floor, no mean is a mean — no score is emitted.
             countries[cc] = {"n": n, "eligible": False}
             continue
 
-        scores = [r["grades"]["site"]["score"] for _, r in published]
+        scores = [_score(dc, r) for dc, r in published]
         score = round(sum(scores) / n, 1)
         grade = _grade_for(score, thresholds)
         reserved_from = None
@@ -179,7 +188,7 @@ def build_indices(datacenters: dict[str, dict], methodology: dict,
             "n_announced": sum(statuses.get(s, 0) for s in _PIPELINE_STATUSES),
         }
 
-        mw_pairs = [(dc["identity"]["power_mw"], r["grades"]["site"]["score"])
+        mw_pairs = [(dc["identity"]["power_mw"], _score(dc, r))
                     for dc, r in published
                     if isinstance(dc["identity"].get("power_mw"), (int, float))
                     and dc["identity"]["power_mw"] > 0]

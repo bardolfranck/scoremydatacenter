@@ -85,3 +85,24 @@ def test_une_fiche_recalee_sans_recalcul_est_refusee(alpha, methodology):
     assert f1.get("value") != "valeur_du_calcul_rd"
     with pytest.raises(ValueError, match="périmée"):
         locality_band(dc, methodology, t)
+
+
+def test_indice_pays_compte_la_fiche_par_sa_lettre_basse(alpha, methodology):
+    """Franck 2026-12-31 : la fiche en fourchette entre dans l'indice pays par sa lettre
+    basse — jamais exclue en silence faute de score publié."""
+    from engine.indices import MIN_N, build_indices
+    dcs, res = {}, {}
+    for i in range(MIN_N):
+        d = copy.deepcopy(alpha)
+        d["id"] = f"fr-t{i}"
+        d["identity"]["country"] = "FR"
+        dcs[d["id"]] = d
+        res[d["id"]] = score_datacenter(d, methodology)
+    loc = dcs["fr-t0"]
+    s0 = res["fr-t0"]["grades"]["site"]["score"]
+    res["fr-t0"]["grades"]["site"].pop("score")
+    cc = loc["identity"]["country"]
+    sans = build_indices(dcs, methodology, res)["countries"][cc]
+    avec = build_indices(dcs, methodology, res, {"fr-t0": s0 - 30})["countries"][cc]
+    assert sans["n"] == MIN_N - 1
+    assert avec["n"] == MIN_N and avec["score"] < s0

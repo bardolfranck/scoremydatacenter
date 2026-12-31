@@ -536,12 +536,14 @@ def build_artifacts(datacenters: dict[str, dict], methodology: dict,
     # (cadrage §4.10). Data only: labels and editorial framing live site-side.
     write_json(out_dir / "stats.json", build_stats(datacenters, methodology, watchlist, results))
     # Country SITE index (brief 2026-07-18/19): artifact + append-only history.
-    indices = build_indices(datacenters, methodology, results)
+    scores_bas = {i: b["score_low"] for i, b in locality_bands.items()
+                  if isinstance(b.get("score_low"), (int, float))}
+    indices = build_indices(datacenters, methodology, results, scores_bas)
     write_json(out_dir / "indices.json", indices)
     write_json(out_dir / "indices_history.json", update_history(indices, out_dir / "indices_history.json"))
     # Home showcase (2026-07-20): who appears on the front page is a RULE,
     # not an accident of filtering — the engine ranks, the site renders.
-    write_json(out_dir / "home_showcase.json", build_showcase(datacenters, results, watchlist))
+    write_json(out_dir / "home_showcase.json", build_showcase(datacenters, results, watchlist, scores_bas))
     write_json(out_dir / "map.geojson", {"type": "FeatureCollection", "credit": CREDIT, "features": features})
     write_json(out_dir / "watchlist.geojson", {"type": "FeatureCollection", "credit": CREDIT,
                                                 "features": watch_features, "unlocated": watch_unlocated})
