@@ -145,7 +145,7 @@ function card(lang: Lang, iso: string): string {
   ${reserved ? `<rect x="64" y="418" width="240" height="34" rx="17" fill="#1b3a5c" stroke="#3a5474"/>
   <text x="184" y="441" font-family="Chivo Mono" font-weight="600" font-size="16" fill="#c6d3e2" text-anchor="middle">${esc(t.chipReserve)}</text>` : ""}
 
-  <text x="352" y="252" font-family="Chivo" font-weight="900" font-size="52" fill="#ffffff">${esc(title)}</text>
+  <text x="352" y="252" font-family="Chivo" font-weight="900" font-size="${Math.min(52, Math.floor(784 / (title.length * 0.62)))}" fill="#ffffff">${esc(title)}</text>
   <text x="352" y="308" font-family="Chivo" font-weight="700" font-size="28" fill="#e7edf5">${esc(sub)}</text>
   ${sub2 ? `<text x="352" y="350" font-family="Chivo" font-weight="700" font-size="24" fill="#c6d3e2">${esc(sub2)}</text>` : ""}
 
