@@ -62,7 +62,7 @@ def test_la_phrase_d_une_seule_lettre():
     q = citable_quote_locality({"low": "E", "high": "E"})
     assert q["fr"] == "Note E : position connue à la ville seulement"
     q = citable_quote_locality({"low": "E", "high": "D"})
-    assert q["fr"] == "Note comprise entre E et D : position connue à la ville seulement"
+    assert q["fr"] == "Note comprise entre D et E : position connue à la ville seulement"
 
 
 def test_une_combinaison_hors_bareme_est_refusee(tmp_path, methodology):
@@ -75,3 +75,13 @@ def test_une_combinaison_hors_bareme_est_refusee(tmp_path, methodology):
 def test_la_table_servie_est_valide(methodology):
     t = load_locality_uncertainty(methodology)
     assert t, "data/locality_uncertainty.json absent ou vide"
+
+
+def test_une_fiche_recalee_sans_recalcul_est_refusee(alpha, methodology):
+    dc = _fiche(alpha)
+    f1 = next(e for e in dc["indicators"] if e["id"] == "F1")
+    t = _table()
+    t["zz-loc"]["point"] = {"F1": "valeur_du_calcul_rd"}
+    assert f1.get("value") != "valeur_du_calcul_rd"
+    with pytest.raises(ValueError, match="périmée"):
+        locality_band(dc, methodology, t)

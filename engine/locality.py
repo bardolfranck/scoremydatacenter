@@ -84,6 +84,17 @@ def locality_band(dc: dict, methodology: dict, table: dict) -> dict | None:
     if not applies(dc, table):
         return None
     u = table[dc["id"]]
+    # 🔴 TABLE PÉRIMÉE = REFUS BRUYANT. La fourchette a été calculée autour d'un point précis.
+    # Une fiche recalée (WORLD, gate POSITION) dont F1 ou F2 change n'est plus le cas que
+    # l'agent-RD a mesuré : servir l'ancienne fourchette serait publier une plage fausse, et
+    # retomber en silence sur la lettre du point republierait la lettre qu'on vient de retirer.
+    # Le recalage d'une fiche du lot vient donc avec son recalcul R&D, ou ne passe pas.
+    attendu = u.get("point") or {}
+    for e in dc["indicators"]:
+        if e["id"] in attendu and e.get("value") != attendu[e["id"]]:
+            raise ValueError(
+                f"locality_uncertainty périmée pour {dc['id']} : {e['id']}={e.get('value')!r} "
+                f"sur la fiche, {attendu[e['id']]!r} au calcul R&D — faire recalculer la fourchette")
     runs = [score_datacenter(_with_combo(dc, c), methodology) for c in u["combos"]]
     site = _span([r["grades"]["site"].get("grade") for r in runs])
     if site is None:
@@ -106,7 +117,7 @@ def locality_band(dc: dict, methodology: dict, table: dict) -> dict | None:
 # La phrase citable (validée par Franck, 2026-12-31). Les autres langues passent par
 # agent-rapports : en attendant, une langue absente retombe sur le français (règle du site).
 CITABLE_LOCALITE = {
-    "range": {"fr": "Note comprise entre {basse} et {haute} : position connue à la ville seulement"},
+    "range": {"fr": "Note comprise entre {haute} et {basse} : position connue à la ville seulement"},
     "single": {"fr": "Note {basse} : position connue à la ville seulement"},
 }
 

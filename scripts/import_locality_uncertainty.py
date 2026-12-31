@@ -40,6 +40,9 @@ def main(src: str) -> None:
         table[r["id"]] = {
             "combos": combos,
             "threshold_ha": 1,
+            # Valeurs F1/F2 du point au moment du calcul : si la fiche est recalée et que ces
+            # valeurs changent, la fourchette est périmée et le moteur refuse de la servir.
+            "point": {"F1": r["F1_point"], "F2": r["F2_point"]},
             "zone_source": r["zone_source"],
             "zone_km2": r.get("zone_km2"),
             "F1_d_min_m": r.get("F1_d_min_m"),

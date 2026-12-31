@@ -147,7 +147,7 @@ function card(dc: any): string {
   ${dualBadge(800, 314, pp.grade, "NOTE PROJET & PROCESSUS", ppDoc)}
 
   <line x1="64" y1="536" x2="1136" y2="536" stroke="#ffffff" stroke-opacity="0.14"/>
-  <text x="64" y="572" font-family="Chivo" font-weight="500" font-size="18" fill="#c6d3e2">« ${esc(clip(dc.citable_quote?.fr ?? "", 62))} »</text>
+  <text x="64" y="572" font-family="Chivo" font-weight="500" font-size="18" fill="#c6d3e2">« ${esc(clip(dc.citable_quote?.fr ?? "", site.locality_band ? 70 : 62))} »</text>
   <text x="1136" y="572" font-family="Chivo Mono" font-size="14" fill="#8fa6c2" text-anchor="end">scoremydatacenter.org</text>
 </svg>`;
 }

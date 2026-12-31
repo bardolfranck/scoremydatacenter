@@ -15,6 +15,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "natural_or_enaf"
+    },
     "zone_source": "OSM place=suburb Al Mafraq (W873221058)",
     "zone_km2": 10.26,
     "F1_d_min_m": 4936.0,
@@ -80,6 +84,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Al Ain (no city polygon) (R13249272)",
     "zone_km2": 13428.03,
     "F1_d_min_m": 0.0,
@@ -113,6 +121,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin suburb Dubai Design District (W404591752)",
     "zone_km2": 2.13,
     "F1_d_min_m": 58.0,
@@ -138,6 +150,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "natural_or_enaf"
+    },
     "zone_source": "OSM admin L8 Khalifa City (R13251355)",
     "zone_km2": 48.84,
     "F1_d_min_m": 6304.0,
@@ -199,6 +215,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin Ajman emirate (no city polygon) (R3766482)",
     "zone_km2": 467.27,
     "F1_d_min_m": 0.0,
@@ -244,6 +264,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM place=neighbourhood Jebel Ali (W874795165)",
     "zone_km2": 121.66,
     "F1_d_min_m": 0.0,
@@ -293,6 +317,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L8 Kalba (R12482829)",
     "zone_km2": 190.34,
     "F1_d_min_m": 0.0,
@@ -330,6 +358,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin Southern Governorate (Askar = village node, no polygon) (R2522430)",
     "zone_km2": 2963.07,
     "F1_d_min_m": 904.0,
@@ -359,6 +391,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L5 Baghdad (lieu nommé par la source) (R5638803)",
     "zone_km2": 861.7,
     "F1_d_min_m": "aucune aire à portée",
@@ -388,6 +424,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L5 Baghdad (lieu nommé par la source) (R5638803)",
     "zone_km2": 861.7,
     "F1_d_min_m": "aucune aire à portée",
@@ -417,6 +457,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L7 Erbil Central Subdistrict (niveau le plus fin portant le nom ; pas de polygone de ville) (R11077980)",
     "zone_km2": 165.4,
     "F1_d_min_m": "aucune aire à portée",
@@ -446,6 +490,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L5 Baghdad (lieu nommé par la source) (R5638803)",
     "zone_km2": 861.7,
     "F1_d_min_m": "aucune aire à portée",
@@ -475,6 +523,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L5 Baghdad (lieu nommé par la source) (R5638803)",
     "zone_km2": 861.7,
     "F1_d_min_m": "aucune aire à portée",
@@ -500,6 +552,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Shuwaikh (R18018195)",
     "zone_km2": 2.83,
     "F1_d_min_m": 5824.0,
@@ -541,6 +597,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Barka Province (R19554527)",
     "zone_km2": 613.77,
     "F1_d_min_m": 0.0,
@@ -582,6 +642,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Barka Province (R19554527)",
     "zone_km2": 613.8,
     "F1_d_min_m": 0.0,
@@ -635,6 +699,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Bawshar Province (R19164013)",
     "zone_km2": 362.56,
     "F1_d_min_m": 0.0,
@@ -692,6 +760,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Salalah Province (R19582270)",
     "zone_km2": 4934.19,
     "F1_d_min_m": 0.0,
@@ -745,6 +817,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Sohar Province (R19567555)",
     "zone_km2": 2026.44,
     "F1_d_min_m": 0.0,
@@ -802,6 +878,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Salalah Province (R19582270)",
     "zone_km2": 4934.19,
     "F1_d_min_m": 0.0,
@@ -859,6 +939,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin Al-Daayen (Umm Qarn = village node, no polygon) (R11146904)",
     "zone_km2": 278.91,
     "F1_d_min_m": 0.0,
@@ -892,6 +976,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM place=suburb Education City (contains QSTP) (W411508949)",
     "zone_km2": 9.71,
     "F1_d_min_m": 4316.0,
@@ -921,6 +1009,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Dammam governorate (R12399708)",
     "zone_km2": 1846.8,
     "F1_d_min_m": "aucune aire à portée",
@@ -950,6 +1042,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Dammam governorate (R12399708)",
     "zone_km2": 1846.8,
     "F1_d_min_m": "aucune aire à portée",
@@ -1007,6 +1103,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Buraydah governorate (R12406852)",
     "zone_km2": 15055.36,
     "F1_d_min_m": 0.0,
@@ -1056,6 +1156,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Jeddah governorate (R12429519)",
     "zone_km2": 3332.55,
     "F1_d_min_m": 0.0,
@@ -1105,6 +1209,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Jeddah governorate (R12429519)",
     "zone_km2": 3332.55,
     "F1_d_min_m": 0.0,
@@ -1154,6 +1262,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Jeddah governorate (R12429519)",
     "zone_km2": 3332.55,
     "F1_d_min_m": 0.0,
@@ -1183,6 +1295,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Khobar governorate (R12400302)",
     "zone_km2": 197.69,
     "F1_d_min_m": "aucune aire à portée",
@@ -1248,6 +1364,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "overlap",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Al Madinah governorate (R12429007)",
     "zone_km2": 22936.45,
     "F1_d_min_m": 0.0,
@@ -1313,6 +1433,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "overlap",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Makkah governorate (R12429517)",
     "zone_km2": 3851.72,
     "F1_d_min_m": 0.0,
@@ -1378,6 +1502,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
     "zone_km2": 8130.35,
     "F1_d_min_m": 0.0,
@@ -1443,6 +1571,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
     "zone_km2": 8130.35,
     "F1_d_min_m": 0.0,
@@ -1508,6 +1640,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
     "zone_km2": 8130.35,
     "F1_d_min_m": 0.0,
@@ -1573,6 +1709,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
     "zone_km2": 8130.35,
     "F1_d_min_m": 0.0,
@@ -1638,6 +1778,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
     "zone_km2": 8130.35,
     "F1_d_min_m": 0.0,
@@ -1703,6 +1847,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
     "zone_km2": 8130.35,
     "F1_d_min_m": 0.0,
@@ -1752,6 +1900,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Jeddah governorate (R12429519)",
     "zone_km2": 3332.55,
     "F1_d_min_m": 0.0,
@@ -1817,6 +1969,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
     "zone_km2": 8130.35,
     "F1_d_min_m": 0.0,
@@ -1854,6 +2010,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM amenity=university KAUST campus (source: KAUST campus) (R11830173)",
     "zone_km2": 15.11,
     "F1_d_min_m": 1670.0,
@@ -1883,6 +2043,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Dammam governorate (R12399708)",
     "zone_km2": 1846.8,
     "F1_d_min_m": "aucune aire à portée",
@@ -1912,6 +2076,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Dammam governorate (R12399708)",
     "zone_km2": 1846.8,
     "F1_d_min_m": "aucune aire à portée",
@@ -1941,6 +2109,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "OSM admin L6 Dammam governorate (no Dhahran city polygon) (R12399708)",
     "zone_km2": 1846.8,
     "F1_d_min_m": "aucune aire à portée",
@@ -1970,6 +2142,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 place 4002600 — Ardmore city",
     "zone_km2": 134.06,
     "F1_d_min_m": "aucune aire à portée",
@@ -2011,6 +2187,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 place 0614260 — Coachella city",
     "zone_km2": 77.84,
     "F1_d_min_m": 977.0,
@@ -2064,6 +2244,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 place 1727624 — Frankfort village",
     "zone_km2": 40.88,
     "F1_d_min_m": 0.0,
@@ -2093,6 +2277,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 place 2956756 — Peculiar city",
     "zone_km2": 23.59,
     "F1_d_min_m": "aucune aire à portée",
@@ -2146,6 +2334,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 place 3944912 — Lordstown village",
     "zone_km2": 60.08,
     "F1_d_min_m": 256.0,
@@ -2211,6 +2403,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "natural_or_enaf"
+    },
     "zone_source": "TIGERweb county Cobb County 13067 — Cobb County",
     "zone_km2": 891.83,
     "F1_d_min_m": 0.0,
@@ -2240,6 +2436,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 place 2251830 — Mooringsport town",
     "zone_km2": 3.36,
     "F1_d_min_m": 6374.0,
@@ -2305,6 +2505,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "natural_or_enaf"
+    },
     "zone_source": "TIGERweb county Boyd County 21019 — Boyd County",
     "zone_km2": 419.62,
     "F1_d_min_m": 0.0,
@@ -2362,6 +2566,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "adjacent_under_1km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 place 4253088 — Nesquehoning borough",
     "zone_km2": 55.81,
     "F1_d_min_m": 0.0,
@@ -2427,6 +2635,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "adjacent_under_1km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 place 2255000 — New Orleans city",
     "zone_km2": 906.1,
     "F1_d_min_m": 0.0,
@@ -2452,6 +2664,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 county subdivision at point (no place) — Nutley township",
     "zone_km2": 8.86,
     "F1_d_min_m": 240.0,
@@ -2493,6 +2709,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "adjacent_under_1km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 place 2053225 — Osawatomie city",
     "zone_km2": 13.84,
     "F1_d_min_m": 0.0,
@@ -2554,6 +2774,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 place 1758447 — Pekin city",
     "zone_km2": 42.97,
     "F1_d_min_m": 0.0,
@@ -2595,6 +2819,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 place 4544575 — Marion city",
     "zone_km2": 11.65,
     "F1_d_min_m": 2118.0,
@@ -2648,6 +2876,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 county subdivision at point (no place) — District I",
     "zone_km2": 45.59,
     "F1_d_min_m": 277.0,
@@ -2705,6 +2937,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "natural_or_enaf"
+    },
     "zone_source": "TIGERweb Census 2020 place 2728682 — Hermantown city",
     "zone_km2": 88.96,
     "F1_d_min_m": 0.0,
@@ -2770,6 +3006,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "distant_over_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 place 1319000 — Columbus city",
     "zone_km2": 572.42,
     "F1_d_min_m": 0.0,
@@ -2823,6 +3063,10 @@
       }
     ],
     "threshold_ha": 1,
+    "point": {
+      "F1": "near_1_to_5km",
+      "F2": "artificialized"
+    },
     "zone_source": "TIGERweb Census 2020 place 2977128 — Warrenton city",
     "zone_km2": 23.33,
     "F1_d_min_m": 0.0,
