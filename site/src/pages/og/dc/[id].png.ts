@@ -88,6 +88,20 @@ function dualBadge(x: number, y: number, grade: string, label: string, doc: stri
     (l2 ? `<text x="${x + 134}" y="${y + 92}" font-family="Chivo" font-weight="700" font-size="19" fill="#fff">${esc(l2)}</text>` : "");
 }
 
+// FOURCHETTE DE LOCALITÉ (Franck, 2026-12-31) : position connue à la ville seulement. La carte
+// de partage est la surface la plus recopiée — elle ne peut pas montrer la lettre basse seule
+// comme une note établie. Boîte coupée en deux couleurs, « D–E » au milieu.
+function rangeBadge(x: number, y: number, hi: string, lo: string, label: string, doc: string): string {
+  const ch = gr(hi), cl = gr(lo);
+  const [l1, l2] = twoLines(doc);
+  return `<rect x="${x}" y="${y}" width="118" height="118" rx="18" fill="${cl.bg}"/>` +
+    `<path d="M${x + 18} ${y} H${x + 59} V${y + 118} H${x + 18} A18 18 0 0 1 ${x} ${y + 100} V${y + 18} A18 18 0 0 1 ${x + 18} ${y} Z" fill="${ch.bg}"/>` +
+    `<text x="${x + 59}" y="${y + 59}" font-family="Chivo" font-weight="900" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central">${esc(hi)}–${esc(lo)}</text>` +
+    `<text x="${x + 134}" y="${y + 42}" font-family="Chivo Mono" font-weight="600" font-size="13" letter-spacing="1" fill="#8fa6c2">${esc(label)}</text>` +
+    `<text x="${x + 134}" y="${y + 70}" font-family="Chivo" font-weight="700" font-size="19" fill="#fff">${esc(l1)}</text>` +
+    (l2 ? `<text x="${x + 134}" y="${y + 92}" font-family="Chivo" font-weight="700" font-size="19" fill="#fff">${esc(l2)}</text>` : "");
+}
+
 function card(dc: any): string {
   const d = dc.score_history?.[dc.score_history.length - 1]?.date;
   const dateFr = d ? d.split("-").reverse().join("/") : "";
@@ -99,6 +113,14 @@ function card(dc: any): string {
     pw ? `${pw.valeur}${pw.libelle ? ` (${pw.libelle})` : ""}` : ""].filter(Boolean).join(" · ");
   const strip = PILLARS.map(([id, label, ic], i) => {
     const x = 64 + i * 60, g = dc.pillars?.[id]?.grade ?? "insufficient_data", c = gr(g);
+    const lb = dc.pillars?.[id]?.locality_band;
+    if (lb && lb.low !== lb.high) {
+      return pIcon(ic, x + 17, 300) +
+        `<text x="${x + 26}" y="333" font-family="Chivo Mono" font-weight="600" font-size="11" fill="#8fa6c2" text-anchor="middle" letter-spacing="0.5">${esc(label).toUpperCase()}</text>` +
+        `<rect x="${x}" y="340" width="52" height="46" rx="8" fill="${gr(lb.low).bg}"/>` +
+        `<path d="M${x + 8} 340 H${x + 26} V386 H${x + 8} A8 8 0 0 1 ${x} 378 V348 A8 8 0 0 1 ${x + 8} 340 Z" fill="${gr(lb.high).bg}"/>` +
+        `<text x="${x + 26}" y="363" font-family="Chivo" font-weight="900" font-size="18" fill="#fff" text-anchor="middle" dominant-baseline="central">${esc(lb.high)}–${esc(lb.low)}</text>`;
+    }
     return pIcon(ic, x + 17, 300) +
       `<text x="${x + 26}" y="333" font-family="Chivo Mono" font-weight="600" font-size="11" fill="#8fa6c2" text-anchor="middle" letter-spacing="0.5">${esc(label).toUpperCase()}</text>` +
       `<rect x="${x}" y="340" width="52" height="46" rx="8" fill="${c.bg}"/>` +
@@ -119,7 +141,9 @@ function card(dc: any): string {
   ${strip}
   <text x="64" y="410" font-family="Chivo Mono" font-size="11" fill="#8fa6c2"><tspan fill="#c6d3e2">●●●○</tspan> = documentation disponible par pilier</text>
 
-  ${dualBadge(800, 180, site.grade, "NOTE DU SITE", siteDoc)}
+  ${site.locality_band && site.locality_band.low !== site.locality_band.high
+    ? rangeBadge(800, 180, site.locality_band.high, site.locality_band.low, "NOTE DU SITE", "position connue à la ville")
+    : dualBadge(800, 180, site.grade, "NOTE DU SITE", site.locality_band ? "position connue à la ville" : siteDoc)}
   ${dualBadge(800, 314, pp.grade, "NOTE PROJET & PROCESSUS", ppDoc)}
 
   <line x1="64" y1="536" x2="1136" y2="536" stroke="#ffffff" stroke-opacity="0.14"/>

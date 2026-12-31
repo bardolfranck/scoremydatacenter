@@ -189,6 +189,10 @@ const provLabel = bandWide
 // Les lettres citées dans la prose portent leur couleur (.note-inline, global.css).
 const noteChip = (g: string) => `<span class="note-inline n-${g.toLowerCase()}">${g}</span>`;
 const bandChips = (b: string) => b.split("–").map(noteChip).join("–");
+// FOURCHETTE DE LOCALITÉ (Franck, 2026-12-31) : position connue à la ville seulement. La fiche
+// affiche la fourchette SEULE (deux lettres, aucune centrale) ; `grades.site.grade` porte la
+// lettre basse pour le classement, jamais affichée seule ici. Voir engine/locality.py.
+const locBand = (dc as any).grades?.site?.locality_band ?? null;
 const isDesalCountry = dc.country === "IL";
 const mapPath = /* i18n:route */ lang === "fr" ? "/fr/carte/" : "/map/";
 const pageUrl = `${SITE_ORIGIN}${ficheChemin}`;
@@ -390,7 +394,7 @@ const indByPillar = (methodology.pillars as any[])
 
 const shareText = t.shareText
   .replace("{name}", dc.name)
-  .replace("{grade}", isNa(dc.grades.site) ? t.naLabel : dc.grades.site.grade)
+  .replace("{grade}", locBand ? locBand.band : isNa(dc.grades.site) ? t.naLabel : dc.grades.site.grade)
   + (siteDocLabel ? ` · ${siteDocLabel}` : "") + t.shareSuffix;
 const enc = encodeURIComponent;
 const shareLinks = {
@@ -587,7 +591,9 @@ const distanceVoisin = (km: number) => {
 // La note affichée est celle qu'on PUBLIE — fourchette provisoire ou « en attente », jamais
 // une lettre ferme là où on publie une plage : un titre de SERP est lu comme un verdict.
 const seoBand = dc.provisional_band ?? {};
-const seoGrade = seoBand.kind === "en_attente" && typeof seoBand.central === "string"
+const seoGrade = locBand
+  ? t.seo.locality.replace("{band}", locBand.band)
+  : seoBand.kind === "en_attente" && typeof seoBand.central === "string"
   // Fenêtre large : le titre annonce la note PROBABLE. Écrire « note en attente » au-dessus
   // d'une page qui affiche « probable E » rejouerait exactement la contradiction SERP↔page
   // constatée le 2026-09-30.
@@ -746,7 +752,19 @@ const seoDesc = seoLead
       </div>
 
       <div class="fiche-badges">
-        {hasLoupe ? (
+        {locBand ? (
+          <ScoreBadge
+            label={t.siteScore}
+            grade={dc.grades.site}
+            locality={{ low: locBand.low, high: locBand.high }}
+            localityLabel={t.localityLabel}
+            confidence={dc.confidence.level}
+            confidenceLabel={t.confidence[dc.confidence.level]}
+            documentationLabel={siteDocLabel}
+            size="lg"
+            naLabel={t.naLabel}
+          />
+        ) : hasLoupe ? (
           <>
           <ScoreBadge
             label={t.siteScore}
@@ -848,7 +866,7 @@ const seoDesc = seoLead
           </figure>
         )}
         <span class="fiche-share-label">{t.miniMapTitle}</span>
-        <div class="fiche-mini-map" data-dc={dc.id} data-grade={dc.grades.site.grade} data-regles={JSON.stringify(reglesLien)} data-dcwatch={dcwatchAttr} aria-label={t.miniMapAria}>
+        <div class="fiche-mini-map" data-dc={dc.id} data-grade={locBand ? "insufficient_data" : dc.grades.site.grade} data-regles={JSON.stringify(reglesLien)} data-dcwatch={dcwatchAttr} aria-label={t.miniMapAria}>
           <div class="mini-map-canvas" aria-hidden="true"></div>
           <a class="mini-map-open" href={`${mapPath}?dc=${dc.id}`}>{t.openFullMap}</a>
         </div>
@@ -957,6 +975,7 @@ const seoDesc = seoLead
                   label={L(p.label)}
                   grade={detail}
                   band={sousBande}
+                  locality={detail?.locality_band ? { low: detail.locality_band.low, high: detail.locality_band.high } : null}
                   confidence={dc.confidence.level}
                   confidenceLabel={t.confidence[dc.confidence.level]}
                   renderConfidence={false}
@@ -1333,7 +1352,8 @@ const seoDesc = seoLead
           el.href = lienDeFiche(n.properties.id);
           el.title = n.properties.name;
           el.style.width = el.style.height = "24px";
-          el.innerHTML = chipHtml(n.properties.grade_site);
+          // Fourchette de localité : pastille neutre — la lettre basse seule se lirait comme établie.
+          el.innerHTML = chipHtml(n.properties.locality_band ? "insufficient_data" : n.properties.grade_site);
           new maplibregl.Marker({ element: el }).setLngLat(n.geometry.coordinates).addTo(map);
         }
         // The fiche's own project, full size, on top.

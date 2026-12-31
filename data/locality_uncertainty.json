@@ -1,0 +1,2839 @@
+{
+  "ae-khazna-auh4-mafraq": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM place=suburb Al Mafraq (W873221058)",
+    "zone_km2": 10.26,
+    "F1_d_min_m": 4936.0,
+    "F1_d_max_m": 9378.0,
+    "F2_parts": {
+      "artificialized": 0.2833,
+      "transitional": 0.0,
+      "agricultural": 0.0021,
+      "natural_or_enaf": 0.7146
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "ae-khazna-data-center-al-ain": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Al Ain (no city polygon) (R13249272)",
+    "zone_km2": 13428.03,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 53235.0,
+    "F2_parts": {
+      "artificialized": 0.0575,
+      "transitional": 0.0,
+      "agricultural": 0.0078,
+      "natural_or_enaf": 0.9346
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "ae-khazna-data-center-dubai-design-district": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin suburb Dubai Design District (W404591752)",
+    "zone_km2": 2.13,
+    "F1_d_min_m": 58.0,
+    "F1_d_max_m": 1853.0,
+    "F2_parts": {
+      "artificialized": 0.1708,
+      "transitional": 0.0,
+      "agricultural": 0.0,
+      "natural_or_enaf": 0.8292
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "ae-khazna-data-center-khalifa-city-auh3": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L8 Khalifa City (R13251355)",
+    "zone_km2": 48.84,
+    "F1_d_min_m": 6304.0,
+    "F1_d_max_m": 18953.0,
+    "F2_parts": {
+      "artificialized": 0.6961,
+      "transitional": 0.0,
+      "agricultural": 0.0001,
+      "natural_or_enaf": 0.3039
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "ae-khazna-qaj1-ajman": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin Ajman emirate (no city polygon) (R3766482)",
+    "zone_km2": 467.27,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 12020.0,
+    "F2_parts": {
+      "artificialized": 0.5469,
+      "transitional": 0.0,
+      "agricultural": 0.0015,
+      "natural_or_enaf": 0.4516
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "ae-smarthub-dubai-jebel-ali": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM place=neighbourhood Jebel Ali (W874795165)",
+    "zone_km2": 121.66,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 14892.0,
+    "F2_parts": {
+      "artificialized": 0.698,
+      "transitional": 0.0,
+      "agricultural": 0.0,
+      "natural_or_enaf": 0.302
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "ae-smarthub-kalba": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L8 Kalba (R12482829)",
+    "zone_km2": 190.34,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 10778.0,
+    "F2_parts": {
+      "artificialized": 0.1943,
+      "transitional": 0.0,
+      "agricultural": 0.0,
+      "natural_or_enaf": 0.8057
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "bh-global-zone-askar": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin Southern Governorate (Askar = village node, no polygon) (R2522430)",
+    "zone_km2": 2963.07,
+    "F1_d_min_m": 904.0,
+    "F1_d_max_m": 55417.0,
+    "F2_parts": {
+      "artificialized": 0.162,
+      "transitional": 0.0,
+      "agricultural": 0.0012,
+      "natural_or_enaf": 0.8368
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "iq-al-maraj-al-alamiya-co": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L5 Baghdad (lieu nommé par la source) (R5638803)",
+    "zone_km2": 861.7,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
+    "F2_parts": {
+      "artificialized": 0.7848,
+      "transitional": 0.0,
+      "agricultural": 0.1151,
+      "natural_or_enaf": 0.1001
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "iq-baghdad-digital-hub": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L5 Baghdad (lieu nommé par la source) (R5638803)",
+    "zone_km2": 861.7,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
+    "F2_parts": {
+      "artificialized": 0.7848,
+      "transitional": 0.0,
+      "agricultural": 0.1151,
+      "natural_or_enaf": 0.1001
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "iq-linkdata-data-center-erbil": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L7 Erbil Central Subdistrict (niveau le plus fin portant le nom ; pas de polygone de ville) (R11077980)",
+    "zone_km2": 165.4,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
+    "F2_parts": {
+      "artificialized": 0.7654,
+      "transitional": 0.0,
+      "agricultural": 0.0681,
+      "natural_or_enaf": 0.1665
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "iq-national-statistical-data-center-baghdad": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L5 Baghdad (lieu nommé par la source) (R5638803)",
+    "zone_km2": 861.7,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
+    "F2_parts": {
+      "artificialized": 0.7848,
+      "transitional": 0.0,
+      "agricultural": 0.1151,
+      "natural_or_enaf": 0.1001
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "iq-t964-data-center-baghdad": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L5 Baghdad (lieu nommé par la source) (R5638803)",
+    "zone_km2": 861.7,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
+    "F2_parts": {
+      "artificialized": 0.7848,
+      "transitional": 0.0,
+      "agricultural": 0.1151,
+      "natural_or_enaf": 0.1001
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "kw-zain-cdc-kuwait": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Shuwaikh (R18018195)",
+    "zone_km2": 2.83,
+    "F1_d_min_m": 5824.0,
+    "F1_d_max_m": 8430.0,
+    "F2_parts": {
+      "artificialized": 0.9754,
+      "transitional": 0.0,
+      "agricultural": 0.0,
+      "natural_or_enaf": 0.0246
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "om-equinix-mc1-muscat": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Barka Province (R19554527)",
+    "zone_km2": 613.77,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 26987.0,
+    "F2_parts": {
+      "artificialized": 0.3529,
+      "transitional": 0.0,
+      "agricultural": 0.0514,
+      "natural_or_enaf": 0.5957
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "om-ooredoo-oman-barka-data-centre": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Barka Province (R19554527)",
+    "zone_km2": 613.8,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 26987.0,
+    "F2_parts": {
+      "artificialized": 0.3529,
+      "transitional": 0.0,
+      "agricultural": 0.0514,
+      "natural_or_enaf": 0.5957
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "om-ooredoo-oman-baushar-data-centre": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Bawshar Province (R19164013)",
+    "zone_km2": 362.56,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 16131.0,
+    "F2_parts": {
+      "artificialized": 0.3115,
+      "transitional": 0.0,
+      "agricultural": 0.0005,
+      "natural_or_enaf": 0.688
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "om-ooredoo-oman-salalah-data-centre": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Salalah Province (R19582270)",
+    "zone_km2": 4934.19,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 11320.0,
+    "F2_parts": {
+      "artificialized": 0.0336,
+      "transitional": 0.0,
+      "agricultural": 0.0203,
+      "natural_or_enaf": 0.9461
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "om-ooredoo-oman-sohar-data-centre": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Sohar Province (R19567555)",
+    "zone_km2": 2026.44,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 35451.0,
+    "F2_parts": {
+      "artificialized": 0.0937,
+      "transitional": 0.0,
+      "agricultural": 0.007,
+      "natural_or_enaf": 0.8993
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "om-salalah-al-khadra-digital": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Salalah Province (R19582270)",
+    "zone_km2": 4934.19,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 11320.0,
+    "F2_parts": {
+      "artificialized": 0.0336,
+      "transitional": 0.0,
+      "agricultural": 0.0203,
+      "natural_or_enaf": 0.9461
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "qa-meeza-data-center-mv2": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin Al-Daayen (Umm Qarn = village node, no polygon) (R11146904)",
+    "zone_km2": 278.91,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 9560.0,
+    "F2_parts": {
+      "artificialized": 0.2347,
+      "transitional": 0.0,
+      "agricultural": 0.009,
+      "natural_or_enaf": 0.7562
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "qa-meeza-data-center-mv3": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM place=suburb Education City (contains QSTP) (W411508949)",
+    "zone_km2": 9.71,
+    "F1_d_min_m": 4316.0,
+    "F1_d_max_m": 8809.0,
+    "F2_parts": {
+      "artificialized": 0.8032,
+      "transitional": 0.0,
+      "agricultural": 0.0012,
+      "natural_or_enaf": 0.1956
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-dmm1-dammam": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Dammam governorate (R12399708)",
+    "zone_km2": 1846.8,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
+    "F2_parts": {
+      "artificialized": 0.2048,
+      "transitional": 0.0,
+      "agricultural": 0.0014,
+      "natural_or_enaf": 0.7938
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-dmm2-dammam": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Dammam governorate (R12399708)",
+    "zone_km2": 1846.8,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
+    "F2_parts": {
+      "artificialized": 0.2048,
+      "transitional": 0.0,
+      "agricultural": 0.0014,
+      "natural_or_enaf": 0.7938
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-elq1-buraydah": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Buraydah governorate (R12406852)",
+    "zone_km2": 15055.36,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 84347.0,
+    "F2_parts": {
+      "artificialized": 0.0353,
+      "transitional": 0.0,
+      "agricultural": 0.0426,
+      "natural_or_enaf": 0.922
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-jed1-jeddah": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Jeddah governorate (R12429519)",
+    "zone_km2": 3332.55,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 89974.0,
+    "F2_parts": {
+      "artificialized": 0.2648,
+      "transitional": 0.0,
+      "agricultural": 0.0031,
+      "natural_or_enaf": 0.7321
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-jed2-jeddah": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Jeddah governorate (R12429519)",
+    "zone_km2": 3332.55,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 89974.0,
+    "F2_parts": {
+      "artificialized": 0.2648,
+      "transitional": 0.0,
+      "agricultural": 0.0031,
+      "natural_or_enaf": 0.7321
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-jed3-jeddah": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Jeddah governorate (R12429519)",
+    "zone_km2": 3332.55,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 89974.0,
+    "F2_parts": {
+      "artificialized": 0.2648,
+      "transitional": 0.0,
+      "agricultural": 0.0031,
+      "natural_or_enaf": 0.7321
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-kbr1-al-khobar": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Khobar governorate (R12400302)",
+    "zone_km2": 197.69,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
+    "F2_parts": {
+      "artificialized": 0.5914,
+      "transitional": 0.0,
+      "agricultural": 0.0027,
+      "natural_or_enaf": 0.4059
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-med1-madinah": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Al Madinah governorate (R12429007)",
+    "zone_km2": 22936.45,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 84767.0,
+    "F2_parts": {
+      "artificialized": 0.0375,
+      "transitional": 0.0,
+      "agricultural": 0.0244,
+      "natural_or_enaf": 0.9382
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-mkk1-makkah": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Makkah governorate (R12429517)",
+    "zone_km2": 3851.72,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 56409.0,
+    "F2_parts": {
+      "artificialized": 0.1735,
+      "transitional": 0.0,
+      "agricultural": 0.0149,
+      "natural_or_enaf": 0.8116
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-ruh1-riyadh": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
+    "zone_km2": 8130.35,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 77828.0,
+    "F2_parts": {
+      "artificialized": 0.1456,
+      "transitional": 0.0,
+      "agricultural": 0.0043,
+      "natural_or_enaf": 0.8501
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-ruh2-riyadh": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
+    "zone_km2": 8130.35,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 77828.0,
+    "F2_parts": {
+      "artificialized": 0.1456,
+      "transitional": 0.0,
+      "agricultural": 0.0043,
+      "natural_or_enaf": 0.8501
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-ruh3-riyadh": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
+    "zone_km2": 8130.35,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 77828.0,
+    "F2_parts": {
+      "artificialized": 0.1456,
+      "transitional": 0.0,
+      "agricultural": 0.0043,
+      "natural_or_enaf": 0.8501
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-ruh4-riyadh": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
+    "zone_km2": 8130.35,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 77828.0,
+    "F2_parts": {
+      "artificialized": 0.1456,
+      "transitional": 0.0,
+      "agricultural": 0.0043,
+      "natural_or_enaf": 0.8501
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-ruh5-riyadh": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
+    "zone_km2": 8130.35,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 77828.0,
+    "F2_parts": {
+      "artificialized": 0.1456,
+      "transitional": 0.0,
+      "agricultural": 0.0043,
+      "natural_or_enaf": 0.8501
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-center3-ruh6-riyadh": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
+    "zone_km2": 8130.35,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 77828.0,
+    "F2_parts": {
+      "artificialized": 0.1456,
+      "transitional": 0.0,
+      "agricultural": 0.0043,
+      "natural_or_enaf": 0.8501
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-digital-technology-co-ltd": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Jeddah governorate (R12429519)",
+    "zone_km2": 3332.55,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 89974.0,
+    "F2_parts": {
+      "artificialized": 0.2648,
+      "transitional": 0.0,
+      "agricultural": 0.0031,
+      "natural_or_enaf": 0.7321
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-hexagon-data-center-riyadh": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
+    "zone_km2": 8130.35,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 77828.0,
+    "F2_parts": {
+      "artificialized": 0.1456,
+      "transitional": 0.0,
+      "agricultural": 0.0043,
+      "natural_or_enaf": 0.8501
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-kaust-scientific-computing-center-building-1": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM amenity=university KAUST campus (source: KAUST campus) (R11830173)",
+    "zone_km2": 15.11,
+    "F1_d_min_m": 1670.0,
+    "F1_d_max_m": 8955.0,
+    "F2_parts": {
+      "artificialized": 0.6247,
+      "transitional": 0.0,
+      "agricultural": 0.0094,
+      "natural_or_enaf": 0.3659
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-nournet-dammam-data-centre-dam-dc-3": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Dammam governorate (R12399708)",
+    "zone_km2": 1846.8,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
+    "F2_parts": {
+      "artificialized": 0.2048,
+      "transitional": 0.0,
+      "agricultural": 0.0014,
+      "natural_or_enaf": 0.7938
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-quantum-switch-dmm-a": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Dammam governorate (R12399708)",
+    "zone_km2": 1846.8,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
+    "F2_parts": {
+      "artificialized": 0.2048,
+      "transitional": 0.0,
+      "agricultural": 0.0014,
+      "natural_or_enaf": 0.7938
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "sa-saudi-aramco-dammam-7-computing-center": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "OSM admin L6 Dammam governorate (no Dhahran city polygon) (R12399708)",
+    "zone_km2": 1846.8,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
+    "F2_parts": {
+      "artificialized": 0.2048,
+      "transitional": 0.0,
+      "agricultural": 0.0014,
+      "natural_or_enaf": 0.7938
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-ardmore": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 4002600 — Ardmore city",
+    "zone_km2": 134.06,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
+    "F2_parts": {
+      "artificialized": 0.3587,
+      "transitional": 0.0,
+      "agricultural": 0.1003,
+      "natural_or_enaf": 0.541
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-coachella-valley-technology-campus": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 0614260 — Coachella city",
+    "zone_km2": 77.84,
+    "F1_d_min_m": 977.0,
+    "F1_d_max_m": 10498.0,
+    "F2_parts": {
+      "artificialized": 0.252,
+      "transitional": 0.0,
+      "agricultural": 0.2722,
+      "natural_or_enaf": 0.4758
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-frankfort": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 1727624 — Frankfort village",
+    "zone_km2": 40.88,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 3770.0,
+    "F2_parts": {
+      "artificialized": 0.6727,
+      "transitional": 0.0,
+      "agricultural": 0.2379,
+      "natural_or_enaf": 0.0894
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-harper-road-technology-park": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 2956756 — Peculiar city",
+    "zone_km2": 23.59,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
+    "F2_parts": {
+      "artificialized": 0.3278,
+      "transitional": 0.0,
+      "agricultural": 0.4975,
+      "natural_or_enaf": 0.1747
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-lordstown-ai-data-center": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 3944912 — Lordstown village",
+    "zone_km2": 60.08,
+    "F1_d_min_m": 256.0,
+    "F1_d_max_m": 8450.0,
+    "F2_parts": {
+      "artificialized": 0.2433,
+      "transitional": 0.0,
+      "agricultural": 0.333,
+      "natural_or_enaf": 0.4237
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-marietta-campus-data-center": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb county Cobb County 13067 — Cobb County",
+    "zone_km2": 891.83,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 11941.0,
+    "F2_parts": {
+      "artificialized": 0.6993,
+      "transitional": 0.0,
+      "agricultural": 0.0257,
+      "natural_or_enaf": 0.275
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-mooringsport-caddo-parish": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 2251830 — Mooringsport town",
+    "zone_km2": 3.36,
+    "F1_d_min_m": 6374.0,
+    "F1_d_max_m": 8530.0,
+    "F2_parts": {
+      "artificialized": 0.3132,
+      "transitional": 0.0,
+      "agricultural": 0.0291,
+      "natural_or_enaf": 0.6578
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-muskie-data-campus": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb county Boyd County 21019 — Boyd County",
+    "zone_km2": 419.62,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 18169.0,
+    "F2_parts": {
+      "artificialized": 0.2159,
+      "transitional": 0.0,
+      "agricultural": 0.1141,
+      "natural_or_enaf": 0.67
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-nesquehoning-borough": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 4253088 — Nesquehoning borough",
+    "zone_km2": 55.81,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 5819.0,
+    "F2_parts": {
+      "artificialized": 0.0746,
+      "transitional": 0.0,
+      "agricultural": 0.0117,
+      "natural_or_enaf": 0.9137
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-new-orleans-eans-2": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 2255000 — New Orleans city",
+    "zone_km2": 906.1,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 8311.0,
+    "F2_parts": {
+      "artificialized": 0.4842,
+      "transitional": 0.0,
+      "agricultural": 0.0103,
+      "natural_or_enaf": 0.5054
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-on3": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 county subdivision at point (no place) — Nutley township",
+    "zone_km2": 8.86,
+    "F1_d_min_m": 240.0,
+    "F1_d_max_m": 4108.0,
+    "F2_parts": {
+      "artificialized": 0.9984,
+      "transitional": 0.0,
+      "agricultural": 0.0,
+      "natural_or_enaf": 0.0016
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-osawatomie": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 2053225 — Osawatomie city",
+    "zone_km2": 13.84,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 4097.0,
+    "F2_parts": {
+      "artificialized": 0.4037,
+      "transitional": 0.0,
+      "agricultural": 0.4122,
+      "natural_or_enaf": 0.1841
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-pekin": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 1758447 — Pekin city",
+    "zone_km2": 42.97,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 5574.0,
+    "F2_parts": {
+      "artificialized": 0.6559,
+      "transitional": 0.0,
+      "agricultural": 0.1509,
+      "natural_or_enaf": 0.1932
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-project-liberty": {
+    "combos": [
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 4544575 — Marion city",
+    "zone_km2": 11.65,
+    "F1_d_min_m": 2118.0,
+    "F1_d_max_m": 6333.0,
+    "F2_parts": {
+      "artificialized": 0.7501,
+      "transitional": 0.0,
+      "agricultural": 0.0898,
+      "natural_or_enaf": 0.16
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-project-lightning": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 county subdivision at point (no place) — District I",
+    "zone_km2": 45.59,
+    "F1_d_min_m": 277.0,
+    "F1_d_max_m": 8945.0,
+    "F2_parts": {
+      "artificialized": 0.5735,
+      "transitional": 0.0,
+      "agricultural": 0.2857,
+      "natural_or_enaf": 0.1408
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-project-loon": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 2728682 — Hermantown city",
+    "zone_km2": 88.96,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 6658.0,
+    "F2_parts": {
+      "artificialized": 0.1908,
+      "transitional": 0.0,
+      "agricultural": 0.0292,
+      "natural_or_enaf": 0.7799
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-project-ruby": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "overlap",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 1319000 — Columbus city",
+    "zone_km2": 572.42,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 15861.0,
+    "F2_parts": {
+      "artificialized": 0.3584,
+      "transitional": 0.0,
+      "agricultural": 0.0304,
+      "natural_or_enaf": 0.6113
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  },
+  "us-warrenton": {
+    "combos": [
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "adjacent_under_1km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "distant_over_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "agricultural"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "artificialized"
+      },
+      {
+        "F1": "near_1_to_5km",
+        "F2": "natural_or_enaf"
+      },
+      {
+        "F1": "overlap",
+        "F2": "natural_or_enaf"
+      }
+    ],
+    "threshold_ha": 1,
+    "zone_source": "TIGERweb Census 2020 place 2977128 — Warrenton city",
+    "zone_km2": 23.33,
+    "F1_d_min_m": 0.0,
+    "F1_d_max_m": 7533.0,
+    "F2_parts": {
+      "artificialized": 0.4293,
+      "transitional": 0.0,
+      "agricultural": 0.1825,
+      "natural_or_enaf": 0.3882
+    },
+    "accessed": "2026-12-31",
+    "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
+  }
+}

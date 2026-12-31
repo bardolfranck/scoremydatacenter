@@ -33,6 +33,11 @@ interface Props {
   // discontinu : deux composants jumeaux auraient divergé, et un rendu identique aurait fait
   // passer une fenêtre de 45 points pour une plage au plancher.
   provisionalLabel?: string; // localized "provisoire · se resserre" shown under the loupe
+  // FOURCHETTE DE LOCALITÉ (Franck, 2026-12-31) : position connue à la ville seulement. Une
+  // fourchette SEULE — deux lettres à égalité, sans lettre centrale (une lettre au centroïde
+  // de la ville est biaisée vers le haut). Même axe A→E que la loupe, même couplage documentaire.
+  locality?: { low: string; high: string } | null;
+  localityLabel?: string; // localized "position connue à la ville seulement"
 }
 const {
   label,
@@ -50,6 +55,8 @@ const {
   enAttenteLabel,
   band = null,
   provisionalLabel,
+  locality = null,
+  localityLabel,
 } = Astro.props;
 const isNa = grade.grade === "insufficient_data";
 // En-veille sentinel: a site shown WITHOUT a published grade ("note en attente").
@@ -82,9 +89,45 @@ const bandRange = bandSpan.length > 1 ? `${bandSpan[0]}–${bandSpan[bandSpan.le
 const bandAria = band
   ? `${label}: ${band.central}${bandEdges.length ? ` (${bandEdges.join("–")})` : ""}${band.a_reserved ? " (A réservé)" : ""}`
   : "";
+const locSpan = locality
+  ? [locality.high, locality.low].filter((g, i, a) => a.indexOf(g) === i)
+  : [];
+const inLoc = (g: string) =>
+  locality !== null && SCALE.indexOf(g) >= SCALE.indexOf(locality.high) && SCALE.indexOf(g) <= SCALE.indexOf(locality.low);
+const locAria = locality
+  ? `${label}: ${locSpan.join("–")}${localityLabel ? ` (${localityLabel})` : ""}`
+  : "";
 ---
 
-{band ? (
+{locality ? (
+  <div class={`scorebadge scorebadge-band scorebadge-locality${sizeClass ? ` scorebadge-band-${sizeClass}` : ""}`}>
+    <span class="gradechip-range" role="img" aria-label={locAria}>
+      {locSpan.map((g: string, i: number) => (
+        <Fragment>
+          {i > 0 && <span class="gradechip-range-sep" aria-hidden="true">–</span>}
+          <span class={`gradechip ${sizeClass || "lg"} grade-${g.toLowerCase()}`} aria-hidden="true">{g}</span>
+        </Fragment>
+      ))}
+    </span>
+    <span class="scorebadge-lead-text">
+      <span class={renderLabel ? "scorebadge-label" : "sr-only"}>{label}</span>
+      <span class="gradeaxis" aria-hidden="true">
+        {SCALE.map((g: string) => (
+          <span class={`gradeaxis-step grade-${g.toLowerCase()}${inLoc(g) ? "" : " out"}`}>{g}</span>
+        ))}
+      </span>
+      {localityLabel && <span class="scorebadge-prov">{localityLabel}</span>}
+      {renderConfidence && (documentationLabel
+        ? <span class="scorebadge-doc">{documentationLabel}</span>
+        : (
+        <span class={`confidence ${confidence}`}>
+          <span class="dot" aria-hidden="true"></span>
+          {confidenceLabel}
+        </span>
+      ))}
+    </span>
+  </div>
+) : band ? (
   <div class={`scorebadge scorebadge-band${sizeClass ? ` scorebadge-band-${sizeClass}` : ""}`}>
     {/* `lg` était codé en dur ici : la branche « bande » ignorait la taille demandée. Une
         note provisoire sortait donc en loupe pleine taille partout, y compris dans la ligne

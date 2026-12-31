@@ -18,6 +18,7 @@ from .esg import esg_fields
 # the site footer and the fiche pages carry the credit for those).
 CREDIT = "scoremydatacenter.org · data: licence by source (ODbL, Licence Ouverte…) · methodology CC BY-SA 4.0"
 from .scoring import GRID_CARBON_ID, citable_quote_probable, power_on_site, score_datacenter
+from .locality import apply_locality, load_locality_uncertainty, locality_band
 from .stats import build_stats
 from .indices import build_indices, update_history
 from .showcase import build_showcase
@@ -292,6 +293,17 @@ def build_artifacts(datacenters: dict[str, dict], methodology: dict,
         )
     results = {dc_id: score_datacenter(dc, methodology) for dc_id, dc in sorted(datacenters.items())}
 
+    # FOURCHETTE DE LOCALITÉ (Franck, 2026-12-31) — voir engine/locality.py. Réécrite ICI, avant
+    # tout calcul en aval, pour que classement, statistiques, indices, vitrine et carte lisent la
+    # LETTRE BASSE et aucun score, jamais la lettre du centroïde de la ville.
+    locality_table = load_locality_uncertainty(methodology)
+    locality_bands = {}
+    for dc_id, dc in sorted(datacenters.items()):
+        lb = locality_band(dc, methodology, locality_table)
+        if lb:
+            apply_locality(results[dc_id], lb)
+            locality_bands[dc_id] = lb
+
     # Provisional coverage bands (deterministic): reference pool = every scored fiche's present
     # BASE sub-scores; the band tightens against it. servable_band gates it to pipeline fiches only.
     base_ids = [d["id"] for d in base_definitions(methodology)]
@@ -376,6 +388,9 @@ def build_artifacts(datacenters: dict[str, dict], methodology: dict,
                 **({"band_central": band["central"], "band": band.get("band"),
                     "band_wide": bool(band.get("wide"))}
                    if band and isinstance(band.get("central"), str) else {}),
+                # Fourchette de localité (Franck 2026-12-31) : `grade_site` porte la lettre BASSE ;
+                # ce champ dit à la carte que c'est une fourchette, pas une lettre établie.
+                **({"locality_band": locality_bands[dc_id]["band"]} if dc_id in locality_bands else {}),
                 # A-25 reserve is part of the public letter's presentation, not a sold field.
                 **({"reserved_site": True} if result["grades"]["site"].get("reserved_from") == "A" else {}),
                 "project_status": dc["identity"]["project_status"],

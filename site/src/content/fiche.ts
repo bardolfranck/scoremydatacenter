@@ -206,6 +206,7 @@ const FR = {
   // fois (lignes 586, 714, 715) — trois copies à faire vieillir ensemble.
   notScoredFlag: "non noté · fait contextuel",
   onSiteFlag: "indicative : le site produit son électricité sur place",
+  localityLabel: "position connue à la ville seulement",
   lettersLink: "Ce que valent les lettres →",
   whyLink: "pourquoi cette note ?",
   breadcrumbMap: "Carte",
@@ -227,6 +228,7 @@ const FR = {
     probable: "note probable {central}",
     pending: "note en attente",
     provisional: "note provisoire {band}",
+    locality: "note {band}, position connue à la ville seulement",
     insufficient: "données insuffisantes",
     grade: "note {grade}",
     tail: "indicateurs sourcés, observatoire indépendant.",
@@ -416,6 +418,7 @@ const EN: typeof FR = {
   // Strings brought back from the template (2026-10-29) — see the FR block for the why.
   notScoredFlag: "not scored · contextual fact",
   onSiteFlag: "indicative: the site generates its own electricity on site",
+  localityLabel: "location known to the town only",
   lettersLink: "What the letters mean →",
   whyLink: "why this grade?",
   breadcrumbMap: "Map",
@@ -434,6 +437,7 @@ const EN: typeof FR = {
     probable: "probable grade {central}",
     pending: "grade pending",
     provisional: "provisional grade {band}",
+    locality: "grade {band}, location known to the town only",
     insufficient: "insufficient data",
     grade: "grade {grade}",
     tail: "sourced indicators, independent observatory.",
@@ -627,6 +631,7 @@ const NL: typeof FR = {
 
   notScoredFlag: "niet beoordeeld · contextueel feit",
   onSiteFlag: "indicatief: de site wekt zijn elektriciteit ter plaatse op",
+  localityLabel: "locatie alleen op stadsniveau bekend",
   lettersLink: "Wat de letters waard zijn →",
   whyLink: "waarom dit cijfer?",
   breadcrumbMap: "Kaart",
@@ -645,6 +650,7 @@ const NL: typeof FR = {
     probable: "waarschijnlijk cijfer {central}",
     pending: "cijfer in afwachting",
     provisional: "voorlopig cijfer {band}",
+    locality: "cijfer {band}, locatie alleen op stadsniveau bekend",
     insufficient: "onvoldoende gegevens",
     grade: "cijfer {grade}",
     tail: "gedocumenteerde indicatoren, onafhankelijk observatorium.",
@@ -833,6 +839,7 @@ const DE: typeof FR = {
 
   notScoredFlag: "nicht bewertet · Kontextangabe",
   onSiteFlag: "Richtwert: Der Standort erzeugt seinen Strom vor Ort",
+  localityLabel: "Standort nur auf Ortsebene bekannt",
   lettersLink: "Was die Buchstaben bedeuten →",
   whyLink: "Warum diese Bewertung?",
   breadcrumbMap: "Karte",
@@ -851,6 +858,7 @@ const DE: typeof FR = {
     probable: "voraussichtliche Bewertung {central}",
     pending: "Bewertung ausstehend",
     provisional: "vorläufige Bewertung {band}",
+    locality: "Bewertung {band}, Standort nur auf Ortsebene bekannt",
     insufficient: "unzureichende Datenlage",
     grade: "Bewertung {grade}",
     tail: "belegte Indikatoren, unabhängige Beobachtungsstelle.",

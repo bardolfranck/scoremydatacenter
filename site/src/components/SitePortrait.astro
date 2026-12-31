@@ -83,10 +83,14 @@ const pillarIconName: Record<string, PillarIconName> = {
 // montre comme provisoire. Afficher la lettre définitive là où la fiche la retient serait
 // la contradiction qu'on vient de corriger partout ailleurs.
 const band = dc.provisional_band;
-const probable = typeof band?.central === "string";
+// Fourchette de localité (Franck, 2026-12-31) : deux lettres à égalité, aucune centrale.
+const loc = dc.grades?.site?.locality_band ?? null;
+const probable = !loc && typeof band?.central === "string";
 const lettre = probable ? band.central : dc.grades?.site?.grade;
 const lettreAffichable = typeof lettre === "string" && /^[A-E]$/.test(lettre);
-const fenetre: string | null = probable && band.band !== band.central ? band.band : null;
+const fenetre: string | null = loc
+  ? (loc.low !== loc.high ? loc.band : null)
+  : probable && band.band !== band.central ? band.band : null;
 const SCALE = ["A", "B", "C", "D", "E"];
 const bornes = fenetre ? fenetre.split("–") : null;
 // 🔴 Les classes `grade-x` de global.css ne peignent qu'À L'INTÉRIEUR de `.gradechip`.
@@ -94,6 +98,7 @@ const bornes = fenetre ? fenetre.split("–") : null;
 // l'aurait vu sur une page de test. On lit la variable CSS, qui est la vraie source.
 const fond = (g: string) => `background: var(--grade-${g.toLowerCase()})${g === "C" ? "; color:#4a3c00" : ""}`;
 const dansFenetre = (g: string) =>
+  (loc && loc.low === loc.high) ? g === loc.low :
   !bornes || (SCALE.indexOf(g) >= SCALE.indexOf(bornes[0]) && SCALE.indexOf(g) <= SCALE.indexOf(bornes[1]));
 
 // ── Les indicateurs, rangés par ce qu'ils disent.
@@ -260,7 +265,13 @@ const seoTitle = [
     <section class="pt-banner">
       <div class="pt-grade">
         <p class="pt-grade-label">{t.siteGrade}</p>
-        {lettreAffichable ? (
+        {loc ? (
+          <span class="pt-letter-range">
+            {[loc.high, loc.low].filter((g: string, i: number, a: string[]) => a.indexOf(g) === i).map((g: string, i: number) => (
+              <Fragment>{i > 0 && <span class="pt-range-sep" aria-hidden="true">–</span>}<span class="pt-letter pt-letter-prob" style={fond(g)}>{g}</span></Fragment>
+            ))}
+          </span>
+        ) : lettreAffichable ? (
           <span class={`pt-letter${probable ? " pt-letter-prob" : ""}`} style={fond(lettre)}>{lettre}</span>
         ) : (
           <span class="pt-letter pt-letter-none">—</span>
@@ -273,7 +284,7 @@ const seoTitle = [
           </p>
         )}
         <p class="pt-grade-note">
-          {probable ? (fenetre ? t.probableWindow.replace("{w}", fenetre) : t.probable) : t.definitive}
+          {loc ? t.localityNote : probable ? (fenetre ? t.probableWindow.replace("{w}", fenetre) : t.probable) : t.definitive}
         </p>
       </div>
 
@@ -315,7 +326,8 @@ const seoTitle = [
         // sont dans le bloc PROCESS. Mon dénominateur ne comptait que la base, affichait
         // « 0 sur 0 », et j'ai conclu de mon propre bug d'affichage que la lettre était
         // infondée. Le compte est corrigé plus bas ; la lettre n'avait pas à l'être.
-        const g = sous?.central ?? (/^[A-E]$/.test(detail?.grade ?? "") ? detail.grade : null);
+        const lb = detail?.locality_band;
+        const g = lb ? lb.band : sous?.central ?? (/^[A-E]$/.test(detail?.grade ?? "") ? detail.grade : null);
         const n = parPilier(p.id).length;
         const total = mvpParPilier(p.id);
         return (
@@ -326,7 +338,7 @@ const seoTitle = [
               <span class="pt-pillar-count">{t.ofMeasures.replace("{n}", String(n)).replace("{total}", String(total))}</span>
             )}
             {g ? (
-              <span class={`pt-pg${sous ? " pt-letter-prob" : ""}`} style={fond(g)}>{g}</span>
+              <span class={`pt-pg${sous || lb ? " pt-letter-prob" : ""}`} style={fond(lb ? lb.low : g)}>{g}</span>
             ) : (
               <span class="pt-pg pt-pg-none">{n > 0 ? "·" : "–"}</span>
             )}
@@ -554,6 +566,8 @@ const seoTitle = [
   /* Trait discontinu = note PROBABLE. Même grammaire que la loupe de la fiche et que
      l'anneau du comparateur : trois surfaces, un seul signe. */
   .pt-letter-prob { border: 2px dashed #fff; outline: 1px solid currentColor; }
+  .pt-letter-range { display: inline-flex; align-items: center; gap: .3rem; }
+  .pt-range-sep { font-weight: 700; color: #8b98a8; }
   .pt-letter-none { background: #f1f5f9; border: 1px dashed #9fb3c6; color: #8b98a8; }
   .pt-scale { display: flex; gap: 2px; justify-content: center; margin: .4rem 0 0; }
   .pt-step { display: inline-grid; place-items: center; width: 1rem; height: 1rem; border-radius: .2rem;
