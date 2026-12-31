@@ -17,7 +17,7 @@ from .esg import esg_fields
 # (scores.json/audit.json are arrays: adding a key would break consumers;
 # the site footer and the fiche pages carry the credit for those).
 CREDIT = "scoremydatacenter.org · data: licence by source (ODbL, Licence Ouverte…) · methodology CC BY-SA 4.0"
-from .scoring import citable_quote_probable, score_datacenter
+from .scoring import GRID_CARBON_ID, citable_quote_probable, power_on_site, score_datacenter
 from .stats import build_stats
 from .indices import build_indices, update_history
 from .showcase import build_showcase
@@ -124,7 +124,7 @@ def _summary(dc: dict, result: dict) -> dict:
 # 2026-10-07).
 _PART_MINIMALE_PAYS = 20  # fiches
 
-def dominant_drag(result: dict, methodology: dict) -> str | None:
+def dominant_drag(result: dict, methodology: dict, exclure: frozenset = frozenset()) -> str | None:
     """L'indicateur qui pèse le plus sur la note de ce site, ou None si la fiche est trop mince.
 
     Pèse = importance × manque, soit (poids_pilier × poids_dans_pilier × poids_tier) × (100 − score).
@@ -143,7 +143,7 @@ def dominant_drag(result: dict, methodology: dict) -> str | None:
     classement = []
     for d in methodology["indicators"]:
         score = result["indicators"].get(d["id"])
-        if not isinstance(score, (int, float)):
+        if not isinstance(score, (int, float)) or d["id"] in exclure:
             continue
         importance = (poids_pilier.get(d["pillar"], 0)
                       * d.get("weight_in_pillar", 0)
@@ -176,7 +176,12 @@ def drag_fields(results: dict[str, dict], datacenters: dict[str, dict],
     pays — et partager une constante parce que sa valeur coïncide aurait créé une dépendance
     fausse.)
     """
-    dominants = {dc_id: dominant_drag(r, methodology) for dc_id, r in results.items()}
+    # Production sur place : E1 est INDICATIF sur la fiche — il ne peut pas être nommé
+    # « ce qui pèse le plus ici » à deux lignes de la mention qui le dit indicatif.
+    dominants = {dc_id: dominant_drag(r, methodology,
+                                      frozenset({GRID_CARBON_ID}) if power_on_site(datacenters[dc_id])
+                                      else frozenset())
+                 for dc_id, r in results.items()}
     pays = {dc_id: datacenters[dc_id]["identity"].get("country") for dc_id in results}
     total, par_facteur = {}, {}
     for dc_id, iid in dominants.items():
@@ -415,6 +420,9 @@ def build_artifacts(datacenters: dict[str, dict], methodology: dict,
             # Franck 2026-12-10) : la fiche légende sa photo brute. Absent = bâtiment.
             **({"coordinates_precision": dc["identity"]["coordinates_precision"]}
                if dc["identity"].get("coordinates_precision") else {}),
+            # Alimentation PRINCIPALE produite sur place (sur preuve) : la fiche marque E1
+            # « indicative ». Absent = réseau (le cas général).
+            **({"power_on_site": True} if power_on_site(dc) else {}),
             "indicators": indicator_detail,
             # « Ce qui pèse le plus ici » : l'id du facteur dominant + sa part dans le pays.
             # Calculé à chaque build depuis le classement des contributions — jamais stocké,

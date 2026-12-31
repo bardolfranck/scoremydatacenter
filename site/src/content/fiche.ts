@@ -205,6 +205,7 @@ const FR = {
   // reste n'aurait eu aucun endroit où s'écrire. « Note en attente » y était écrit TROIS
   // fois (lignes 586, 714, 715) — trois copies à faire vieillir ensemble.
   notScoredFlag: "non noté · fait contextuel",
+  onSiteFlag: "indicative : le site produit son électricité sur place",
   lettersLink: "Ce que valent les lettres →",
   whyLink: "pourquoi cette note ?",
   breadcrumbMap: "Carte",
@@ -414,6 +415,7 @@ const EN: typeof FR = {
 
   // Strings brought back from the template (2026-10-29) — see the FR block for the why.
   notScoredFlag: "not scored · contextual fact",
+  onSiteFlag: "indicative: the site generates its own electricity on site",
   lettersLink: "What the letters mean →",
   whyLink: "why this grade?",
   breadcrumbMap: "Map",
@@ -624,6 +626,7 @@ const NL: typeof FR = {
   },
 
   notScoredFlag: "niet beoordeeld · contextueel feit",
+  onSiteFlag: "indicatief: de site wekt zijn elektriciteit ter plaatse op",
   lettersLink: "Wat de letters waard zijn →",
   whyLink: "waarom dit cijfer?",
   breadcrumbMap: "Kaart",
@@ -829,6 +832,7 @@ const DE: typeof FR = {
   },
 
   notScoredFlag: "nicht bewertet · Kontextangabe",
+  onSiteFlag: "Richtwert: Der Standort erzeugt seinen Strom vor Ort",
   lettersLink: "Was die Buchstaben bedeuten →",
   whyLink: "Warum diese Bewertung?",
   breadcrumbMap: "Karte",

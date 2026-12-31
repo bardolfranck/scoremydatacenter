@@ -1128,6 +1128,12 @@ const seoDesc = seoLead
                           {indMeta[ind.id]?.informational && (
                             <span class="ind-info-flag">{t.notScoredFlag}</span>
                           )}
+                          {/* Production sur place (Franck, 2026-12-31) : UNE phrase, vraie que E1
+                              porte la note ou non — la règle « le moins favorable » est sur la
+                              page Méthode, pas ici. */}
+                          {ind.id === "E1" && dc.power_on_site && (
+                            <span class="ind-info-flag">{t.onSiteFlag}</span>
+                          )}
                           {tip && (
                             <span class="info" tabindex="0" role="note" aria-label={`${t.explanation}: ${tip}`}>
                               <span class="info-ico" set:html={icon("info", 14)}></span>
