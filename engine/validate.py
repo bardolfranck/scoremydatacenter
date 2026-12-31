@@ -253,7 +253,6 @@ GEO_WAIVERS = {
     "om-ooredoo-oman-sohar-data-centre": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Sohar, GeoNames 286282 (PPLA), CC-BY 4.0 — communiqué Ooredoo du 2024-11-03 : « data centre in Sohar » ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     "om-salalah-al-khadra-digital": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Şalālah, GeoNames 286621 (PPLA), CC-BY 4.0 — YamnaCo, 2026-11-09 : « AI-ready data centre project in Salalah, Oman » (aucune parcelle publiée) ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     "sa-hexagon-data-center-riyadh": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Riyadh, GeoNames 108410 (PPLC), CC-BY 4.0 — SPA, 2026-01-01 : « in Riyadh » (aucune adresse ni parcelle publiée) ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
-    "sa-kaust-scientific-computing-center-building-1": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Thuwal, GeoNames 409682 (PPL), CC-BY 4.0 — KAUST (s.d.) : « This data center located in the KAUST campus » (campus de Thuwal) ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     "sa-saudi-aramco-dammam-7-computing-center": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Dhahran, GeoNames 107797 (PPL), CC-BY 4.0 — TOP500, fiche du site (s.d.) : « City: Dharan » (Dhahran, siège d'Aramco) ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     # Irak 1 (2026-12-31, miroir newsroom #76).
     "iq-al-maraj-al-alamiya-co": "2026-12-31 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB, fac 2764 : « Hay - Al-Wahda Street, Baghdad ») ; point = Baghdad, GeoNames 98182 ; règle Golfe (Franck 2026-12-28) étendue à l'Irak (GO Franck 2026-12-31), verdict codeur 2026-12-31. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
@@ -334,7 +333,6 @@ GEO_WAIVERS_LOCALITE = frozenset({
     "om-ooredoo-oman-sohar-data-centre",
     "om-salalah-al-khadra-digital",
     "sa-hexagon-data-center-riyadh",
-    "sa-kaust-scientific-computing-center-building-1",
     "sa-saudi-aramco-dammam-7-computing-center",
     "om-ooredoo-oman-barka-data-centre",
     "iq-al-maraj-al-alamiya-co",
