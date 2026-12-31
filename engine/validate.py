@@ -255,6 +255,12 @@ GEO_WAIVERS = {
     "sa-hexagon-data-center-riyadh": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Riyadh, GeoNames 108410 (PPLC), CC-BY 4.0 — SPA, 2026-01-01 : « in Riyadh » (aucune adresse ni parcelle publiée) ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     "sa-kaust-scientific-computing-center-building-1": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Thuwal, GeoNames 409682 (PPL), CC-BY 4.0 — KAUST (s.d.) : « This data center located in the KAUST campus » (campus de Thuwal) ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     "sa-saudi-aramco-dammam-7-computing-center": "2026-12-30 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Dhahran, GeoNames 107797 (PPL), CC-BY 4.0 — TOP500, fiche du site (s.d.) : « City: Dharan » (Dhahran, siège d'Aramco) ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-30. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    # Irak 1 (2026-12-31, miroir newsroom #76).
+    "iq-al-maraj-al-alamiya-co": "2026-12-31 — localisation à l'échelle de la ville (pas de coordonnées PeeringDB, fac 2764 : « Hay - Al-Wahda Street, Baghdad ») ; point = Baghdad, GeoNames 98182 ; règle Golfe (Franck 2026-12-28) étendue à l'Irak (GO Franck 2026-12-31), verdict codeur 2026-12-31. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "iq-t964-data-center-baghdad": "2026-12-31 — localisation à l'échelle de la ville : T964/Schneider 2026-07-09 et T964 2026-09-29 ne nomment que Bagdad, sans adresse de bâtiment ; point = Baghdad, GeoNames 98182 ; règle Golfe (Franck 2026-12-28) étendue à l'Irak (GO Franck 2026-12-31), verdict codeur 2026-12-31. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "iq-baghdad-digital-hub": "2026-12-31 — localisation à l'échelle de la ville : IAICT, ITEX et Iraq Business News (inauguration 2026-11-05) ne nomment que Bagdad ; point = Baghdad, GeoNames 98182 ; règle Golfe (Franck 2026-12-28) étendue à l'Irak (GO Franck 2026-12-31), verdict codeur 2026-12-31. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "iq-national-statistical-data-center-baghdad": "2026-12-31 — localisation à l'échelle de la ville : le ministère du Plan (2025-11-23) place le centre « au siège de l'autorité » ; l'adresse du portail (Karkh, Karradat Maryam) est administrative et ne prouve pas l'emplacement de la salle ; point = Baghdad, GeoNames 98182 ; règle Golfe (Franck 2026-12-28) étendue à l'Irak (GO Franck 2026-12-31), verdict codeur 2026-12-31. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
+    "iq-linkdata-data-center-erbil": "2026-12-31 — localisation à l'échelle de la ville : Linkdata (2023-10-30) ne nomme qu'Erbil ; point = Erbil, GeoNames ; règle Golfe (Franck 2026-12-28) étendue à l'Irak (GO Franck 2026-12-31), verdict codeur 2026-12-31. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     # Golfe 4 bis : OM (2026-12-31, miroir newsroom #75).
     "om-ooredoo-oman-barka-data-centre": "2026-12-31 — localisation à l'échelle de la localité : aucune adresse ni parcelle publiée ; point = Barkā’, GeoNames 288789 (PPLX), CC-BY 4.0 — Ooredoo, 2022-08-02 : le communiqué ne nomme que Barka (« Data Centres in Barka, Salalah and Sohar ») ; règle Golfe (Franck 2026-12-28), verdict codeur 2026-12-31. Levée = adresse ou bâtiment sourcé, par le gate POSITION",
     # Koweït (2026-12-29, miroir newsroom #71).
@@ -331,6 +337,11 @@ GEO_WAIVERS_LOCALITE = frozenset({
     "sa-kaust-scientific-computing-center-building-1",
     "sa-saudi-aramco-dammam-7-computing-center",
     "om-ooredoo-oman-barka-data-centre",
+    "iq-al-maraj-al-alamiya-co",
+    "iq-t964-data-center-baghdad",
+    "iq-baghdad-digital-hub",
+    "iq-national-statistical-data-center-baghdad",
+    "iq-linkdata-data-center-erbil",
 })
 
 # DÉROGATIONS « ADRESSE » — coordonnée = géocodage d'ADRESSE qui ne se résout qu'à une interpolation
