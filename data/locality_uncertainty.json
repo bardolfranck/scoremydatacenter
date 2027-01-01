@@ -360,9 +360,9 @@
     "threshold_ha": 1,
     "point": {
       "F1": "distant_over_5km",
-      "F2": "artificialized"
+      "F2": "natural_or_enaf"
     },
-    "zone_source": "OSM admin Southern Governorate (Askar = village node, no polygon) (R2522430)",
+    "zone_source": "OSM admin Southern Governorate (R2522430) — repli : Askar / bloc 951 sans polygone OSM",
     "zone_km2": 2963.07,
     "F1_d_min_m": 904.0,
     "F1_d_max_m": 55417.0,
@@ -1176,35 +1176,11 @@
   "sa-center3-jed2-jeddah": {
     "combos": [
       {
-        "F1": "adjacent_under_1km",
-        "F2": "artificialized"
-      },
-      {
-        "F1": "adjacent_under_1km",
-        "F2": "natural_or_enaf"
-      },
-      {
-        "F1": "distant_over_5km",
-        "F2": "agricultural"
-      },
-      {
         "F1": "distant_over_5km",
         "F2": "artificialized"
       },
       {
         "F1": "distant_over_5km",
-        "F2": "natural_or_enaf"
-      },
-      {
-        "F1": "near_1_to_5km",
-        "F2": "artificialized"
-      },
-      {
-        "F1": "near_1_to_5km",
-        "F2": "natural_or_enaf"
-      },
-      {
-        "F1": "overlap",
         "F2": "natural_or_enaf"
       }
     ],
@@ -1213,17 +1189,17 @@
       "F1": "distant_over_5km",
       "F2": "artificialized"
     },
-    "zone_source": "OSM admin L6 Jeddah governorate (R12429519)",
-    "zone_km2": 3332.55,
-    "F1_d_min_m": 0.0,
-    "F1_d_max_m": 89974.0,
+    "zone_source": "OSM admin L10 An Nazlah Al Yamaniyah (quartier nommé par l'adresse Zenlayer) (R20039253)",
+    "zone_km2": 3.95,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
     "F2_parts": {
-      "artificialized": 0.2648,
+      "artificialized": 0.459,
       "transitional": 0.0,
-      "agricultural": 0.0031,
-      "natural_or_enaf": 0.7321
+      "agricultural": 0.0,
+      "natural_or_enaf": 0.541
     },
-    "accessed": "2026-12-31",
+    "accessed": "2027-01-01",
     "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
   },
   "sa-center3-jed3-jeddah": {
@@ -1713,7 +1689,7 @@
       "F1": "distant_over_5km",
       "F2": "artificialized"
     },
-    "zone_source": "OSM admin L6 Riyadh governorate (R12423679)",
+    "zone_source": "OSM admin L6 Riyadh governorate (R12423679) — repli : le quartier nommé « Al Remal » (R13254001) ne contient pas le point Zenlayer (à 1,4 km)",
     "zone_km2": 8130.35,
     "F1_d_min_m": 0.0,
     "F1_d_max_m": 77828.0,
