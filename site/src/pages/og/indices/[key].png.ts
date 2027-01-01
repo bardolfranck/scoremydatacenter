@@ -95,6 +95,18 @@ const T = {
     methodo: "Methodik",
     chipReserve: "B · A nur mit Nachweis",
   },
+  es: {
+    kicker: "índice de emplazamiento por país",
+    notes: (name: string, grade: string) => `${name}: calificación ${grade} — índice de emplazamiento`,
+    reserved: "A reservada — sin explotación verificada en el país (A-25)",
+    veille: (name: string) => `${name} — en seguimiento`,
+    veilleSub: (n: number) => `n = ${n} emplazamientos calificados (< 5): media no calculada`,
+    insert: ["Este índice agrega las calificaciones de EMPLAZAMIENTOS (red, agua, suelo, riesgos).",
+             "No califica ni a los operadores ni la conducta de los proyectos."],
+    asOf: "índice a",
+    methodo: "metodología",
+    chipReserve: "B · A reservada",
+  },
 };
 
 function lastEvent(iso: string) {

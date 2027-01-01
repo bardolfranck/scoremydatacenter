@@ -45,6 +45,11 @@ const T = {
     archived: `Archivierte Ausgabe – Zahlen vom ${jour}, gemessen an ${avant} Standorten.`,
     now: (n: string) => `Die Website verfolgt heute ${n} Standorte in Europa: Die aktuelle Bewertung jedes Standorts steht in seinem Profil.`,
   },
+  es: {
+    live: `Edición del ${jour} · medida sobre ${avant} emplazamientos.`,
+    archived: `Edición archivada — cifras del ${jour}, medidas sobre ${avant} emplazamientos.`,
+    now: (n: string) => `El sitio sigue hoy ${n} emplazamientos en Europa: la calificación al día de cada uno está en su ficha.`,
+  },
 }[lang];
 ---
 {ed && (
