@@ -50,9 +50,9 @@ export function introuvable(): Response {
 
 // ── Langue ─────────────────────────────────────────────────────────────────────────────
 // 🔴 UNE LANGUE VIVANTE, PAS SEULEMENT DÉCLARÉE (2027-01-01, l'espagnol en préparation). Une
-// langue en préparation n'a ni pages (`RACINE` mènerait à un 404) ni, encore, ses textes de
-// connexion : le courrier et les pages d'arrivée partent en anglais, comme pour toute valeur
-// inconnue — ce que « es » recevait avant d'être déclaré.
+// langue en préparation n'a pas de pages (`RACINE` mènerait à un 404) : même quand ses textes
+// de connexion sont écrits (l'espagnol, lot C), le courrier et les pages d'arrivée partent en
+// anglais, comme pour toute valeur inconnue — ce que « es » recevait avant d'être déclaré.
 export function langueDe(v: unknown): LangueDeclaree {
   return (LANGUES_VIVANTES as readonly string[]).includes(String(v)) ? (v as LangueDeclaree) : "en";
 }

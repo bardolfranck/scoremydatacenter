@@ -2111,6 +2111,43 @@ def test_la_dette_de_du_bloc_juridique_ne_peut_que_baisser():
         )
 
 
+# 🔴 L'ESPAGNOL DU BLOC JURIDIQUE (2027-01-01), même relevé, même cliquet. 181 → 70 d'un lot :
+# les 111 champs des juridictions que l'édition espagnole AFFICHE (us 94, absente 9, eu 5,
+# es 3), rédigés par un agent natif (`echange-es`, lot C), aucune traduction machine. Les 70
+# qui restent sont ceux des pays que l'édition ne couvre pas (fr, ch, de, at…) : aucune fiche
+# /es/ ne les sert, mais la dette reste COMPTÉE — elle ne se lit pas comme faite. `es` suit
+# `de` : l'ordre fr / en / nl / de / es fait partie de la règle.
+DETTE_ES_PROCEDURE = 70
+
+_PROSE_ES = re.compile(
+    r'fr:\s*"(?:[^"\\]|\\.)*",\s*en:\s*"(?:[^"\\]|\\.)*",(?:\s*nl:\s*"(?:[^"\\]|\\.)*",)?'
+    r'(?:\s*de:\s*"(?:[^"\\]|\\.)*",)?(\s*es:\s*")?',
+    re.S,
+)
+
+
+def test_la_dette_es_du_bloc_juridique_ne_peut_que_baisser():
+    """Même cliquet que l'allemand, pour l'espagnol — et le `es` doit SUIVRE le `de`."""
+    restants, par_fichier = 0, []
+    for chemin in sorted(PROCEDURE.glob("*.ts")):
+        if chemin.name == "types.ts":
+            continue
+        trouves = _PROSE_ES.findall(chemin.read_text(encoding="utf-8"))
+        manque = sum(1 for g in trouves if not g)
+        restants += manque
+        if manque:
+            par_fichier.append(f"{chemin.name} {manque}")
+    assert restants <= DETTE_ES_PROCEDURE, (
+        f"{restants} champs du bloc juridique sans espagnol (ou `es` hors de sa place, après "
+        f"`de`), la dette déclarée est {DETTE_ES_PROCEDURE} : {', '.join(par_fichier)}"
+    )
+    if restants < DETTE_ES_PROCEDURE:
+        pytest.fail(
+            f"plus que {restants} champs sans espagnol (déclaré : {DETTE_ES_PROCEDURE}). "
+            f"Abaissez DETTE_ES_PROCEDURE à {restants}."
+        )
+
+
 # ─────────────────────────────────────────────────────────────────────────────────────────
 # UN LIEN DE MENU QUI NE MÈNE NULLE PART.
 #

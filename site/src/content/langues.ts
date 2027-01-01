@@ -144,18 +144,18 @@ export const PAYS_DE_LA_LANGUE: Record<LangueDeclaree, readonly string[] | "tous
 // nom de leur module dans `content/`.
 export const TABLES_EN_ATTENTE: Partial<Record<LangueDeclaree, readonly string[]>> = {
   // de: vide depuis le lot C (2026-12-01).
-  // 🔴 es (2027-01-01) : DEUX tables, et aucune n'est dans `content/`. La livraison de l'agent
-  // natif (`echange-es`) ne les portait pas ; pas de copie de l'anglais à leur place, et tant
-  // que l'entrée court, la mise en ligne de `es` est refusée.
-  //  - `indicatorValues` : les libellés des valeurs d'indicateurs (`config/indicatorValues.ts`,
-  //    VALEURS et VALEURS_DOSSIER), écrits en positionnel `L(fr, en, nl, de)` — la livraison
-  //    relevait les lignes `de:`, ces libellés n'en ont pas. Le garde de chargement du module
-  //    ne réclame pas `es` et `libelleValeur` rend la valeur BRUTE (sa règle pour toute
-  //    langue sans libellé).
-  //  - `acces-textes` : le courrier et les pages de la connexion par lien
-  //    (`functions/_shared/acces-textes.ts`) — repli anglais nommé, jamais atteint (`langueDe`
-  //    ne rend qu'une langue vivante).
-  es: ["indicatorValues", "acces-textes"],
+  // 🔴 es (2027-01-01) : DEUX tables au départ, et aucune n'est dans `content/`. La première
+  // livraison de l'agent natif (`echange-es`) ne les portait pas ; pas de copie de l'anglais à
+  // leur place, et tant que l'entrée court, la mise en ligne de `es` est refusée.
+  //  - `acces-textes` : REMBOURSÉE le même jour (lot C) — bloc `es` écrit par l'agent natif
+  //    dans `functions/_shared/acces-textes.ts`. `langueDe` ne rend toujours qu'une langue
+  //    vivante : « es » reçoit `en` tant que l'espagnol n'est pas en ligne.
+  //  - `indicatorValues` : 69 libellés sur 71 posés (lot C, `config/indicatorValues.ts`).
+  //    Restent `F6/oui` et `F7/oui`, les deux appels `L()` écrits sur plusieurs lignes, que
+  //    le relevé de la livraison n'a pas vus. Le garde de chargement du module ne réclame pas
+  //    `es` et `libelleValeur` rend la valeur BRUTE pour ces deux-là. L'entrée part quand
+  //    l'agent natif les aura écrits.
+  es: ["indicatorValues"],
 };
 
 /** L'édition de cette langue publie-t-elle la fiche `id` ? */

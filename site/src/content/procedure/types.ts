@@ -29,6 +29,12 @@ export interface Prose {
   nl?: string;
   /** Même statut que `nl` : optionnel, compté par `test_la_dette_de_du_bloc_juridique`. */
   de?: string;
+  /**
+   * Même statut encore : optionnel, compté par `test_la_dette_es_du_bloc_juridique`. Posé
+   * (2027-01-01, lot C de `echange-es`) sur les juridictions que l'édition espagnole affiche
+   * — ES, EU, US et le texte d'absence ; les autres pays n'y ont pas de fiche.
+   */
+  es?: string;
 }
 
 /** One actionable statement, traceable to the text that creates it. */

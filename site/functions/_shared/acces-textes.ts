@@ -107,13 +107,25 @@ export const TEXTES_ACCES: Record<LangueDeclaree, TextesAcces> = {
     bloqueTitre: "Zugang gesperrt",
     bloqueCorps: "Der Zugang dieser Adresse zu den technischen Datenblättern ist gesperrt. Kontakt: contact@scoremydatacenter.org",
   },
-  // 🔴 ESPAGNOL EN PRÉPARATION (2027-01-01) : la livraison de l'agent natif (`echange-es`) ne
-  // porte pas ces textes. Dette DÉCLARÉE dans `TABLES_EN_ATTENTE.es` (`langues.ts`) ; en
-  // attendant, un repli NOMMÉ vers l'anglais, jamais une copie baptisée `es`. Il n'est pas
-  // servi : `langueDe` (acces.ts) ne rend une langue que VIVANTE, donc « es » reçoit `en`,
-  // exactement comme avant que l'espagnol soit déclaré. Le jour où les textes arrivent :
-  // un bloc `es: {…}` et l'entrée de `TABLES_EN_ATTENTE` disparaît.
-  get es(): TextesAcces {
-    return this.en; // REPLI_ANGLAIS_ES
+  // Espagnol (2027-01-01, lot C de `echange-es`) : rédigé par l'agent natif. Pas servi tant
+  // que l'espagnol n'est pas VIVANT : `langueDe` (acces.ts) rend alors `en` pour « es ».
+  es: {
+    sujet: "Su enlace de acceso a ScoreMyDataCenter",
+    titre: "Iniciar sesión en ScoreMyDataCenter",
+    intro: "Haga clic en el botón de abajo para iniciar sesión y acceder a las fichas técnicas.",
+    bouton: "Iniciar sesión",
+    validite: "Este enlace es válido durante 15 minutos y solo sirve una vez.",
+    ignorer: "Si usted no ha hecho esta solicitud, ignore este mensaje: no se creará ninguna cuenta.",
+    pied: "Recibe este mensaje porque su dirección se introdujo en scoremydatacenter.org.",
+    confirmTitre: "Inicio de sesión",
+    confirmCorps: "Haga clic para terminar de iniciar sesión en este dispositivo.",
+    expireTitre: "Enlace caducado",
+    expireCorps: "Este enlace de acceso ha caducado o ya se ha utilizado. Pida uno nuevo desde la ficha que estaba consultando.",
+    expireAction: "Pedir un nuevo enlace",
+    retourAccueil: "Volver a la portada",
+    quota: "Gratis: {n} fichas técnicas al mes. Su dirección no se revende ni se comparte nunca.",
+    historique: "Para el recuento, guardamos la lista de las fichas que usted abre, 13 meses como máximo; se elimina con su cuenta.",
+    bloqueTitre: "Acceso suspendido",
+    bloqueCorps: "El acceso de esta dirección a las fichas técnicas está suspendido. Para hablarlo: contact@scoremydatacenter.org",
   },
 };
