@@ -82,5 +82,19 @@ const DE: typeof FR = {
   interrogation: "?",
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  place: "centro de datos en {municipality}",
+  placeNear: "centro de datos cerca de {reference_place} ({municipality})",
+  near: "cerca de",
+  placeFallback: "centro de datos",
+  colon: ": ",
+  interrogation: "?",
+};
+
 /** Les chaînes partagées : `COMMUN[lang]`. */
-export const COMMUN: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const COMMUN: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

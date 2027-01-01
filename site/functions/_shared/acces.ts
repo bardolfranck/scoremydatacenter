@@ -12,7 +12,7 @@
 //    ACCES_SEL est posé) ;
 //  - rien n'est journalisé : ni adresse, ni jeton ;
 //  - INTERRUPTEUR : tant que ACCES_ACTIF ne vaut pas "1", toutes les routes répondent 404.
-import { LANGUES_DECLAREES, RACINE, type LangueDeclaree } from "../../src/content/langues.ts";
+import { LANGUES_VIVANTES, RACINE, type LangueDeclaree } from "../../src/content/langues.ts";
 import { TEXTES_ACCES } from "./acces-textes.ts";
 import { escapeHtml } from "./util.ts";
 export { RACINE };
@@ -49,8 +49,12 @@ export function introuvable(): Response {
 }
 
 // ── Langue ─────────────────────────────────────────────────────────────────────────────
+// 🔴 UNE LANGUE VIVANTE, PAS SEULEMENT DÉCLARÉE (2027-01-01, l'espagnol en préparation). Une
+// langue en préparation n'a ni pages (`RACINE` mènerait à un 404) ni, encore, ses textes de
+// connexion : le courrier et les pages d'arrivée partent en anglais, comme pour toute valeur
+// inconnue — ce que « es » recevait avant d'être déclaré.
 export function langueDe(v: unknown): LangueDeclaree {
-  return (LANGUES_DECLAREES as readonly string[]).includes(String(v)) ? (v as LangueDeclaree) : "en";
+  return (LANGUES_VIVANTES as readonly string[]).includes(String(v)) ? (v as LangueDeclaree) : "en";
 }
 
 // ── Jetons et hachages ───────────────────────────────────────────────────────────────────

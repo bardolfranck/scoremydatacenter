@@ -108,5 +108,30 @@ const DE: typeof FR = {
   ],
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  title: "Calificar un centro de datos — el método Nutri-Score de la aceptación social | ScoreMyDataCenter",
+  metaDescription: "¿Cómo se califica un centro de datos? Dos calificaciones de la A a la E — emplazamiento y proyecto — con nivel de confianza y método abierto. El «Nutri-Score» de la aceptación social, proyecto a proyecto.",
+  tagline: "Observatorio independiente",
+  h1: "La calificación de los centros de datos",
+  lead: "Calificar un centro de datos es resumir en una letra de la <strong><span class='note-inline n-a'>A</span> a la <span class='note-inline n-e'>E</span></strong> lo que decenas de indicadores con fuentes dicen de su huella y de su conducta — como un <strong>Nutri-Score</strong>, pero para un proyecto de infraestructura. Atribuimos <strong>dos calificaciones</strong> por proyecto, siempre acompañadas de un nivel de confianza.",
+  sections: [
+    { h2: "La idea del Nutri-Score",
+      corps: "<p>Una etiqueta legible por todos ante una realidad técnica compleja. Una letra no sustituye al expediente: da acceso a él y lo hace comparable de un emplazamiento a otro.</p>" },
+    { h2: "Dos calificaciones, no una",
+      corps: `<p>Una para el <strong>emplazamiento</strong> — el contexto que el proyecto sufre, que no ha elegido — y otra para el <strong>proyecto y el proceso</strong> — lo que el operador decide. Separarlas evita que un buen expediente redima un mal terreno, o al revés. Una calificación <strong>no</strong> es la media de los pilares: véase <a href="${cheminDePage("es", "methodologie")}">el método</a>.</p>` },
+    { h2: "Cinco pilares, pesos explícitos",
+      corps: "<p>Energía 25 %, Agua 20 %, Suelo y biodiversidad 20 %, Impacto local 20 %, Transparencia y gobernanza 15 %. Estos pesos son públicos y no cambian de un emplazamiento a otro.</p>" },
+    { h2: "La confianza nunca se separa de la calificación",
+      corps: "<p>Por debajo del 40 % de cobertura documental, escribimos «datos insuficientes» en lugar de una letra. <strong>La <span class='note-inline n-a'>A</span> se demuestra, no se promete</strong>: una ausencia de datos nunca vale una buena calificación — de lo contrario, el emplazamiento menos transparente sería el mejor calificado.</p>" },
+    { h2: "Un método reproducible",
+      corps: `<p>El cálculo se apoya únicamente en los valores con fuente del archivo de cada proyecto, y el método es abierto. Para verlo aplicarse paso a paso: <a href="${cheminDePage("es", "note-pas-a-pas")}">la calificación, paso a paso</a>, <a href="${cheminDePage("es", "classement")}">la clasificación</a>, <a href="${cheminDePage("es", "carte")}">el mapa</a>.</p>` },
+  ],
+};
+
 /** La table servie au gabarit : `NOTATION[lang]`. */
-export const NOTATION: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const NOTATION: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

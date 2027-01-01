@@ -205,6 +205,10 @@
             "de": {
               "type": "string",
               "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
             }
           },
           "description": "Synthèse courte de la fiche, PAR LANGUE. Les langues DÉCLARÉES sont acceptées, `fr` et `en` seules sont exigées : une fiche ne porte la prose d'une langue que si son pays l'a reçue. Le 2026-11-06 ce champ était le SEUL objet par-langue resté binaire quand le néerlandais a été ouvert dans les quatre autres — 151 fiches traduites ont bloqué le déploiement. `test_schema_langues.py` tient l'uniformité."
@@ -619,6 +623,10 @@
                     "minLength": 1
                   },
                   "de": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "es": {
                     "type": "string",
                     "minLength": 1
                   }
@@ -1218,6 +1226,10 @@
               "de": {
                 "type": "string",
                 "minLength": 1
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1
               }
             }
           },
@@ -1267,6 +1279,10 @@
                 "de": {
                   "type": "string",
                   "minLength": 1
+                },
+                "es": {
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "description": "Titre court de la synthèse, PAR LANGUE. Le schéma exigeait une chaîne unique alors que le rédacteur produit {fr,en} depuis longtemps et que la fiche l'affiche dans la langue du lecteur : 2800 champs servis étaient en désaccord avec le schéma sans que rien ne le voie."
@@ -1284,6 +1300,10 @@
               "minLength": 1
             },
             "de": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
               "type": "string",
               "minLength": 1
             }
@@ -1321,6 +1341,10 @@
                 "de": {
                   "type": "string",
                   "minLength": 1
+                },
+                "es": {
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "description": "Titre court de la synthèse, PAR LANGUE. Le schéma exigeait une chaîne unique alors que le rédacteur produit {fr,en} depuis longtemps et que la fiche l'affiche dans la langue du lecteur : 2800 champs servis étaient en désaccord avec le schéma sans que rien ne le voie."
@@ -1338,6 +1362,10 @@
               "minLength": 1
             },
             "de": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
               "type": "string",
               "minLength": 1
             }

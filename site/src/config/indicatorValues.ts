@@ -1,4 +1,4 @@
-import { LANGUES_DECLAREES, type LangueDeclaree } from "../content/langues";
+import { LANGUES_DECLAREES, TABLES_EN_ATTENTE, type Langue, type LangueDeclaree } from "../content/langues";
 import { fmtInt, fmtDec, type Lang } from "./stats";
 // Libellés lisibles des valeurs catégorielles et des unités.
 //
@@ -34,7 +34,13 @@ import { fmtInt, fmtDec, type Lang } from "./stats";
 // (vivantes et en préparation), et un trou arrête le BUILD au chargement de ce module —
 // même forme que `copie()`. La valeur brute reste le repli de `libelleValeur` pour une
 // valeur que la table ne connaît pas du tout, pas pour une langue oubliée.
-type Libelle = Record<LangueDeclaree, string>;
+//
+// 🔴 SAUF UNE LANGUE DONT CETTE TABLE EST DÉCLARÉE EN ATTENTE (2027-01-01, l'espagnol) :
+// `TABLES_EN_ATTENTE` (content/langues.ts) dit quelle langue en préparation n'a pas encore ses
+// libellés ici. Le garde la tolère tant que l'entrée court — une dette DÉCLARÉE, qui bloque
+// sa mise en ligne — et réclame toutes les autres. Sans ce relevé, déclarer `es` arrêtait le
+// build au chargement de ce module.
+type Libelle = Record<Langue, string> & Partial<Record<LangueDeclaree, string>>;
 
 const L = (fr: string, en: string, nl: string, de: string): Libelle => ({ fr, en, nl, de });
 
@@ -43,7 +49,8 @@ function exigerToutesLesLangues(nom: string, table: Record<string, Record<string
   for (const [indicateur, valeurs] of Object.entries(table))
     for (const [valeur, libelle] of Object.entries(valeurs))
       for (const lg of LANGUES_DECLAREES)
-        if (!libelle[lg]?.trim()) trous.push(`${indicateur}/${valeur}:${lg}`);
+        if (!TABLES_EN_ATTENTE[lg]?.includes("indicatorValues") && !libelle[lg]?.trim())
+          trous.push(`${indicateur}/${valeur}:${lg}`);
   if (trous.length)
     throw new Error(`${nom} : ${trous.length} libellé(s) manquant(s) — ${trous.join(", ")}`);
 }
@@ -236,16 +243,16 @@ export function libelleFait(indicateur: string, valeur: string, lang: string): s
 // La table est donc indexée PAR LANGUE, et l'anglais y est la clé d'origine : l'unité telle
 // que la méthodologie l'écrit. Une langue absente rend la notation inchangée.
 const UNITES: Record<string, Partial<Record<LangueDeclaree, string>>> = {
-  hectares: { fr: "hectares", nl: "hectare", de: "Hektar" },
-  "% renewable": { fr: "% renouvelable", nl: "% hernieuwbaar", de: "% erneuerbar" },
+  hectares: { fr: "hectares", nl: "hectare", de: "Hektar", es: "hectáreas" },
+  "% renewable": { fr: "% renouvelable", nl: "% hernieuwbaar", de: "% erneuerbar", es: "% renovable" },
   "MW per 1000 inhabitants": {
-    fr: "MW pour 1000 habitants", nl: "MW per 1000 inwoners", de: "MW pro 1000 Einwohner",
+    fr: "MW pour 1000 habitants", nl: "MW per 1000 inwoners", de: "MW pro 1000 Einwohner", es: "MW por 1000 habitantes",
   },
   "kW per 1000 inhabitants": {
-    fr: "kW pour 1 000 habitants", en: "kW per 1,000 inhabitants", nl: "kW per 1.000 inwoners", de: "kW pro 1.000 Einwohner",
+    fr: "kW pour 1 000 habitants", en: "kW per 1,000 inhabitants", nl: "kW per 1.000 inwoners", de: "kW pro 1.000 Einwohner", es: "kW por 1.000 habitantes",
   },
   "permanent jobs per 100 MW": {
-    fr: "emplois permanents pour 100 MW", nl: "vaste banen per 100 MW", de: "dauerhafte Arbeitsplätze pro 100 MW",
+    fr: "emplois permanents pour 100 MW", nl: "vaste banen per 100 MW", de: "dauerhafte Arbeitsplätze pro 100 MW", es: "empleos permanentes por 100 MW",
   },
 };
 
@@ -309,31 +316,31 @@ export function libelleUnite(unite: string, lang: string): string {
 // E6 n'y est pas parce que le moteur écarte les tiers 2 de cette position (un tier 2 qui
 // domine est le drapeau d'une couverture tier 1 trop mince, pas un signal).
 const FACTEUR_DOMINANT: Record<string, Libelle> = {
-  E1: { fr: "un mix électrique national très carboné", en: "a carbon-heavy national electricity mix", nl: "een zeer koolstofrijke nationale stroommix", de: "ein sehr CO₂-intensiver nationaler Strommix" },
-  E2: { fr: "un réseau électrique saturé au raccordement", en: "a saturated local power-grid connection", nl: "een verzadigd elektriciteitsnet op het aansluitpunt", de: "ein am Anschlusspunkt ausgelastetes Stromnetz" },
-  E3: { fr: "une capacité réseau déjà largement réservée", en: "grid capacity already heavily reserved", nl: "al grotendeels gereserveerde netcapaciteit", de: "bereits weitgehend reservierte Netzkapazität" },
-  W1: { fr: "un bassin d'eau sous tension", en: "a water-stressed basin", nl: "een stroomgebied onder waterstress", de: "ein Einzugsgebiet unter Wasserstress" },
-  W2: { fr: "la proximité d'un milieu aquatique fragile", en: "closeness to a fragile water body", nl: "de nabijheid van een kwetsbaar waterlichaam", de: "die Nähe zu einem empfindlichen Gewässer" },
-  F1: { fr: "la proximité d'une zone naturelle protégée", en: "closeness to a protected natural area", nl: "de nabijheid van een beschermd natuurgebied", de: "die Nähe zu einem Schutzgebiet" },
-  F2: { fr: "la consommation de terres agricoles ou naturelles", en: "building on farmland or natural land", nl: "het bebouwen van landbouwgrond of natuur", de: "die Inanspruchnahme landwirtschaftlicher oder natürlicher Flächen" },
-  W3: { fr: "de forts prélèvements d'eau sur le bassin", en: "heavy water abstraction on the basin", nl: "zware wateronttrekkingen uit het stroomgebied", de: "hohe Wasserentnahmen im Einzugsgebiet" },
-  L3: { fr: "la proximité d'un site industriel à risque (Seveso)", en: "closeness to a major-hazard (Seveso) site", nl: "de nabijheid van een industriële risicosite (Seveso)", de: "die Nähe zu einem Störfallbetrieb (Seveso)" },
+  E1: { fr: "un mix électrique national très carboné", en: "a carbon-heavy national electricity mix", nl: "een zeer koolstofrijke nationale stroommix", de: "ein sehr CO₂-intensiver nationaler Strommix", es: "un mix eléctrico nacional muy intensivo en carbono" },
+  E2: { fr: "un réseau électrique saturé au raccordement", en: "a saturated local power-grid connection", nl: "een verzadigd elektriciteitsnet op het aansluitpunt", de: "ein am Anschlusspunkt ausgelastetes Stromnetz", es: "una red eléctrica saturada en el punto de conexión" },
+  E3: { fr: "une capacité réseau déjà largement réservée", en: "grid capacity already heavily reserved", nl: "al grotendeels gereserveerde netcapaciteit", de: "bereits weitgehend reservierte Netzkapazität", es: "una capacidad de red ya ampliamente reservada" },
+  W1: { fr: "un bassin d'eau sous tension", en: "a water-stressed basin", nl: "een stroomgebied onder waterstress", de: "ein Einzugsgebiet unter Wasserstress", es: "una cuenca de agua bajo presión" },
+  W2: { fr: "la proximité d'un milieu aquatique fragile", en: "closeness to a fragile water body", nl: "de nabijheid van een kwetsbaar waterlichaam", de: "die Nähe zu einem empfindlichen Gewässer", es: "la proximidad de un medio acuático frágil" },
+  F1: { fr: "la proximité d'une zone naturelle protégée", en: "closeness to a protected natural area", nl: "de nabijheid van een beschermd natuurgebied", de: "die Nähe zu einem Schutzgebiet", es: "la proximidad de una zona natural protegida" },
+  F2: { fr: "la consommation de terres agricoles ou naturelles", en: "building on farmland or natural land", nl: "het bebouwen van landbouwgrond of natuur", de: "die Inanspruchnahme landwirtschaftlicher oder natürlicher Flächen", es: "el consumo de tierras agrícolas o naturales" },
+  W3: { fr: "de forts prélèvements d'eau sur le bassin", en: "heavy water abstraction on the basin", nl: "zware wateronttrekkingen uit het stroomgebied", de: "hohe Wasserentnahmen im Einzugsgebiet", es: "fuertes extracciones de agua en la cuenca" },
+  L3: { fr: "la proximité d'un site industriel à risque (Seveso)", en: "closeness to a major-hazard (Seveso) site", nl: "de nabijheid van een industriële risicosite (Seveso)", de: "die Nähe zu einem Störfallbetrieb (Seveso)", es: "la proximidad de un establecimiento industrial de riesgo (Seveso)" },
 };
 
-const GENTILES: Record<string, { fr: string; en: string; nl?: string; de?: string }> = {
-  FR: { fr: "français", en: "French", nl: "Franse", de: "französischen" },
-  NL: { fr: "néerlandais", en: "Dutch", nl: "Nederlandse", de: "niederländischen" },
-  DE: { fr: "allemands", en: "German", nl: "Duitse", de: "deutschen" },
-  GB: { fr: "britanniques", en: "British", nl: "Britse", de: "britischen" },
-  IT: { fr: "italiens", en: "Italian", nl: "Italiaanse", de: "italienischen" },
-  ES: { fr: "espagnols", en: "Spanish", nl: "Spaanse", de: "spanischen" },
-  PL: { fr: "polonais", en: "Polish", nl: "Poolse", de: "polnischen" },
-  BE: { fr: "belges", en: "Belgian", nl: "Belgische", de: "belgischen" },
-  CH: { fr: "suisses", en: "Swiss", nl: "Zwitserse", de: "Schweizer" },
-  SE: { fr: "suédois", en: "Swedish", nl: "Zweedse", de: "schwedischen" },
-  NO: { fr: "norvégiens", en: "Norwegian", nl: "Noorse", de: "norwegischen" },
-  DK: { fr: "danois", en: "Danish", nl: "Deense", de: "dänischen" },
-  FI: { fr: "finlandais", en: "Finnish", nl: "Finse", de: "finnischen" },
+const GENTILES: Record<string, { fr: string; en: string; nl?: string; de?: string; es?: string }> = {
+  FR: { fr: "français", en: "French", nl: "Franse", de: "französischen", es: "franceses" },
+  NL: { fr: "néerlandais", en: "Dutch", nl: "Nederlandse", de: "niederländischen", es: "neerlandeses" },
+  DE: { fr: "allemands", en: "German", nl: "Duitse", de: "deutschen", es: "alemanes" },
+  GB: { fr: "britanniques", en: "British", nl: "Britse", de: "britischen", es: "británicos" },
+  IT: { fr: "italiens", en: "Italian", nl: "Italiaanse", de: "italienischen", es: "italianos" },
+  ES: { fr: "espagnols", en: "Spanish", nl: "Spaanse", de: "spanischen", es: "españoles" },
+  PL: { fr: "polonais", en: "Polish", nl: "Poolse", de: "polnischen", es: "polacos" },
+  BE: { fr: "belges", en: "Belgian", nl: "Belgische", de: "belgischen", es: "belgas" },
+  CH: { fr: "suisses", en: "Swiss", nl: "Zwitserse", de: "Schweizer", es: "suizos" },
+  SE: { fr: "suédois", en: "Swedish", nl: "Zweedse", de: "schwedischen", es: "suecos" },
+  NO: { fr: "norvégiens", en: "Norwegian", nl: "Noorse", de: "norwegischen", es: "noruegos" },
+  DK: { fr: "danois", en: "Danish", nl: "Deense", de: "dänischen", es: "daneses" },
+  FI: { fr: "finlandais", en: "Finnish", nl: "Finse", de: "finnischen", es: "finlandeses" },
 };
 
 /** Les deux phrases du bloc « ce qui tire la note », un motif par langue.
@@ -362,6 +369,7 @@ const PHRASES: Partial<Record<LangueDeclaree, { ici: string; part: string }>> = 
   // « französischen »), sauf « Schweizer », invariable. Espace insécable avant `%`, comme
   // `FORMES.de` de stats.ts. Agent natif, 2026-12-03.
   de: { ici: "Was hier am schwersten wiegt: {facteur}.", part: "{base} Wichtigster Faktor bei {pct}\u00a0% der {gentile} Standorte, die wir bewertet haben." },
+  es: { ici: "Lo que más pesa aquí: {facteur}.", part: "{base} Factor más importante en el {pct}\u00a0% de los emplazamientos {gentile} que hemos calificado." },
 };
 
 /** La phrase « ce qui pèse le plus ici », ou null si on n'a pas de mots sûrs pour ce facteur. */

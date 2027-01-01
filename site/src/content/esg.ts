@@ -280,5 +280,64 @@ const DE: typeof FR = {
   iefSource: "Quelle der Flächenangabe",
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  lienEsg: `${cheminDePage("es", "methodologie")}#esg`,
+  normes: {
+    E1: "clima y energía",
+    E3: "agua",
+    E4: "biodiversidad y suelos",
+    S3: "comunidades afectadas por la actividad",
+  },
+  methH2: "La calificación y los marcos ESG",
+  methAccroche: "El ESG se detiene a menudo en los muros del centro de datos. El riesgo, no.",
+  methIntro: "<p>Las lecturas ESG de un centro de datos se refieren casi siempre al <strong>operador</strong>: la eficiencia de sus instalaciones (PUE), la parte de energía renovable, sus informes de sostenibilidad. El riesgo, en cambio, depende también del <strong>lugar</strong>: el agua de la cuenca, el suelo sobre el que se construye, la capacidad de la red eléctrica, la acogida que dan al proyecto quienes viven alrededor. Eso es lo que mide nuestra calificación. Se dirige también a quienes deben calificar un emplazamiento <strong>sobre expediente, sin visita</strong>: inversores, fondos de infraestructuras, consultoras de informes de sostenibilidad, analistas.</p>",
+  methEsrsH3: "Correspondencia con las normas europeas de información (ESRS)",
+  methEsrsIntro: "<p>La directiva CSRD impone a las grandes empresas un informe de sostenibilidad cuyo contenido fijan las normas ESRS. Estas normas se simplificaron en 2026 (paquete «Omnibus»; acto delegado adoptado por la Comisión en julio de 2026, aplicable desde el ejercicio 2027). Citamos por tanto sus <strong>temas</strong>, no sus exigencias detalladas, que cambian. La tabla dice dónde cada pilar se cruza con un tema. Es una <strong>correspondencia temática, no una conformidad</strong>: una calificación de emplazamiento no sustituye al informe de una empresa, y no calificamos empresas.</p>",
+  methColPilier: "Nuestro pilar",
+  methColNorme: "Tema ESRS",
+  methColQuoi: "Lo que el pilar aporta",
+  methApport: {
+    energy: "Carbono de la red eléctrica y eficiencia energética del emplazamiento.",
+    water: "Presión sobre el agua de la cuenca, extracciones y modo de refrigeración.",
+    land_biodiversity: "Estado del suelo antes del proyecto (artificializado, agrícola, natural), superficie ocupada, proximidad de espacios protegidos.",
+    local_impact: "Lo que el proyecto hace al territorio y a quienes viven en él: vecindario, riesgos industriales, capacidad de acogida.",
+  },
+  methSansNorme: "<p><strong>Transparencia y gobernanza no tiene correspondencia.</strong> La norma ESRS G1 se refiere a la conducta de la empresa; nuestro pilar mide lo que el <strong>proyecto</strong> hace público. Forzar el emparejamiento haría decir a la calificación lo que no mide.</p>",
+  methCadresH3: "Dónde se sitúa la calificación entre los demás marcos",
+  methCadres: [
+    `<strong>TNFD</strong> (<a href="${TNFD_URL}" target="_blank" rel="noopener">Taskforce on Nature-related Financial Disclosures</a>). Su enfoque «LEAP» empieza por <em>Locate</em>: localizar los activos y lo que los une a la naturaleza que los rodea. Es el marco más próximo a nuestra lectura por el lugar.`,
+    `<strong>Taxonomía europea</strong> (<a href="${TAXO_URL}" target="_blank" rel="noopener">Reglamento (UE) 2020/852</a>). Una actividad sostenible no debe causar un perjuicio significativo a los demás objetivos ambientales, entre ellos el agua y la biodiversidad (principio «DNSH»). Nuestros datos de emplazamiento pueden alimentar ese análisis; no dicen si un activo está alineado, y no retomamos ningún umbral del texto.`,
+    `<strong>SFDR</strong> (<a href="${SFDR_URL}" target="_blank" rel="noopener">Reglamento (UE) 2019/2088</a>). Los actores financieros publican las principales incidencias adversas de sus inversiones. Un fondo que posee centros de datos debe calificar esas incidencias activo a activo.`,
+    `<strong>Directiva de eficiencia energética, artículo 12</strong> (<a href="${EED_URL}" target="_blank" rel="noopener">Directiva (UE) 2023/1791</a>). Los centros de datos de al menos 500 kW declaran cada año sus indicadores (energía, agua, calor, renovables) en una base europea. La Comisión prepara además una etiqueta europea de los centros de datos, que se referiría a la <strong>máquina</strong> (eficiencia energética, agua). Nosotros calificamos el <strong>lugar</strong>: las dos lecturas serían complementarias.`,
+    `<strong>ISO/IEC 30134</strong> (<a href="${ISO_URL}" target="_blank" rel="noopener">indicadores de rendimiento de los centros de datos</a>: PUE, WUE, REF…). Los retomamos tal cual cuando un operador los publica.`,
+    `<strong>GHG Protocol, alcance 3</strong> (<a href="${GHG_URL}" target="_blank" rel="noopener">cadena de valor</a>). Las emisiones de un centro de datos alquilado entran en el alcance 3 de sus clientes: el lugar donde se alojan sus datos forma parte de su balance.`,
+  ],
+  methIdxH3: "Indicadores territoriales: IPH, ICE, IEF",
+  methIdxIntro: `<p>La <a href="${GUIDE_URL}" target="_blank" rel="noopener">Guide du Data Center Durable et Acceptable</a> (Ville de Demain) propone tres índices para medir la inserción de un centro de datos en su territorio, allí donde los indicadores de eficiencia se detienen en los muros del edificio. Esto es lo que mostramos de ellos, y por qué. <strong>Ninguno entra en la calificación.</strong></p>`,
+  methIdx: [
+    "<strong>IPH — índice de presión hídrica.</strong> Multiplica el consumo de agua del emplazamiento (WUE) por un coeficiente de presión sobre el recurso: 3 en una ZRE (zona francesa de déficit hídrico con normas reforzadas de extracción), 2 en tensión estacional, 1 en el resto. <strong>Aún no se muestra.</strong> Nuestro indicador de estrés hídrico registra, para Francia, el estado de los decretos de sequía en una fecha dada: no dice ni si el emplazamiento está en una ZRE, ni cuántos días al año dura una restricción. Deducir de ahí el coeficiente equivaldría a fabricarlo. El WUE, por su parte, casi nunca se publica.",
+    "<strong>ICE — índice de circularidad energética.</strong> Combina la parte de calor recuperado y la temperatura a la que se entrega. <strong>No se muestra</strong>: la temperatura de entrega casi nunca es pública.",
+    "<strong>IEF — índice de eficiencia del suelo.</strong> La potencia por m² de superficie ocupada, doblada cuando el emplazamiento reutiliza un suelo ya artificializado. <strong>Se muestra en la ficha</strong> solo cuando se conocen tres hechos: la potencia (medida, o anunciada por el operador — nunca estimada por nosotros), la superficie total del emplazamiento (con fuente) y el estado del suelo. Si no, nada: ningún valor aproximado. El índice favorece a los grandes emplazamientos densos, que pesan más sobre la red y el territorio; una razón más para que quede fuera de la calificación.",
+  ],
+  ficheKicker: "Lectura ESG",
+  ficheIntro: "Lo que calificamos en este emplazamiento corresponde a estos temas del informe de sostenibilidad que las grandes empresas europeas deben publicar (normas ESRS):",
+  ficheAucun: "Todavía no hay nada calificado en este emplazamiento: la correspondencia con los temas ESRS aparecerá con la calificación.",
+  ficheReserve: "Correspondencia temática, no una conformidad: la calificación se refiere al emplazamiento, no a la empresa.",
+  ficheLien: "Lo que el ESG no ve, y cómo hacemos esta correspondencia →",
+  iefTitre: "Índice de eficiencia del suelo (IEF)",
+  iefUnite: "kW/m² ponderados",
+  iefInfo: "Indicativo, no cuenta en la calificación.",
+  iefTip: "Índice de eficiencia del suelo (IEF), propuesto por la Guide du Data Center Durable et Acceptable (Ville de Demain): potencia por m² de superficie ocupada, doblada si el emplazamiento reutiliza un suelo ya artificializado. Cuanto más alto, más compacto y ahorrador de tierras es el proyecto. Límites: usamos la potencia anunciada, no la potencia informática instalada, la superficie total del emplazamiento (viales y aparcamientos incluidos) y un indicador de suelo sí/no en lugar de una parte de superficie; el índice favorece además a los grandes emplazamientos densos, que pesan más sobre la red y el territorio. Indicativo, no cuenta en la calificación.",
+  iefEntrees: "{mw} MW {statut} · {ha} ha de superficie ocupada · suelo {sol}",
+  iefStatut: { measured: "medidos", announced: "anunciados" },
+  iefSol: { artificialized: "ya artificializado", agricultural: "agrícola", natural_or_enaf: "natural" },
+  iefSource: "fuente de la superficie ocupada",
+};
+
 /** La copie de la lecture ESG : `ESG[lang]`. */
-export const ESG: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const ESG: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

@@ -330,5 +330,78 @@ const DE: typeof FR = {
   ],
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  title: "El retrato del emplazamiento — ScoreMyDataCenter",
+  metaDescription: "Cada centro de datos tiene dos páginas en nuestra casa: la ficha técnica y el retrato del emplazamiento. Los mismos hechos, dos lectores — el analista y el vecino.",
+  tagline: "Observatorio independiente",
+  h1: "El retrato del emplazamiento",
+  lead: "Cada emplazamiento calificado tiene <strong>dos páginas</strong> en nuestra casa. Los mismos hechos, las mismas fuentes — el retrato solo añade, en Francia, los resultados electorales oficiales del municipio —, pero dos lectores que no tienen ni el mismo tiempo ni la misma pregunta. Confundir las dos es perder una.",
+  twoTitle: "Dos páginas, dos lectores",
+  portraitFor: "El retrato del emplazamiento",
+  portraitWho: "Para quien vive al lado, se sienta en el pleno municipal o cubre el tema.",
+  portraitBullets: [
+    "Lo que <strong>más pesa</strong> en la calificación, en tres puntos",
+    "En qué punto está el procedimiento, y <strong>hasta cuándo</strong> se puede actuar todavía",
+    "Lo que queda por pedir, <strong>y a quién</strong>",
+    "Hecho para imprimirse y ponerse sobre una mesa",
+  ],
+  sheetFor: "La ficha técnica",
+  sheetWho: "Para quien lee indicadores: operador, analista, asegurador, consultora de ingeniería.",
+  sheetBullets: [
+    "Los <strong>veintidós indicadores</strong> calificados, uno a uno",
+    "Cada valor con <strong>su fuente y su fecha</strong>",
+    "El estado de cada medición: medida, anunciada, ausente del expediente",
+    "Los emplazamientos comparables, calificados con el mismo baremo",
+  ],
+  demoPortraitHref: `${cheminDePortrait("es", "fr-campus-ia-fouju")}`,
+  demoPortraitLabel: "Ver un retrato: Campus IA Fouju →",
+  demoSheetHref: `${cheminDeFiche("es", "fr-campus-ia-fouju")}`,
+  demoSheetLabel: "La ficha del mismo emplazamiento →",
+  notSimplified: "El retrato no es una versión simplificada de la ficha. No quita nada: ordena de otra manera, y llega hasta la pregunta que la ficha no plantea — «y ahora, ¿qué hago?».",
+  addsTitle: "Lo que el retrato añade",
+  adds: [
+    {
+      icon: "measure",
+      title: "Los puntos que decidirán",
+      body: "Tres, no veintidós. Elegidos por el cálculo, no por nosotros: primero el factor que el motor designa como dominante, luego lo que el <strong>territorio impone</strong> antes de lo que el <strong>promotor anuncia</strong>. La distinción cuenta: lo uno no se negocia, lo otro sí.",
+    },
+    {
+      icon: "transparency",
+      title: "En qué punto está el procedimiento, y hasta cuándo",
+      body: "El plazo de recurso, la ventana de alegaciones, la vía de reclamación una vez el emplazamiento en servicio — leídos <strong>en el texto de ley del país o del estado en cuestión</strong>, nunca en un comentario. Cuando no lo hemos leído, lo decimos e indicamos qué pedir en su lugar.",
+    },
+    {
+      icon: "local",
+      title: "Lo que queda por pedir",
+      body: "Cada pregunta sale de un indicador que el expediente no cumplimenta, y se conjuga en el tiempo del procedimiento: «por pedir antes de la presentación», «por presentar en la información pública», «por hacer constar en la autorización», «por reclamar a título de las prescripciones». Una pregunta sin su verbo es un deseo.",
+    },
+  ],
+  refuseTitle: "Lo que no hace",
+  refuse: [
+    "<strong>Ninguna afirmación sobre la salud.</strong> No medimos efectos sanitarios y no pretendemos hacerlo. Publicamos lo que figura en el expediente, y lo que no figura.",
+    "<strong>Ninguna frase escrita a mano.</strong> Todo lo que usted lee en un retrato se deriva de los mismos datos que la ficha. Una frase redactada caso por caso sería una afirmación que nadie podría verificar — y estaría destacada, luego creída.",
+    "<strong>Ninguna letra que la ficha retiene.</strong> Cuando la calificación de un emplazamiento o de un pilar no es publicable, tampoco aparece aquí. Las dos páginas dicen lo mismo, o no dicen nada.",
+  ],
+  madeTitle: "Cómo se fabrica",
+  madeBody: `El retrato y la ficha leen <strong>el mismo artefacto</strong>, producido por el mismo cálculo. Nada se introduce dos veces, luego nada puede divergir. Las preguntas vienen de una tabla «indicador × estado × fase»; el procedimiento, de un dosier donde cada afirmación lleva su artículo de ley, un enlace al texto y la fecha en que lo leímos. Cuando una jurisdicción no está leída, el retrato no la inventa: dice lo que sigue siendo verdad sin ella. <a href="${cheminDePage("es", "methodologie")}">El método</a> y <a href="${cheminDePage("es", "note-pas-a-pas")}">la calificación paso a paso</a> detallan el cálculo.`,
+  findTitle: "Encontrar el retrato de un emplazamiento",
+  findBody: "No hay una lista de retratos: hay uno por emplazamiento calificado, y se llega a él por el emplazamiento. Parta del lugar, o de la calificación.",
+  mapHref: `${cheminDePage("es", "carte")}`,
+  mapLabel: "Buscar en el mapa →",
+  rankHref: `${cheminDePage("es", "classement")}`,
+  rankLabel: "Recorrer la clasificación →",
+  examplesIntro: "Tres ejemplos, tres situaciones distintas:",
+  examples: [
+    { href: `${cheminDePortrait("es", "fr-campus-ia-fouju")}`, name: "Campus IA Fouju", why: "proyecto en tramitación en Seine-et-Marne: la ventana de alegaciones está abierta, y el procedimiento francés está leído por entero." },
+    { href: cheminDePortrait("en", "us-stamp-data-center"), name: "STAMP Data Center (Nueva York)", why: "proyecto anunciado en Estados Unidos: audiencia obligatoria de la agencia de desarrollo, examen SEQRA, recurso en cuatro meses." },
+    { href: cheminDePortrait("en", "us-microsoft-hoffman-estates-campus"), name: "Hoffman Estates (Illinois)", why: "un estado cuya ley aún no hemos leído: el retrato dice lo que sigue siendo verdad, y qué pedir en su lugar." },
+  ],
+};
+
 /** La table servie au gabarit : `PORTRAIT_EXPLAINER[lang]`. */
-export const PORTRAIT_EXPLAINER: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const PORTRAIT_EXPLAINER: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

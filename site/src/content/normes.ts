@@ -358,5 +358,80 @@ const DE: typeof FR = {
   backLabel: "← Zurück zur Startseite",
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  methHref: `${cheminDePage("es", "methodologie")}`,
+  title: "Las normas — dónde nos situamos — ScoreMyDataCenter",
+  metaDescription: "Lo que el sector de los centros de datos ya mide (PUE, ISO/IEC 30134, Green Grid, ETSI), lo que miran los marcos ESG — y la casilla vacía que ocupamos: la primera calificación de aceptación social independiente, emplazamiento a emplazamiento.",
+  tagline: "Observatorio independiente",
+  h1: "Las normas. Dónde nos situamos.",
+  intro:
+    `<p>No desembarcamos en terreno virgen. El sector de los centros de datos mide su rendimiento desde hace años, con un vocabulario normado y organismos de referencia. Esta página cartografía <strong>lo existente</strong> — los KPI oficiales, las normas ISO — para situar, por contraste, lo que nosotros aportamos.</p><p class="meth-nerd">🤓 Más avanzado que <a href="${cheminDePage("es", "comprendre")}">Entender los centros de datos</a>, previo a nuestro <a href="${cheminDePage("es", "methodologie")}">Método</a>. Es el peldaño intermedio: el terreno de juego existente, antes de nuestra calificación.</p>`,
+  mapH2: "El mapa de las normas",
+  mapIntro: "<p>Quién es la referencia, y en qué. La osamenta mundial es <strong>ISO/IEC 30134</strong> (vía el comité SC39); todo lo demás gravita alrededor.</p>",
+  mapCols: { org: "Organismo", role: "Papel", scope: "Lo que norma" },
+  mapRows: [
+    { org: "ISO/IEC JTC1 SC39", role: "el comité internacional", scope: "la serie <strong>ISO/IEC 30134</strong> = los KPI oficiales del centro de datos" },
+    { org: "The Green Grid", role: "consorcio industrial", scope: "<em>inventó</em> el PUE (retomado por la ISO), más CUE, WUE y el índice <strong>PI</strong>" },
+    { org: "ETSI", role: "normalización de telecomunicaciones (UE)", scope: "el índice <strong>DCp</strong> (Data Center Performance), etiqueta A→I" },
+    { org: "Cenelec", role: "adopción europea", scope: "traspone las normas ISO 30134 a Europa" },
+    { org: "France Datacenter · Gimélec · AGIT", role: "sector francés", scope: "el libro blanco de los KPI (2017): pedagogía, anti-greenwashing" },
+    { org: "InfraNum", role: "federación de infraestructuras", scope: "guía 2025: centros de datos de proximidad, soberanía" },
+  ],
+  kpiH2: "Los indicadores oficiales",
+  kpiIntro: "<p>El vocabulario que todo el sector comparte. Casi todos miden una sola cosa: <strong>la eficiencia de la máquina</strong>.</p>",
+  kpiCols: { kpi: "Indicador", norm: "Norma", measure: "Lo que mide" },
+  kpiRows: [
+    { kpi: "PUE", norm: "ISO/IEC 30134-2", measure: "el rendimiento energético global de la infraestructura. <em>El indicador rey</em>: 2,0 = media del parque francés, 1,28 = los más recientes." },
+    { kpi: "REF", norm: "ISO/IEC 30134-3", measure: "la parte de energía renovable consumida" },
+    { kpi: "ITEEsv", norm: "ISO/IEC 30134-4 <em>(en curso)</em>", measure: "la eficiencia energética del parque de servidores" },
+    { kpi: "CUE", norm: "Green Grid", measure: "el carbono emitido por unidad de energía informática" },
+    { kpi: "WUE", norm: "Green Grid", measure: "el <strong>agua</strong> consumida por unidad de energía — pero del lado de la máquina, no del territorio" },
+    { kpi: "ERF · COP · CER", norm: "ISO SC39 <em>(en curso)</em>", measure: "reutilización del calor, rendimiento de la refrigeración" },
+  ],
+  lettersH2: "Las calificaciones con letras ya existen — pero no miden lo mismo",
+  lettersP: [
+    "<p>El sector ya tiene <strong>calificaciones con letras</strong>. El <strong>PI</strong> (Performance Indicator, The Green Grid) clasifica un centro de datos de la <i class=\"gl gl-a\">A</i> a la <strong>G</strong>; el <strong>DCp</strong> (ETSI RGS/OEU-0011) lo clasifica de la <strong>A a la I</strong> — como la etiqueta energética de un frigorífico.</p>",
+    "<p><strong>Pero</strong> esas letras miden la <strong>eficiencia energética de la infraestructura</strong> (PUE, calor residual, renovables); son <strong>autodeclaradas</strong> por el operador, sobre una máquina <strong>anónima</strong>. Nadie atribuye una letra a la <strong>aceptación social</strong> — agua, suelo, territorio, gobernanza — de un emplazamiento <strong>nombrado y real</strong>, desde <strong>fuera</strong>.</p>",
+    "<p>El mismo alfabeto, una dimensión radicalmente distinta. Ese es exactamente el vacío que ocupamos.</p>",
+  ],
+  situateH2: "Dónde nos situamos",
+  situateP: `<p>Nuestro pilar de Energía habla <strong>exactamente</strong> el lenguaje normado del sector — nos <em>apoyamos</em> en las normas, no las sorteamos. La <a href="${cheminDePage("es", "methodologie")}"><i class="gl gl-a">A</i> se demuestra</a>, de hecho, con una auditoría <strong>ISO/IEC 30134</strong> acreditada.</p>`,
+  alignCols: { ours: "Nuestro indicador", theirs: "KPI oficial correspondiente" },
+  alignRows: [
+    { ours: "Energía · <strong>PUE</strong> (declarativo, calificado con prudencia)", theirs: "PUE — <strong>ISO/IEC 30134-2</strong>" },
+    { ours: "Energía · suministro real (PPA, % renovables)", theirs: "REF — <strong>ISO/IEC 30134-3</strong>" },
+    { ours: "Energía · intensidad de carbono (RTE eCO2mix)", theirs: "próximo al <strong>CUE</strong> (Green Grid)" },
+    { ours: "Agua · WUE / origen real del agua", theirs: "<strong>WUE</strong> (Green Grid)" },
+    { ours: "Suelo · recuperación de calor", theirs: "próximo al <strong>ERF</strong>" },
+  ],
+  beyondP: "<p>Y aquí está la diferencia, por construcción. Los KPI oficiales son <strong>todos</strong> indicadores de eficiencia de la infraestructura. <strong>Ninguno</strong> mide lo que calificamos en <strong>cuatro de nuestros cinco pilares</strong>:</p><ul><li><strong>Agua — el estrés hídrico del territorio</strong> (no el consumo de la máquina, sino la presión sobre el recurso local)</li><li><strong>Suelo y biodiversidad</strong> — suelo artificializado, zonas protegidas, corredores ecológicos</li><li><strong>Impacto local</strong> — capacidad de absorción del municipio, riesgo Seveso, oposición observada, posición de los cargos electos</li><li><strong>Transparencia y gobernanza</strong> — participación pública, consentimiento, información pública</li></ul><p>El sector optimiza la <strong>máquina</strong>. Nosotros calificamos su <strong>aceptación social en el territorio</strong>.</p>",
+  etatH2: "Lo que el Estado examina, por su parte",
+  etatIntro: "<p>Los KPI del sector se detienen en la máquina — pero la administración, ella, ya mira el territorio. En Île-de-France, donde la homologación del Estado francés (agrément) es <strong>obligatoria por encima de 5.000 m²</strong> de superficie construida, la prefectura de región publicó el 1 de junio de 2026 una <a href=\"https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/fiche_repere_relative_aux_demandes_agrement_des_centres_de_donnees_juin_2026.pdf\">ficha de referencia (fiche repère)</a> que dice, negro sobre blanco, lo que examina en un expediente de centro de datos. La lista se cruza con nuestros pilares casi línea a línea.</p>",
+  etatCols: { theirs: "Lo que el Estado examina en Île-de-France", ours: "Nuestro indicador" },
+  etatRows: [
+    { theirs: "<strong>Implantar en las zonas de actividad existentes</strong> y los baldíos — sin extensión urbana si existe una alternativa ya urbanizada <em>(SDRIF, orientaciones reglamentarias 126, 102 y 85; senda ZAN)</em>", ours: "Suelo · estatus del suelo (artificializado / agrícola / natural)" },
+    { theirs: "<strong>Por encima de 40 MW de conexión, atención reforzada</strong> en los sectores con fuerte tensión eléctrica, para no hipotecar la capacidad de la red de servir las demás necesidades locales", ours: "Energía · capacidad de conexión y cola de espera de la red" },
+    { theirs: "<strong>20 % de la electricidad consumida recuperada en calor</strong> — nivel recomendado en el hipercentro de la aglomeración, a integrar desde el diseño del proyecto", ours: "Energía · posibilidad de conexión a una red de calefacción urbana · recuperación anunciada" },
+    { theirs: "<strong>Vigilancia particular en las ZRE (zonas francesas de déficit hídrico con normas reforzadas de extracción)</strong> — acuíferos del Albiense, de Champigny y de Beauce, el Mauldre, una parte del Vexin, el Beuvronne, el Thérouanne y La Bassée — y limitación de las extracciones mediante la elección de la refrigeración", ours: "Agua · estrés hídrico de la cuenca · refrigeración y volumen anunciado" },
+    { theirs: "<strong>Opinión de las entidades locales de acogida</strong> — compromisos esperados sobre el empleo, la formación y los equipamientos públicos", ours: "Impacto local · perfil del municipio · posición de los cargos electos" },
+    { theirs: "<strong>PUE, WUE, ISO 14001 e ISO 50001</strong> — así como el <em>European Code of Conduct for Data Centres</em> — para justificar los rendimientos anunciados", ours: "Energía · PUE · Agua · WUE (véase la tabla de arriba)" },
+  ],
+  etatNote: "<p><strong>Lo que eso cambia para nosotros — y lo que no cambia.</strong> Estos criterios no son ni umbrales de calificación ni derecho nacional: son los puntos que una prefectura de región examina, expediente a expediente, para <em>una</em> homologación. No producen ninguna letra, ninguna comparación entre emplazamientos, y nada de ello se publica en una forma que pueda confrontarse.</p><p>Esa es precisamente la frontera. El Estado instruye <strong>caso por caso y a puerta cerrada</strong>; nosotros medimos las mismas dimensiones <strong>desde fuera, con el mismo baremo, sobre todo el corpus</strong> — y las publicamos. Calificamos lo que el Estado ya mira: es el mejor argumento contra la idea de que estas dimensiones serían invención nuestra.</p>",
+  esgH2: "Los marcos ESG, y dónde nos situamos",
+  esgIntro: `<p>Las finanzas sostenibles y la información de sostenibilidad también miran los centros de datos: los criterios ESG (ambiental, social, gobernanza) de los inversores, el informe de sostenibilidad que la directiva CSRD impone a las grandes empresas. Sus lecturas se refieren casi siempre al <strong>operador</strong> — la eficiencia de sus instalaciones, su electricidad, sus compromisos. El riesgo, en cambio, depende también del <strong>lugar</strong>. Cuatro de nuestros cinco pilares se cruzan con un tema de las normas europeas de información (ESRS, simplificadas en 2026): ${ESG.es.normes.E1}, ${ESG.es.normes.E3}, ${ESG.es.normes.E4}, ${ESG.es.normes.S3}. Es una correspondencia temática, no una conformidad: publicamos datos ESG a nivel de emplazamiento, y no calificamos empresas.</p>`,
+  esgCadresIntro: "<p>Los marcos que cuentan, y lo que nuestra lectura por el lugar les aporta:</p>",
+  esgCadres: ESG.es.methCadres,
+  esgNote: `<p>La correspondencia pilar a pilar, y los indicadores territoriales de la Guide du Data Center Durable et Acceptable, se detallan en <a href="${cheminDePage("es", "methodologie")}#esg">el método</a>.</p>`,
+  closeP: "El sector escribe la regla en sus libros blancos. Nosotros publicamos la calificación — en público, emplazamiento a emplazamiento — y citamos sus normas para ser inatacables, no para que nos den su bendición.",
+  ctaMethod: "Ver nuestro método →",
+  backHref: `${cheminDePage("es", "accueil")}`,
+  backLabel: "← Volver a la portada",
+};
+
 /** La table servie au gabarit : `NORMES[lang]`. */
-export const NORMES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const NORMES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

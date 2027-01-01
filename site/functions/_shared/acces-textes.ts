@@ -107,4 +107,13 @@ export const TEXTES_ACCES: Record<LangueDeclaree, TextesAcces> = {
     bloqueTitre: "Zugang gesperrt",
     bloqueCorps: "Der Zugang dieser Adresse zu den technischen Datenblättern ist gesperrt. Kontakt: contact@scoremydatacenter.org",
   },
+  // 🔴 ESPAGNOL EN PRÉPARATION (2027-01-01) : la livraison de l'agent natif (`echange-es`) ne
+  // porte pas ces textes. Dette DÉCLARÉE dans `TABLES_EN_ATTENTE.es` (`langues.ts`) ; en
+  // attendant, un repli NOMMÉ vers l'anglais, jamais une copie baptisée `es`. Il n'est pas
+  // servi : `langueDe` (acces.ts) ne rend une langue que VIVANTE, donc « es » reçoit `en`,
+  // exactement comme avant que l'espagnol soit déclaré. Le jour où les textes arrivent :
+  // un bloc `es: {…}` et l'entrée de `TABLES_EN_ATTENTE` disparaît.
+  get es(): TextesAcces {
+    return this.en; // REPLI_ANGLAIS_ES
+  },
 };

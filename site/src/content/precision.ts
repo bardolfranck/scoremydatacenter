@@ -36,6 +36,12 @@ export const PRECISION_LEGENDE: Record<LangueDeclaree, Record<Precision, string>
     district: "Ansicht des Bezirks: Der genaue Standort ist nicht bekannt.",
     address: "Ungefähre Position der Adresse: Das genaue Gebäude ist nicht identifiziert.",
   },
+  es: {
+    commune: "Vista del municipio: la ubicación exacta del emplazamiento no se conoce.",
+    county: "Vista del condado: la ubicación exacta del emplazamiento no se conoce.",
+    district: "Vista del distrito: la ubicación exacta del emplazamiento no se conoce.",
+    address: "Posición aproximada de la dirección: el edificio exacto no está identificado.",
+  },
 };
 
 /** La légende de la précision déclarée, ou null (point au niveau du bâtiment, ou valeur

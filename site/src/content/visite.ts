@@ -110,6 +110,19 @@ export const VISITE: Record<LangueDeclaree, {
     ldAgentName: "Wie ScoreMyDataCenter arbeitet: KI-Agenten lesen, ein Mensch prüft",
     ldAgentDescription: "Sammel-Agenten durchsuchen öffentliche Register, ein Lese-Agent wertet Genehmigungen und Unterlagen aus, ein Prüfer verwirft Unplausibles, und ein Mensch hütet das letzte Tor.",
   },
+  es: {
+    cta: "La visita en 2 minutos",
+    sub: "Por qué y cómo calificamos los centros de datos — 2:16, en inglés con subtítulos.",
+    ficheLink: "¿Nuevo por aquí? La visita en 2 minutos",
+    close: "Cerrar",
+    play: "Iniciar la visita en 2 minutos",
+    agentH2: "Quién hace el trabajo: agentes de IA leen, un humano verifica",
+    agentLead: "Calificar miles de emplazamientos uno a uno no está al alcance de un equipo humano solo. Así se reparte el trabajo — contado por uno de los agentes (en inglés con subtítulos).",
+    ldName: "ScoreMyDataCenter — la visita en 2 minutos",
+    ldDescription: "Por qué la aceptación social de un centro de datos empieza por el alcalde y los vecinos, y cómo la medimos: las parrillas del sector completadas con las cifras del territorio, agentes de IA que leen las fuentes públicas y un humano que verifica — y después el mapa y el muro satelital de los emplazamientos.",
+    ldAgentName: "Cómo trabaja ScoreMyDataCenter: agentes de IA leen, un humano verifica",
+    ldAgentDescription: "Agentes recolectores recorren los registros públicos, un agente lector despoja permisos y expedientes, un verificador rechaza lo inverosímil, y un humano guarda la última puerta.",
+  },
 };
 
 // LA PAGE DE PARTAGE — une par langue, déclarée aussi dans `config/routes.ts` (famille
@@ -177,5 +190,17 @@ export const VISITE_PARTAGE: Record<LangueDeclaree, {
     copy: "Link kopieren",
     copied: "Link kopiert",
     shareText: "Warum die gesellschaftliche Akzeptanz eines Rechenzentrums beim Bürgermeister beginnt – der Rundgang durch ScoreMyDataCenter in 2 Minuten",
+  },
+  es: {
+    path: cheminDePage("es", "video"),
+    title: "La visita en 2 minutos (vídeo) — ScoreMyDataCenter",
+    description: "Por qué la aceptación social de un centro de datos empieza por el alcalde y los vecinos, y cómo un observatorio independiente califica cada emplazamiento a partir de las fuentes públicas. 2:16.",
+    h1: "ScoreMyDataCenter — la visita en 2 minutos",
+    lead: "Por qué la aceptación social de un centro de datos empieza por el alcalde y los vecinos, cómo la medimos a partir de las fuentes públicas, y qué puede hacer usted con ello. 2:16, en inglés con subtítulos.",
+    home: "Descubrir el observatorio",
+    shareLabel: "Compartir este vídeo",
+    copy: "Copiar el enlace",
+    copied: "Enlace copiado",
+    shareText: "Por qué la aceptación social de un centro de datos empieza por el alcalde — la visita a ScoreMyDataCenter en 2 minutos",
   },
 };

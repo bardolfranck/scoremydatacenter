@@ -250,5 +250,53 @@ const DE: typeof FR = {
   },
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  dcwatch: "Contiene información de <a href=\"https://dcwatch.hubblo.org\" target=\"_blank\" rel=\"noopener\">DCWatch (Hubblo)</a>, ODbL",
+  baseline: "Observatorio independiente del riesgo de aceptación social de los centros de datos.",
+  devise: "Medir el impacto de un centro de datos. Emplazamiento a emplazamiento.",
+  suivre: { titre: "Seguir a ScoreMyDataCenter", linkedin: "Seguir en LinkedIn", x: "Seguir en X" },
+  licences: "Motor de cálculo AGPL-3.0 · Datos: licencia según la fuente (ODbL, Licence Ouverte…) · Metodología CC BY-SA 4.0",
+  ogLocale: "es_ES",
+  search: {
+    action: `${cheminDePage("es", "classement")}`,
+    placeholder: "Buscar un municipio, un emplazamiento, un operador…",
+    aria: "Buscar un municipio o un proyecto calificado",
+  },
+  footer: [
+    { heading: "Explorar", links: [
+      { label: "Mapa", href: `${cheminDePage("es", "carte")}` },
+      { label: "Clasificación", href: `${cheminDePage("es", "classement")}` },
+      { label: "Índices por país", href: `${cheminDePage("es", "indices")}` },
+      { label: "Entender los centros de datos", href: `${cheminDePage("es", "comprendre")}` },
+    ] },
+    { heading: "Recursos", links: [
+      { label: "Metodología", href: `${cheminDePage("es", "methodologie")}` },
+      { label: "Modelo abierto", href: `${cheminDePage("es", "accueil")}#open` },
+      { label: "Informes", href: `${cheminDePage("es", "bibliotheque")}` },
+      { label: "FAQ", href: `${cheminDePage("es", "accueil")}#faq` },
+    ] },
+    { heading: "Sobre nosotros", links: [
+      { label: "Quiénes somos", href: `${cheminDePage("es", "qui-sommes-nous")}` },
+      { label: "Contacto", href: `${cheminDePage("es", "contact")}` },
+      { label: "Aviso legal", href: `${cheminDePage("es", "mentions")}` },
+    ] },
+  ],
+  apercuEdition: "Esta edición: fichas y páginas de explicación para {pays}; en el resto, inglés.",
+  langueMenu: "Idioma",
+  consent: {
+    aria: "Consentimiento para la medición de audiencia",
+    text: "Medición de audiencia: usamos Google Analytics para contar las visitas y entender qué se lee. No se deposita ninguna cookie sin su acuerdo.",
+    moreHref: `${cheminDePage("es", "mentions")}`,
+    more: "Más información",
+    decline: "Rechazar",
+    accept: "Aceptar",
+  },
+};
+
 /** Le chrome servi au gabarit : `CHROME[lang]`. */
-export const CHROME: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const CHROME: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

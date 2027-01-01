@@ -176,6 +176,34 @@ export const VERROU: Record<LangueDeclaree, TextesVerrou> = {
     proMerci: "Anfrage erhalten. Wir melden uns per E-Mail bei Ihnen.",
     proErreur: "Ihre Anfrage konnte nicht gespeichert werden. Schreiben Sie uns: contact@scoremydatacenter.org",
   },
+  es: {
+    titre: "Valores medidos y fuentes solo para usuarios registrados",
+    corps: "Gratis: {n} fichas técnicas al mes. Introduzca su correo electrónico para recibir un enlace de acceso. Su dirección no se revende ni se comparte nunca.",
+    champ: "usted@ejemplo.es",
+    champAria: "Su dirección de correo electrónico",
+    bouton: "Recibir el enlace",
+    envoye: "Enlace enviado. Abra el correo que acabamos de mandarle para iniciar sesión.",
+    erreurEmail: "Esta dirección de correo no parece válida.",
+    erreurTrop: "Demasiadas solicitudes. Inténtelo de nuevo dentro de una hora.",
+    erreur: "El envío ha fallado. Inténtelo de nuevo en unos minutos.",
+    lecture: "Lectura detallada solo para usuarios registrados",
+    appelSynthese: "Registro gratuito para leer el análisis",
+    cellule: "Solo para usuarios registrados",
+    connecte: "Sesión iniciada: se muestran los valores medidos y las fuentes.",
+    deconnexion: "Cerrar sesión",
+    infobulle: "Se deposita una única cookie de sesión, sin publicidad ni rastreadores de terceros; puede revocarla en cualquier momento cerrando la sesión.",
+    quotaBulle: "Este mes ha consultado {n} fichas técnicas de {max}. El contador se pone a cero el {date}.",
+    quotaAria: "Fichas técnicas consultadas este mes",
+    quotaAdmin: "admin: no contabilizado",
+    quotaTitre: "Ha abierto sus {max} fichas técnicas de {mois}.",
+    quotaCorps: "{portrait} sigue abierto para todos. Sus fichas gratuitas vuelven el {date}.",
+    quotaPortrait: "El retrato de este emplazamiento",
+    quotaOffre: "¿Necesita más? Suscripción Pro: {pro} fichas técnicas al mes, {prix} al año. Más allá, {contact}.",
+    quotaContact: "contacte con nosotros",
+    quotaPro: "Oferta Pro →",
+    proMerci: "Solicitud registrada. Le responderemos por correo electrónico.",
+    proErreur: "La solicitud no se ha podido registrar. Escríbanos: contact@scoremydatacenter.org",
+  },
 };
 
 /** Nom de l'élément qui enveloppe une valeur verrouillée. Lu par la fiche, l'extracteur
@@ -193,5 +221,5 @@ export const MAX_SHEET_DEFAUT = 10;
  * Annoncée sur l'écran « quota atteint ». Le prix est écrit par langue (usage typographique). */
 export const OFFRE_PRO = {
   fiches: 50,
-  prix: { fr: "490 € HT", en: "€490 excl. VAT", nl: "€ 490 excl. btw", de: "490 € zzgl. MwSt." },
+  prix: { fr: "490 € HT", en: "€490 excl. VAT", nl: "€ 490 excl. btw", de: "490 € zzgl. MwSt.", es: "490 € + IVA" },
 } as const satisfies { fiches: number; prix: Record<LangueDeclaree, string> };

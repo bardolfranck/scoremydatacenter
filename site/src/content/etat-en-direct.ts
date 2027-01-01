@@ -52,7 +52,23 @@ const DE: typeof FR = {
   elision: (s: string): string => s,
 };
 
-export const ETAT_EN_DIRECT: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  titre: "Estado en directo (operador)",
+  intro: "El operador publica en directo el estado de este edificio. Es una información junto a la calificación: no entra en el cálculo.",
+  batiment: "Edificio {code} en la página de estado de {exploitant}.",
+  baies: "Racks en verde: {vert} de {total} ({pct}).",
+  baiesNote: "Un rack que no está en verde señala servidores de clientes que han dejado de responder, no una avería del centro de datos.",
+  lien: "Ver la página en directo del operador",
+  releve: "Consultado el {date}, actualizado cada semana.",
+  elision: (s: string): string => s,
+};
+
+export const ETAT_EN_DIRECT: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };
 
 // Nom d'affichage de l'exploitant de la page d'état (une marque, pas une traduction).
 export const EXPLOITANT_LIVE: Record<string, string> = { ovh: "OVHcloud", scaleway: "Scaleway" };

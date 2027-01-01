@@ -52,9 +52,18 @@ export type Langue = (typeof LANGUES_VIVANTES)[number];
 // page ANGLAISE de la même famille (`cheminDePage` retombe sur `EDITION_DE_REPLI`).
 // La faire passer vivante — bâtir les pages, remplir les colonnes, l'offrir au sélecteur et
 // au hreflang — est la décision de Franck, pas une conséquence de ce câblage.
-// Vide depuis le 2026-12-03 : l'allemand est servi. La liste reste déclarée, pour la langue
-// suivante (italien, calendrier de traduction de janvier).
-export const LANGUES_EN_PREPARATION = [] as const;
+// Vide du 2026-12-03 au 2027-01-01 : l'allemand est servi. La liste est restée déclarée, pour
+// la langue suivante.
+//
+// 🔴 L'ESPAGNOL Y ENTRE LE 2027-01-01, même chemin que l'allemand. Ses tables sont COMPLÈTES
+// dès l'entrée — vingt-neuf modules, les pages « Comprendre », la copie des pages
+// (`pages-es.ts`) et les libellés des producteurs, écrits par un agent natif (livraison
+// `echange-es`, lots A, B et L1), pas une copie du français à traduire ensuite. Ce qui lui
+// manque, ce sont ses ROUTES : aucune page `/es/`, aucune colonne `es` dans `FAMILLES`, donc
+// ni sitemap, ni hreflang, ni sélecteur. Chaque lien des tables espagnoles part vers la page
+// ANGLAISE de la même famille (`cheminDePage` retombe sur `EDITION_DE_REPLI`).
+// La faire passer vivante est la décision de Franck, pas une conséquence de ce câblage.
+export const LANGUES_EN_PREPARATION = ["es"] as const;
 
 /** Toutes les langues qui ont une table, servies ou non. */
 export const LANGUES_DECLAREES = [...LANGUES_VIVANTES, ...LANGUES_EN_PREPARATION] as const;
@@ -67,7 +76,8 @@ export type LangueDeclaree = (typeof LANGUES_DECLAREES)[number];
 // `de` est déclarée ici dès sa préparation (2026-12-01) : la racine dit où l'édition VIVRA.
 // Rien n'y répond encore — aucune page `pages/de/` — et rien n'y renvoie : les liens des
 // tables allemandes passent par `cheminDePage`, qui retombe sur l'anglais.
-export const RACINE: Record<LangueDeclaree, string> = { en: "/", fr: "/fr/", nl: "/nl/", de: "/de/" };
+// `es` de même, dès sa préparation (2027-01-01) : aucune page `pages/es/`, aucun lien vers elle.
+export const RACINE: Record<LangueDeclaree, string> = { en: "/", fr: "/fr/", nl: "/nl/", de: "/de/", es: "/es/" };
 
 // ──────────────────────────────────────────────────────────────────────────────────────────
 // QUELLES FICHES UNE ÉDITION COUVRE — « 151 fiches NL. point final » (Franck, 2026-11-05)
@@ -105,6 +115,12 @@ export const PAYS_DE_LA_LANGUE: Record<LangueDeclaree, readonly string[] | "tous
   // aucun lecteur ne perd sa langue. Déclaré dès la préparation ; rien n'est servi tant que
   // `de` n'est pas vivante.
   de: ["de", "at", "ch", "lu"],
+  // 🔴 L'ESPAGNOL COUVRIRA DES PAYS ENTIERS, décision de Franck du 2027-01-01 : l'Espagne et
+  // les États-Unis — sans découpe par État ni par comté. Les fiches américaines entrent donc
+  // TOUTES, comme la Suisse entière est entrée dans l'édition allemande : l'édition anglaise
+  // les couvre déjà, aucun lecteur ne perd sa langue — le lecteur hispanophone en gagne une.
+  // Déclaré dès la préparation ; rien n'est servi tant que `es` n'est pas vivante.
+  es: ["es", "us"],
 };
 
 // ──────────────────────────────────────────────────────────────────────────────────────────
@@ -128,6 +144,18 @@ export const PAYS_DE_LA_LANGUE: Record<LangueDeclaree, readonly string[] | "tous
 // nom de leur module dans `content/`.
 export const TABLES_EN_ATTENTE: Partial<Record<LangueDeclaree, readonly string[]>> = {
   // de: vide depuis le lot C (2026-12-01).
+  // 🔴 es (2027-01-01) : DEUX tables, et aucune n'est dans `content/`. La livraison de l'agent
+  // natif (`echange-es`) ne les portait pas ; pas de copie de l'anglais à leur place, et tant
+  // que l'entrée court, la mise en ligne de `es` est refusée.
+  //  - `indicatorValues` : les libellés des valeurs d'indicateurs (`config/indicatorValues.ts`,
+  //    VALEURS et VALEURS_DOSSIER), écrits en positionnel `L(fr, en, nl, de)` — la livraison
+  //    relevait les lignes `de:`, ces libellés n'en ont pas. Le garde de chargement du module
+  //    ne réclame pas `es` et `libelleValeur` rend la valeur BRUTE (sa règle pour toute
+  //    langue sans libellé).
+  //  - `acces-textes` : le courrier et les pages de la connexion par lien
+  //    (`functions/_shared/acces-textes.ts`) — repli anglais nommé, jamais atteint (`langueDe`
+  //    ne rend qu'une langue vivante).
+  es: ["indicatorValues", "acces-textes"],
 };
 
 /** L'édition de cette langue publie-t-elle la fiche `id` ? */
@@ -201,6 +229,7 @@ export const NOM_NATIF: Record<LangueDeclaree, string> = {
   en: "English",
   nl: "Nederlands",
   de: "Deutsch",
+  es: "Español",
 };
 
 export const LOCALE: Record<LangueDeclaree, string> = {
@@ -209,6 +238,9 @@ export const LOCALE: Record<LangueDeclaree, string> = {
   nl: "nl-NL",
   // Une seule locale pour DE/AT/CH/LU : virgule décimale, point des milliers.
   de: "de-DE",
+  // Une seule locale pour l'Espagne et les États-Unis : l'édition est celle de l'Espagne
+  // (virgule décimale, point des milliers).
+  es: "es-ES",
 };
 
 // 🔴 « ET » EST UN MOT DE LA LANGUE, PAS UN SÉPARATEUR. Énumérer deux pays demande une
@@ -223,6 +255,7 @@ export const CONJONCTION_LISTE: Record<LangueDeclaree, string> = {
   en: "and",
   nl: "en",
   de: "und",
+  es: "y",
 };
 
 /** `mots` énumérés avec la conjonction de `lang` : « a », « a et b », « a, b et c ». */
@@ -236,6 +269,7 @@ export const SEPARATEUR_DECIMAL: Record<LangueDeclaree, string> = {
   en: ".",
   nl: ",",
   de: ",",
+  es: ",",
 };
 
 /** `s` écrit avec la virgule (ou le point) de `lang`. */
@@ -250,6 +284,7 @@ export const ESPACE_INSECABLE_AVANT_DEUX_POINTS: Record<LangueDeclaree, boolean>
   en: false,
   nl: false,
   de: false,
+  es: false,
 };
 
 /** « : » précédé de l'espace fine quand la langue l'exige. */
@@ -268,6 +303,8 @@ export const MOTIF_DATE: Record<LangueDeclaree, "j/m/a" | "a-m-j" | "j-m-a" | "j
   en: "a-m-j",
   nl: "j-m-a",
   de: "j.m.a",
+  // L'espagnol écrit 01/01/2027, comme le français : même motif, pas un cinquième.
+  es: "j/m/a",
 };
 
 /** Une date ISO (`2026-11-06`) écrite dans la forme de la langue. */
@@ -293,6 +330,8 @@ export const GUILLEMETS: Record<LangueDeclaree, readonly [string, string]> = {
   en: ["\u201c", "\u201d"],
   nl: ["\u201c", "\u201d"],
   de: ["\u201e", "\u201c"],
+  // L'espagnol compose « … » sans espace intérieure (RAE), contrairement au français.
+  es: ["\u00ab", "\u00bb"],
 };
 
 /**
@@ -305,6 +344,7 @@ export const TIRET: Record<LangueDeclaree, string> = {
   en: " \u2014 ",
   nl: " \u2014 ",
   de: " \u2013 ",
+  es: " \u2014 ",
 };
 
 export function entreGuillemets(lang: LangueDeclaree, texte: string): string {
@@ -323,6 +363,7 @@ export const REGLE_PLURIEL: Record<LangueDeclaree, (n: number) => FormePluriel> 
   en: (n) => (Math.abs(n) === 1 ? "un" : "autres"),
   nl: (n) => (Math.abs(n) === 1 ? "un" : "autres"),
   de: (n) => (Math.abs(n) === 1 ? "un" : "autres"),
+  es: (n) => (Math.abs(n) === 1 ? "un" : "autres"),
 };
 
 /**

@@ -277,5 +277,71 @@ const DE: typeof FR = {
   backLabel: "← Zurück zur Startseite",
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  title: "Fuentes y licencias — ScoreMyDataCenter",
+  metaDescription: "Todos los datos que alimentan nuestras calificaciones, fichas e índices: la fuente, lo que alimenta, su licencia. Método abierto — la respuesta pública a «¿qué datos utilizan?».",
+  tagline: "Observatorio independiente",
+  h1: "Fuentes y licencias",
+  intro:
+    "<p>Nuestro método es abierto. Aquí está <strong>cada fuente</strong> que alimenta una calificación, una ficha o un índice de país — lo que aporta, y bajo qué licencia. Es la respuesta, pública y completa, a «¿qué datos utilizan?».</p>",
+  boundaryTitle: "Lo que publicamos, y dónde se detiene la línea",
+  boundaryBody:
+    "<p>Este registro enumera nuestras fuentes a nivel de cada <strong>pilar e indicador</strong>. Es la capa abierta.</p><p>La procedencia valor a valor de un emplazamiento concreto (qué fuente para qué cifra, medida o estimada) es nuestra <strong>capa operativa</strong>. La compilación, la exportación y la frescura en masa son el <strong>producto</strong> (nuestra API).</p>",
+  cols: { source: "Fuente", feeds: "Lo que alimenta", license: "Licencia" },
+  groups: [
+    { title: "Identidad y localización del emplazamiento", rows: [
+      { source: "DCWatch (Hubblo)", url: "https://dcwatch.hubblo.org", feeds: "Uno de los puntos de partida del corpus: nombre, operador, coordenadas, potencia anunciada, estado del proyecto — que nuestra cadena de tratamiento vuelve a derivar y verifica después.", license: "<strong>ODbL</strong>" },
+      { source: "Mapa DCmag", url: "https://carte.dcmag.fr", feeds: "Localización y estado de los proyectos anunciados (proyecto o emplazamiento en servicio), contrastados ficha a ficha.", license: "Mapa público" },
+      { source: "PeeringDB", url: "https://www.peeringdb.com", feeds: "Verificación semanal del estado «en funcionamiento»: redes interconectadas en el edificio.", license: "Datos públicos de PeeringDB" },
+      { source: "Repertorio SIRENE (INSEE)", url: "https://annuaire-entreprises.data.gouv.fr", feeds: "Identificación del operador cuando falta (registro de empresas).", license: "Licence Ouverte (licencia abierta francesa)" },
+      { source: "geo.api.gouv.fr", url: "https://geo.api.gouv.fr", feeds: "Municipio y departamento (rederivados de las coordenadas).", license: "Licence Ouverte (licencia abierta francesa)" },
+      { source: "OpenStreetMap · OpenFreeMap", url: "https://www.openstreetmap.org/copyright", feeds: "Fondo de mapa.", license: "<strong>ODbL</strong>" },
+      { source: "Esri World Imagery", url: "https://www.esri.com", feeds: "Fotografía de satélite de las fichas.", license: "© Esri (atribución en la imagen)" },
+    ]},
+    { title: "Pilar Energía", rows: [
+      { source: "RTE — eCO2mix", url: "https://www.rte-france.com/eco2mix", feeds: "Intensidad de carbono del mix eléctrico regional.", license: "Licence Ouverte (licencia abierta francesa)" },
+      { source: "RTE — Caparéseau · S3REnR", url: "https://www.capareseau.fr", feeds: "Capacidad y proximidad de conexión.", license: "Licence Ouverte (licencia abierta francesa)" },
+      { source: "RTE · ODRÉ", url: "https://odre.opendatasoft.com", feeds: "Congestión y cola de conexión a la red.", license: "Licence Ouverte (licencia abierta francesa)" },
+      { source: "Expedientes ICPE · prensa", feeds: "PUE anunciado (declarativo, calificado con prudencia).", license: "Documentos públicos" },
+    ]},
+    { title: "Pilar Agua", rows: [
+      { source: "ZRE (zonas francesas de déficit hídrico) · decretos de sequía de las prefecturas (Propluvia)", url: "https://propluvia.developpement-durable.gouv.fr", feeds: "Estrés hídrico y restricciones de la zona.", license: "Normativa / Licence Ouverte (licencia abierta francesa)" },
+      { source: "Hub'Eau", url: "https://hubeau.eaufrance.fr", feeds: "Estado de la masa de agua.", license: "Licence Ouverte (licencia abierta francesa)" },
+      { source: "BNPE · Hub'Eau", url: "https://bnpe.eaufrance.fr", feeds: "Presión de extracción en la cuenca.", license: "Licence Ouverte (licencia abierta francesa)" },
+      { source: "Expedientes ICPE", feeds: "Refrigeración y volumen de agua anunciado.", license: "Documentos públicos" },
+    ]},
+    { title: "Pilar Suelo y biodiversidad", rows: [
+      { source: "INPN · Natura 2000 · ZNIEFF", url: "https://inpn.mnhn.fr", feeds: "Solapamiento y distancia a las zonas protegidas.", license: "Licence Ouverte (licencia abierta francesa)" },
+      { source: "Cerema · RPG", url: "https://www.cerema.fr", feeds: "Estatus del suelo (artificializado, agrícola, natural).", license: "Licence Ouverte (licencia abierta francesa)" },
+      { source: "SRADDET · INPN (TVB)", feeds: "Corredores ecológicos (trame verte et bleue).", license: "Datos públicos regionales" },
+      { source: "Licencias · expedientes ICPE", feeds: "Superficie ocupada por el proyecto.", license: "Documentos públicos" },
+    ]},
+    { title: "Pilar Impacto local", rows: [
+      { source: "INSEE", url: "https://www.insee.fr", feeds: "Perfil socioeconómico y capacidad de absorción del municipio.", license: "Licence Ouverte (licencia abierta francesa)" },
+      { source: "Géorisques", url: "https://www.georisques.gouv.fr", feeds: "Riesgo tecnológico / establecimientos Seveso en el entorno.", license: "Licence Ouverte (licencia abierta francesa)" },
+      { source: "Prensa · comunicados · acuerdos de pleno", feeds: "Empleos y efectos anunciados, oposición observada, posición de los cargos electos — <strong>hechos con fuentes, nunca el artículo republicado</strong>.", license: "Enlaces + extractos cortos" },
+    ]},
+    { title: "Transparencia y gobernanza", rows: [
+      { source: "Información pública (enquêtes publiques) · participación previa (concertation)", feeds: "Consentimiento y gobernanza del proyecto.", license: "Documentos públicos" },
+    ]},
+    { title: "Verificación y cobertura fuera de Francia", rows: [
+      { source: "Registros EED / RVO (Países Bajos)", feeds: "Potencias contrastadas y fuente de verificación para una calificación A.", license: "Registro abierto" },
+      { source: "Eurostat (NUTS)", url: "https://ec.europa.eu/eurostat", feeds: "Puente de renta / uso del suelo para los países fuera de Francia.", license: "Reutilización libre (Eurostat)" },
+      { source: "datacentertracker.org", url: "https://www.datacentertracker.org", feeds: "Casos norteamericanos.", license: "<strong>CC BY</strong>" },
+      { source: "GDELT", url: "https://www.gdeltproject.org", feeds: "Red de descubrimiento de las oposiciones (detección; precisión en la criba editorial).", license: "Dominio público" },
+    ]},
+  ],
+  closeP: "Una calificación solo se apoya en <strong>hechos con fuentes</strong>. Cada valor de una ficha remite a su origen; por debajo del 40 % de cobertura documental, escribimos «datos insuficientes» en lugar de calificar lo desconocido.",
+  methodHref: `${cheminDePage("es", "methodologie")}`,
+  ctaMethod: "Ver nuestro método →",
+  backHref: `${cheminDePage("es", "accueil")}`,
+  backLabel: "← Volver a la portada",
+};
+
 /** La table servie au gabarit : `SOURCES[lang]`. */
-export const SOURCES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const SOURCES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

@@ -400,8 +400,85 @@ const DE: typeof FR = {
   ],
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  title: "El ruido de un centro de datos — cuánto, a qué distancia, lo que está escrito",
+  metaDescription: "El ruido de un centro de datos: refrigeración continua, grupos electrógenos en pruebas, depósitos de combustible, agua extraída. Cuánto, a qué distancia, y lo que los dictámenes ambientales documentan de verdad.",
+  tagline: "Observatorio independiente",
+  h1: "Las molestias de los centros de datos",
+  lead: `Un centro de datos se discute a menudo por su balance global — la electricidad, el clima. Lo que se vive desde la calle es más concreto: <strong>ruido</strong> continuo, <strong>grupos electrógenos</strong> en pruebas, <strong>depósitos de combustible</strong>, <strong>agua</strong> extraída y luego vertida. En los 41 dictámenes de la <a href="${AE}" target="_blank" rel="noopener">autoridad ambiental francesa (autorité environnementale)</a> que hemos despojado, son los grupos electrógenos los que más se repiten, por delante de los depósitos de combustible y del ruido.`,
+  questionsH2: "Las preguntas que nos hacen",
+  questions: [
+    {
+      q: "¿A qué distancia de un centro de datos se puede vivir tranquilo?",
+      r: `<p>En Francia no existe <strong>ninguna distancia reglamentaria</strong> entre un centro de datos y las viviendas. Lo que la regulación encuadra no es el alejamiento sino la <strong>emergencia acústica</strong>: cuánto sube el ruido en casa del vecino cuando la instalación funciona. La orden francesa (arrêté) de 23 de enero de 1997 admite en casa del vecino <strong>+6&nbsp;dB(A) de día y +4&nbsp;dB(A) de noche</strong> cuando el ruido ambiente está entre 35 y 45&nbsp;dB(A), +5 y +3 por encima; por debajo de 35&nbsp;dB(A), la emergencia no se aplica y solo cuentan los niveles fijados en el límite del recinto.</p>
+<p>La consecuencia es contraintuitiva: <strong>la misma máquina no tiene el mismo efecto en todas partes</strong>. En un campo muy tranquilo, una máquina se nota mucho más, incluso cumpliendo la regla, mientras que una zona industrial la absorbe. Dos casas a igual distancia de dos emplazamientos idénticos no viven, pues, lo mismo.</p>
+<p>Por eso publicamos la <strong>distancia a las primeras viviendas</strong> en cada ficha cuando la tenemos: es el único parámetro que nadie puede corregir después, y se lee con el resto del expediente. <a href='${cheminDePage("es", "carte")}'>Busque el emplazamiento cercano a su casa en el mapa</a>.</p>` },
+    {
+      q: "Vivir cerca de un centro de datos, ¿es arriesgado para la salud?",
+      r: `<p>No somos una autoridad sanitaria y <strong>no medimos ningún efecto sobre la salud</strong> — afirmarlo o negarlo sería igual de deshonesto. Lo que podemos decir se atiene a los hechos aportados a los expedientes.</p>
+<p>Lo que más se repite en los dictámenes de la autoridad ambiental que hemos despojado: los <strong>grupos electrógenos</strong>, los <strong>depósitos de combustible</strong> y el <strong>ruido</strong>. El ruido nocturno es el tema más constante, porque es continuo y no da tregua — es lo que distingue un centro de datos de una obra o de una carretera.</p>
+<p>Publicamos estos elementos <strong>junto a la calificación, nunca dentro</strong>, y decimos en qué se apoyan. Para entender en qué momento se plantean estas preguntas en un procedimiento, véase <a href='${cheminDePage("es", "comprendre")}#droits'>Derechos y calendario</a>.</p>` },
+  ],
+  mesure: {
+    avec: `Nuestro corpus cuenta <strong>{sites} emplazamientos</strong>. Una medición de la <strong>distancia a las primeras viviendas</strong> está disponible en <strong>{habitations}</strong> de ellos — es el único indicador de exposición que calculamos nosotros mismos, en todas partes de la misma manera.`,
+    sans: `La <strong>distancia a las primeras viviendas</strong> es el único indicador de exposición que calculamos nosotros mismos, en todas partes de la misma manera; la publicamos en cada ficha donde la tenemos.`,
+  },
+  locale: "es-ES",
+  sections: [
+    { icone: "noise", h2: "El ruido, la molestia de todos los días",
+      corps: `<p>Un centro de datos no se detiene nunca: evacúa en permanencia el calor de sus máquinas. El ruido no viene, pues, del edificio sino de lo que está puesto encima y alrededor — <strong>ventiladores, aerorrefrigeradores, enfriadoras</strong> — y es <strong>continuo, de día y de noche</strong>. Es lo que lo distingue de una obra o de una carretera: no hay pausas.</p>
+<p>Tres cosas cuentan más que el nivel bruto:</p>
+<ul>
+<li><strong>La diferencia con el ruido de fondo</strong>, y no el decibelio absoluto. El derecho francés de las instalaciones clasificadas (ICPE) razona en «emergencia»: la orden de 23 de enero de 1997 admite en casa del vecino <strong>+6 dB(A) de día y +4 dB(A) de noche</strong> cuando el ruido ambiente está entre 35 y 45 dB(A), +5 y +3 por encima; por debajo de 35 dB(A), la emergencia no se aplica y solo cuentan los niveles fijados en el límite del recinto (70 dB(A) de día y 60 dB(A) de noche como máximo). Consecuencia: en un campo muy tranquilo, una máquina se nota mucho más, incluso cumpliendo la regla, mientras que desaparece en un polígono de actividades. <strong>El mismo equipo no es aceptable en todas partes.</strong></li>
+<li><strong>La distancia a las primeras viviendas.</strong> Es el único parámetro que nadie puede corregir después, y por esa razón lo medimos emplazamiento a emplazamiento.</li>
+<li><strong>La tonalidad.</strong> Un silbido o un zumbido en una frecuencia marcada se nota, a igual nivel, mucho más que un soplo difuso; la regulación lo trata, de hecho, aparte.</li>
+</ul>
+<p>La tecnología de refrigeración cambia el panorama: un emplazamiento refrigerado por aire seca sobre grandes bancadas de ventiladores, que <strong>aceleran precisamente durante las olas de calor</strong> — cuando las ventanas están abiertas. Un emplazamiento adiabático o por agua sopla menos fuerte, pero consume agua. La refrigeración líquida pegada a los chips reduce aún más los ventiladores. <strong>No existe una elección sin contrapartida</strong>: el ruido, el agua y la electricidad se intercambian entre sí.</p>` },
+    { icone: "engine", h2: "Los grupos electrógenos de emergencia: por qué son una molestia",
+      corps: `<p>Estos motores no producen nada en tiempo normal. Existen para que el emplazamiento sobreviva a un corte de la red — y un centro de datos dimensiona su flota para sostener <strong>la totalidad</strong> de su carga, refrigeración incluida, con redundancia. En orden de magnitud, un emplazamiento de varias decenas de megavatios alinea por tanto <strong>varias decenas de motores</strong> del tamaño de los de un barco. Es una central eléctrica de emergencia, puesta al borde de la ciudad.</p>
+<p>El vecindario no los oye en las averías, que son raras. Los oye en las <strong>pruebas periódicas</strong>, obligatorias para garantizar que arrancarán: típicamente una prueba al mes por máquina, más una prueba en carga más larga una vez al año. Un emplazamiento que alinea treinta motores tiene, pues, pruebas <strong>muy regularmente</strong>, y es con diferencia el primer motivo de crispación en los expedientes que leemos.</p>
+<p>¿A partir de cuándo es «mucho»? Dos referencias antes que una cifra: la <strong>potencia acumulada</strong> de la flota — por encima de cierto umbral térmico, hace pasar la instalación a un régimen de autorización más exigente en el derecho francés de las instalaciones clasificadas (ICPE) — y la <strong>relación entre esa potencia y el tamaño del municipio</strong>. Es esta segunda relación la que explica que un mismo proyecto pase sin ruido en una zona industrial y se bloquee en otro lugar.</p>` },
+    { icone: "fuel", h2: "Los depósitos de combustible: la cantidad antes que la materia",
+      corps: `<p>Quien dice grupos dice reserva: los motores deben poder funcionar varias horas, a veces varios días, sin suministro. Un expediente declara por tanto un <strong>volumen de almacenamiento</strong>, y es ese volumen el que registramos.</p>
+<p>El combustible declarado varía: algunos dictámenes declaran aceite vegetal hidrotratado, otros fuel o gasóleo.</p>
+<p>¿Y entonces? La materia cuenta menos que tres cosas:</p>
+<ul>
+<li><strong>La cantidad almacenada.</strong> Es ella la que mide el riesgo: unos metros cúbicos y varios centenares no se gestionan de la misma manera, y son umbrales de volumen — no la naturaleza del producto — los que activan las obligaciones más pesadas.</li>
+<li><strong>El confinamiento.</strong> Depósitos de doble pared, cubetos de retención capaces de retener a la vez el combustible y las aguas de extinción de un incendio: ahí se juega lo esencial. Un derrame no retenido cerca de una captación de agua potable o de un curso de agua es el escenario que inquieta a los servicios instructores.</li>
+<li><strong>Lo que sale por el escape durante las pruebas.</strong> Óxidos de nitrógeno y partículas, a la altura del tejado, en horario laboral.</li>
+</ul>
+<p>¿Qué es lo virtuoso, entonces? <strong>Menos volumen, mejor confinado</strong>, y un combustible menos emisor. El aceite vegetal hidrotratado reduce claramente las emisiones y no es de origen fósil — pero arde y se almacena en los mismos depósitos: mejora el balance, no suprime el riesgo.</p>` },
+    { icone: "water", h2: "El agua: el volumen, pero también el vertido",
+      corps: `<p>Refrigerar con agua cuesta mucha menos electricidad que refrigerar con aire — es el mismo arbitraje de más arriba, visto desde el otro lado. Dos preguntas se plantean entonces: <strong>cuánto</strong> se extrae, y <strong>de qué recurso</strong>. Un volumen modesto tomado de una cuenca ya bajo presión en verano pesa más que un volumen importante tomado en otro lugar.</p>
+<p>El vertido es la mitad olvidada del asunto: el agua vuelve <strong>más caliente</strong>, más concentrada en sales, y tratada contra la cal y las legionelas. La pregunta para un municipio no es, pues, solo «cuánto», sino «<strong>hacia dónde, a qué temperatura, con qué tratamiento</strong>».</p>` },
+    { icone: "energy", h2: "La electricidad: la molestia que no se ve",
+      corps: `<p>No se oye ni se huele, pero a menudo es ella la que decide. Una conexión de gran potencia consume una capacidad de red que los demás usos del territorio — industria, vivienda, transporte — ya no tendrán durante años, y su cola de espera se cuenta en años. Es también lo que hace tan grande la flota de grupos: cuanto más potente es el emplazamiento, más imponente es su respaldo.</p>` },
+    { icone: "hidden", h2: "Lo «oculto»",
+      corps: `<p>Un operador se presenta por su eficiencia energética. Rara vez pone por delante sus grupos electrógenos, sus depósitos o la modelización acústica que la autoridad ambiental le exige. <strong>La distancia entre un folleto de comunicación y el contenido de un expediente de evaluación es, en sí misma, una información</strong> — y es el material de esta página.</p>` },
+    { icone: "hazard", h2: "Cuando el emplazamiento porta él mismo un riesgo",
+      corps: `<p>Algunos proyectos almacenan in situ combustible en cantidad, baterías de ion-litio, incluso hidrógeno. El emplazamiento <strong>porta</strong> entonces un riesgo, en lugar de solo sufrirlo — ya no es una molestia, es un riesgo, y se trata en el estudio de peligros (étude de dangers). Publicamos estos elementos <strong>como información, junto a la calificación</strong>, mientras la cobertura no permita calificarlos sin falsear la comparación entre emplazamientos.</p>` },
+    { icone: "measure", h2: "En qué punto está la medición, en nuestra casa",
+      corps: `<p>{mesure} El detalle de las molestias, por su parte, viene de los <strong>41 dictámenes ambientales despojados</strong>: los proyectos que pasaron por evaluación, <strong>no el conjunto del parque</strong>. Estos hechos se publican <strong>junto a la calificación, no dentro</strong>.</p>
+<p>Véase <a href='${cheminDePage("es", "acceptabilite")}'>la aceptación social de los centros de datos</a>, <a href='${cheminDePage("es", "carte")}'>el mapa de los emplazamientos</a> y <a href='${cheminDePage("es", "methodologie")}'>el método</a>.</p>` },
+  ],
+  details: [
+    { resume: "Saber más — el dictamen de la autoridad ambiental francesa, ¿qué vale?",
+      corps: `<p>Para los proyectos de este tamaño, el promotor debe producir un <strong>estudio de impacto ambiental (étude d'impact)</strong>. Un organismo distinto del servicio que concederá la autorización lo examina y emite un <strong>dictamen público</strong>: la <a href="${AE}" target="_blank" rel="noopener">autoridad ambiental (autorité environnementale)</a>, la mayoría de las veces, en las regiones, una <a href="${MRAE}" target="_blank" rel="noopener">misión regional de autoridad ambiental (MRAe)</a>.</p>
+<p>Lo que este dictamen <strong>es</strong>: una pericia sobre la <em>calidad del expediente</em> y sobre la manera en que el proyecto tiene en cuenta el medio ambiente, acompañada de recomendaciones. Lo que <strong>no es</strong>: una autorización, ni una denegación. El dictamen no decide el proyecto.</p>
+<p>Y sin embargo no es decorativo. El promotor debe <strong>responderle por escrito</strong>, y su dictamen como su respuesta se <strong>adjuntan al expediente sometido al público</strong>; la autoridad que concede la licencia debe motivar su decisión a la vista de estos elementos. En la práctica, un dictamen que señala una laguna obliga a completar el expediente, y sirve de apoyo a los cargos electos y a los vecinos durante la consulta. <strong>Es el documento más útil que leer antes de formarse una opinión sobre un proyecto</strong> — y es nuestra materia prima.</p>` },
+    { resume: "Saber más — cómo se evalúa el ruido de un proyecto",
+      corps: `<p>Antes de las obras, un acústico mide el <strong>ruido de fondo existente</strong>, de día y de noche, en las viviendas más cercanas. Luego modeliza el emplazamiento en funcionamiento y compara: lo que se juzga es la <strong>diferencia</strong> entre los dos, no el nivel de la máquina. Se toman compromisos en consecuencia — pantallas, carenados, ventiladores a velocidad reducida por la noche, limitación de las pruebas de grupos al atardecer — y en principio se exige una <strong>campaña de control tras la puesta en servicio</strong>.</p>
+<p>Dos fallos clásicos, visibles al leer los dictámenes: un ruido de fondo medido fuera de temporada o un día mal elegido, que infla el margen disponible; y una modelización hecha a potencia nominal de ventilación, cuando las puntas reales llegan con la ola de calor. De ahí el interés de las <strong>mediciones tras la puesta en servicio</strong>, y de la distancia a las viviendas: ella, al menos, no se renegocia.</p>` },
+  ],
+};
+
 /** La table servie au gabarit : `NUISANCES[lang]`. */
-export const NUISANCES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const NUISANCES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };
 
 /**
  * La table avec sa phrase de mesure remplie — `nuisances(lang, sites, habitations)`.

@@ -149,5 +149,37 @@ const DE: typeof FR = {
   locale: "de-DE",
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  kicker: "Lo que declara el expediente ambiental",
+  lire: "leer el dictamen (PDF)", pages: "p.", petitionnaire: "solicitante",
+  secours: "Grupos electrógenos y gasóleo", bruit: "Ruido registrado", voisinage: "Vecindario",
+  energie: "Energía y calor", eau: "Agua y refrigeración", emissions: "Emisiones",
+  emploi: "Empleo", emprise: "Superficie ocupada y edificación", icpe: "Clasificación ICPE",
+  reserves: "Reservas de la autoridad", autresNiv: "Otros niveles citados en el dictamen",
+  periode: "", jour: "Día", nuit: "Noche", mesure: "Medición", autres: "Los demás en el dictamen",
+  caveatGroupes: "potencia de emergencia — no es la potencia consumida por el emplazamiento",
+  bruitNote: "Estado registrado en el estudio de impacto ambiental, antes de la explotación.",
+  pasUneNote: "Estas cifras no son una calificación.",
+  pasUneNoteSuite: " Proceden del expediente presentado por el solicitante y del dictamen de la autoridad ambiental francesa (autorité environnementale); los reproducimos con su frase y su página, no los evaluamos.",
+  bloc: "Este bloque solo existe para los proyectos sometidos a evaluación ambiental — una minoría de los emplazamientos.",
+  absence: "Su ausencia no significa ausencia de impacto",
+  absenceSuite: ": indica que hasta la fecha no se ha identificado en nuestro corpus ningún documento público aprovechable.",
+  niveauxLabel: "Niveles registrados", emergenceLabel: "Emergencia (incremento sobre el ruido de fondo)",
+  avisPluriel: "dictámenes de la autoridad ambiental emitidos sobre este emplazamiento",
+  sansDate: "fecha no confirmada",
+  explication: "Explicación",
+  differe: "difiere de un expediente a otro",
+  differeNote: "Este emplazamiento ha sido objeto de varios expedientes. Los valores que no coinciden entre uno y otro se señalan y se muestran lado a lado con su fecha. Una diferencia puede deberse a un proyecto redimensionado, a una fase distinta o a un dato corregido: el dictamen no dice cuál, y nosotros no lo adivinamos.",
+  icpeTip: "Installation classée pour la protection de l'environnement (ICPE): el régimen francés que regula, autoriza y controla una actividad que puede presentar un riesgo o una molestia. Cada número designa la actividad correspondiente en la nomenclatura nacional. Estar clasificado no significa ser peligroso: significa estar regulado y, por tanto, controlado.",
+  valeursMultiples: "{n} valores",
+  datePattern: "{j}/{m}/{a}",
+  locale: "es-ES",
+};
+
 /** La copie du bloc dossier : `DOSSIER[lang]`. */
-export const DOSSIER: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const DOSSIER: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

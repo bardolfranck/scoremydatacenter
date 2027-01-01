@@ -110,5 +110,33 @@ const DE: typeof FR = {
   datePattern: "{j}.{m}.{a}",
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  titre: "Aportaciones y recursos de terceros",
+  intro: "Presentados en un procedimiento oficial (recurso, información pública, participación pública) por una organización identificada. Son sus argumentos, enlazados a su fuente: no juzgamos quién tiene razón.",
+  nonPublie: "no publicado por su autor — citado en un",
+  documentOfficiel: "documento oficial",
+  verifie: "enlace verificado el {date}",
+  indisponible: "enlace no disponible desde el {date}",
+  accessibleDepuis: "accesible desde {pays}",
+  roles: {
+    association: "asociación",
+    local_authority: "entidad local",
+    expert_firm: "gabinete pericial",
+  },
+  types: {
+    court_filing: "Recurso",
+    inquiry_contribution: "Alegaciones en la información pública",
+    consultation_contribution: "Aportación a la participación pública",
+    expert_report: "Contrainforme pericial",
+    hearing_submission: "Escrito presentado en una audiencia pública",
+  },
+  datePattern: "{j}/{m}/{a}",
+};
+
 /** La copie du bloc « Contributions et recours de tiers » : `DOCUMENTS_TIERS[lang]`. */
-export const DOCUMENTS_TIERS: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const DOCUMENTS_TIERS: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };
