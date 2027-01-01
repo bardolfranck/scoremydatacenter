@@ -227,5 +227,53 @@ const DE: typeof FR = {
   ],
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  title: "La aceptación social de los centros de datos — definición, retos, medición | ScoreMyDataCenter",
+  metaDescription: "¿Qué es la aceptación social de un centro de datos? Definición, las cinco dimensiones (energía, agua, suelo, impacto local, transparencia) y cómo se mide, proyecto a proyecto.",
+  tagline: "Observatorio independiente",
+  h1: "La aceptación social de los centros de datos",
+  lead: "La aceptación social de un centro de datos es el grado en que un proyecto puede implantarse en un territorio sin que sus efectos — sobre la energía, el agua, el suelo, el vecindario — excedan lo que la comunidad está dispuesta a aceptar. No se decreta: se <strong>mide</strong>, proyecto a proyecto.",
+  sections: [
+    { h2: "Por qué la pregunta se plantea ahora",
+      corps: "<p>La ola de proyectos ligados a la inteligencia artificial concentra, en unos pocos territorios, unas necesidades de electricidad, de agua de refrigeración y de suelo sin precedentes. Un edificio que pide cien megavatios no se discute como una nave logística: compromete la red eléctrica de una región, a veces el recurso hídrico de una cuenca, y se instala para treinta años.</p><p>La aceptación social se ha convertido en la pregunta que decide si un proyecto se hace, se traslada o se atasca. Rara vez se juega en el argumento global — el clima, los datos — y casi siempre en lo concreto local: <em>¿qué cambia esto, aquí?</em></p>" },
+  ],
+  piliersH2: "Cinco dimensiones, que son nuestros cinco pilares de calificación",
+  piliers: [
+    { icone: "energy", titre: "Energía",
+      corps: "la electricidad <strong>que toma el emplazamiento</strong>, y lo que la red local todavía puede dar. Una subestación ya saturada no se duplica con un chasquido de dedos: a menudo es la conexión, y no el edificio, la que fija el calendario de un proyecto." },
+    { icone: "water", titre: "Agua",
+      corps: "el volumen <strong>consumido</strong> para refrigerar y lo que se <strong>vierte</strong> — con qué tratamiento, en qué medio. Una cuenca ya bajo presión en verano no lee una extracción igual que una cuenca abundante." },
+    { icone: "land", titre: "Suelo y biodiversidad",
+      corps: "el terreno sobre el que se implanta el emplazamiento. <strong>Una tierra agrícola no tiene el mismo coste que un baldío industrial rehabilitado</strong>: el segundo repara, la primera resta. Se añaden los espacios protegidos y los corredores ecológicos del entorno inmediato." },
+    { icone: "local", titre: "Impacto local y capacidad de absorción",
+      corps: "lo que el territorio puede encajar. <strong>Un gigaproyecto en un municipio rural no es lo mismo que un centro de cálculo en medio urbano</strong>: misma potencia, mismo ruido, pero no el mismo número de habitantes para absorberlo, ni el mismo tejido para aprovecharlo." },
+    { icone: "transparency", titre: "Transparencia y gobernanza",
+      corps: "lo que el promotor publica, y cómo asocia al territorio. Un expediente consultable y una participación pública real no hacen un buen proyecto, pero su ausencia pesa — es el único pilar que habla de la <em>conducta</em> y no de los efectos." },
+  ],
+  sectionsApres: [
+    { h2: "Cómo se mide",
+      corps: `<p>Atribuimos a cada proyecto <strong>dos calificaciones de la <span class='note-inline n-a'>A</span> a la <span class='note-inline n-e'>E</span></strong> — una para el <strong>emplazamiento</strong>, el contexto que sufre y no ha elegido, y otra para el <strong>proyecto y el proceso</strong>, lo que el operador decide. Cada calificación va acompañada de un <strong>nivel de confianza</strong> que dice en cuántos elementos con fuentes se apoya.</p><p>Una ausencia de datos nunca se convierte en una <span class='note-inline n-a'>A</span>: por debajo de un umbral de cobertura, escribimos «datos insuficientes» en lugar de una letra. Sin esta regla, el emplazamiento menos transparente sería el mejor calificado. El detalle del cálculo es público: <a href='${cheminDePage("es", "methodologie")}'>el método</a>, y <a href='${cheminDePage("es", "note-pas-a-pas")}'>la calificación, paso a paso</a>.</p>` },
+    { h2: "Las molestias, la otra mitad del asunto",
+      corps: `<p>La aceptación social se decide también en lo que se oye y se ve desde la calle: el ruido de la ventilación, las pruebas de los grupos electrógenos, los depósitos de combustible, el tráfico de obra. Estos elementos no son detalles de expediente — son los primeros motivos de oposición recogidos en los dictámenes ambientales.</p><p>Los publicamos <strong>como hechos, junto a la calificación</strong>: véase <strong><a href='${cheminDePage("es", "nuisances")}'>las molestias de los centros de datos</a></strong>.</p>` },
+    { h2: "Un anclaje normativo, no una opinión",
+      corps: `<p>Medimos indicadores <strong>normalizados</strong> — eficiencia energética, uso del agua — en el espíritu de la serie <strong>ISO/IEC 30134</strong> sobre los indicadores de rendimiento de los centros de datos. No producimos <strong>ningún</strong> análisis de ciclo de vida: hacemos comparables hechos con fuentes. Véase <a href='${cheminDePage("es", "normes")}'>las normas y dónde nos situamos</a>.</p>` },
+    { h2: "Lo que la aceptación social no es",
+      corps: `<p>No es una opinión a favor o en contra de los centros de datos. Un territorio puede acoger un proyecto pesado en buenas condiciones, y un proyecto pequeño puede estar mal situado. No decimos si hay que construir: decimos <strong>lo que cuesta ese lugar, para ese proyecto</strong>, con el mismo baremo para todos.</p><p>Véase <a href='${cheminDePage("es", "carte")}'>el mapa de los emplazamientos</a> y <a href='${cheminDePage("es", "classement")}'>la clasificación</a>.</p>` },
+  ],
+  details: [
+    { resume: "Saber más — por qué dos calificaciones, y no una sola",
+      corps: "<p>Un mismo proyecto mezcla lo que <strong>sufre</strong> — una red saturada, una cuenca bajo presión, una tierra agrícola — y lo que <strong>elige</strong>: su eficiencia, su modo de refrigeración, su transparencia. Fundir las dos cosas en una sola letra dejaría que un expediente ejemplar redimiera un terreno mal elegido, o al revés.</p><p>De ahí la separación: un operador no puede nada contra la calificación de <strong>emplazamiento</strong>, y es enteramente responsable de la de <strong>proyecto</strong>. El concejal que compara dos implantaciones posibles mira la primera; el vecino que juzga las decisiones del proyecto mira la segunda.</p>" },
+    { resume: "Saber más — la aceptación social vista por un inversor",
+      corps: `<p>Para un inversor, un fondo de infraestructuras o un banco, la aceptación social lleva otro nombre: es la «S» de ESG, el riesgo social de un activo. Un proyecto contestado, retrasado o denegado pierde valor, y un recurso puede aplazar una puesta en servicio. Las finanzas sostenibles exigen calificar estos riesgos activo a activo — para un centro de datos, emplazamiento a emplazamiento.</p><p>Nuestras fichas aportan la materia: datos ESG a nivel de emplazamiento, con fuentes, bajo el mismo baremo para todos. No califican a la empresa que lleva el proyecto. Véase <a href='${cheminDePage("es", "normes")}#esg'>los marcos ESG, y dónde nos situamos</a>.</p>` },
+    { resume: "Saber más — quién decide, en Francia",
+      corps: "<p>Un proyecto de este tamaño pasa por una <strong>licencia de obras</strong> concedida por el municipio, a menudo por una <strong>autorización ambiental</strong> instruida por la prefectura, y por una <strong>conexión a la red</strong> negociada con el gestor de la red. La <strong>autoridad ambiental francesa (autorité environnementale)</strong> emite un dictamen público sobre el estudio de impacto ambiental, y se consulta al público.</p><p>Nadie, en esta cadena, produce una calificación comparable de un emplazamiento a otro: cada expediente se instruye solo, en su departamento. Ese es exactamente el vacío que ocupa este observatorio.</p>" },
+  ],
+};
+
 /** La table servie au gabarit : `ACCEPTABILITE[lang]`. */
-export const ACCEPTABILITE: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const ACCEPTABILITE: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

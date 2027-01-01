@@ -506,3 +506,125 @@ export const CHECKLIST_DE: Checklist = {
   printTitle: "Die richtigen Fragen zu einem Rechenzentrumsprojekt",
   printFooter: "ScoreMyDataCenter – unabhängige Beobachtungsstelle · scoremydatacenter.org · CC BY-SA 4.0",
 };
+
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+export const CHECKLIST_ES: Checklist = {
+  intro:
+    "En una reunión pública, en una atención al vecino o en el pleno municipal: estas preguntas se plantean tal cual. Siguen los cinco pilares de nuestra parrilla de calificación.",
+  groups: [
+    {
+      pillar: "Energía",
+      icon: "energy",
+      items: [
+        {
+          q: "¿Qué potencia eléctrica piden a la red, en megavatios, y en qué punto está la solicitud de conexión?",
+          why: "La potencia conectada dice el tamaño real del proyecto, mejor que la superficie del edificio.",
+        },
+        {
+          q: "¿Se recuperará el calor producido — quién lo hará, y con qué contrato firmado?",
+          why: "La recuperación de calor se anuncia a menudo, rara vez se contractualiza.",
+        },
+        {
+          q: "¿Qué eficiencia energética (PUE, la relación entre la electricidad total consumida y la que de verdad alimenta los servidores) se medirá y publicará una vez el emplazamiento en servicio?",
+          why: "Una cifra prometida antes de construir no compromete a nada mientras no se mida y se publique.",
+        },
+      ],
+    },
+    {
+      pillar: "Agua",
+      icon: "water",
+      items: [
+        {
+          q: "¿Cómo se refrigerará el emplazamiento, y cuánta agua consumirá al año, extraída de dónde — red potable, pozo, río?",
+          why: "Según la técnica de refrigeración, el consumo de agua va de casi nulo a considerable.",
+        },
+        {
+          q: "¿Qué ocurre en caso de restricciones por sequía: el emplazamiento reducirá sus extracciones, y está escrito?",
+          why: "Más vale conocer la respuesta antes de la crisis que durante.",
+        },
+        {
+          q: "¿El compromiso sobre el agua figura en el expediente de autorización, o solo en la comunicación del proyecto?",
+          why: "Solo lo que está escrito en el expediente oficial es exigible.",
+        },
+      ],
+    },
+    {
+      pillar: "Suelo y biodiversidad",
+      icon: "land",
+      items: [
+        {
+          q: "¿Qué superficie se artificializará, y sobre qué tipo de terreno — baldío, tierras agrícolas, espacio natural?",
+          why: "Un baldío industrial y unas tierras agrícolas no tienen el mismo coste para el municipio.",
+        },
+        {
+          q: "¿Cómo se inscribe el proyecto en el objetivo de sobriedad del suelo del municipio («cero artificialización neta», ley francesa Climat et résilience, 2021)?",
+          why: "Las hectáreas consumidas aquí faltarán en otra parte — viviendas, equipamientos, actividad.",
+        },
+        {
+          q: "¿Hay zonas protegidas o inventariadas (Natura 2000, ZNIEFF — los inventarios franceses de medios naturales notables) cerca, y qué dice el estudio de impacto ambiental?",
+          why: "La respuesta se comprueba en línea; una vacilación es una señal.",
+        },
+        {
+          q: "¿Qué está previsto al final de la vida del emplazamiento — desmantelamiento, restauración — y quién paga?",
+          why: "Sin plan de fin de vida, un edificio de este tamaño se convierte en la carga del municipio.",
+        },
+      ],
+    },
+    {
+      pillar: "Impacto local",
+      icon: "local",
+      items: [
+        {
+          q: "¿Cuántos empleos permanentes en el emplazamiento una vez construido — sin contar los empleos de la obra?",
+          why: "Las dos cifras se mezclan a menudo, y la de la obra es siempre más halagadora.",
+        },
+        {
+          q: "¿Qué nivel de ruido en el límite de la propiedad, de día y de noche, y con qué frecuencia se probarán los generadores de emergencia?",
+          why: "El ruido de las instalaciones de refrigeración es permanente, el de las pruebas es recurrente — los dos se miden y se escriben en el expediente.",
+        },
+        {
+          q: "¿Qué ingresos fiscales, y para quién exactamente — el municipio, la mancomunidad, la provincia o la comunidad autónoma; en Estados Unidos, el condado o el estado?",
+          why: "El beneficio anunciado «para el territorio» no va forzosamente a su municipio.",
+        },
+        {
+          q: "Durante la obra: ¿cuántos camiones al día, por qué carreteras, durante cuántos meses?",
+          why: "La obra dura años; es el impacto más inmediato para los vecinos.",
+        },
+      ],
+    },
+    {
+      pillar: "Transparencia y gobernanza",
+      icon: "transparency",
+      items: [
+        {
+          q: "¿Quién lleva el proyecto: la sociedad local creada para la ocasión, o el grupo que está detrás — y quién responderá dentro de diez años?",
+          why: "Los proyectos los llevan a menudo sociedades instrumentales; el interlocutor de hoy puede desaparecer.",
+        },
+        {
+          q: "¿Qué datos se publicarán durante la explotación — electricidad, agua, eficiencia medidas — y con qué ritmo?",
+          why: "Un compromiso de publicación se verifica; una promesa oral, no.",
+        },
+        {
+          q: "¿Está prevista una instancia de seguimiento que asocie a cargos electos y vecinos, y con qué papel?",
+          why: "El diálogo tras la puesta en servicio es la primera palanca para que los compromisos se cumplan.",
+        },
+        {
+          q: "¿Dónde puede consultarse el expediente completo, y cuándo se celebra la información pública?",
+          why: "Esas fechas abren sus derechos — dejarlas pasar cierra recursos (véase <a href='#droits'>Derechos y calendario</a>).",
+        },
+      ],
+    },
+  ],
+  takeaway:
+    "Una pregunta sin respuesta no es un fracaso: anótela, féchela, vuelva a preguntarla por escrito. Es exactamente lo que hace nuestra parrilla: lo que no está documentado públicamente se lee en la confianza (alta, media o baja) que acompaña cada calificación.",
+  printLabel: "Versión imprimible",
+  printHref: `${cheminDePage("es", "one-pager")}`,
+  pdfLabel: "Descargar el PDF (una página)",
+  pdfHref: "/downloads/questions-data-center-en.pdf",
+  printTitle: "Las buenas preguntas sobre un proyecto de centro de datos",
+  printFooter: "ScoreMyDataCenter — observatorio independiente · scoremydatacenter.org · CC BY-SA 4.0",
+};

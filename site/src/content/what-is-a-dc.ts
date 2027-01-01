@@ -204,3 +204,52 @@ export const WHATIS_DE: WhatIsDC = {
     { label: "IEA, Energy and AI, 2025", url: "https://www.iea.org/reports/energy-and-ai/executive-summary" },
   ],
 };
+
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+export const WHATIS_ES: WhatIsDC = {
+  paragraphs: [
+    "Un centro de datos es un edificio industrial lleno de servidores — los ordenadores que hacen funcionar los sitios web, los vídeos, los servicios en línea y, cada vez más, la inteligencia artificial. Estas máquinas funcionan día y noche, consumen electricidad en continuo y desprenden calor que hay que evacuar. De ahí vienen sus necesidades de energía y, según la técnica de refrigeración, de agua.",
+    "Para medir un centro de datos, la buena unidad no es la superficie del edificio sino la <strong>potencia eléctrica, en megavatios (MW)</strong> — el caudal de electricidad que el emplazamiento puede demandar en cada instante.",
+  ],
+  sizesTitle: "Tres tamaños muy distintos llevan el mismo nombre:",
+  sizes: [
+    {
+      label: "Centro de datos «clásico»",
+      power: "unos pocos MW",
+      note: "La gran mayoría de los ~300 emplazamientos franceses, conectados a la red de distribución como una gran fábrica<sup><a href='#src-what-is-1'>1</a></sup>",
+    },
+    {
+      label: "Gran proyecto",
+      power: "100 a 200 MW",
+      note: "El consumo eléctrico de ciudades como Le Mans o Saint-Étienne<sup><a href='#src-what-is-1'>1</a></sup>",
+    },
+    {
+      label: "Megaproyecto",
+      power: "más de 400 MW",
+      note: "Una decena de proyectos «fuera de norma» en Francia; el Campus IA de Fouju apunta a 1.400 MW sobre unas 90 hectáreas<sup><a href='#src-what-is-1'>1</a></sup><sup><a href='#src-what-is-3'>3</a></sup>",
+    },
+  ],
+  scale: {
+    caption: "Las superficies son proporcionales a la potencia eléctrica.",
+    items: [
+      { mw: 3, mwLabel: "unos pocos MW", label: "centro de datos clásico" },
+      { mw: 150, mwLabel: "150 MW", label: "gran proyecto ≈ Le Mans" },
+      { mw: 1400, mwLabel: "1.400 MW", label: "megaproyecto (Fouju)" },
+    ],
+  },
+  statsParagraph:
+    "Hoy, el conjunto de los centros de datos representa alrededor del 2 % de la electricidad consumida en Francia; RTE anticipa alrededor del 4 % en 2035<sup><a href='#src-what-is-1'>1</a></sup>. A escala mundial, pesan alrededor del 1,5 % del consumo de electricidad en 2024<sup><a href='#src-what-is-4'>4</a></sup>.",
+  takeaway:
+    "La misma palabra designa una sala de unos pocos megavatios y un campus mil veces más potente. Ante un proyecto, la primera pregunta es siempre: ¿cuántos megavatios?",
+  sourcesLabel: "Fuentes:",
+  sources: [
+    { label: "RTE, «Les data centers en chiffres clés», 2026", url: "https://www.rte-france.com/bases-electricite/consommation-electricite/essor-data-centers-france" },
+    { label: "Journal du Grand Paris, 2025", url: "https://www.lejournaldugrandparis.fr/choose-france-un-campus-dia-geant-en-seine-et-marne/" },
+    { label: "Consulta pública Campus IA (concertation publique)", url: "https://www.concertation-campus-ia.fr/fr/comprendre-le-projet" },
+    { label: "AIE, Energy and AI, 2025", url: "https://www.iea.org/reports/energy-and-ai/executive-summary" },
+  ],
+};

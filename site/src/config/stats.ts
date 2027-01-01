@@ -47,31 +47,31 @@ export const derivedCount = (key: string): number | null => {
 // liste ou un filtre. Dans une PHRASE, on passe par le datif de l'agent natif
 // (`pays.de.json`, « in der Schweiz ») : `NOM_EN_PHRASE` dans `config/indices.ts`, et
 // `paysAcces` dans documents-officiels.ts.
-export const COUNTRY_NAMES: Record<string, { fr: string; en: string; nl: string; de?: string }> = {
-  US: { fr: "États-Unis", en: "United States", nl: "Verenigde Staten", de: "Vereinigte Staaten" }, IL: { fr: "Israël", en: "Israel", nl: "Israël", de: "Israel" },
-  AT: { fr: "Autriche", en: "Austria", nl: "Oostenrijk", de: "Österreich" }, BE: { fr: "Belgique", en: "Belgium", nl: "België", de: "Belgien" },
-  CH: { fr: "Suisse", en: "Switzerland", nl: "Zwitserland", de: "Schweiz" }, DE: { fr: "Allemagne", en: "Germany", nl: "Duitsland", de: "Deutschland" },
-  DK: { fr: "Danemark", en: "Denmark", nl: "Denemarken", de: "Dänemark" }, ES: { fr: "Espagne", en: "Spain", nl: "Spanje", de: "Spanien" },
-  FI: { fr: "Finlande", en: "Finland", nl: "Finland", de: "Finnland" }, FR: { fr: "France", en: "France", nl: "Frankrijk", de: "Frankreich" },
-  GB: { fr: "Royaume-Uni", en: "United Kingdom", nl: "Verenigd Koninkrijk", de: "Vereinigtes Königreich" }, IE: { fr: "Irlande", en: "Ireland", nl: "Ierland", de: "Irland" },
-  IT: { fr: "Italie", en: "Italy", nl: "Italië", de: "Italien" }, LU: { fr: "Luxembourg", en: "Luxembourg", nl: "Luxemburg", de: "Luxemburg" },
-  NL: { fr: "Pays-Bas", en: "Netherlands", nl: "Nederland", de: "Niederlande" }, NO: { fr: "Norvège", en: "Norway", nl: "Noorwegen", de: "Norwegen" },
-  PL: { fr: "Pologne", en: "Poland", nl: "Polen", de: "Polen" }, PT: { fr: "Portugal", en: "Portugal", nl: "Portugal", de: "Portugal" },
-  SE: { fr: "Suède", en: "Sweden", nl: "Zweden", de: "Schweden" },
-  SG: { fr: "Singapour", en: "Singapore", nl: "Singapore", de: "Singapur" },
-  AE: { fr: "Émirats arabes unis", en: "United Arab Emirates", nl: "Verenigde Arabische Emiraten", de: "Vereinigte Arabische Emirate" },
-  SA: { fr: "Arabie saoudite", en: "Saudi Arabia", nl: "Saoedi-Arabië", de: "Saudi-Arabien" },
-  QA: { fr: "Qatar", en: "Qatar", nl: "Qatar", de: "Katar" },
-  BH: { fr: "Bahreïn", en: "Bahrain", nl: "Bahrein", de: "Bahrain" },
-  OM: { fr: "Oman", en: "Oman", nl: "Oman", de: "Oman" },
-  KW: { fr: "Koweït", en: "Kuwait", nl: "Koeweit", de: "Kuwait" },
-  IQ: { fr: "Irak", en: "Iraq", nl: "Irak", de: "Irak" },
-  CA: { fr: "Canada", en: "Canada", nl: "Canada", de: "Kanada" },
-  NZ: { fr: "Nouvelle-Zélande", en: "New Zealand", nl: "Nieuw-Zeeland", de: "Neuseeland" },
-  AU: { fr: "Australie", en: "Australia", nl: "Australië", de: "Australien" },
-  CZ: { fr: "Tchéquie", en: "Czechia", nl: "Tsjechië", de: "Tschechien" },
-  HU: { fr: "Hongrie", en: "Hungary", nl: "Hongarije", de: "Ungarn" },
-  RO: { fr: "Roumanie", en: "Romania", nl: "Roemenië", de: "Rumänien" },
+export const COUNTRY_NAMES: Record<string, { fr: string; en: string; nl: string; de?: string; es?: string }> = {
+  US: { fr: "États-Unis", en: "United States", nl: "Verenigde Staten", de: "Vereinigte Staaten", es: "Estados Unidos" }, IL: { fr: "Israël", en: "Israel", nl: "Israël", de: "Israel", es: "Israel" },
+  AT: { fr: "Autriche", en: "Austria", nl: "Oostenrijk", de: "Österreich", es: "Austria" }, BE: { fr: "Belgique", en: "Belgium", nl: "België", de: "Belgien", es: "Bélgica" },
+  CH: { fr: "Suisse", en: "Switzerland", nl: "Zwitserland", de: "Schweiz", es: "Suiza" }, DE: { fr: "Allemagne", en: "Germany", nl: "Duitsland", de: "Deutschland", es: "Alemania" },
+  DK: { fr: "Danemark", en: "Denmark", nl: "Denemarken", de: "Dänemark", es: "Dinamarca" }, ES: { fr: "Espagne", en: "Spain", nl: "Spanje", de: "Spanien", es: "España" },
+  FI: { fr: "Finlande", en: "Finland", nl: "Finland", de: "Finnland", es: "Finlandia" }, FR: { fr: "France", en: "France", nl: "Frankrijk", de: "Frankreich", es: "Francia" },
+  GB: { fr: "Royaume-Uni", en: "United Kingdom", nl: "Verenigd Koninkrijk", de: "Vereinigtes Königreich", es: "Reino Unido" }, IE: { fr: "Irlande", en: "Ireland", nl: "Ierland", de: "Irland", es: "Irlanda" },
+  IT: { fr: "Italie", en: "Italy", nl: "Italië", de: "Italien", es: "Italia" }, LU: { fr: "Luxembourg", en: "Luxembourg", nl: "Luxemburg", de: "Luxemburg", es: "Luxemburgo" },
+  NL: { fr: "Pays-Bas", en: "Netherlands", nl: "Nederland", de: "Niederlande", es: "Países Bajos" }, NO: { fr: "Norvège", en: "Norway", nl: "Noorwegen", de: "Norwegen", es: "Noruega" },
+  PL: { fr: "Pologne", en: "Poland", nl: "Polen", de: "Polen", es: "Polonia" }, PT: { fr: "Portugal", en: "Portugal", nl: "Portugal", de: "Portugal", es: "Portugal" },
+  SE: { fr: "Suède", en: "Sweden", nl: "Zweden", de: "Schweden", es: "Suecia" },
+  SG: { fr: "Singapour", en: "Singapore", nl: "Singapore", de: "Singapur", es: "Singapur" },
+  AE: { fr: "Émirats arabes unis", en: "United Arab Emirates", nl: "Verenigde Arabische Emiraten", de: "Vereinigte Arabische Emirate", es: "Emiratos Árabes Unidos" },
+  SA: { fr: "Arabie saoudite", en: "Saudi Arabia", nl: "Saoedi-Arabië", de: "Saudi-Arabien", es: "Arabia Saudí" },
+  QA: { fr: "Qatar", en: "Qatar", nl: "Qatar", de: "Katar", es: "Catar" },
+  BH: { fr: "Bahreïn", en: "Bahrain", nl: "Bahrein", de: "Bahrain", es: "Baréin" },
+  OM: { fr: "Oman", en: "Oman", nl: "Oman", de: "Oman", es: "Omán" },
+  KW: { fr: "Koweït", en: "Kuwait", nl: "Koeweit", de: "Kuwait", es: "Kuwait" },
+  IQ: { fr: "Irak", en: "Iraq", nl: "Irak", de: "Irak", es: "Irak" },
+  CA: { fr: "Canada", en: "Canada", nl: "Canada", de: "Kanada", es: "Canadá" },
+  NZ: { fr: "Nouvelle-Zélande", en: "New Zealand", nl: "Nieuw-Zeeland", de: "Neuseeland", es: "Nueva Zelanda" },
+  AU: { fr: "Australie", en: "Australia", nl: "Australië", de: "Australien", es: "Australia" },
+  CZ: { fr: "Tchéquie", en: "Czechia", nl: "Tsjechië", de: "Tschechien", es: "Chequia" },
+  HU: { fr: "Hongrie", en: "Hungary", nl: "Hongarije", de: "Ungarn", es: "Hungría" },
+  RO: { fr: "Roumanie", en: "Romania", nl: "Roemenië", de: "Rumänien", es: "Rumanía" },
 };
 
 export const REGION_NAMES: Record<string, string> = {
@@ -95,7 +95,7 @@ export const EUROPE_ISO: string[] = (STATS as any).scopes?.europe ?? [];
 // `de` livré par l'agent natif le 2026-12-03 (lot L4-bis). Le repli vers l'anglais reste
 // NOMMÉ dans `perimeterLabel` pour la langue suivante.
 const PERIMETRES: Record<string, Partial<Record<Lang, string>> & { en: string }> = {
-  monde: { fr: "Monde", en: "World", nl: "Wereld", de: "Welt" },
+  monde: { fr: "Monde", en: "World", nl: "Wereld", de: "Welt", es: "Mundo" },
 };
 
 export function perimeterLabel(key: string, lang: Lang): string {
@@ -129,6 +129,9 @@ const FORMES: Record<Lang, { pourcent: string; locale: string }> = {
   // INSÉCABLE (U+00A0) avant le `%` — « 50 % », la règle DIN 5008. Insécable, pour que le
   // signe ne parte jamais seul à la ligne.
   de: { pourcent: "{v}\u00a0%", locale: "de-DE" },
+  // Espagnol (2027-01-01, en préparation) : virgule décimale (`es-ES`) et, comme l'allemand,
+  // une espace INSÉCABLE avant le `%` — « 50 % », la règle de la RAE.
+  es: { pourcent: "{v}\u00a0%", locale: "es-ES" },
 };
 export const fmtPct = (pct: number, lang: Lang): string => {
   const v = pct > 0 && pct < 1 ? "<1" : String(Math.round(pct));
@@ -153,46 +156,46 @@ export const fmtDec = (n: number, lang: Lang, decimales = 1): string =>
 // `nl` obligatoire (langue vivante) ; `de` facultatif tant que l'allemand est en préparation.
 // Le 2026-12-03, `nl` manquait : l'accueil néerlandais servait « … ·  · n = 154 » — une
 // source vide, sans erreur [[absence-ressemble-a-zero]].
-type SrcTxt = { fr: string; en: string; nl: string; de?: string };
+type SrcTxt = { fr: string; en: string; nl: string; de?: string; es?: string };
 type SrcMap = { FR?: SrcTxt; default: SrcTxt };
 // Le repli de langue est celui de `content/langues.ts` (donnee), jamais re-déclaré ici.
 const txt = (t: SrcTxt, lang: Lang): string => donnee(t as Record<string, string>, lang);
-const FRANCE: Record<string, string> = { fr: "France", en: "France", nl: "Frankrijk", de: "Frankreich" };
+const FRANCE: Record<string, string> = { fr: "France", en: "France", nl: "Frankrijk", de: "Frankreich", es: "Francia" };
 const SOURCES: Record<string, SrcMap> = {
   grid_saturated: {
-    FR: { fr: "Capacités d'accueil réseau — Caparéseau (RTE)", en: "Grid hosting capacity — Caparéseau (RTE)", nl: "Aansluitcapaciteit van het net — Caparéseau (RTE)", de: "Aufnahmekapazität des Netzes – Caparéseau (RTE)" },
-    default: { fr: "Capacités d'accueil des gestionnaires de réseau", en: "Grid operators' hosting-capacity registers", nl: "Registers van aansluitcapaciteit van de netbeheerders", de: "Kapazitätsregister der Netzbetreiber" },
+    FR: { fr: "Capacités d'accueil réseau — Caparéseau (RTE)", en: "Grid hosting capacity — Caparéseau (RTE)", nl: "Aansluitcapaciteit van het net — Caparéseau (RTE)", de: "Aufnahmekapazität des Netzes – Caparéseau (RTE)", es: "Capacidades de acogida de la red — Caparéseau (RTE)" },
+    default: { fr: "Capacités d'accueil des gestionnaires de réseau", en: "Grid operators' hosting-capacity registers", nl: "Registers van aansluitcapaciteit van de netbeheerders", de: "Kapazitätsregister der Netzbetreiber", es: "Registros de capacidad de acogida de los gestores de red" },
   },
   grid_queue_critical: {
-    FR: { fr: "Files d'attente de raccordement — Caparéseau (RTE)", en: "Connection queues — Caparéseau (RTE)", nl: "Wachtrijen voor netaansluiting — Caparéseau (RTE)", de: "Warteschlangen für den Netzanschluss – Caparéseau (RTE)" },
-    default: { fr: "Files d'attente des gestionnaires de réseau", en: "Grid operators' connection queues", nl: "Aansluitwachtrijen van de netbeheerders", de: "Anschluss-Warteschlangen der Netzbetreiber" },
+    FR: { fr: "Files d'attente de raccordement — Caparéseau (RTE)", en: "Connection queues — Caparéseau (RTE)", nl: "Wachtrijen voor netaansluiting — Caparéseau (RTE)", de: "Warteschlangen für den Netzanschluss – Caparéseau (RTE)", es: "Colas de conexión a la red — Caparéseau (RTE)" },
+    default: { fr: "Files d'attente des gestionnaires de réseau", en: "Grid operators' connection queues", nl: "Aansluitwachtrijen van de netbeheerders", de: "Anschluss-Warteschlangen der Netzbetreiber", es: "Colas de conexión de los gestores de red" },
   },
   water_stress_high: {
-    FR: { fr: "WRI Aqueduct 4.0 · VigiEau", en: "WRI Aqueduct 4.0 · VigiEau", nl: "WRI Aqueduct 4.0 · VigiEau", de: "WRI Aqueduct 4.0 · VigiEau" },
-    default: { fr: "WRI Aqueduct 4.0", en: "WRI Aqueduct 4.0", nl: "WRI Aqueduct 4.0", de: "WRI Aqueduct 4.0" },
+    FR: { fr: "WRI Aqueduct 4.0 · VigiEau", en: "WRI Aqueduct 4.0 · VigiEau", nl: "WRI Aqueduct 4.0 · VigiEau", de: "WRI Aqueduct 4.0 · VigiEau", es: "WRI Aqueduct 4.0 · VigiEau" },
+    default: { fr: "WRI Aqueduct 4.0", en: "WRI Aqueduct 4.0", nl: "WRI Aqueduct 4.0", de: "WRI Aqueduct 4.0", es: "WRI Aqueduct 4.0" },
   },
   water_no_stress: {
-    FR: { fr: "WRI Aqueduct 4.0 · VigiEau", en: "WRI Aqueduct 4.0 · VigiEau", nl: "WRI Aqueduct 4.0 · VigiEau", de: "WRI Aqueduct 4.0 · VigiEau" },
-    default: { fr: "WRI Aqueduct 4.0", en: "WRI Aqueduct 4.0", nl: "WRI Aqueduct 4.0", de: "WRI Aqueduct 4.0" },
+    FR: { fr: "WRI Aqueduct 4.0 · VigiEau", en: "WRI Aqueduct 4.0 · VigiEau", nl: "WRI Aqueduct 4.0 · VigiEau", de: "WRI Aqueduct 4.0 · VigiEau", es: "WRI Aqueduct 4.0 · VigiEau" },
+    default: { fr: "WRI Aqueduct 4.0", en: "WRI Aqueduct 4.0", nl: "WRI Aqueduct 4.0", de: "WRI Aqueduct 4.0", es: "WRI Aqueduct 4.0" },
   },
   soil_artificialized: {
-    FR: { fr: "Occupation des sols — IGN API Carto", en: "Land use — IGN API Carto", nl: "Bodemgebruik — IGN API Carto", de: "Bodennutzung – IGN API Carto" },
-    default: { fr: "Corine Land Cover (EEA)", en: "Corine Land Cover (EEA)", nl: "Corine Land Cover (EEA)", de: "Corine Land Cover (EEA)" },
+    FR: { fr: "Occupation des sols — IGN API Carto", en: "Land use — IGN API Carto", nl: "Bodemgebruik — IGN API Carto", de: "Bodennutzung – IGN API Carto", es: "Ocupación del suelo — IGN API Carto" },
+    default: { fr: "Corine Land Cover (EEA)", en: "Corine Land Cover (EEA)", nl: "Corine Land Cover (EEA)", de: "Corine Land Cover (EEA)", es: "Corine Land Cover (EEA)" },
   },
   protected_area_close: {
-    FR: { fr: "Natura 2000 & ZNIEFF — INPN / IGN", en: "Natura 2000 & ZNIEFF — INPN / IGN", nl: "Natura 2000 & ZNIEFF — INPN / IGN", de: "Natura 2000 & ZNIEFF – INPN / IGN" },
-    default: { fr: "Zones protégées — EEA CDDA / Natura 2000", en: "Protected areas — EEA CDDA / Natura 2000", nl: "Beschermde gebieden — EEA CDDA / Natura 2000", de: "Schutzgebiete – EEA CDDA / Natura 2000" },
+    FR: { fr: "Natura 2000 & ZNIEFF — INPN / IGN", en: "Natura 2000 & ZNIEFF — INPN / IGN", nl: "Natura 2000 & ZNIEFF — INPN / IGN", de: "Natura 2000 & ZNIEFF – INPN / IGN", es: "Natura 2000 y ZNIEFF — INPN / IGN" },
+    default: { fr: "Zones protégées — EEA CDDA / Natura 2000", en: "Protected areas — EEA CDDA / Natura 2000", nl: "Beschermde gebieden — EEA CDDA / Natura 2000", de: "Schutzgebiete – EEA CDDA / Natura 2000", es: "Zonas protegidas — EEA CDDA / Natura 2000" },
   },
   seveso_high_2km: {
-    FR: { fr: "Installations classées — Géorisques", en: "Classified installations — Géorisques", nl: "Geclassificeerde installaties — Géorisques", de: "Klassifizierte Anlagen (ICPE) – Géorisques" },
-    default: { fr: "Registres nationaux des sites industriels à risque", en: "National registers of high-hazard industrial sites", nl: "Nationale registers van industriële risicolocaties", de: "Nationale Register der Störfallbetriebe" },
+    FR: { fr: "Installations classées — Géorisques", en: "Classified installations — Géorisques", nl: "Geclassificeerde installaties — Géorisques", de: "Klassifizierte Anlagen (ICPE) – Géorisques", es: "Instalaciones clasificadas (ICPE) — Géorisques" },
+    default: { fr: "Registres nationaux des sites industriels à risque", en: "National registers of high-hazard industrial sites", nl: "Nationale registers van industriële risicolocaties", de: "Nationale Register der Störfallbetriebe", es: "Registros nacionales de los establecimientos industriales de riesgo" },
   },
-  pue_published: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten", de: "Öffentliche Angaben der Betreiber" } },
-  heat_reuse: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten", de: "Öffentliche Angaben der Betreiber" } },
-  power_disclosed: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten", de: "Öffentliche Angaben der Betreiber" } },
-  operational_share: { default: { fr: "Corpus ScoreMyDataCenter — statut des projets", en: "ScoreMyDataCenter corpus — project status", nl: "Corpus ScoreMyDataCenter — projectstatus", de: "Korpus ScoreMyDataCenter – Projektstatus" } },
-  pipeline: { default: { fr: "Corpus ScoreMyDataCenter — projets annoncés & en instruction", en: "ScoreMyDataCenter corpus — announced & permitting projects", nl: "Corpus ScoreMyDataCenter — aangekondigde projecten & projecten in vergunningsprocedure", de: "Korpus ScoreMyDataCenter – angekündigte Projekte & Projekte im Genehmigungsverfahren" } },
-  oppositions: { default: { fr: "Couche veille — faits sourcés, jamais une note", en: "Watch layer — sourced facts, never a grade", nl: "Signaleringslaag — gedocumenteerde feiten, nooit een cijfer", de: "Beobachtungsebene – belegte Fakten, nie eine Bewertung" } },
+  pue_published: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten", de: "Öffentliche Angaben der Betreiber", es: "Declaraciones públicas de los operadores" } },
+  heat_reuse: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten", de: "Öffentliche Angaben der Betreiber", es: "Declaraciones públicas de los operadores" } },
+  power_disclosed: { default: { fr: "Déclarations publiques des opérateurs", en: "Operators' public disclosures", nl: "Openbare verklaringen van de exploitanten", de: "Öffentliche Angaben der Betreiber", es: "Declaraciones públicas de los operadores" } },
+  operational_share: { default: { fr: "Corpus ScoreMyDataCenter — statut des projets", en: "ScoreMyDataCenter corpus — project status", nl: "Corpus ScoreMyDataCenter — projectstatus", de: "Korpus ScoreMyDataCenter – Projektstatus", es: "Corpus ScoreMyDataCenter — estado de los proyectos" } },
+  pipeline: { default: { fr: "Corpus ScoreMyDataCenter — projets annoncés & en instruction", en: "ScoreMyDataCenter corpus — announced & permitting projects", nl: "Corpus ScoreMyDataCenter — aangekondigde projecten & projecten in vergunningsprocedure", de: "Korpus ScoreMyDataCenter – angekündigte Projekte & Projekte im Genehmigungsverfahren", es: "Corpus ScoreMyDataCenter — proyectos anunciados y en tramitación" } },
+  oppositions: { default: { fr: "Couche veille — faits sourcés, jamais une note", en: "Watch layer — sourced facts, never a grade", nl: "Signaleringslaag — gedocumenteerde feiten, nooit een cijfer", de: "Beobachtungsebene – belegte Fakten, nie eine Bewertung", es: "Capa de seguimiento — hechos con fuentes, nunca una calificación" } },
 };
 
 export function sourceLine(statId: string, countries: string[], lang: Lang): string {

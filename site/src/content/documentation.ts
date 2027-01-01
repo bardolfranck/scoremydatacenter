@@ -25,6 +25,7 @@ export const BANDE_DOC: Record<LangueDeclaree, Record<BandeDoc, string>> = {
   en: { solide: "solid", moyenne: "medium", faible: "weak" },
   nl: { solide: "degelijk", moyenne: "gemiddeld", faible: "zwak" },
   de: { solide: "solide", moyenne: "durchschnittlich", faible: "dünn" },
+  es: { solide: "sólida", moyenne: "media", faible: "escasa" },
 };
 
 /** La bande seule ; une bande inconnue est une faute de données. */
@@ -40,6 +41,7 @@ export const ETIQUETTE_DOC: Record<LangueDeclaree, Record<BandeDoc, string>> = {
   en: { solide: "solid doc", moyenne: "medium doc", faible: "weak doc" },
   nl: { solide: "documentatie degelijk", moyenne: "documentatie gemiddeld", faible: "documentatie zwak" },
   de: { solide: "Datenlage solide", moyenne: "Datenlage durchschnittlich", faible: "Datenlage dünn" },
+  es: { solide: "documentación sólida", moyenne: "documentación media", faible: "documentación escasa" },
 };
 
 /** L'étiquette d'une bande ; une bande inconnue est une faute de données, pas un texte à servir. */

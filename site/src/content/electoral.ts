@@ -275,4 +275,73 @@ const DE: typeof FR = {
   dateSource: "Wahltag:",
 };
 
-export const ELECTORAL: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  locale: "es-ES",
+  raisonDonnee: false,
+  title: "Elecciones",
+  pays: {
+    FR: {
+      lead: "Resultados oficiales de las últimas elecciones en el municipio del emplazamiento, copiados del Ministerio del Interior francés. Describen el territorio: no entran ni en la calificación ni en ningún indicador.",
+      officialLabels: "",
+    },
+    NL: {
+      lead: "Resultados oficiales de las últimas elecciones en el municipio (gemeente) del emplazamiento, copiados de los ficheros del Kiesraad, el consejo electoral neerlandés. Describen el territorio: no entran ni en la calificación ni en ningún indicador.",
+      officialLabels: "Los encabezados de columna y los nombres de las listas son los de los ficheros oficiales, en neerlandés.",
+    },
+    US: {
+      lead: "Resultados oficiales certificados de las últimas elecciones en el condado (county) del emplazamiento, copiados de las autoridades electorales del estado o del condado. Describen el territorio: no entran ni en la calificación ni en ningún indicador.",
+      officialLabels: "Los nombres de candidatos y de partidos son los de los ficheros oficiales, en inglés. Una elección sin cifras lleva la razón de su ausencia.",
+      limite: "El punto del emplazamiento es aproximado y está cerca de un límite de condado: se publica cada condado afectado, sin sumar.",
+    },
+  },
+  plusieurs: {
+    document: "Un documento oficial sitúa el emplazamiento en varios municipios: un bloque por municipio, sin sumar.",
+    limite: "El punto del emplazamiento es aproximado y está cerca de un límite municipal: se publica cada municipio afectado, sin sumar.",
+  },
+  type: {
+    municipales: "Municipales", legislatives: "Legislativas", europeennes: "Europeas",
+    presidentielle: "Presidencial", regionales: "Regionales", departementales: "Departamentales",
+    tweede_kamer: "Segunda Cámara (Tweede Kamer)", europees_parlement: "Europeas",
+    provinciale_staten: "Estados provinciales (Provinciale Staten)", waterschap: "Juntas de aguas (waterschappen)",
+    gemeenteraad: "Pleno municipal (gemeenteraad)",
+    senat: "Senado", chambre: "Cámara de Representantes", gouverneur: "Gobernador",
+  },
+  tour: {
+    T1: "1.ª vuelta", T2: "2.ª vuelta", unique: "vuelta única",
+    general: "Elección general", special: "Elección parcial", runoff: "Segunda vuelta (runoff)",
+    "primaire ouverte (tour 1)": "Primaria abierta (1.ª vuelta)", "second tour": "Segunda vuelta",
+  },
+  statut: {
+    elus_au_premier_tour: "Electos en la 1.ª vuelta: no hay segunda vuelta.",
+    pas_de_scrutin: "No hubo votación en este municipio.",
+    pas_de_second_tour: "No hubo segunda vuelta en este municipio.",
+    scrutin_non_encore_publie: "Resultados oficiales aún no publicados: no se muestra ninguna cifra.",
+    a_verifier: "Resultados en proceso de verificación: no se muestra ninguna cifra.",
+    non_certifie: "Resultados aún no certificados: no se muestra ninguna cifra.",
+    certification_non_etablie: "Certificación de los resultados no establecida: no se muestra ninguna cifra.",
+    source_bloquee: "El sitio oficial rechaza la lectura automática: no se muestra ninguna cifra.",
+    pas_de_total_par_county_publie: "La fuente oficial no publica un total para este condado: no se muestra ninguna cifra.",
+    pas_de_fichier_par_unite: "No hay fichero oficial por condado: no se muestra ninguna cifra.",
+    source_non_lisible: "Documento oficial no legible sin reintroducir los datos: no se muestra ninguna cifra.",
+    fichier_non_ventile: "El fichero oficial no desglosa los resultados por condado: no se muestra ninguna cifra.",
+    fichier_inaccessible: "Fichero oficial inaccesible: no se muestra ninguna cifra.",
+    collecte_a_venir: "Recogida pendiente.",
+  },
+  variante: {
+    herindelingsverkiezing: "Elección celebrada por una fusión de municipios (herindelingsverkiezing).",
+  },
+  plusieursWaterschappen: "El municipio vota en varias juntas de aguas: un bloque por junta, sin sumar.",
+  participation: "Participación",
+  resultats: "Resultados",
+  source: "Fuente",
+  updated: "actualizado el",
+  accessed: "consultado el",
+  dateSource: "Fecha de la votación:",
+};
+
+export const ELECTORAL: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

@@ -145,5 +145,42 @@ const DE: typeof FR = {
   datePattern: "{j}.{m}.{a}",
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  titre: "Documentos de los actores del proyecto",
+  intro: "Publicados por el operador, el promotor del proyecto o sus proveedores. Son sus declaraciones, enlazadas a su fuente.",
+  sansDate: "sin fecha",
+  documente: "documenta:",
+  verifie: "enlace verificado el {date}",
+  indisponible: "enlace no disponible desde el {date}",
+  accessibleDepuis: "accesible desde {pays}",
+  roles: {
+    operator: "operador",
+    developer: "promotor del proyecto",
+    architect: "arquitecto",
+    engineering_firm: "consultora de ingeniería",
+    contractor: "empresa constructora",
+  },
+  types: {
+    project_page: "Página del proyecto",
+    press_release: "Comunicado",
+    report: "Informe",
+    presentation: "Presentación",
+    case_study: "Estudio de caso",
+    datasheet: "Ficha técnica",
+  },
+  supports: {
+    project_status: "el estado del proyecto",
+    developer: "el promotor del proyecto",
+    existence: "la existencia del emplazamiento",
+    operator: "el operador",
+  },
+  datePattern: "{j}/{m}/{a}",
+};
+
 /** La copie du bloc « Documents des acteurs du projet » : `DOCUMENTS_ACTEURS[lang]`. */
-export const DOCUMENTS_ACTEURS: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const DOCUMENTS_ACTEURS: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

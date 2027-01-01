@@ -357,5 +357,91 @@ const DE: typeof FR = {
   backLabel: "← Zurück zur Startseite",
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  title: "Metodología — ScoreMyDataCenter",
+  metaDescription: "El método de calificación: una calificación A–E del emplazamiento, una segunda del proyecto cuando su expediente es público, confianza documental, 22 indicadores en 5 pilares, umbrales anclados en referenciales públicos. Método abierto, versionado, fechado.",
+  tagline: "Observatorio independiente",
+  h1: "Metodología",
+  banner: "Versión <strong>{version}</strong>. El método es <strong>público, versionado y fechado</strong> (anterioridad verificable); el código y la parrilla están en <a href=\"{repo}\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
+  download: "Descargar la metodología",
+  print: "Imprimir / PDF",
+  oneSentenceH2: "La calificación en una frase",
+  oneSentence: [
+    "<p>Cada proyecto recibe <strong>dos calificaciones de A a E</strong> — una para el <strong>emplazamiento</strong> (el contexto que el proyecto <span class=\"hl-yellow\">sufre</span>) y una para el <strong>proyecto y proceso</strong> (lo que el operador <span class=\"hl-yellow\">elige</span>) — acompañadas de un <strong>nivel de confianza documental</strong>. Una calificación nunca se muestra sin él; por debajo del 40 % de cobertura, se escribe «datos insuficientes». No se califica lo desconocido.</p>",
+    "<p>El resultado se calcula únicamente a partir de los valores con fuente del archivo de cada proyecto.</p>",
+    "<p class=\"meth-nerd\">🤓 <strong>Método reproducible</strong>: quien clona el repositorio y lanza <code>make score</code> obtiene exactamente las letras mostradas.</p>",
+  ],
+  scaleH2: "La escala",
+  expertCrochet: `💡 El sector <strong>ya</strong> califica con letras (PI de A a G, DCp de A a I) — pero la <strong>eficiencia</strong> de la máquina, autodeclarada y anónima. Nosotros calificamos la <strong>aceptación social</strong> de un emplazamiento real, desde fuera. → <a href="${cheminDePage("es", "normes")}">Las normas, y dónde nos situamos</a>.`,
+  aProvenH2: "La A se demuestra, no se promete",
+  aProvenP: "<p>La escala tiene un sentido preciso, bloqueado por construcción: <i class=\"gl gl-e\">E</i> — opaco, o verificado desfavorable · <i class=\"gl gl-d\">D</i> / <i class=\"gl gl-c\">C</i> — promesas parciales o buenas · <i class=\"gl gl-b\">B</i> — promesas completas, cifradas, proceso ejemplar · <i class=\"gl gl-a\">A</i> — <strong>reservada a la explotación verificada</strong>. Un expediente enteramente declarativo, por excelente que sea, <strong>toca techo matemáticamente por debajo de la <i class=\"gl gl-a\">A</i></strong>: los valores anunciados se califican con prudencia («anunciado ≠ medido»), y solo la prueba levanta ese techo. Nadie «recibe» una <i class=\"gl gl-a\">A</i> — se demuestra.</p>",
+  aProvenExTitle: "Operadores — cómo obtener su <i class=\"gl gl-a\">A</i>",
+  aProvenEx: [
+    "<p>Aporte una prueba de <strong>terceros</strong> de sus valores en explotación: copia de su <strong>declaración EED</strong> transmitida al regulador, certificado de <strong>auditoría ISO/IEC 30134</strong> por un organismo acreditado, o certificación de una entidad de control — nunca una página de marketing. Deposítela por el canal público de corrección (fuente obligatoria, declaración de interés). El dato pasa entonces de «anunciado» a «medido», el techo declarativo salta, y la recalificación queda <strong>trazada en el registro de auditoría público</strong>. Ningún correo que esperar de nuestra parte, ningún pago — la prueba lo hace todo.</p>",
+    "<p>Dos precisiones que protegen a todos. La prueba hace subir su calificación de <strong>proyecto y proceso</strong> — <strong>nunca la del emplazamiento</strong>: el territorio (agua, red, suelo) se sufre, no se demuestra. Y ninguna captura posible: sin pago, con una prueba de <strong>terceros</strong>, y una calificación que solo se mueve porque <strong>hechos verificados</strong> se han movido.</p>",
+  ],
+  pillarsH2: "Los 5 pilares",
+  bulletinH2: "La calificación, como un boletín escolar",
+  bulletin: [
+    "<p>Un centro de datos recibe un boletín. Los cinco grandes temas — los <strong>pilares</strong> — son las asignaturas: Energía, Agua, Suelo y biodiversidad, Impacto local, Transparencia y gobernanza. En cada asignatura, varios «exámenes» — los <strong>indicadores</strong> — dan notas.</p>",
+    "<p><strong>Piso 1</strong>: en cada pilar, los indicadores se promedian según su coeficiente interno (un examen cuenta más que otro).</p>",
+    "<p><strong>Piso 2</strong>: los resultados de los pilares se promedian según los pesos de arriba. Un principio: <strong>sin cruces</strong> — un indicador solo cuenta en su pilar, nunca en otro.</p>",
+  ],
+  exampleTitle: "Ejemplo (2 pilares, resultados ya normalizados sobre 100)",
+  exampleItems: [
+    "<b>Energía</b> (peso 25 %) — carbono 80 (coef. 0,6) · PUE 40 (coef. 0,4) → <b>80×0,6 + 40×0,4 = 64</b>",
+    "<b>Agua</b> (peso 20 %) — estrés 30 (coef. 0,7) · consumo 50 (coef. 0,3) → <b>30×0,7 + 50×0,3 = 36</b>",
+    "Global (pesos renormalizados 25/45 y 20/45) → 64×0,56 + 36×0,44 ≈ <b>52</b> → letra <strong>C</strong> (umbral 50–64)",
+  ],
+  twoNotesH2: "Dos calificaciones — y ninguna es la media de los pilares",
+  twoNotesP: "<p>Es el matiz que sorprende. Las dos calificaciones de cabecera no agregan por pilar sino <strong>por bloque</strong>: la calificación del <strong>emplazamiento</strong> = los indicadores <em>sufridos</em> (lo que el territorio impone — carbono de la red, estrés hídrico, suelo); la calificación de <strong>proyecto y proceso</strong> = los indicadores <em>elegidos</em> (eficiencia, refrigeración, participación pública, transparencia). Las <strong>subcalificaciones por pilar</strong>, por su parte, agrupan cada temática mezclando lo sufrido y lo elegido. Los dos recortes son ortogonales: <strong>una calificación no se lee como la media de los pilares mostrados.</strong></p>",
+  thresholdsH2: "De la medición a la calificación — dos familias de umbrales",
+  thresholdsP: "<p>Cada indicador transforma un valor bruto en una subcalificación 0–100 mediante un umbral. Ese umbral se fija de dos maneras, y la distinción se <strong>declara</strong>, no se esconde:</p>",
+  thresholdFamilies: [
+    "<strong>Familia A — referencial externo.</strong> Nos anclamos en un estándar existente, con fuente y defendible (ISO 30134 para la eficiencia, Directiva Marco del Agua para el estado de las masas de agua, WRI Aqueduct para el estrés hídrico…).",
+    "<strong>Familia B — ratio editorial declarado.</strong> Allí donde no existe ninguna norma («¿qué tamaño es demasiado grande?»), no inventamos un umbral absoluto: expresamos una <strong>ratio contextual</strong> (proyecto en relación con el municipio, con la cuenca) y <strong>asumimos la decisión editorial</strong>.",
+  ],
+  rule: "Regla: <strong>maximizar el referencial, minimizar lo editorial — y declararlo.</strong> La columna «Referencial» del detalle de abajo dice, indicador a indicador, en qué se apoya el umbral.",
+  lockedH2: "Lo que está bloqueado por construcción",
+  locked: [
+    "<strong>Anunciado ≠ medido</strong>: una cifra declarada por el operador se etiqueta como «anunciada», se califica con prudencia y es reverificable a posteriori.",
+    "<strong>Suelo de transparencia</strong>: divulgar un dato nunca puede degradar la calificación respecto a haberlo ocultado.",
+    "<strong>Cerrojo ético</strong>: la vulnerabilidad de un municipio nunca puede mejorar la calificación de un proyecto.",
+    "<strong>Electricidad producida in situ</strong>: cuando la alimentación <strong>principal</strong> de un emplazamiento se produce in situ — probada por una licencia o un informe anual; los grupos electrógenos de emergencia no cuentan —, la intensidad de carbono de la red local se muestra a título indicativo, y la calificación retiene siempre el cálculo menos favorable, con o sin ella. Producir su electricidad nunca puede mejorar la calificación.",
+    "<strong>Cortafuegos «proyecto ≠ calificación»</strong>: ayudamos al proyecto, nunca a la calificación. La calificación pública solo se mueve si el <strong>proyecto real</strong> cambia (hechos con fuentes, recalificación trazada en el registro de auditoría) — nunca porque un operador haya pagado.",
+    "<strong>Gobernanza</strong>: toda evolución de la parrilla pasa por una versión etiquetada y una entrada de changelog justificada y firmada.",
+  ],
+  statusH2: "Estatus, límites y calibración",
+  statusP: "<p>Esta versión es <strong>preliminar y podrá evolucionar</strong>. Lo que la calificación <strong>no es</strong>: un modelo predictivo validado estadísticamente, ni un oráculo. Lo que <strong>es</strong>: una <strong>parrilla experta, con fuentes, versionada y reproducible</strong>, que aplica umbrales anclados en referenciales públicos y declara sus decisiones editoriales.</p>",
+  statusItems: [
+    "<strong>Pesos y umbrales provisionales</strong>: se calibran por <strong>validación retrospectiva</strong> sobre casos de desenlace conocido (proyectos aceptados / abandonados), no se afirman a priori.",
+    "<strong>Trazabilidad</strong>: cada calificación está fechada y ligada a una versión del método; una «A» significa «lo mejor alcanzable hoy», no «lo mejor para siempre».",
+  ],
+  refsH2: "Referencias y estándares",
+  references: [
+    { label: "ISO/IEC 30134 (‑2 PUE · ‑3 REF · ‑8 CUE) — indicadores de rendimiento de los centros de datos", url: "https://www.iso.org/standard/63451.html" },
+    { label: "EU Code of Conduct for Data Centres (JRC)", url: "https://e3p.jrc.ec.europa.eu/communities/data-centres-code-conduct" },
+    { label: "Directiva de eficiencia energética (EED) 2023/1791 — información de los centros de datos", url: "https://eur-lex.europa.eu/eli/dir/2023/1791/oj" },
+    { label: "WRI Aqueduct — estrés hídrico de la cuenca", url: "https://www.wri.org/aqueduct" },
+    { label: "Directiva Marco del Agua 2000/60/CE — estado de las masas de agua", url: "https://eur-lex.europa.eu/eli/dir/2000/60/oj" },
+    { label: "ADEME Base Empreinte — factores de emisión de la red", url: "https://base-empreinte.ademe.fr/" },
+    { label: "RTE eCO2mix / Caparéseau — carbono y capacidad de la red", url: "https://www.rte-france.com/eco2mix" },
+    { label: "Marco «Social Licence to Operate» — aceptación social de los proyectos", url: "https://en.wikipedia.org/wiki/Social_license" },
+  ],
+  detailsSummary: "Ver el detalle de los 22 indicadores calificados y de los 4 informativos",
+  detailsIntro: "<p>Cada indicador lleva su <strong>coeficiente</strong> (peso en el pilar), su <strong>sentido de calificación</strong>, la <strong>base de su umbral</strong> (referencial externo o decisión editorial declarada) y su <strong>fuente de datos</strong> — es una restricción del esquema, no una buena práctica.</p><p>Dentro de un pilar, los coeficientes no siempre suman 100 %: el cálculo los lleva al 100 % sobre los indicadores tenidos en cuenta. Un indicador <strong>informativo</strong> (publicado, fuera de la calificación) queda fuera, igual que un dato de contexto que falta.</p>",
+  coefHorsNote: "fuera de la calificación",
+  th: { indicator: "Indicador", block: "Bloque", coef: "Coef.", direction: "Sentido", thresholdRef: "Referencial del umbral", source: "Fuente" },
+  blockLabel: { base: "Emplazamiento (sufrido)", project: "Proyecto (elegido)", process: "Proceso" },
+  dirLabel: { lower_is_better: "más bajo = mejor", higher_is_better: "más alto = mejor", encoded_in_scoring: "cualitativo", non_monotonic: "matizado" },
+  backHref: `${cheminDePage("es", "accueil")}`,
+  backLabel: "← Volver a la portada",
+};
+
 /** La table servie au gabarit : `METHODOLOGIE[lang]`. */
-export const METHODOLOGIE: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const METHODOLOGIE: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

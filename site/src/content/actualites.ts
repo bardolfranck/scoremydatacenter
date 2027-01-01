@@ -52,5 +52,20 @@ const DE: typeof FR = {
   datePattern: "{j}.{m}.{a}",
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  titre: "En la actualidad",
+  intro: "Los artículos de prensa que citan este emplazamiento, seleccionados por nuestro hilo de actualidad. Cada enlace lleva al artículo en el medio que lo publicó; ninguno cuenta en la calificación.",
+  introPortrait: "Las últimas noticias de este emplazamiento, en la prensa. No cuentan en la calificación.",
+  incident: "Incidente",
+  incidentTitre: "Incidente de explotación señalado por el artículo (incendio, avería, fuga, accidente)",
+  toutes: "Todas las noticias de este emplazamiento, en la ficha técnica",
+  datePattern: "{j}/{m}/{a}",
+};
+
 /** L'habillage du bloc « Dans l'actualité » : `ACTUALITES[lang]`. */
-export const ACTUALITES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const ACTUALITES: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

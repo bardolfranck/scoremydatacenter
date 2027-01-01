@@ -38,11 +38,16 @@ const PHRASE_NL =
 const PHRASE_DE =
   "Von den {wsa}, dem Wettbewerb des UN-Weltgipfels im Dienst der Ziele für nachhaltige Entwicklung, als beste digitale Lösung Frankreichs in Umwelt und grüne Energie ausgewählt, vertritt ScoreMyDataCenter Frankreich 2027 auf der Weltbühne.";
 
+const PHRASE_ES =
+  "Seleccionada por los {wsa}, el concurso de la Cumbre Mundial de la ONU comprometido con los Objetivos de Desarrollo Sostenible, como mejor solución digital de Francia en Medio Ambiente y Energía Verde, ScoreMyDataCenter representa a Francia ante el mundo en 2027.";
+
 /** Ligne de crédibilité. Accord au féminin en FR, comme la phrase complète (la solution). */
 const LIGNE_FR = "Sélectionnée par une experte nationale indépendante, devant un jury international";
 const LIGNE_EN = "Selected by an independent national expert · now before an international jury";
 const LIGNE_NL = "Geselecteerd door een onafhankelijke nationale expert · nu voor een internationale jury";
 const LIGNE_DE = "Ausgewählt von einer unabhängigen nationalen Expertin · jetzt vor einer internationalen Jury";
+
+const LIGNE_ES = "Seleccionada por una experta nacional independiente · ahora ante un jurado internacional";
 
 type WsaTextes = {
   phrase: string;
@@ -58,6 +63,7 @@ export const WSA_TEXTES: Record<LangueDeclaree, WsaTextes> = {
   en: { phrase: PHRASE_EN, phraseLang: "en", ligne: LIGNE_EN, logoAlt: LOGO_ALT },
   nl: { phrase: PHRASE_NL, phraseLang: "nl", ligne: LIGNE_NL, logoAlt: LOGO_ALT },
   de: { phrase: PHRASE_DE, phraseLang: "de", ligne: LIGNE_DE, logoAlt: LOGO_ALT },
+  es: { phrase: PHRASE_ES, phraseLang: "es", ligne: LIGNE_ES, logoAlt: LOGO_ALT },
 };
 
 export function wsaTextes(lang: LangueDeclaree): WsaTextes {

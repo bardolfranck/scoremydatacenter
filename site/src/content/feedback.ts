@@ -92,5 +92,26 @@ const DE: typeof FR = {
   error: "Das Senden ist fehlgeschlagen. Versuchen Sie es erneut, oder schreiben Sie uns: contact@scoremydatacenter.org",
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  kicker: "Su opinión",
+  title: "¿Le resulta útil nuestro trabajo? Díganoslo. ¿Falta algo? Díganoslo también.",
+  usefulLabel: "¿Qué le resulta útil de ScoreMyDataCenter?",
+  usefulHint: "El mapa, una calificación, el método, un informe… con sus propias palabras.",
+  missingLabel: "¿Y qué echa en falta?",
+  missingHint: "opcional",
+  nameLabel: "Su nombre y su cargo",
+  namePlaceholder: "P. ej.: María García, concejala",
+  consentLabel: "Acepto que este testimonio se publique con mi nombre y mi cargo.",
+  consentNote: "Sin esta casilla, su mensaje nos llega igualmente — se queda en privado.",
+  submit: "Enviar",
+  thanks: "¡Gracias! Su opinión nos ha llegado — lo leemos todo.",
+  error: "El envío ha fallado. Inténtelo de nuevo o escríbanos: contact@scoremydatacenter.org",
+};
+
 /** La copie du bandeau d'avis : `FEEDBACK[lang]`. */
-export const FEEDBACK: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const FEEDBACK: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };

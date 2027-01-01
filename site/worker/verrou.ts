@@ -43,7 +43,8 @@ export function langueDeFiche(pathname: string): LangueDeclaree | null {
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const LOCALE: Record<LangueDeclaree, string> = { fr: "fr-FR", en: "en-GB", nl: "nl-NL", de: "de-DE" };
+// `es` : en préparation (2027-01-01) — `FICHE` ne reconnaît pas /es/, la ligne n'est pas atteinte.
+const LOCALE: Record<LangueDeclaree, string> = { fr: "fr-FR", en: "en-GB", nl: "nl-NL", de: "de-DE", es: "es-ES" };
 
 /** « 1er janvier », « 1 January », « 1 januari », « 1. Januar ». */
 export function dateRemise(d: Date, lang: LangueDeclaree): string {

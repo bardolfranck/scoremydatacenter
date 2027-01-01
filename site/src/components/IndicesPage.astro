@@ -224,6 +224,48 @@ const T = copie({
     },
     ogTitle: (name: string) => `STANDORT-Index: ${name}`,
   },
+  es: {
+    pageTitle: "Índice SITE por país — ScoreMyDataCenter",
+    metaDescription: "El índice SITE por país: la media de las calificaciones de emplazamiento (red, agua, suelo, riesgos) agregada país a país — con su documentación, sus umbrales y su historial. No califica ni a los operadores ni la conducta de los proyectos.",
+    tagline: "Observatorio independiente",
+    lede: "La media equiponderada de las calificaciones de EMPLAZAMIENTO publicadas, país a país — el contexto que los proyectos sufren (red, agua, suelo, riesgos).",
+    tableTitle: "La clasificación (vista de tabla)",
+    th: { country: "País", index: "Índice", score: "Valor", n: "n emplazamientos", doc: "Documentación", cov: "Lo que hemos medido", cmp: "Comparador", denom: "En funcionamiento / anunciados", last: "Última evolución" },
+    cmp: {
+      ouvert: (v: number, n: number) => `hasta ${n} comparables · ${v} variables comunes`,
+      mince: (n: number) => `corpus demasiado escaso (${n} emplazamientos)`,
+      absent: "—",
+      note: "La columna «comparador» dice, país a país, hasta cuántos emplazamientos próximos mostramos y en cuántas variables comunes se apoya el acercamiento. Un país bajo el mínimo no tiene comparador en absoluto: es un hueco de recogida, no una ausencia de emplazamientos.",
+      lien: "Abrir el comparador",
+    },
+    comparability: {
+      title: "Estos países no se miden sobre la misma base",
+      body: "Nuestros indicadores dependen de las fuentes abiertas de cada país, y son muy desiguales. Francia dispone de un registro público de capacidad de la red eléctrica (Caparéseau): sus emplazamientos se califican, pues, por la saturación de la conexión. Alemania, Italia, España o Suiza no tienen equivalente — esa dimensión no se mide allí en absoluto. Lo mismo ocurre con el perfil de los municipios de acogida, documentado en Francia y casi en ningún otro lugar. Última incorporación, el 30 de septiembre de 2026: la posibilidad de conexión a una red de calefacción urbana, que Francia publica y de la que ningún otro país de nuestro corpus tiene el equivalente abierto. Es nuestra medición la que se amplía, no la calificación de los demás la que baja — pero Francia se convierte así en el único país cuyo pilar Energía se mide «completo».",
+      consequence: "Consecuencia: un país ricamente documentado se califica por lo que revela, incluidos sus puntos débiles, mientras que un país sin datos escapa a ello. Estos índices se leen, pues, como PERFILES, no como una clasificación — y la columna «lo que hemos medido» dice, pilar a pilar, sobre qué base se califica cada uno.",
+      why: "Por qué lo publicamos de todos modos: la cobertura es en sí misma una información. Un pilar «ausente» no dice que a un país le vaya bien, dice que no lo sabemos.",
+    },
+    covPillars: { energy: "Energía", water: "Agua", land_biodiversity: "Suelo", local_impact: "Impacto local" },
+    veilleRow: "en seguimiento — media no calculada",
+    veilleChoixRow: "en seguimiento — calificaciones no publicadas, por una decisión de publicación",
+    reserved: "· A reservada",
+    localite: "{n} emplazamientos situados solo a nivel de municipio",
+    asOf: "Índice a",
+    lastEvo: "última evolución:",
+    methodo: "metodología",
+    denoms: "Denominadores del corpus: {0} emplazamientos en funcionamiento · {1} emplazamientos anunciados entran en las medias — enunciado, nunca escondido.",
+    method: {
+      title: "El método del índice",
+      items: [
+        "Agregación: media equiponderada de los valores SITE continuos publicados (todos los emplazamientos calificados entran en la media, incluidos los anunciados — el valor de emplazamiento mide el territorio). El agregado ponderado por la potencia (MW) se publica al lado cuando un país comunica suficientes potencias.",
+        "Umbrales: A ≥ 80 · B ≥ 65 · C ≥ 50 · D ≥ 35 · E < 35 — el baremo de las fichas, sin cambios.",
+        "Reserva A-25: un índice ≥ 80 se muestra «B · A reservada» mientras ningún emplazamiento del país tenga una verificación de terceros en explotación.",
+        "Documentación: mediana de los valores de documentación SITE — sólida ≥ 0,75 · media ≥ 0,5 · escasa. Acompaña siempre la calificación, nunca filtra.",
+        "Mínimo: n ≥ 5 emplazamientos calificados. Por debajo, país «en seguimiento» — una media de 2 no es una media.",
+      ],
+      changelog: "Metodología versionada →",
+    },
+    ogTitle: (name: string) => `El índice de emplazamiento de ${name}`,
+  },
 }, lang);
 
 const dateFmt = (iso: string | null) => dateCourte(lang as LangueDeclaree, iso);

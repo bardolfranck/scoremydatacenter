@@ -325,6 +325,8 @@ def patch_context_maps() -> int:
                       "De ringen zijn afstandsbuffers, geen wettelijke bestemming.",
                 "de": "Luftlinienentfernungen ab der Referenzkoordinate. "
                       "Die Ringe sind Entfernungspuffer, keine planungsrechtliche Gebietsausweisung.",
+                "es": "Distancias en línea recta desde la coordenada de referencia. "
+                      "Los anillos son franjas de distancia, no una zonificación normativa.",
             },
         }
         write_json(f, d)
@@ -430,15 +432,15 @@ def patch_operator_source(sources: dict) -> None:
 # l'ajouter. Les clés sont les codes NAF, qui ne se traduisent pas.
 NAF_DEVELOPER_PUBLISH: dict[str, dict[str, str]] = {
     "41.10A": {"fr": "promotion immobilière", "en": "real-estate development",
-               "nl": "vastgoedontwikkeling", "de": "Immobilienentwicklung (Bauträger)"},
+               "nl": "vastgoedontwikkeling", "de": "Immobilienentwicklung (Bauträger)", "es": "promoción inmobiliaria"},
     "41.10B": {"fr": "promotion immobilière", "en": "real-estate development",
-               "nl": "vastgoedontwikkeling", "de": "Immobilienentwicklung (Bauträger)"},
+               "nl": "vastgoedontwikkeling", "de": "Immobilienentwicklung (Bauträger)", "es": "promoción inmobiliaria"},
     "41.10C": {"fr": "promotion immobilière", "en": "real-estate development",
-               "nl": "vastgoedontwikkeling", "de": "Immobilienentwicklung (Bauträger)"},
+               "nl": "vastgoedontwikkeling", "de": "Immobilienentwicklung (Bauträger)", "es": "promoción inmobiliaria"},
     "41.20A": {"fr": "construction de bâtiments", "en": "building construction",
-               "nl": "bouw van gebouwen", "de": "Bau von Gebäuden"},
+               "nl": "bouw van gebouwen", "de": "Bau von Gebäuden", "es": "construcción de edificios"},
     "41.20B": {"fr": "construction de bâtiments", "en": "building construction",
-               "nl": "bouw van gebouwen", "de": "Bau von Gebäuden"},
+               "nl": "bouw van gebouwen", "de": "Bau von Gebäuden", "es": "construcción de edificios"},
 }
 
 # Le repli quand l'acte administratif ne nomme pas l'activité : il dit ce qu'on SAIT — que
@@ -446,7 +448,7 @@ NAF_DEVELOPER_PUBLISH: dict[str, dict[str, str]] = {
 ACTIVITE_PAR_DEFAUT: dict[str, str] = {
     "fr": "pétitionnaire du dossier",
     "en": "applicant on the case file",
-    "nl": "aanvrager van het dossier", "de": "Antragsteller laut Unterlagen",
+    "nl": "aanvrager van het dossier", "de": "Antragsteller laut Unterlagen", "es": "solicitante del expediente",
 }
 
 

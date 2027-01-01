@@ -235,6 +235,10 @@
         "de": {
           "type": "string",
           "minLength": 1
+        },
+        "es": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },

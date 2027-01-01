@@ -874,3 +874,205 @@ export const RICH_DE: Record<string, RichBlock> = {
       `Und um Projekte miteinander zu vergleichen: unsere <a href='${cheminDePage("de", "carte")}'>Karte</a>, unsere <a href='${cheminDePage("de", "classement")}'>Rangliste</a> und die <a href='${cheminDePage("de", "accueil")}#method'>vollständige Methode</a> – genau darum geht es auf dieser Website.`,
   },
 };
+
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+export const RICH_ES: Record<string, RichBlock> = {
+  "why-local": {
+    intro:
+      "Un centro de datos no se limita a ocupar un terreno: se instala en las redes del municipio — el agua, la electricidad, las carreteras — y en su presupuesto. Cinco puntos concretos.",
+    points: [
+      {
+        icon: "energy",
+        lead: "La electricidad.",
+        body: "Los grandes proyectos recientes piden de 100 a 200 MW, el equivalente del consumo eléctrico de ciudades como Le Mans o Saint-Étienne<sup><a href='#src-why-local-1'>1</a></sup>. Esa potencia pasa por la red local: subestaciones, líneas, obras.",
+      },
+      {
+        icon: "water",
+        lead: "El agua.",
+        body: "Algunas técnicas de refrigeración consumen muy poca agua, otras mucha: los centros de datos de Amazon extrajeron alrededor de 9.500 millones de litros en el mundo en 2025, primera cifra anual publicada por la empresa<sup><a href='#src-why-local-2'>2</a></sup>. La ley se toma el asunto en serio: desde mayo de 2026, en Francia una licencia de obras puede denegarse por «tensiones estructurales sobre el recurso hídrico» (ley n.º 2026-403 de 26 de mayo de 2026, art. 35)<sup><a href='#src-why-local-3'>3</a></sup>.",
+      },
+      {
+        icon: "noise",
+        lead: "El ruido.",
+        body: `La refrigeración funciona día y noche, y los generadores de emergencia se prueban con regularidad. Los niveles admitidos los fijan las autorizaciones del emplazamiento — están escritos, luego se verifican. Lo que está regulado, además, no es una distancia, sino cuánto sube el ruido en casa del vecino: <a href='${cheminDePage("es", "nuisances")}'>cómo se mide el ruido de un proyecto, y a qué distancia se puede vivir tranquilo</a>.`,
+      },
+      {
+        icon: "land",
+        lead: "El suelo y el empleo.",
+        body: "Un megaproyecto puede ocupar decenas de hectáreas — unas 90 para el Campus IA de Fouju<sup><a href='#src-why-local-4'>4</a></sup>. Para una superficie comparable, una plataforma logística emplea típicamente de 300 a 400 personas, un centro de datos alrededor de 15 a 20<sup><a href='#src-why-local-5'>5</a></sup>.",
+      },
+      {
+        icon: "tax",
+        lead: "La fiscalidad.",
+        body: "El emplazamiento paga impuestos locales (en Francia, taxe foncière y cotisation foncière des entreprises, entre otros), repartidos entre municipio, mancomunidad y otras entidades — con exenciones posibles los primeros años<sup><a href='#src-why-local-6'>6</a></sup>. De ahí la pregunta: ¿qué ingresos, para quién, a partir de cuándo?",
+      },
+    ],
+    takeaway:
+      "Ninguno de estos impactos es bueno o malo en sí: todo depende del proyecto, del lugar y de lo que está escrito en el expediente. Es exactamente lo que los bloques siguientes enseñan a leer.",
+    sources: [
+      { label: "RTE, «Les data centers en chiffres clés», 2026", url: "https://www.rte-france.com/bases-electricite/consommation-electricite/essor-data-centers-france" },
+      { label: "Data Center Dynamics, 2026 (agua AWS)", url: "https://www.datacenterdynamics.com/en/news/amazon-data-centers-used-25bn-gallons-of-water-in-2025/" },
+      { label: "Gossement Avocats, ley n.º 2026-403, art. 35", url: "https://www.gossement-avocats.com/blog/centres-de-donnees-data-centers-ce-que-change-la-loi-de-simplification-de-la-vie-economique/" },
+      { label: "Consulta pública Campus IA (concertation publique)", url: "https://www.concertation-campus-ia.fr/fr/comprendre-le-projet" },
+      { label: "AFP / Connaissance des énergies, junio de 2026 (empleos)", url: "https://www.connaissancedesenergies.org/afp/data-centers-en-ile-de-france-des-installations-energivores-mais-avares-en-emplois-260601" },
+      { label: "service-public.fr (CFE, exenciones)", url: "https://entreprendre.service-public.fr/vosdroits/F23547" },
+    ],
+  },
+  "what-makes-good": {
+    intro:
+      "No existe el «buen operador» o el «mal operador» que se adivinaría por la reputación. Existen <strong>decisiones de proyecto</strong>, que se leen en el expediente — o cuya ausencia se nota. Aquí hay seis, y dónde verificarlas.",
+    points: [
+      {
+        lead: "Anunciar pronto.",
+        body: "El proyecto se presenta públicamente antes de la solicitud de licencia, no se descubre en un cartel. Dónde verificar: la fecha de la primera comunicación pública comparada con la fecha de presentación.",
+      },
+      {
+        lead: "Escribir los compromisos sobre el agua.",
+        body: "La técnica de refrigeración y el consumo anual figuran en el expediente de autorización, no solo en el folleto. Dónde verificar: el expediente consultable en la prefectura o en el ayuntamiento.",
+      },
+      {
+        lead: "Contractualizar el calor.",
+        body: "La diferencia se juega entre un estudio de principio y un contrato firmado con una red de calefacción urbana, una piscina, unos invernaderos. Dónde verificar: preguntar si existe un contrato, y con quién.",
+      },
+      {
+        lead: "Elegir el terreno que menos cuesta al territorio.",
+        body: "Baldío o terreno ya artificializado antes que tierras agrícolas o espacios naturales. Dónde verificar: la naturaleza del terreno, en el estudio de impacto ambiental.",
+      },
+      {
+        lead: "Comprometerse a publicar los datos en explotación.",
+        body: "Consumos de electricidad y de agua, eficiencia medida. Dónde verificar: lo que el expediente promete hacer público, y con qué ritmo.",
+      },
+      {
+        lead: "Negociar beneficios locales escritos.",
+        body: "Convenios, fondos, equipamientos: lo firmado compromete, lo evocado en reunión no.",
+      },
+    ],
+    inFrance:
+      "La ley francesa apoya dos de estas palancas: obliga a estudiar el aprovechamiento del calor producido (code de l'énergie, art. L.236-2, introducido por la ley de 30 de abril de 2025), y prevé una declaración de rendimiento para los centros de datos (code de l'énergie, art. L.236-1)<sup><a href='#src-what-makes-good-1'>1</a></sup>.",
+    takeaway:
+      "Un «buen» proyecto no es un proyecto sin impacto: es un proyecto cuyos impactos están escritos, cifrados y son verificables. Nuestra parrilla califica exactamente eso: lo que el proyecto elige, no solo lo que sufre.",
+    sources: [
+      { label: "Gossement Avocats, 2026 (code de l'énergie, art. L.236-1 y L.236-2; ley n.º 2025-391 de 30 de abril de 2025)", url: "https://www.gossement-avocats.com/blog/centres-de-donnees-data-centers-ce-que-change-la-loi-de-simplification-de-la-vie-economique/" },
+    ],
+  },
+  "your-rights": {
+    intro:
+      "Un centro de datos no obtiene una autorización, sino varias: una licencia de obras y, la mayoría de las veces, una autorización ambiental — el régimen ICPE (categoría francesa de instalaciones clasificadas para la protección del medio ambiente), que regula las instalaciones industriales<sup><a href='#src-your-rights-1'>1</a></sup>. Cada una tiene su calendario, y cada una abre derechos al público.",
+    points: [
+      {
+        lead: "Antes de la solicitud: la participación previa.",
+        body: "Una participación previa (concertation préalable), a veces con un garante nombrado por la CNDP (la comisión nacional francesa del debate público), puede celebrarse antes. Atención: desde un decreto de 3 de marzo de 2026, los centros de datos ya no forman parte de los proyectos de remisión obligatoria a la CNDP<sup><a href='#src-your-rights-2'>2</a></sup> — que haya participación depende, pues, del promotor o del Estado. Si la hay, es el momento en que el proyecto todavía puede cambiar más.",
+      },
+      {
+        lead: "Durante la instrucción: la información pública (enquête publique).",
+        body: "Para los proyectos sometidos a evaluación ambiental, dura como mínimo 30 días (code de l'environnement, art. L.123-9)<sup><a href='#src-your-rights-3'>3</a></sup>. Cualquiera — viva o no en el municipio — puede presentar alegaciones escritas, en el ayuntamiento o en línea. Se incorporan al expediente, y el comisario investigador (commissaire enquêteur) las examina en su informe, con las eventuales respuestas del responsable del proyecto (code de l'environnement, art. R. 123-19)<sup><a href='#src-your-rights-7'>7</a></sup>.",
+      },
+      {
+        lead: "Caso particular desde mayo de 2026.",
+        body: "Un centro de datos puede calificarse por decreto de «proyecto de interés nacional mayor»: la licencia la instruye entonces el prefecto, y no el alcalde. Incluso en ese caso, la licencia puede denegarse por «tensiones estructurales sobre el recurso hídrico» (ley n.º 2026-403 de 26 de mayo de 2026, art. 35)<sup><a href='#src-your-rights-1'>1</a></sup>.",
+      },
+      {
+        lead: "Después de la autorización: los recursos.",
+        body: "Los plazos son cortos, y no se recuperan: dos meses contra una licencia de obras desde el primer día de su exposición en el terreno, dos meses también para los terceros contra una autorización ambiental, desde la última formalidad cumplida — exposición en el ayuntamiento o publicación en el sitio de la prefectura (art. R. 181-50)<sup><a href='#src-your-rights-4'>4</a></sup>. Un recurso contencioso debe además notificarse al autor de la decisión y al beneficiario, en quince días, bajo pena de inadmisibilidad (art. R. 181-51).",
+      },
+      {
+        lead: "Una vez el emplazamiento en servicio: la reclamación.",
+        body: "Pasados los plazos, la autorización es definitiva — pero sus PRESCRIPCIONES no lo son. Cualquier persona molesta puede presentar una reclamación ante el prefecto, a partir de la puesta en servicio, para impugnar «la insuficiencia o la inadecuación de las prescripciones»: ruido de las enfriadoras, pruebas de grupos electrógenos, vertidos, extracciones de agua. El prefecto tiene dos meses para responder de forma motivada, su silencio vale denegación, y si juzga la reclamación fundada impone prescripciones complementarias (art. R. 181-52)<sup><a href='#src-your-rights-5'>5</a></sup>. Es la única palanca que queda cuando la molestia se descubre con el uso — y la más ignorada.",
+      },
+      {
+        lead: "La trampa del comprador.",
+        body: "Quien compra o alquila un bien cerca de una instalación clasificada DESPUÉS de la exposición de su autorización ya no puede impugnar esa autorización: la ley lo declara inadmisible (art. L. 514-6, III del code de l'environnement)<sup><a href='#src-your-rights-6'>6</a></sup>. Antes de firmar cerca de una zona de actividades, vale la pena preguntar en el ayuntamiento y en la prefectura qué autorizaciones están ya expuestas. La reclamación sobre las prescripciones, en cambio, sigue abierta.",
+      },
+    ],
+    takeaway:
+      "El calendario lo hace todo: la misma pregunta planteada en la participación puede cambiar el proyecto; planteada después de la autorización, ya no cambia nada. De ahí el interés de llegar pronto — con la <a href='#questions'>lista del bloque 3</a>.",
+    sources: [
+      { label: "Gossement Avocats, ley n.º 2026-403, 2026", url: "https://www.gossement-avocats.com/blog/centres-de-donnees-data-centers-ce-que-change-la-loi-de-simplification-de-la-vie-economique/" },
+      { label: "Actu-Environnement, decreto de 3 de marzo de 2026 (CNDP)", url: "https://www.actu-environnement.com/ae/news/cndp-projets-saisine-decret-data-centers-eolien-mer-raccordement-lignes-electrique-sous-marines-47625.php4" },
+      { label: "Code de l'environnement, art. L.123-9", url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033038541" },
+      { label: "Code de l'environnement, art. R. 181-50 — plazo de recurso de los terceros, dos meses (decreto n.º 2024-423 de 10 de mayo de 2024)", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
+      { label: "Code de l'environnement, art. R. 181-52 — reclamación ante el prefecto a partir de la puesta en servicio", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
+      { label: "Code de l'environnement, art. L. 514-6, III — inadmisibilidad de los terceros instalados después de la exposición", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000006176598" },
+      { label: "Code de l'environnement, art. R. 123-19 — informe del comisario investigador (commissaire enquêteur)", url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049913413" },
+    ],
+  },
+  "faq-block": {
+    qas: [
+      {
+        q: "¿Se construyen centros de datos cerca de mi casa?",
+        a: `Publicamos una calificación para cada emplazamiento y cada proyecto conocido, con sus fuentes. <a href='${cheminDePage("es", "carte")}'>Busque su municipio en el mapa</a> o <a href='${cheminDePage("es", "classement")}'>recorra la clasificación</a>: la ficha de un proyecto dice lo que se sabe de su potencia, su agua, su suelo y su vecindario — y lo que se ignora. Un proyecto ausente de nuestros datos no es un proyecto inexistente: aún no se ha hecho público, o todavía no lo hemos visto.`,
+      },
+      {
+        q: "¿Por qué la gente está en contra de los centros de datos?",
+        a: `Rara vez por principio. Lo que se repite en los expedientes y las movilizaciones tiene que ver con cuatro cosas concretas: la <b>electricidad</b> captada de una red ya tensionada, el <b>agua</b> de refrigeración en zonas donde falta, el <b>suelo</b> artificializado para un edificio que emplea poco, y el <b>ruido</b> continuo para los vecinos más cercanos. Se añade un sentimiento de asimetría: el recurso es local, el valor se va a otra parte. Es precisamente lo que la calificación mide, pilar a pilar — véase <a href='${cheminDePage("es", "nuisances")}'>las molestias</a> para lo que se vive desde la calle.`,
+      },
+      {
+        q: "¿Por qué los cargos electos aprueban estos proyectos?",
+        a: "Porque un centro de datos aporta fiscalidad local, obras, y a veces una red de calefacción urbana o fibra. El empleo, en cambio, es escaso una vez terminada la obra — es un edificio lleno de máquinas, no una fábrica. La verdadera pregunta no es, pues, «a favor o en contra», sino qué obtiene la comunidad a cambio, y qué escribe en la autorización: los compromisos que no están inscritos no son exigibles.",
+      },
+      {
+        q: "¿Qué pedir cuando un centro de datos quiere instalarse?",
+        a: "Tres cifras primero, por escrito: la <b>potencia</b> en megavatios, el <b>consumo de agua</b> previsto y su modo de refrigeración, la <b>distancia a las primeras viviendas</b>. Luego tres compromisos: la recuperación del calor, el calendario de presentación, y lo que se <b>publicará</b> una vez el emplazamiento en servicio. La <a href='#questions'>lista del bloque 3</a> cabe en una página, y <a href='#droits'>Derechos y calendario</a> dice en qué momento cada pregunta todavía puede pesar.",
+      },
+      {
+        q: "Acaba de aparecer un cartel de información pública cerca de mi casa.",
+        a: "Anote la fecha de fin: la información pública dura como mínimo 30 días (véase <a href='#droits'>Derechos y calendario</a>). Puede presentar una alegación escrita, en el ayuntamiento o en línea, aunque no viva en el municipio. Una alegación precisa y factual pesa más que una petición de principio: apóyese en la <a href='#questions'>lista del bloque 3</a>.",
+      },
+      {
+        q: "Soy cargo electo, una consultora acaba de llamarme por un proyecto.",
+        a: "Nada le obliga a reaccionar en caliente. Pida el expediente por escrito, con tres cifras: la potencia en megavatios, el consumo de agua previsto, el calendario de presentación. La <a href='#questions'>lista del bloque 3</a> cabe en una página — llévela a la reunión.",
+      },
+      {
+        q: "El proyecto ya está autorizado. ¿Es demasiado tarde?",
+        a: "Para atacar la autorización en sí, sí, pasados dos meses (véase <a href='#droits'>Derechos y calendario</a>). Pero la autorización definitiva no congela sus <b>prescripciones</b>: a partir de la puesta en servicio, cualquiera puede presentar una reclamación ante el prefecto para impugnar su insuficiencia — ruido, vertidos, extracciones de agua — y el prefecto debe responder de forma motivada en dos meses (art. R. 181-52). Quedan también la instancia de seguimiento y la publicación regular de los datos de explotación prometidos en el expediente.",
+      },
+      {
+        q: "¿A quién contactar, concretamente?",
+        a: "El ayuntamiento o la mancomunidad para el urbanismo; la prefectura para el expediente de autorización ambiental; el comisario investigador durante la información pública; y los colectivos ya activos cerca de su casa (véase <a href='#aller-plus-loin'>Para ir más lejos</a>).",
+      },
+      {
+        q: "¿Cómo saber lo que ya existe alrededor de mi casa?",
+        a: "Los mapas públicos censan los emplazamientos existentes y los proyectos — véase <a href='#aller-plus-loin'>Para ir más lejos</a>.",
+      },
+      {
+        q: "¿Dónde consultar los datos de un proyecto?",
+        a: "Cada ficha de centro de datos muestra la calificación, y cada indicador remite a su fuente pública con un enlace clicable (datos abiertos de RTE, INSEE, dictámenes de la autoridad ambiental, decisiones judiciales…): todo es reverificable. Cada fuente se publica con su enlace y su fecha; nuestra copia archivada queda interna. Los artículos de prensa se enlazan, nunca se copian. Ni la calificación ni su justificación son nunca de pago.",
+      },
+    ],
+  },
+  "read-more": {
+    intro: "Para profundizar en el tema, recursos abiertos y gratuitos — los mismos que usamos nosotros.",
+    linkGroups: [
+      {
+        title: "Mapas y censos",
+        links: [
+          { name: "DCWatch (Hubblo)", desc: "común digital de la huella de los centros de datos (PUE, WUE, CUE, superficie, agua), datos ODbL descargables — mapa: datacenters.hubblo.org", url: "https://dcwatch.hubblo.org" },
+          { name: "Le nuage était sous nos pieds", desc: "mapa participativo de los emplazamientos, proyectos y movilizaciones en Francia, mantenido por un colectivo marsellés", url: "https://lenuageetaitsousnospieds.org" },
+          { name: "Data Center Watch", desc: "seguimiento de la oposición a los proyectos en Estados Unidos", url: "https://www.datacenterwatch.org" },
+        ],
+      },
+      {
+        title: "Cifras de referencia",
+        links: [
+          { name: "RTE, «Les data centers en chiffres clés»", desc: "el panorama oficial francés — potencias, conexiones, proyecciones (actualizado en 2026)", url: "https://www.rte-france.com/bases-electricite/consommation-electricite/essor-data-centers-france" },
+          { name: "ADEME, «Prospective des consommations des data centers 2024-2060»", desc: "los escenarios franceses a largo plazo", url: "https://librairie.ademe.fr/energies/8910-prospective-d-evolution-des-consommations-des-data-centers-a-court-moyen-et-long-terme-de-2024-a-2060.html" },
+          { name: "AIE, «Energy and AI»", desc: "los centros de datos en el sistema eléctrico mundial (2025, en inglés)", url: "https://www.iea.org/reports/energy-and-ai" },
+        ],
+      },
+      {
+        title: "Entender sus derechos",
+        links: [
+          { name: "CNDP — debatpublic.fr", desc: "la participación del público, modo de empleo", url: "https://www.debatpublic.fr" },
+          { name: "Géorisques", desc: "encontrar las instalaciones clasificadas (ICPE) alrededor de su casa", url: "https://www.georisques.gouv.fr" },
+          { name: "Gossement Avocats (blog)", desc: "análisis jurídicos al día del derecho de los centros de datos", url: "https://www.gossement-avocats.com/blog/" },
+        ],
+      },
+    ],
+    closing:
+      `Y para comparar los proyectos entre sí: nuestro <a href='${cheminDePage("es", "carte")}'>mapa</a>, nuestra <a href='${cheminDePage("es", "classement")}'>clasificación</a> y el <a href='${cheminDePage("es", "accueil")}#method'>método completo</a> — ese es todo el objeto de este sitio.`,
+  },
+};

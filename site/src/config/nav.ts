@@ -211,3 +211,37 @@ export const DE_NAV: NavNode[] = [
     { href: `${cheminDePage("de", "accueil")}#contact`, label: "Kontakt" },
   ]},
 ];
+
+// Le menu ESPAGNOL — EN PRÉPARATION (2027-01-01). Les MOTS viennent de l'agent natif (livraison
+// `echange-es`, clé `nav` de l'accueil) ; la STRUCTURE est celle du menu allemand, entrée pour
+// entrée. Aucune page ne le sert tant que `es` est en préparation, et chaque entrée mène à la
+// page ANGLAISE de la même famille (`cheminDePage("es", …)` retombe sur `EDITION_DE_REPLI`) —
+// les slugs /es/ proposés par le rédacteur attendent le lot des routes.
+export const ES_NAV: NavNode[] = [
+  { label: "Explorar", children: [
+    { href: `${cheminDePage("es", "carte")}`, label: "Mapa" },
+    { href: `${cheminDePage("es", "classement")}`, label: "Clasificación" },
+    { href: `${cheminDePage("es", "portrait-explainer")}`, label: "Retrato del emplazamiento" },
+    { href: `${cheminDePage("es", "indices")}`, label: "Índices por país" },
+  ]},
+  { label: "Entender", children: [
+    { href: `${cheminDePage("es", "acceptabilite")}`, label: "La aceptación social" },
+    { href: `${cheminDePage("es", "notation")}`, label: "La calificación" },
+    { href: `${cheminDePage("es", "nuisances")}`, label: "Las molestias" },
+    { href: `${cheminDePage("es", "comprendre")}`, label: "Entender los centros de datos" },
+    { href: `${cheminDePage("es", "normes")}`, label: "Las normas · dónde nos situamos" },
+    { href: `${cheminDePage("es", "methodologie")}`, label: "Metodología" },
+    { href: `${cheminDePage("es", "sources")}`, label: "Fuentes y licencias" },
+    { href: `${cheminDePage("es", "glossaire")}`, label: "Glosario" },
+    { href: `${cheminDePage("es", "accueil")}#faq`, label: "FAQ" },
+  ]},
+  { href: `${cheminDePage("es", "comparer")}?v=2`, label: "Comparar" },
+  { label: "Informes", children: [
+    { href: `${cheminDePage("es", "bibliotheque")}`, label: "Todos los informes" },
+  ]},
+  { label: "El observatorio", children: [
+    { href: `${cheminDePage("es", "qui-sommes-nous")}`, label: "Quiénes somos" },
+    { href: `${cheminDePage("es", "accueil")}#open`, label: "Modelo abierto" },
+    { href: `${cheminDePage("es", "accueil")}#contact`, label: "Contacto" },
+  ]},
+];

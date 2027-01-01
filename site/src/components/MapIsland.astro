@@ -41,12 +41,16 @@ interface Props {
 import { EUROPE_ISO } from "../config/stats";
 import { FICHE } from "../content/fiche";
 import { LANGUES_DECLAREES, MOTIF_DATE } from "../content/langues";
+import { editionOuverte } from "../config/previz";
 const { variant, labels } = Astro.props;
 // 🔴 La ligne de source des fenêtres de la couche veille (« consulté le … · archivé ») était
 // écrite en FRANÇAIS dans le script client, sur toutes les éditions (vu le 2026-12-03). Ses
 // mots sont ceux de la fiche (`FICHE[lang].accessed/archived`) et sa date suit le motif de la
 // langue ; le script choisit la ligne par `<html lang>`, que Base pose sur chaque page.
-const MOTS_SOURCE = Object.fromEntries(LANGUES_DECLAREES.map((lg) => [lg, {
+// Les éditions OUVERTES seulement (2027-01-01, l'espagnol en préparation) : la table est écrite
+// dans chaque page servie, et une langue que personne ne lit n'a rien à y faire — en
+// préversion (`PREVIZ`), elle y entre avec ses pages.
+const MOTS_SOURCE = Object.fromEntries(LANGUES_DECLAREES.filter(editionOuverte).map((lg) => [lg, {
   accessed: FICHE[lg].accessed, archived: FICHE[lg].archived, motif: MOTIF_DATE[lg],
 }]));
 ---

@@ -20,7 +20,7 @@
 import plotlyUrl from "plotly.js-basic-dist-min/plotly-basic.min.js?url";
 import outlines from "../data/outlines.json";
 import { operateurIdentifie } from "../config/operator";
-import { LOCALE, TIRET, copie, deuxPoints, pluriel, type LangueDeclaree } from "../content/langues";
+import { LANGUES_EN_PREPARATION, LOCALE, TIRET, copie, deuxPoints, pluriel, type LangueDeclaree } from "../content/langues";
 import { reglesDeLien } from "../config/routes";
 import { COUNTRY_NAMES } from "../config/stats";
 
@@ -38,10 +38,22 @@ const { lang, index, pays: paysBrut } = Astro.props as {
 // était répondue par quatre listes divergentes, et c'est ça qui avait cassé). Le script de
 // cette page est `define:vars`, donc inline et sans import possible — on normalise ici, au
 // build, plutôt que de recopier une cinquième liste dans le script.
+//
+// 🔴 LES COLONNES D'UNE ÉDITION FERMÉE NE PARTENT PAS DANS LA PAGE (2027-01-01, l'espagnol en
+// préparation). Le producteur écrit `statut_<langue>` pour chaque langue DÉCLARÉE ; la page,
+// elle, inline tout le corpus comparé : `statut_es` ajoutait 90 ko à chaque page servie en
+// français, anglais, néerlandais et allemand, pour une édition que personne ne lit encore.
+// La page de la langue elle-même (préversion, `PREVIZ`) garde sa colonne.
+const colonneFermee = (k: string) => {
+  const m = /^statut_(\w+)$/.exec(k);
+  return !!m && m[1] !== lang && (LANGUES_EN_PREPARATION as readonly string[]).includes(m[1]);
+};
 const pays = Object.fromEntries(Object.entries(paysBrut).map(([cc, d]: [string, any]) => [cc, {
   ...d,
-  sites: (d.sites ?? []).map((s: any) =>
-    operateurIdentifie(s.operateur) ? s : { ...s, operateur: null }),
+  sites: (d.sites ?? []).map((s0: any) => {
+    const s = Object.fromEntries(Object.entries(s0).filter(([k]) => !colonneFermee(k)));
+    return operateurIdentifie(s.operateur) ? s : { ...s, operateur: null };
+  }),
 }]));
 
 // 🔴 TROIS COLONNES, PLUS UN TERNAIRE. Cette table était `lang === "fr" ? {…} : {…}` :
@@ -242,6 +254,53 @@ const t = copie({
   thStatut: "Status",
   thPuissance: "Leistung",
   thNote: "Bewertung",
+  },
+  es: {
+  titre: "¿A qué proyectos se parece este?",
+  lede: "Elija un emplazamiento o un proyecto. Solo comparamos a TAMAÑO y OFICIO comparables — mismo orden de magnitud de potencia, mismo tipo de operador — y luego, dentro de ese grupo, buscamos los emplazamientos cuyo territorio más se parece al suyo.",
+  pays: "País", recherche: "Municipio, nombre del emplazamiento u operador",
+  placeholder: "Ej. Marsella, Equinix, Slough…",
+  vues: ["Mapa geográfico", "Vista de semejanza", "Tabla"],
+  devenus: "En qué se han convertido estos", projets: "emplazamientos",
+  comparables: "Los comparables", ordre: "orden no significativo",
+  aucun: "No hay comparables para este emplazamiento.",
+  aucunDetail: "O bien nos faltan su potencia o su tipo de operador — y entonces nos negamos a acercarlo a otro emplazamiento solo por la geografía —, o bien ningún emplazamiento de su tamaño y de su oficio lo cuenta entre sus propios vecinos. Preferimos no mostrar nada antes que un acercamiento que no sabríamos defender.",
+  identique: "Idéntico a", surLes: "en las", varObs: "variables observadas en los dos",
+  rapproche: "Lo acerca a", separe: "Los separa",
+  varPartagees: "variables compartidas", ouvrirFiche: "Cada nombre abre su ficha en una pestaña nueva.",
+  piliers: { energy: "Energía", water: "Agua", land_biodiversity: "Suelo", local_impact: "Local", transparency_governance: "Transpar." },
+  pilierNational: "calificación nacional — la misma para todos los emplazamientos calificados en este país",
+  pilierMince: "demasiado pocos emplazamientos calificados en este país para establecer si esta calificación lo distingue",
+  pilierAbsent: "sin calificación para este pilar",
+  pilierLegende: "Las columnas de pilar llevan la letra de cada subcalificación. Una letra en gris no distingue a este emplazamiento: vale para todo el país.",
+  exploitant: "Operador", operateurInconnu: "no identificado",
+  noteProbable: "Calificación probable — el expediente está incompleto, la calificación puede moverse todavía dentro de la ventana {f}.",
+  noteLocalite: "Horquilla {f} — posición conocida solo a nivel de municipio; clasificada por la letra baja.",
+  chargement: "Cargando la vista…",
+  ecartPuissance: "de diferencia de potencia dentro del mismo orden de magnitud.",
+  rien: "Ningún emplazamiento corresponde.",
+  mince: "Países cuyo corpus no permite todavía una comparación",
+  sitesDoc: { un: "{n} emplazamiento comparable", autres: "{n} emplazamientos comparables" },
+  sansComparaison: "Países documentados de los que ningún emplazamiento es todavía comparable",
+  portee: "Este recuento describe esos emplazamientos. No dice nada de lo que le ocurrirá a",
+  axes: "Los ejes no son interpretables; solo lo es la estructura local.",
+  molette: "Rueda para hacer zoom · clic para abrir la ficha",
+  fond: "emplazamientos del país", votre: "Cruz: el emplazamiento de partida", couleur: "Color: calificación A–E",
+  familles: "familias", horsFamille: "emplazamientos fuera de familia",
+  avertissement: "La selección opera sobre las variables documentadas de cada emplazamiento: cuanto más amplia es la documentación, más fina es la selección.",
+  ici: "Aquí, los acercamientos se apoyan en",
+  variablesCommunes: "variables comunes",
+  methode: "Cómo se hace esta lista.",
+  methodeTxt: " Primero el grupo: mismo orden de magnitud de potencia y mismo tipo de operador — colocation, telecomunicaciones, banca, hyperscaler. Luego, solo dentro de ese grupo, la distancia sobre las variables de la calificación, normalizadas, con los valores que faltan estimados a partir de los emplazamientos más próximos. Un emplazamiento solo se retiene si el emplazamiento de partida figura también entre sus más próximos DENTRO DE SU GRUPO: la semejanza vale en los dos sentidos, y la lista se detiene donde se detiene en lugar de completarse para sostener una cifra redonda.",
+  limite: "Lo que esta lista no dice.",
+  limiteTxt: " El grupo de potencia es ancho — pequeño, mediano, grande — porque las potencias de que disponemos son anunciadas o estimadas, nunca medidas: una banda absorbe esa imprecisión, una cifra la enmascararía. Y un emplazamiento cuya potencia u operador ignoramos no tiene comparables en absoluto: es una elección, no un olvido.",
+  opInconnu: "operador no documentado",
+  noteCourte: "calificación",
+  thSite: "Emplazamiento",
+  thCommune: "Municipio",
+  thStatut: "Estado",
+  thPuissance: "Potencia",
+  thNote: "Calificación",
   },
 }, lang);
 

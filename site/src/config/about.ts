@@ -247,3 +247,63 @@ export const DE_ABOUT = {
     "Eine auf Dauer angelegte Beobachtungsstelle",
   ],
 };
+
+// « Qui sommes-nous » en ESPAGNOL — EN PRÉPARATION (2027-01-01), agent natif (livraison
+// `echange-es`, accueil). Structure de DE_ABOUT ; `methodePath` passe par `cheminDePage("es", …)`
+// et mène à la page anglaise tant que les routes /es/ n'existent pas.
+export const ES_ABOUT = {
+  methodePath: `${cheminDePage("es", "methodologie")}`,
+  aboutTitle: "Quiénes somos",
+  aboutPhotoAlt: "Franck Bardol, fundador de ScoreMyDataCenter",
+  aboutPhotoCaption: "Franck Bardol, fundador de ScoreMyDataCenter",
+  aboutLinkedinUrl: "https://www.linkedin.com/in/franckbardol/",
+  ia: {
+    heading: "La IA al servicio del método, no en lugar del humano.",
+    sub: "Porque <strong class=\"hero-red\">calcular un nutri-score para todos los centros de datos de Europa no se improvisa</strong>. Una arquitectura de agentes especializados para tratar decenas de miles de fuentes y calificar cada centro de datos con rigor — bajo control humano.",
+    steps: [
+      { icon: "collect", title: "Recoger", body: "Los agentes localizan las fuentes públicas útiles: expedientes reglamentarios, datos institucionales, documentos de operadores, mapas, decisiones locales y artículos de prensa." },
+      { icon: "structure", title: "Estructurar", body: "Transforman esas fuentes heterogéneas en datos comparables: potencia, agua, suelo, red, participación pública, transparencia, estado del proyecto." },
+      { icon: "verify", title: "Verificar", body: "Cruzan la información, señalan las contradicciones, identifican los datos que faltan y conservan la fuente de cada hecho." },
+      { icon: "compute", title: "Calcular", body: "Aplican el mismo método a cada proyecto, recalculan las calificaciones y comprueban que los umbrales, las reglas y las salvaguardas se respetan." },
+      { icon: "watch", title: "Vigilar", body: "Detectan los cambios: nueva autorización, recurso, modificación del proyecto, publicación de una cifra, evolución de la red o del contexto local." },
+      { icon: "publish", title: "Preparar la publicación", body: "Producen una primera síntesis factual y señalan las formulaciones frágiles. La validación final, los arbitrajes y la publicación quedan bajo mi responsabilidad." },
+    ],
+    humanTitle: "Responsabilidad humana",
+    humanBody: "Yo defino la estrategia, los métodos y sus ponderaciones, y las reglas de publicación. Arbitro los casos complejos, zanjo los desacuerdos, orquesto los agentes de IA especializados y asumo cada calificación publicada. Los agentes proponen, el humano decide.",
+    closing: "<strong>La IA permite trabajar a la escala del corpus. El método, los arbitrajes y la responsabilidad siguen siendo humanos.</strong>",
+    closingCta: "Entender nuestro método",
+  },
+  teamCta: "¿Quiere formar parte? Contribuya en GitHub ↗",
+  teamCtaUrl: "https://github.com/bardolfranck/scoremydatacenter",
+  aboutHeadline: "Un observatorio independiente.",
+  aboutWhy: "Medimos el impacto de cada centro de datos, emplazamiento a emplazamiento, para que cada cual conozca los riesgos reales antes de decidir.",
+  founderLine: "ScoreMyDataCenter es la obra de <strong>Franck Bardol</strong>. En la intersección de la infraestructura de IA, la ética y la decisión pública.",
+  founderHeading: "El fundador",
+  aboutPledges: [
+    { icon: "verify", text: "<strong>Independiente</strong>: ninguna financiación de operadores, ningún conflicto de intereses." },
+    { icon: "publish", text: "<strong>Público</strong>: método, fuentes y calificaciones accesibles para todos." },
+    { icon: "human", text: "<strong>Abierto</strong>: correcciones y respuestas posibles para cada proyecto calificado." },
+  ],
+  founderFacts: [
+    { icon: "gradcap", text: "Profesor asociado (Universidad de Ginebra, entre otras) · experto independiente en IA ante la <strong>Comisión Europea</strong>" },
+    { icon: "users", text: "Distinguido entre los <a href=\"https://www.usinenouvelle.com/article/portraits-les-mediateurs-de-l-ia.N650229\" target=\"_blank\" rel=\"noopener\">100 expertos franceses de la IA</a> · participación en la redacción del <strong>informe Villani</strong> sobre la estrategia de IA de Francia" },
+    { icon: "chartup", text: "Primera carrera en banca de inversión, responsable de la investigación cuantitativa: <strong>construir calificaciones rigurosas y defendibles es su oficio de origen</strong>" },
+    { icon: "book", text: "Autor de <a href=\"https://www.lgdj.fr/concevoir-une-ia-responsable-9782297287678.html\" target=\"_blank\" rel=\"noopener\">«Concevoir une IA responsable — Pourquoi ce n'est jamais “juste un outil” ? Manuel d'éthique de terrain»</a> (LGDJ), <a href=\"https://www.amazon.fr/High-performance-Algorithmic-Trading-Machine-Learning/dp/9365893895\" target=\"_blank\" rel=\"noopener\">«High-Performance Algorithmic Trading using AI»</a> y <a href=\"https://www.amazon.fr/Baby-Sitters-lIA-syndrome-Reprenez-attention-ebook/dp/B0GX34RW3P\" target=\"_blank\" rel=\"noopener\">«Les Baby-Sitters de l'IA»</a>" },
+    { icon: "bank", text: "Fundador del <a href=\"https://www.meetup.com/paris-machine-learning-applications-group/\" target=\"_blank\" rel=\"noopener\">Paris Machine Learning</a> (8.500 expertos en IA) · más de 50.000 profesionales formados en LinkedIn Learning" },
+  ],
+  founderProfile: { url: "https://bardol.org", label: "Perfil completo" },
+  expertiseKicker: "Una pericia al servicio del debate público",
+  expertise: [
+    { icon: "users", title: "10+ años", body: "en IA, datos y modelización cuantitativa" },
+    { icon: "bank", title: "Empresas e instituciones", body: "Proyectos de IA para el Banque de France, Thales, Airbus, General Electric, Bouygues Colas, SNCF, Saint-Gobain, STMicroelectronics, el proyecto de fusión nuclear ITER/CEA, Vinci, GlaxoSmithKline, el Centre National d'Études Spatiales, pymes…" },
+    { icon: "book", title: "Formación y transmisión", body: "cursos, conferencias, keynotes, MOOC en LinkedIn Learning (50.000+ profesionales formados en IA)" },
+    { icon: "certificate", title: "Ética y responsabilidad", body: "Máster en IA y machine learning (Université Paris 6 – CNAM), Management (Universidad de Ginebra), Modelización estadística (Université Paris Nanterre) y Certificado en Ética Filosófica (Universidad de Ginebra)" },
+  ],
+  strengthsTitle: "Lo que hace la fuerza de ScoreMyDataCenter",
+  strengths: [
+    "Un corpus exhaustivo y actualizado en continuo",
+    "Un método único, público y versionado",
+    "Calificaciones explicadas, con fuentes y contestables",
+    "Un observatorio construido para durar",
+  ],
+};

@@ -25,7 +25,8 @@
           "fr": "documentation solide",
           "en": "well documented",
           "nl": "ruim gedocumenteerd",
-          "de": "solide Dokumentation"
+          "de": "solide Dokumentation",
+          "es": "documentación sólida"
         }
       }
     },
@@ -41,7 +42,8 @@
           "fr": "documentation solide",
           "en": "well documented",
           "nl": "ruim gedocumenteerd",
-          "de": "solide Dokumentation"
+          "de": "solide Dokumentation",
+          "es": "documentación sólida"
         }
       }
     }
@@ -68,7 +70,8 @@
           "fr": "documentation solide",
           "en": "well documented",
           "nl": "ruim gedocumenteerd",
-          "de": "solide Dokumentation"
+          "de": "solide Dokumentation",
+          "es": "documentación sólida"
         }
       }
     },
@@ -84,7 +87,8 @@
           "fr": "documentation solide",
           "en": "well documented",
           "nl": "ruim gedocumenteerd",
-          "de": "solide Dokumentation"
+          "de": "solide Dokumentation",
+          "es": "documentación sólida"
         }
       }
     },
@@ -100,7 +104,8 @@
           "fr": "documentation solide",
           "en": "well documented",
           "nl": "ruim gedocumenteerd",
-          "de": "solide Dokumentation"
+          "de": "solide Dokumentation",
+          "es": "documentación sólida"
         }
       }
     },
@@ -116,7 +121,8 @@
           "fr": "documentation solide",
           "en": "well documented",
           "nl": "ruim gedocumenteerd",
-          "de": "solide Dokumentation"
+          "de": "solide Dokumentation",
+          "es": "documentación sólida"
         }
       }
     },
@@ -132,7 +138,8 @@
           "fr": "documentation solide",
           "en": "well documented",
           "nl": "ruim gedocumenteerd",
-          "de": "solide Dokumentation"
+          "de": "solide Dokumentation",
+          "es": "documentación sólida"
         }
       }
     }
@@ -141,7 +148,8 @@
     "fr": "Noté B sur le site, mais C sur « Impact local ».",
     "en": "Rated B on site, but C on “Local impact”.",
     "nl": "Beoordeeld met B op de site, maar C op ‘Lokale impact’.",
-    "de": "Bewertung B für den Standort, aber C bei „Lokale Auswirkungen“."
+    "de": "Bewertung B für den Standort, aber C bei „Lokale Auswirkungen“.",
+    "es": "Calificación B para el emplazamiento, pero C en «Impacto local»."
   },
   "publication_status": "published",
   "provisional_band": {
@@ -162,7 +170,8 @@
       "fr": "note provisoire (plage) — se resserre à la livraison",
       "en": "provisional grade (range) — narrows at delivery",
       "nl": "voorlopig cijfer (bandbreedte) — versmalt bij levering van de gegevens",
-      "de": "vorläufige Bewertung (Spanne) – wird mit der Lieferung der Daten enger"
+      "de": "vorläufige Bewertung (Spanne) – wird mit der Lieferung der Daten enger",
+      "es": "calificación provisional (horquilla) — se estrecha con la entrega de los datos"
     }
   },
   "pillar_bands": {
@@ -185,7 +194,8 @@
         "fr": "sous-note probable — la plage se resserre à la collecte",
         "en": "probable sub-grade — the range narrows as data lands",
         "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen",
-        "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger"
+        "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger",
+        "es": "calificación parcial probable — la horquilla se estrecha con la recogida de datos"
       }
     },
     "water": {
@@ -207,7 +217,8 @@
         "fr": "sous-note probable — la plage se resserre à la collecte",
         "en": "probable sub-grade — the range narrows as data lands",
         "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen",
-        "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger"
+        "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger",
+        "es": "calificación parcial probable — la horquilla se estrecha con la recogida de datos"
       }
     },
     "land_biodiversity": {
@@ -229,7 +240,8 @@
         "fr": "sous-note probable — la plage se resserre à la collecte",
         "en": "probable sub-grade — the range narrows as data lands",
         "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen",
-        "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger"
+        "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger",
+        "es": "calificación parcial probable — la horquilla se estrecha con la recogida de datos"
       }
     },
     "local_impact": {
@@ -253,7 +265,8 @@
         "fr": "sous-note probable — la plage se resserre à la collecte",
         "en": "probable sub-grade — the range narrows as data lands",
         "nl": "waarschijnlijk subcijfer — de bandbreedte versmalt naarmate de data binnenkomen",
-        "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger"
+        "de": "voraussichtliche Teilbewertung – die Spanne wird mit der Datenerhebung enger",
+        "es": "calificación parcial probable — la horquilla se estrecha con la recogida de datos"
       }
     }
   },
@@ -273,7 +286,8 @@
         "fr": "Intensité carbone du réseau local",
         "en": "Local grid carbon intensity",
         "nl": "Koolstofintensiteit van het lokale net",
-        "de": "CO₂-Intensität des lokalen Netzes"
+        "de": "CO₂-Intensität des lokalen Netzes",
+        "es": "Intensidad de carbono de la red local"
       },
       "pillar": "energy",
       "block": "base",
@@ -295,7 +309,8 @@
         "fr": "Capacité / proximité de raccordement",
         "en": "Grid connection capacity / proximity",
         "nl": "Aansluitcapaciteit / -nabijheid",
-        "de": "Kapazität / Nähe des Netzanschlusses"
+        "de": "Kapazität / Nähe des Netzanschlusses",
+        "es": "Capacidad / proximidad de conexión"
       },
       "pillar": "energy",
       "block": "base",
@@ -316,7 +331,8 @@
         "fr": "Congestion / file d'attente réseau",
         "en": "Grid congestion / connection queue",
         "nl": "Netcongestie / wachtrij",
-        "de": "Netzengpässe / Warteschlange für den Netzanschluss"
+        "de": "Netzengpässe / Warteschlange für den Netzanschluss",
+        "es": "Congestión / cola de conexión a la red"
       },
       "pillar": "energy",
       "block": "base",
@@ -337,7 +353,8 @@
         "fr": "PUE (efficacité énergétique annoncée)",
         "en": "PUE (announced energy efficiency)",
         "nl": "PUE (aangekondigde energie-efficiëntie)",
-        "de": "PUE (angekündigte Energieeffizienz)"
+        "de": "PUE (angekündigte Energieeffizienz)",
+        "es": "PUE (eficiencia energética anunciada)"
       },
       "pillar": "energy",
       "block": "project",
@@ -358,7 +375,8 @@
         "fr": "Raccordabilité à un réseau de chaleur",
         "en": "Heat-network connectability",
         "nl": "Aansluitbaarheid op een warmtenet",
-        "de": "Anschließbarkeit an ein Wärmenetz"
+        "de": "Anschließbarkeit an ein Wärmenetz",
+        "es": "Posibilidad de conexión a una red de calefacción urbana"
       },
       "pillar": "energy",
       "block": "base",
@@ -379,7 +397,8 @@
         "fr": "Récupération de la chaleur fatale — engagement",
         "en": "Waste-heat recovery — commitment",
         "nl": "Terugwinning van restwarmte — toezegging",
-        "de": "Rückgewinnung der Abwärme – Zusage"
+        "de": "Rückgewinnung der Abwärme – Zusage",
+        "es": "Recuperación del calor residual — compromiso"
       },
       "pillar": "energy",
       "block": "project",
@@ -400,7 +419,8 @@
         "fr": "Stress hydrique de la zone",
         "en": "Local water stress",
         "nl": "Waterstress van de zone",
-        "de": "Wasserstress im Gebiet"
+        "de": "Wasserstress im Gebiet",
+        "es": "Estrés hídrico de la zona"
       },
       "pillar": "water",
       "block": "base",
@@ -421,7 +441,8 @@
         "fr": "État de la masse d'eau",
         "en": "Water body status",
         "nl": "Toestand van het waterlichaam",
-        "de": "Zustand des Wasserkörpers"
+        "de": "Zustand des Wasserkörpers",
+        "es": "Estado de la masa de agua"
       },
       "pillar": "water",
       "block": "base",
@@ -442,7 +463,8 @@
         "fr": "Pression de prélèvement du bassin",
         "en": "Basin withdrawal pressure",
         "nl": "Onttrekkingsdruk op het stroomgebied",
-        "de": "Entnahmedruck im Einzugsgebiet"
+        "de": "Entnahmedruck im Einzugsgebiet",
+        "es": "Presión de extracción en la cuenca"
       },
       "pillar": "water",
       "block": "base",
@@ -463,7 +485,8 @@
         "fr": "Refroidissement + volume d'eau annoncé",
         "en": "Cooling technology + announced water volume",
         "nl": "Koeling + aangekondigd watervolume",
-        "de": "Kühlung + angekündigte Wassermenge"
+        "de": "Kühlung + angekündigte Wassermenge",
+        "es": "Refrigeración + volumen de agua anunciado"
       },
       "pillar": "water",
       "block": "project",
@@ -484,7 +507,8 @@
         "fr": "Recouvrement / distance zones protégées",
         "en": "Overlap / distance to protected areas",
         "nl": "Overlap / afstand beschermde gebieden",
-        "de": "Überschneidung mit / Entfernung zu Schutzgebieten"
+        "de": "Überschneidung mit / Entfernung zu Schutzgebieten",
+        "es": "Solapamiento / distancia a zonas protegidas"
       },
       "pillar": "land_biodiversity",
       "block": "base",
@@ -505,7 +529,8 @@
         "fr": "Statut du sol (artificialisé / ENAF / agricole)",
         "en": "Soil status (artificialized / natural / agricultural)",
         "nl": "Status van de grond (verhard / natuur / landbouw)",
-        "de": "Bodenstatus (baulich genutzt / natürlich, ENAF / landwirtschaftlich)"
+        "de": "Bodenstatus (baulich genutzt / natürlich, ENAF / landwirtschaftlich)",
+        "es": "Estatus del suelo (artificializado / natural, ENAF / agrícola)"
       },
       "pillar": "land_biodiversity",
       "block": "base",
@@ -526,7 +551,8 @@
         "fr": "Continuités écologiques",
         "en": "Ecological corridors",
         "nl": "Ecologische verbindingen",
-        "de": "Ökologische Verbundachsen"
+        "de": "Ökologische Verbundachsen",
+        "es": "Corredores ecológicos"
       },
       "pillar": "land_biodiversity",
       "block": "base",
@@ -547,7 +573,8 @@
         "fr": "Surface au sol du site",
         "en": "Site ground footprint",
         "nl": "Grondoppervlak van de site",
-        "de": "Flächeninanspruchnahme des Standorts"
+        "de": "Flächeninanspruchnahme des Standorts",
+        "es": "Superficie ocupada por el emplazamiento"
       },
       "pillar": "land_biodiversity",
       "block": "project",
@@ -568,7 +595,8 @@
         "fr": "Mesures ERC (éviter-réduire-compenser)",
         "en": "Avoid-reduce-offset (ERC) measures",
         "nl": "ERC-maatregelen (vermijden-verminderen-compenseren)",
-        "de": "ERC-Maßnahmen (Vermeidung, Verminderung, Ausgleich)"
+        "de": "ERC-Maßnahmen (Vermeidung, Verminderung, Ausgleich)",
+        "es": "Medidas ERC (evitar-reducir-compensar)"
       },
       "pillar": "land_biodiversity",
       "block": "project",
@@ -589,7 +617,8 @@
         "fr": "Désignation à l'urbanisation dans un plan supra-communal",
         "en": "Designated for urbanisation in a supra-municipal plan",
         "nl": "Aangewezen voor verstedelijking in een bovengemeentelijk plan",
-        "de": "Ausweisung als Siedlungsbereich in einem überörtlichen Plan"
+        "de": "Ausweisung als Siedlungsbereich in einem überörtlichen Plan",
+        "es": "Designación para la urbanización en un plan supramunicipal"
       },
       "pillar": "land_biodiversity",
       "block": "project",
@@ -614,7 +643,8 @@
         "fr": "Procédure de mise en compatibilité du document d'urbanisme en cours",
         "en": "Planning-document compatibility procedure under way",
         "nl": "Procedure tot aanpassing van het ruimtelijke plan loopt",
-        "de": "Laufendes Verfahren zur Anpassung des Bauleitplans"
+        "de": "Laufendes Verfahren zur Anpassung des Bauleitplans",
+        "es": "Procedimiento de adaptación del planeamiento urbanístico en curso"
       },
       "pillar": "land_biodiversity",
       "block": "project",
@@ -635,7 +665,8 @@
         "fr": "Profil socio-économique de la commune",
         "en": "Municipality socio-economic profile",
         "nl": "Sociaal-economisch profiel van de gemeente",
-        "de": "Sozioökonomisches Profil der Gemeinde"
+        "de": "Sozioökonomisches Profil der Gemeinde",
+        "es": "Perfil socioeconómico del municipio"
       },
       "pillar": "local_impact",
       "block": "base",
@@ -656,7 +687,8 @@
         "fr": "Capacité d'absorption (taille du projet vs bassin de population)",
         "en": "Absorption capacity (project size vs surrounding population)",
         "nl": "Absorptievermogen (project versus omliggende bevolking)",
-        "de": "Aufnahmefähigkeit (Projektgröße im Verhältnis zur Bevölkerung im Einzugsbereich)"
+        "de": "Aufnahmefähigkeit (Projektgröße im Verhältnis zur Bevölkerung im Einzugsbereich)",
+        "es": "Capacidad de absorción (tamaño del proyecto frente a la población del entorno)"
       },
       "pillar": "local_impact",
       "block": "base",
@@ -677,7 +709,8 @@
         "fr": "Aléa technologique / Seveso environnant",
         "en": "Technological hazard / nearby Seveso sites",
         "nl": "Technologisch risico / Seveso in de omgeving",
-        "de": "Technologische Gefahr / Seveso-Betriebe in der Umgebung"
+        "de": "Technologische Gefahr / Seveso-Betriebe in der Umgebung",
+        "es": "Riesgo tecnológico / Seveso en el entorno"
       },
       "pillar": "local_impact",
       "block": "base",
@@ -698,7 +731,8 @@
         "fr": "Emplois annoncés",
         "en": "Announced jobs",
         "nl": "Aangekondigde banen",
-        "de": "Angekündigte Arbeitsplätze"
+        "de": "Angekündigte Arbeitsplätze",
+        "es": "Empleos anunciados"
       },
       "pillar": "local_impact",
       "block": "project",
@@ -719,7 +753,8 @@
         "fr": "Retombées fiscales annoncées",
         "en": "Announced tax revenue",
         "nl": "Aangekondigde belastingopbrengsten",
-        "de": "Angekündigte Steuereinnahmen"
+        "de": "Angekündigte Steuereinnahmen",
+        "es": "Ingresos fiscales anunciados"
       },
       "pillar": "local_impact",
       "block": "project",
@@ -740,7 +775,8 @@
         "fr": "Niveau de contestation observé",
         "en": "Observed level of opposition",
         "nl": "Waargenomen verzet",
-        "de": "Beobachtetes Ausmaß des Widerstands"
+        "de": "Beobachtetes Ausmaß des Widerstands",
+        "es": "Nivel de oposición observado"
       },
       "pillar": "local_impact",
       "block": "base",
@@ -761,7 +797,8 @@
         "fr": "Position des élus (faits votés uniquement)",
         "en": "Elected officials' position (voted facts only)",
         "nl": "Standpunt van de bestuurders (alleen gestemde feiten)",
-        "de": "Haltung der Mandatsträger (nur abgestimmte Fakten)"
+        "de": "Haltung der Mandatsträger (nur abgestimmte Fakten)",
+        "es": "Posición de los cargos electos (solo hechos votados)"
       },
       "pillar": "local_impact",
       "block": "base",
@@ -782,7 +819,8 @@
         "fr": "Concertation / consentement / gouvernance (proxies procéduraux)",
         "en": "Consultation / consent / governance (procedural proxies)",
         "nl": "Overleg / instemming / governance (procedurele proxy’s)",
-        "de": "Öffentlichkeitsbeteiligung / Zustimmung / Governance (verfahrensbezogene Proxy-Indikatoren)"
+        "de": "Öffentlichkeitsbeteiligung / Zustimmung / Governance (verfahrensbezogene Proxy-Indikatoren)",
+        "es": "Participación pública / consentimiento / gobernanza (proxies procedimentales)"
       },
       "pillar": "transparency_governance",
       "block": "process",
@@ -809,7 +847,8 @@
         "fr": "Transparence documentaire / disponibilité du dossier",
         "en": "Documentation transparency / file availability",
         "nl": "Documentaire transparantie / beschikbaarheid van het dossier",
-        "de": "Transparenz der Dokumentation / Verfügbarkeit der Unterlagen"
+        "de": "Transparenz der Dokumentation / Verfügbarkeit der Unterlagen",
+        "es": "Transparencia documental / disponibilidad del expediente"
       },
       "pillar": "transparency_governance",
       "block": "process",

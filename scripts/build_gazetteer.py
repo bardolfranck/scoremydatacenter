@@ -43,7 +43,7 @@ REPO = Path(__file__).resolve().parent.parent
 # comme un script — même geste que `build_prod_artifacts.py` et `build_comparator.py`.
 sys.path.insert(0, str(REPO))
 
-from engine.langues import langues_declarees  # noqa: E402
+from engine.langues import langues_declarees, langues_vivantes  # noqa: E402
 SORTIE = REPO / "site" / "public" / "data" / "lieux"
 CACHE = Path(os.environ.get(
     "SMDC_GEONAMES", REPO.parent / "smdc-newsroom" / ".media-sat" / "geonames"))
@@ -56,6 +56,7 @@ CODES_COMMUNE = {"ADM4", "ADM5"}
 
 # Les langues que ce producteur doit émettre — lues à leur source unique, jamais recopiées.
 LANGUES = tuple(langues_declarees())
+LANGUES_LUES = frozenset(langues_vivantes())
 
 
 def normalise(nom: str) -> str:
@@ -201,8 +202,13 @@ def main() -> int:
             # On la tait — la région n'est là QUE pour départager des homonymes ; quand
             # elle redit le nom, elle ne départage rien. Vérifié dans les DEUX langues :
             # il suffit qu'une seule répète pour que la mention soit du bruit.
+            # 🔴 Une langue LUE, pas seulement déclarée (2027-01-01, l'espagnol en préparation) :
+            # le nom espagnol d'une région taisait la mention pour TOUS les lecteurs — quatre
+            # tranches servies en français, anglais, néerlandais et allemand changeaient pour
+            # une édition que personne ne lit encore. Elle comptera le jour où elle sera vivante.
             libelles = regions_par_langue.get(code_region, {})
-            if code_region and any(cle_nom in normalise(v) for v in libelles.values()):
+            if code_region and any(cle_nom in normalise(v) for lg, v in libelles.items()
+                                   if lg in LANGUES_LUES):
                 code_region = ""
             tranches[cle_nom[:LONGUEUR_PREFIXE]].append([nom, pays, round(lat, 4),
                                                          round(lon, 4), pop, code_region])

@@ -183,22 +183,22 @@ DBSCAN_PARAMS = {"eps": 0.42, "min_samples": 5}
 # Les deux libellés ajoutés (under_construction, unknown) reprennent les mots du classement,
 # seule formulation maison existante pour ces deux codes.
 STATUTS: dict[str, dict[str, str]] = {
-    "announced": {"fr": "Annoncé", "en": "Announced", "nl": "Aangekondigd", "de": "Angekündigt"},
-    "permitting": {"fr": "En autorisation", "en": "In permitting", "nl": "In behandeling", "de": "Im Genehmigungsverfahren"},
+    "announced": {"fr": "Annoncé", "en": "Announced", "nl": "Aangekondigd", "de": "Angekündigt", "es": "Anunciado"},
+    "permitting": {"fr": "En autorisation", "en": "In permitting", "nl": "In behandeling", "de": "Im Genehmigungsverfahren", "es": "En tramitación"},
     "under_construction": {"fr": "En construction", "en": "Under construction",
-                           "nl": "In aanbouw", "de": "Im Bau"},
-    "operational": {"fr": "Site implanté", "en": "In operation", "nl": "In bedrijf", "de": "In Betrieb"},
+                           "nl": "In aanbouw", "de": "Im Bau", "es": "En construcción"},
+    "operational": {"fr": "Site implanté", "en": "In operation", "nl": "In bedrijf", "de": "In Betrieb", "es": "En funcionamiento"},
     # Forme COURTE elle aussi : la phrase « la note est conservée comme archive » est
     # l'aide du classement et le bandeau de la fiche, pas une étiquette de colonne.
     "decommissioned": {"fr": "Hors service", "en": "Decommissioned",
-                       "nl": "Buiten dienst", "de": "Außer Betrieb"},
+                       "nl": "Buiten dienst", "de": "Außer Betrieb", "es": "Fuera de servicio"},
     "withdrawn": {"fr": "Refusé ou retiré", "en": "Refused or withdrawn",
-                  "nl": "Geweigerd of ingetrokken", "de": "Abgelehnt oder zurückgezogen"},
+                  "nl": "Geweigerd of ingetrokken", "de": "Abgelehnt oder zurückgezogen", "es": "Denegado o retirado"},
     # Forme COURTE : ce libellé tient dans une colonne de tableau et dans un menu
     # déroulant. Le texte long (« aucune source publique ne mentionne… ») est l'aide du
     # classement, pas une étiquette.
     "unknown": {"fr": "Statut non établi", "en": "Status not established",
-                "nl": "Niet vastgesteld", "de": "Status nicht festgestellt"},
+                "nl": "Niet vastgesteld", "de": "Status nicht festgestellt", "es": "Estado no determinado"},
 }
 
 

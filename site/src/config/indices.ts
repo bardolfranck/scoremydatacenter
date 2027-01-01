@@ -9,7 +9,7 @@ import { COUNTRY_NAME as NOMS_MONDE } from "./flags";
 // corpus) et 51 dans flags.ts (l'anneau de la page d'accueil). Un pays suivi hors des 17
 // s'affichait donc en CODE ISO sur cette page et sur le bloc indice de l'accueil — constaté
 // sur Israël le 2026-10-02. On fusionne, stats.ts gardant la main sur ses 17 libellés.
-export const COUNTRY_NAMES: Record<string, { fr: string; en: string; de?: string }> = {
+export const COUNTRY_NAMES: Record<string, { fr: string; en: string; de?: string; es?: string }> = {
   ...NOMS_MONDE, ...NOMS_UE,
 };
 
@@ -31,10 +31,10 @@ export const COUNTRY_NAMES: Record<string, { fr: string; en: string; de?: string
 // `paysAcces` de documents-officiels.ts. Les pays sans article (« in Deutschland ») n'ont rien
 // à déclarer : leur forme nue est déjà la bonne.
 const NOM_EN_PHRASE: Record<string, Partial<Record<string, string>>> = {
-  US: { nl: "de Verenigde Staten", de: "den Vereinigten Staaten" },
-  GB: { nl: "het Verenigd Koninkrijk", de: "dem Vereinigten Königreich" },
-  CH: { de: "der Schweiz" },
-  NL: { de: "den Niederlanden" },
+  US: { nl: "de Verenigde Staten", de: "den Vereinigten Staaten", es: "Estados Unidos" },
+  GB: { nl: "het Verenigd Koninkrijk", de: "dem Vereinigten Königreich", es: "el Reino Unido" },
+  CH: { de: "der Schweiz", es: "Suiza" },
+  NL: { de: "den Niederlanden", es: "los Países Bajos" },
 };
 
 /** Le nom d'un pays tel qu'il s'écrit DANS une phrase — sa forme nue si rien ne diffère. */

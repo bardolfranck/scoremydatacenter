@@ -21,7 +21,7 @@ import type { Langue, LangueDeclaree } from "./langues";
 // (`config/nav.ts`), et une langue nouvelle déclarera son menu au même endroit que les
 // autres. Déplacer `nav` hors de `t` demanderait de retoucher le gabarit : pas dans ce lot,
 // qui ne doit rien changer à ce qui est rendu.
-import { FR_NAV, EN_NAV, NL_NAV, DE_NAV } from "../config/nav";
+import { FR_NAV, EN_NAV, NL_NAV, DE_NAV, ES_NAV } from "../config/nav";
 
 const FR = {
   title: "Comprendre les data centers, sans jargon — ScoreMyDataCenter",
@@ -297,5 +297,75 @@ const DE = {
   ],
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES = {
+  title: "Entender los centros de datos, sin jerga — ScoreMyDataCenter",
+  description:
+    "Lo que un centro de datos cambia de verdad cerca de su casa: órdenes de magnitud, impacto local, las buenas preguntas, sus derechos, el calendario. En claro, sin jerga.",
+  tagline: "Observatorio independiente",
+  altHref: "/understand/",
+  altLabel: "EN",
+  nav: ES_NAV,
+  pageTitle: "Entender los centros de datos",
+  lede:
+    "Para el concejal que recibe la llamada de una consultora, el vecino que descubre un cartel de información pública, el periodista que empieza con el tema: lo esencial, sin jerga. Lo que se esconde detrás de las cifras.",
+  pendingLabel: "Texto en preparación",
+  whyLabel: "Por qué:",
+  takeawayLabel: "Para recordar —",
+  sourcesLabel: "Fuentes:",
+  seeMore: "Ver más…",
+  seeLess: "Mostrar menos",
+  tocAria: "Índice",
+  inFranceLabel: "En Francia —",
+  contextNotice:
+    "Esta guía está escrita desde la óptica de la regulación y del mercado <strong>franceses</strong> — el primer país que el observatorio califica por completo. Las preguntas del bloque 3 valen en todas partes; los importes, derechos y plazos son franceses. Las versiones por país llegarán a medida que el observatorio se amplíe.",
+  blocks: [
+    {
+      id: "what-is", anchor: "quoi",
+      title: "¿Qué es un centro de datos?",
+      slot: "whatis",
+      tag: "Francia",
+    },
+    {
+      id: "why-local", anchor: "commune",
+      title: "Por qué afecta a mi municipio",
+      slot: "rich",
+      tag: "Francia",
+    },
+    {
+      id: "questions-to-ask", anchor: "questions",
+      title: "Las buenas preguntas",
+      body: "La lista de comprobación sigue nuestros pilares de calificación: energía, agua, suelo, impacto local, transparencia.",
+      featured: true,
+      slot: "checklist",
+    },
+    {
+      id: "what-makes-good", anchor: "bon-projet",
+      title: "¿Qué es un «buen» proyecto?",
+      slot: "rich",
+    },
+    {
+      id: "your-rights", anchor: "droits",
+      title: "Derechos y calendario",
+      slot: "rich",
+      tag: "Francia",
+    },
+    {
+      id: "faq-block", anchor: "faq",
+      title: "Preguntas prácticas",
+      slot: "rich",
+    },
+    {
+      id: "read-more", anchor: "aller-plus-loin",
+      title: "Para ir más lejos",
+      slot: "rich",
+    },
+  ],
+};
+
 /** La table servie au gabarit : `COMPRENDRE[lang]`. */
-export const COMPRENDRE = { fr: FR, en: EN, nl: NL, de: DE } satisfies Record<LangueDeclaree, unknown>;
+export const COMPRENDRE = { fr: FR, en: EN, nl: NL, de: DE, es: ES } satisfies Record<LangueDeclaree, unknown>;

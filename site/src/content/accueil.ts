@@ -17,12 +17,12 @@
 import type { Langue, LangueDeclaree } from "./langues";
 // `nav` n'est pas de la copie : c'est la structure du menu, que le gabarit lit dans `t`. La
 // source reste unique (`config/nav.ts`) ; une langue nouvelle y déclarera son menu.
-import { FR_NAV, EN_NAV, NL_NAV, DE_NAV } from "../config/nav";
+import { FR_NAV, EN_NAV, NL_NAV, DE_NAV, ES_NAV } from "../config/nav";
 // 🔴 La table ÉTEND `config/about.ts` par un spread (`...FR_ABOUT`) : une partie de la copie
 // de l'accueil vit donc là-bas, et le garde de parité ne l'a jamais vue — un spread n'a pas
 // de clés à relever. C'est un second endroit à remplir pour une langue nouvelle, et il est
 // désormais nommé ici.
-import { FR_ABOUT, EN_ABOUT, NL_ABOUT, DE_ABOUT } from "../config/about";
+import { FR_ABOUT, EN_ABOUT, NL_ABOUT, DE_ABOUT, ES_ABOUT } from "../config/about";
 // Les chiffres de « pourquoi maintenant » sont CALCULÉS au build : la table porte les
 // gabarits de phrase, le helper plus bas les remplit.
 import { STATS, statView, fmtInt, type Lang } from "../config/stats";
@@ -1352,8 +1352,326 @@ const DE: typeof FR = {
   contactCta: "Kontakt",
 };
 
+// ── ESPAGNOL — EN PRÉPARATION (2027-01-01). Rédigé par un agent natif (livraison `echange-es`),
+// câblé ici dans la structure de l'allemand ; l'édition couvrira l'Espagne et les États-Unis.
+// AUCUNE page ne le sert : `es` est dans `LANGUES_EN_PREPARATION`, et sa mise en ligne est la
+// décision de Franck. Ses liens passent par `cheminDePage("es", …)`, qui retombe sur la page
+// ANGLAISE de la même famille tant que `FAMILLES` n'a pas de colonne `es`.
+const ES: typeof FR = {
+  blocs: {
+    actu: { heading: "Últimas noticias del sector", seeAll: "Ver toda la actualidad →", href: `${cheminDePage("es", "actu")}`, projet: "Proyecto", locale: "es-ES" },
+    projets: { heading: "Nuevos proyectos detectados", seeAll: "Ver el seguimiento →", href: `${cheminDePage("es", "carte")}`, veille: "en seguimiento (aún no calificado)", carte: `${cheminDePage("es", "carte")}` },
+    pays: { label: "países seguidos", aria: "{n} países seguidos: {pays}" },
+    mur: { fiche: "/dc" },
+  },
+  chemins: {
+    fiche: "/dc",
+    classement: `${cheminDePage("es", "classement")}`,
+    carte: `${cheminDePage("es", "carte")}`,
+    indices: `${cheminDePage("es", "indices")}`,
+    indicesPays: `${cheminDePage("es", "indices")}?pays=`,
+    methodologie: `${cheminDePage("es", "methodologie")}`,
+    bibliotheque: `${cheminDePage("es", "bibliotheque")}`,
+  },
+  formes: { locale: "es-ES", decimale: "," },
+  indices: {
+    h2: "La clasificación de los países",
+    lead: "Este índice agrega las calificaciones de EMPLAZAMIENTOS (el contexto territorial: red, agua, suelo, riesgos). No califica ni a los operadores ni la conducta de los proyectos.",
+    reserve: "A reservada · ",
+    plus: "Ver el mapa y los {n} países",
+  },
+  powerUnknown: "potencia no comunicada",
+  title: "ScoreMyDataCenter — la calificación pública de aceptación social de los centros de datos",
+  description:
+    "La aceptación social de los centros de datos: calificada, con fuentes, pública. Una calificación A–E por emplazamiento, con sus fuentes, su confianza y un método abierto.",
+  altHref: "/",
+  altLabel: "EN",
+  tagline: "Observatorio independiente",
+  nav: ES_NAV,
+  heroEyebrow: "Observatorio independiente y público",
+  heroTitle: "Un centro de datos ya no se instala en cualquier parte.<br><span class='hero-red'>Midamos su riesgo.</span>",
+  heroLede:
+    "Los centros de datos transforman nuestros territorios. Agua, energía, suelo, impacto local, transparencia: ScoreMyDataCenter evalúa públicamente la aceptación social de cada proyecto, según un método abierto y hechos con fuentes.",
+  heroStandards:
+    "Somos independientes. Aplicamos los estándares del sector — <strong>PUE</strong> (ISO/IEC&nbsp;30134), energía, carbono — y después medimos lo que ellos ignoran: <strong>el agua, el suelo, el territorio</strong>. El resultado es un nutri-score para {n} emplazamientos reales.",
+  heroChecks: [
+    "La calificación es <strong>gratuita</strong>",
+    "El método es <strong>público</strong> (v{version}, versionado)",
+    "Las fuentes son <strong>verificables</strong>",
+  ],
+  corpus: {
+    aria: "El corpus de un vistazo",
+    label: "El corpus de un vistazo",
+    noted: "proyectos calificados",
+    countries: "países cubiertos",
+    stress: "emplazamientos en zona de estrés hídrico fuerte o en crisis de agua",
+    watch: "proyectos en seguimiento (oposiciones, moratorias)",
+    scaleNote: "<strong>Una calificación A–E para el emplazamiento</strong> — lo que el lugar impone: agua, red, suelo, vecindario. Y una <strong>segunda calificación, proyecto y proceso</strong>, para lo que el promotor anuncia y documenta: solo puede calcularse cuando el expediente del proyecto es público, lo que sigue siendo raro. Siempre mostradas con su confianza documental.",
+  },
+  manifesto: {
+    aria: "Nuestro manifiesto",
+    line1: "Un crítico califica una película sin el acuerdo del estudio. Un periodista publica su investigación sin el de aquellos a quienes molesta. ScoreMyDataCenter se inscribe en esa tradición: la libertad de crítica y la contribución al debate de interés general.",
+    contractLead: "Nuestro contrato a cambio:",
+    contract: "un método público, hechos con fuentes, palabras medidas, y un espacio permanente de corrección y de respuesta, abierto voluntariamente.",
+    link: "Leer por qué",
+  },
+  mattersTitle: "Por qué importa",
+  mattersSub: "Un centro de datos no es solo un edificio informático: es un proyecto que moviliza recursos vitales y compromete un territorio.",
+  matters: [
+    { icon: "water", title: "Recurso hídrico", body: "<strong>{stress} emplazamientos de {mesures}</strong> están en zona de estrés hídrico fuerte o en crisis de agua. El agua pesa mucho en las calificaciones del corpus.", href: `${cheminDePage("es", "carte")}`, link: "Ver el mapa" },
+    { icon: "energy", title: "Red eléctrica", body: "La saturación de las redes frena las conexiones y degrada las calificaciones. Decisiones de implantación cargadas de consecuencias.", href: `${cheminDePage("es", "carte")}`, link: "Ver el mapa" },
+    { icon: "land", title: "Territorios y biodiversidad", body: "Artificialización, suelos, biodiversidad: impactos locales que cuentan tanto como los megavatios.", href: `${cheminDePage("es", "comprendre")}`, link: "Entender lo que está en juego" },
+    { icon: "transparency", title: "Transparencia", body: "<strong>{noPower} proyectos de {total}</strong> no comunican su potencia. Calificamos sobre los documentos públicos — la opacidad nunca compensa.", href: `${cheminDePage("es", "methodologie")}`, link: "Entender el método" },
+  ],
+  principlesTitle: "Nuestro método, en 4 principios",
+  exploreTitle: "Explorar las calificaciones",
+  exploreSub: "Busque. Compare. Entienda.",
+  exploreMapLabel: "Mapa de los proyectos",
+  exploreRankLabel: "Clasificación — posición en la distribución",
+  exploreRankMore: "Ver la clasificación completa",
+  exploreLatestLabel: "Los más potentes en seguimiento",
+  exploreLatestMore: "Ver todos los emplazamientos",
+  searchPlaceholder: "Buscar un emplazamiento, un operador, un país…",
+  library: {
+    title: "Intelligence Library — el análisis por encima de las calificaciones",
+    coverTitle: "State of Data Center Acceptability in Europe",
+    lede: "El sitio web dice cuánto. Nuestros análisis dicen hacia dónde va, y qué significa.",
+    items: ["Tendencias por país y en Europa", "Riesgos por tema — agua, energía, suelo, transparencia", "Benchmarks de operadores"],
+    cta: "Descubrir los análisis",
+  },
+  whoTitle: "¿Para quién? Para actuar.",
+  whoSub: "Un mismo acceso, usos distintos — cada perfil tiene su punto de entrada.",
+  who: [
+    { name: "Ciudadanos", line: "El proyecto cerca de su casa, en claro — el mapa.", href: `${cheminDePage("es", "carte")}` },
+    { name: "Periodistas", line: "Hechos con fuentes, citables, con sus archivos.", href: `${cheminDePage("es", "classement")}` },
+    { name: "Cargos electos", line: "Comparar su municipio, preparar el debate.", href: `${cheminDePage("es", "classement")}` },
+    { name: "ONG", line: "Oposiciones y moratorias — la capa de seguimiento.", href: `${cheminDePage("es", "carte")}?veille=tout` },
+    { name: "Investigadores", line: "El método, los datos, todo se recalcula.", href: `${cheminDePage("es", "methodologie")}` },
+    { name: "Operadores", line: "Corregir, responder — y mejorar el proyecto real.", href: `${cheminDePage("es", "contact")}` },
+  ],
+  heroScaleLabel: "La escala de aceptación",
+  ctaScores: "Ver las calificaciones",
+  mapOpen: "Abrir el mapa",
+  mapReserved: "· A reservada",
+  viewFiche: "Ver la ficha →",
+  ctaMethod: "Leer el método",
+  panelAria: "Ejemplo de ficha de calificación",
+  siteScore: "Emplazamiento",
+  operatorScore: "Proyecto y proceso",
+  insufficient: "datos insuficientes",
+  confidence: { high: "confianza: alta", medium: "confianza: media", low: "confianza: baja" },
+  fixtureNote:
+    "Datos de prueba ficticios, mostrados por el formato — las primeras fichas reales francesas están en preparación.",
+  whyNowAria: "Por qué ahora",
+  whyNow: {
+    perimetre: "europe" as string,
+    repli: "europe" as string | null,
+    stats: [
+    { genre: "vue", id: "grid_saturated", figure: "{big} conectados a una subestación saturada",
+      attribution: "Las cifras del parque · {src} · n = {n}", url: "/figures/#reseau-sature" },
+    { genre: "vue", id: "pue_published", figure: "{big} publican su PUE",
+      attribution: "Las cifras del parque · declaraciones de los operadores · n = {n}", url: "/figures/#pue-publie" },
+    { genre: "vue", id: "water_stress_high", figure: "{big} en zona de estrés hídrico fuerte",
+      attribution: "Las cifras del parque · {src} · n = {n}", url: "/figures/#stress-hydrique" },
+    ],
+  },
+  whyNowPunch: "El tema más candente de la IA no tiene ningún árbitro independiente. <b>Nosotros lo somos.</b>",
+  missionLine:
+    "Medimos el impacto de cada centro de datos, emplazamiento a emplazamiento, para que cada cual conozca los riesgos reales antes de decidir.",
+  whyTitle: "Por qué este observatorio",
+  whyMotto: "No pedimos permiso para publicar nuestras calificaciones. Nos imponemos el método.",
+  whyLede: "Un centro de datos de 900 MW se anuncia cerca de su casa. ¿Dónde leer, con claridad, lo que vale? ¿Su impacto local?",
+  whyBody:
+    "Los mapas existentes alinean características técnicas; los observatorios de la contestación cuentan los conflictos. Nadie pone sobre la mesa, proyecto a proyecto, la realidad de cada expediente: una calificación, fuentes, un método que cualquiera puede verificar y rehacer. Ese es el vacío que ScoreMyDataCenter llena: <span class='hl-red'>la primera calificación de aceptación social independiente, pública y defendible</span> — una calificación factual, con fuentes y metódica, publicada como contribución al debate de interés general. Y una escala que compromete: <b>la <i class='gl gl-a'>A</i> se demuestra en explotación, no se promete</b> — las promesas, incluso excelentes, tocan techo en <i class='gl gl-b'>B</i>; solo la prueba verificada hace la <i class='gl gl-a'>A</i>. Nuestra misión: <b>calificar todos los centros de datos</b> — metódicamente, públicamente, un expediente cada vez.",
+  ...ES_ABOUT,
+  principlesAria: "Principios",
+  principles: [
+    { title: "Método público", body: "Parrilla de calificación abierta, versionada, citable. Cualquiera puede rehacer cada calificación." },
+    { title: "Datos trazables", body: "Cada valor apunta a su fuente. Lo anunciado nunca se funde con lo medido." },
+    { title: "Corrección y respuesta del operador", body: "¿Un dato parece inexacto? Puede señalarse con su fuente. Tras verificación, la ficha se corrige y la modificación se fecha. El operador puede además transmitir una respuesta, publicada en un espacio dedicado." },
+    { title: "Independencia", body: "Las entidades calificadas nunca pagan su calificación. Ninguna influencia, ni a favor ni en contra: la calificación sigue al método." },
+  ],
+  scoresTitle: "Últimos proyectos calificados",
+  scoresLede:
+    "Una página citable por proyecto: dos calificaciones, cinco subcalificaciones por pilar, confianza documental, fuentes e historial completo.",
+  demo: {
+    kicker: "La calificación, haciéndose",
+    caption: "Caso real: {name} — los cinco pilares, la calificación del emplazamiento, luego la letra. Método público, datos con fuentes.",
+    sr: "Animación: la ficha de {name} se califica — las cinco subcalificaciones de pilar aparecen, la calificación del emplazamiento se rellena, luego la letra se estampa.",
+    replay: "Repetir",
+    why: "¿Por qué este emplazamiento? Su calificación ({score}/100) es la más próxima a la mediana de los {n} emplazamientos del corpus: es el emplazamiento más ordinario de Europa, ni escaparate ni caso de manual. La regla de selección es mecánica y está publicada.",
+  },
+  status: { announced: "Anunciado", permitting: "En tramitación", under_construction: "En construcción", operational: "En funcionamiento", decommissioned: "Fuera de servicio", withdrawn: "Denegado o retirado", unknown: "Estado no determinado" },
+  fixtureTag: "Datos de prueba ficticios",
+  pillarShort: {
+    energy: "Energía",
+    water: "Agua",
+    land_biodiversity: "Suelo",
+    local_impact: "Local",
+    transparency_governance: "Transp.",
+  },
+  repoUrl: "https://github.com/bardolfranck/scoremydatacenter",
+  methodTitle: "Un método, dos calificaciones, siempre con la confianza.",
+  methodLede:
+    "22 indicadores en 5 pilares, separados entre lo que el proyecto <span class='term'>sufre</span> y lo que el operador <span class='term'>elige</span>. La parrilla, sus pesos y sus umbrales son <a href='https://github.com/bardolfranck/scoremydatacenter/tree/main/data/methodology'>públicos y descargables</a>.",
+  methodPedago: "Entender la calificación, paso a paso",
+  siteScoreExplain: "El contexto que el proyecto <span class='term'>sufre</span>: intensidad de carbono de la red eléctrica, estrés hídrico, suelo, tejido local y economía del municipio.",
+  operatorScoreExplain: "Las palancas que el operador <span class='term'>elige</span>: eficiencia energética, refrigeración, empleos, participación pública, transparencia.",
+  confidenceTitle: "Confianza documental",
+  confidenceExplain:
+    "Una calificación nunca se muestra sin ella. Por debajo del 40 % de cobertura, se escribe «datos insuficientes». No se califica lo desconocido.",
+  weightsAria: "Pesos de los pilares",
+  weightsCaption: "Peso del pilar en la calificación global",
+  weightsNote: "Metodología pública, versionada y fechada — anterioridad verificable.",
+  openTitle: "Abrimos la verdad.",
+  openLede: "La capa que fabrica el juicio es abierta: método, datos y motor, verificables por cualquiera.",
+  openCta: "Ver el código en GitHub",
+  openCols: [
+    {
+      title: "Método, datos y motor abiertos",
+      body: "Motor <span class='lic' tabindex='0'>AGPL<span class='info-tip'>El código del motor es libre: quien lo mejore debe volver a compartir sus mejoras.</span></span>, datos publicados <span class='lic' tabindex='0'>ODbL<span class='info-tip'>Base de datos abierta: reutilizable libremente, a condición de citar la fuente y compartir en idénticas condiciones.</span></span>, metodología <span class='lic' tabindex='0'>CC BY-SA<span class='info-tip'>Contenido libre: reutilizable citando al autor y compartiendo en las mismas condiciones.</span></span>. El código es <a href='https://github.com/bardolfranck/scoremydatacenter'>público en GitHub</a>: cualquiera puede rehacer cada calificación, con todo rigor.",
+    },
+    {
+      title: "Ayudamos al proyecto, nunca a la calificación",
+      body: "Las entidades calificadas nunca pagan su calificación pública. Un operador puede hacer analizar su proyecto; pero la calificación solo se mueve si el proyecto real cambia — nunca porque haya pagado. «Paga, la calificación sube» está estructuralmente excluido.",
+    },
+    {
+      title: "Registro de auditoría público",
+      body: "Cada calificación, revisión y corrección está fechada, versionada y justificada. Una calificación nunca se mueve en silencio.",
+    },
+    {
+      title: "Contribuciones gobernadas",
+      body: "Las correcciones de datos son gratuitas y se revisan. Para impedir que se manipule una calificación, nuestras reglas de detección son públicas en su principio; sus umbrales cifrados, en cambio, siguen siendo confidenciales — mostrarlos equivaldría a dar el manual para colarse entre las mallas.",
+    },
+  ],
+  redline: "Nuestro compromiso: la calificación de un proyecto y su justificación son <b>públicas y gratuitas, para siempre</b>.",
+  faqTitle: "Preguntas frecuentes",
+  faq: [
+    {
+      q: "Se anuncia un proyecto cerca de mi casa. ¿Por dónde empiezo?",
+      a: `Por el calendario, porque lo decide todo: la misma pregunta planteada en la participación pública puede cambiar el proyecto; planteada después de la autorización, ya no cambia nada. Los plazos de recurso en Francia son de <b>dos meses</b> — desde el primer día de exposición pública para una licencia de obras, desde la última formalidad cumplida para una autorización ambiental. Y cuando el emplazamiento ya funciona, queda la reclamación al prefecto sobre las <i>prescripciones</i> (ruido, vertidos, agua). Todo el recorrido, paso a paso, está en <a href='${cheminDePage("es", "comprendre")}#droits'>Derechos y calendario</a>, con los textos.`,
+    },
+    {
+      q: "El nutri-score de los centros de datos. ¿Cómo se califica un centro de datos?",
+      a: "Cada proyecto recibe dos calificaciones <i class='gl gl-a'>A</i>–<i class='gl gl-e'>E</i> — una para el emplazamiento, una para proyecto y proceso — a partir de 22 indicadores repartidos en 5 pilares (energía, agua, suelo, impacto local, transparencia). Se calcula un valor numérico que luego se traduce en letra, exactamente como en el nutri-score alimentario que todo el mundo conoce; al lado, un nivel de confianza indica si la calificación se apoya en datos sólidos o frágiles.",
+    },
+    {
+      q: "¿Qué separa un centro de datos calificado con A de uno calificado con B?",
+      a: "El número de pilares en tensión, y su gravedad. <b>A</b>: ninguna debilidad marcada en los pilares publicados de la ficha. <b>B</b>: sólido, con una sombra. <b>C</b>: dos tensiones netas. <b>D</b> y <b>E</b>: varios pilares en rojo, o una tensión mayor por sí sola. Como en el nutri-score alimentario, la letra resume varios criterios de golpe — y un solo criterio muy malo basta para tirar de ella hacia abajo. Una precisión que cuenta: el techo solo se levanta con una prueba verificada por un tercero, y <b>ningún emplazamiento de Europa alcanza hoy la A</b>.",
+    },
+    {
+      q: "¿Por qué no publican los umbrales cifrados de la calificación?",
+      a: "Para que la calificación no sea trucable. Publicamos la parrilla, los pesos de los 5 pilares, las fuentes de cada indicador y, en cada ficha, el factor que más pesa en la calificación — es decir, qué cuenta y en qué sentido. No publicamos la posición exacta de los umbrales: con ella, un promotor podría apuntar a la letra en lugar de apuntar al terreno. El método es verificable, la receta no es optimizable.",
+    },
+    {
+      q: "¿Qué significan las dos calificaciones, «emplazamiento» y «proyecto»?",
+      a: "La calificación de emplazamiento evalúa lo que el proyecto sufre — territorio, agua, red, suelo — sea quien sea quien lo lleva. La calificación de proyecto evalúa lo que el proyecto elige — eficiencia, participación pública, transparencia, compromisos. Se separa el terreno de las decisiones.",
+    },
+    {
+      q: "¿Puedo hacer calificar el proyecto cercano a mi casa?",
+      a: "Sí. Sugiéralo a través de la <a href='#contact'>página de contacto</a>: priorizamos los expedientes más documentados y más discutidos. Precisión de independencia: nunca calificamos por encargo de una parte, ni a favor ni en contra — la calificación sigue al método, no al solicitante.",
+    },
+    {
+      q: "¿De dónde vienen los datos?",
+      a: "De fuentes públicas: red eléctrica, agua, suelo, estadística oficial (en Francia, el INSEE), registros, prensa local. Cada valor mostrado apunta a su fuente, y el método es abierto: cualquiera puede rehacer el cálculo.",
+    },
+    {
+      q: "¿Cómo ordenan los documentos de una ficha?",
+      a: "Por quién los publica, nunca por lo que dicen. <b>Documentos oficiales</b>: los actos de una autoridad (licencias, resoluciones, dictámenes, decisiones judiciales). <b>Documentos de los actores del proyecto</b>: lo que publican el operador o el promotor. <b>Aportaciones y recursos de terceros</b>: las objeciones argumentadas, con cuatro condiciones — presentadas en un procedimiento oficial (recurso, información pública, participación pública), por una organización identificada (asociación, entidad local, gabinete pericial), enlazadas en su autor o en el registro oficial (si no, el acto que las registra), y nunca contadas en la calificación. No juzgamos quién tiene razón: mostramos los dos bandos, de la misma manera, con su fuente. Un comunicado, una petición o un panfleto no entran.",
+    },
+    {
+      q: "¿Se califican los proyectos americanos?",
+      a: "Sí, sobre el contexto del emplazamiento, con el mismo método. Pero el dato abierto es allí más escaso: la energía y el impacto local solo se miden muy parcialmente, y la mayoría de las fichas llevan una confianza documental baja — cada ficha lo dice junto a su calificación. Junto a la calificación, la capa «en seguimiento» publica las oposiciones ciudadanas ✋🏼 y las moratorias ⏸️: hechos con fuentes, que no pesan en la calificación.",
+    },
+    {
+      q: "¿Puede un operador pagar para mejorar su calificación?",
+      a: "No, nunca. Las entidades calificadas no pagan su calificación. La calificación de un proyecto y su justificación son públicas y gratuitas, para siempre.",
+    },
+    {
+      q: "¿Pueden sus datos servir para un informe ESG o CSRD?",
+      a: `Sí, como materia, no como conformidad. La información de sostenibilidad (CSRD) y las finanzas sostenibles (SFDR, taxonomía europea) exigen cada vez más calificar los activos uno a uno: el agua, los suelos, la biodiversidad, las comunidades afectadas. Para un centro de datos, nuestras fichas reúnen esos datos a nivel de emplazamiento, con sus fuentes públicas y un nivel de confianza. Alimentan un informe, no lo sustituyen. Véase <a href='${cheminDePage("es", "normes")}#esg'>los marcos ESG, y dónde nos situamos</a>.`,
+    },
+    {
+      q: "¿Califican empresas?",
+      a: "No. Calificamos emplazamientos, y los proyectos que se implantan en ellos, uno a uno — nunca una empresa o un grupo como tal, y no publicamos ninguna clasificación de empresas. La calificación de proyecto juzga las decisiones tomadas para ese proyecto concreto, no la empresa que lo lleva. La calificación de cada emplazamiento y su justificación son públicas y gratuitas.",
+    },
+    {
+      q: "¿Por qué ningún centro de datos tiene (todavía) la calificación <i class='gl gl-a'>A</i>?",
+      a: "Porque una <i class='gl gl-a'>A</i> se demuestra, no se promete: está reservada a los valores verificados en explotación. Un expediente enteramente declarativo, incluso excelente, toca techo en <i class='gl gl-b'>B</i> — «anunciado ≠ medido». Un operador obtiene su <i class='gl gl-a'>A</i> aportando una prueba de terceros (declaración EED al regulador, auditoría ISO/IEC 30134 por un organismo acreditado — nunca una página de marketing) por el canal público de corrección: el dato pasa entonces de «anunciado» a «medido», el techo salta, y la recalificación queda trazada en el registro de auditoría. La <i class='gl gl-a'>A</i> no se compra ni se declara: se demuestra. Y la prueba hace subir la calificación de proyecto y proceso — nunca la del emplazamiento: el territorio se sufre, no se demuestra.",
+    },
+    {
+      q: "Por qué publicamos sin pedir permiso",
+      a: "Un crítico califica una película sin el acuerdo del estudio. Un periodista publica su investigación sin el de aquellos a quienes molesta. ScoreMyDataCenter se inscribe en esa tradición: la libertad de crítica y la contribución al debate de interés general. La calificación entra en la libertad de crítica; su solidez depende de la transparencia del método, de la calidad de las fuentes y de la mesura de las palabras. No pedimos permiso para publicar una evaluación independiente. A cambio, nos imponemos un método público, hechos con fuentes, palabras medidas y un espacio permanente de corrección y de respuesta, abierto voluntariamente.",
+    },
+    {
+      q: "¿Y si un dato es inexacto, o el operador no está de acuerdo?",
+      a: "Dos herramientas distintas: la corrección factual — todo dato se corrige con prueba, la modificación se fecha, y si el cálculo se ve afectado la calificación se recalcula a versión de método constante — y la respuesta del operador, publicada en un espacio dedicado, claramente atribuida y fechada. La publicación de una respuesta no modifica automáticamente la calificación: esta solo evoluciona cuando hechos nuevos o corregidos cambian el resultado obtenido por el método.",
+    },
+    {
+      q: "¿Puede un operador pedir la retirada de su ficha?",
+      a: "Un dato falso se corrige con prueba, y el operador puede transmitir una respuesta publicada junto a la calificación. Pero una calificación con fuentes y metódica no se retira a petición: retirarla porque disgusta equivaldría a venderla en negativo. La calificación se queda; la contradicción se añade.",
+    },
+    {
+      q: "¿Es la calificación un veredicto definitivo?",
+      a: "No: es una calificación del riesgo de aceptación social, acompañada de un nivel de confianza, y puede evolucionar con el proyecto. El valor numérico se publica para hacer transparente el cálculo, pero es la letra <i class='gl gl-a'>A</i>–<i class='gl gl-e'>E</i> la que da fe — la calificación aplica una parrilla experta, con fuentes y versionada; no pretende la exactitud de un oráculo.",
+    },
+    {
+      q: "¿Evoluciona la calificación con el progreso técnico? Un centro de datos bien calificado hoy, ¿lo seguirá estando dentro de diez años?",
+      a: "Sí, y es deliberado. Una calificación cambia por dos razones: el proyecto evoluciona (nuevos datos), o el patrón evoluciona con el estado del arte. Nuestros umbrales se anclan en normas que se endurecen con el tiempo (ISO, regulación europea): una <i class='gl gl-a'>A</i> significa siempre «lo mejor alcanzable hoy», no «lo mejor de 2026». Sin eso, todo el mundo acabaría en <i class='gl gl-a'>A</i> a medida que la tecnología progresa — precisamente por eso la etiqueta energética europea se puso a cero en 2021, cuando casi todos los aparatos habían llegado a A+++. Cada calificación está por tanto fechada y ligada a una versión del método: un centro de datos excelente en 2026 podrá ser «mediano» con los estándares de 2036 — y ese es exactamente el papel de la calificación: recompensar el progreso, y señalar lo que envejece.",
+    },
+    {
+      q: "¿Quiénes son los actores del sector de los centros de datos?",
+      a: "Varias familias, que a menudo se cruzan en un mismo proyecto. <b>Desarrolladores y promotores</b>: encuentran el terreno, obtienen las autorizaciones y la conexión, y luego venden o alquilan. <b>Operadores de colocation</b>: explotan centros de datos y alquilan en ellos espacio, energía y conectividad a sus clientes. <b>Hyperscalers</b>: los gigantes de la nube, que construyen y explotan sus propios campus. <b>Neoclouds de IA</b>: proveedores especializados que alquilan potencia de cálculo para la inteligencia artificial. <b>Energéticas y gestores de red</b>: producen y suministran la electricidad, y conectan el emplazamiento (en Francia, RTE para el transporte, Enedis para la distribución). <b>Constructoras y equipadores</b>: construyen y suministran refrigeración, alimentación de emergencia, servidores. <b>Entidades locales y Estado</b>: en Francia, el municipio o la mancomunidad fija las reglas urbanísticas y concede en general la licencia de obras; el prefecto instruye la autorización ambiental. <b>Inversores e inmobiliarias</b>: fondos y sociedades inmobiliarias que financian o poseen los muros.",
+    },
+    {
+      q: "¿Cómo distinguir a los actores del sector: desarrollador u operador?",
+      a: "El desarrollador prepara el terreno y el edificio (suelo, licencia, conexión) y luego lo vende o lo alquila; el operador hace funcionar los servidores dentro y vende el alojamiento a clientes. La analogía: el promotor inmobiliario y el hotelero — uno construye el hotel, el otro lo hace vivir. ¿Existen los dos a la vez? Sí, y es incluso el modelo dominante de los grandes: Data4, Equinix, Digital Realty desarrollan y operan sus campus. Los desarrolladores puros son más bien los recién llegados inmobiliarios: H&DC, Prologis, Goodman, Segro, Altarea — vienen de la logística o de la promoción. Un emplazamiento anunciado por un desarrollador es, pues, por naturaleza, un proyecto inmobiliario, no un centro de datos en servicio.",
+    },
+    {
+      q: "¿Quién habla con el municipio, y quién no le habla nunca?",
+      a: "Cinco papeles — y sobre todo: quién habla con el territorio, y quién no le habla nunca. <b>El desarrollador</b> (o promotor) monta la operación — suelo, licencia, conexión — construye, y luego vende o alquila. Es él quien viene a ver al alcalde, al principio; a menudo desaparece una vez obtenida la licencia. <b>El propietario</b> posee los muros (una inmobiliaria, un fondo): no habla con nadie localmente, pero es él quien cobra. <b>El operador</b> comercializa — alquila salas, energía y conectividad a clientes: es el nombre que figura en la ficha, y el interlocutor del territorio una vez el emplazamiento en servicio. <b>El explotador</b> hace funcionar el edificio a diario (refrigeración, electricidad, mantenimiento), a menudo un prestatario subcontratado invisible para el público — pero es él quien gestiona el ruido y los grupos de emergencia, es decir, lo que molesta a los vecinos. <b>El cliente final</b> alquila las salas o la potencia (un banco, un hyperscaler, un neocloud que revende a su vez): no habla nunca con el municipio y su nombre rara vez es público. Entre los grandes, los tres primeros papeles son a menudo la misma empresa — Data4, Equinix, Digital Realty desarrollan y explotan sus campus; entre los recién llegados del sector inmobiliario, están separados. <b>Lo que eso cambia para un cargo electo:</b> quien promete los empleos y el calor recuperado no es quien los entregará, y quien consume de verdad casi nunca está en la sala.",
+    },
+    {
+      q: "¿Cuáles son las etapas de un proyecto de centro de datos, del anuncio a la puesta en servicio?",
+      a: `En Francia, esquemáticamente: 1) el anuncio y, a veces, una participación pública previa (concertation préalable); 2) la presentación de las solicitudes — licencia de obras y, la mayoría de las veces, autorización ambiental por el régimen de las instalaciones clasificadas (ICPE); 3) la instrucción: dictamen de la autoridad ambiental (autorité environnementale), luego información pública (enquête publique); 4) la decisión: licencia concedida por el alcalde (o por el prefecto en ciertos casos), autorización ambiental por resolución del prefecto; 5) los plazos de recurso; 6) las obras, a menudo por fases; 7) la puesta en servicio, luego los controles durante la explotación. Las etapas pueden solaparse, y un proyecto puede detenerse en cada una de ellas. Los derechos del público en cada etapa: <a href='${cheminDePage("es", "comprendre")}#droits'>Derechos y calendario</a>.`,
+    },
+    {
+      q: "¿Qué es una «moratoria» sobre los centros de datos? ¿Detiene un proyecto?",
+      a: "La palabra cubre realidades muy distintas. Un voto o un acuerdo político que pide una pausa no tiene, por sí solo, efecto jurídico sobre una autorización ya concedida. Existe en cambio una herramienta jurídica: el <b>sursis à statuer</b> (aplazamiento francés de la decisión sobre una solicitud de licencia). Cuando un plan local de urbanismo está en elaboración o en revisión, el municipio puede diferir su respuesta a una solicitud de licencia, por dos años como máximo (code de l'urbanisme, art. L.424-1). Una pausa general a escala nacional supondría, en cambio, una ley o un reglamento. En este sitio, una moratoria se señala como un hecho con fuente, nunca como una calificación.",
+    },
+    {
+      q: "¿Quién puede parar una obra? ¿Qué puede decidir el tribunal administrativo?",
+      a: "Varias vías, con efectos distintos. <b>El tribunal administrativo</b>: un recurso contra una licencia o una autorización no detiene las obras por sí solo. Para suspenderlas rápidamente, hace falta un <b>référé-suspension</b> (procedimiento francés de urgencia para suspender una decisión administrativa), concedido solo en caso de urgencia y de duda seria sobre la legalidad (code de justice administrative, art. L.521-1). Sobre el fondo, el juez puede anular la autorización, o dejar al promotor un plazo para corregir una irregularidad subsanable (code de l'urbanisme, art. L.600-5-1). Estas decisiones pueden en principio impugnarse en apelación, y luego ante el Conseil d'État. <b>El alcalde o el prefecto</b>: pueden ordenar la interrupción de obras realizadas sin autorización o no conformes (code de l'urbanisme, art. L.480-2); para una instalación clasificada, el prefecto puede requerir formalmente al explotador, y luego suspender la actividad (code de l'environnement, art. L.171-8). <b>El promotor</b>, por último, puede suspender o abandonar, por razones financieras, técnicas o comerciales.",
+    },
+    {
+      q: "¿Puede volver a arrancar un proyecto suspendido o en moratoria?",
+      a: "Sí, en varios casos: el sursis à statuer llega a su fin (a su término, el municipio debe pronunciarse en los dos meses si el solicitante confirma su solicitud); una suspensión es levantada por el juez; la autorización se regulariza; una anulación se revoca en apelación; o el promotor presenta un nuevo expediente. A la inversa, una licencia de obras caduca: por regla general si las obras no empiezan en los tres años, o si se interrumpen más de un año; ese plazo puede prorrogarse dos veces por un año (code de l'urbanisme, art. R.424-17 y R.424-21). Un proyecto parado no es, pues, forzosamente un proyecto abandonado — por eso nunca lo retiramos sin fuente.",
+    },
+    {
+      q: "¿Qué significa «anunciado» en una ficha?",
+      a: "Que el centro de datos aún no está en servicio: proyecto hecho público, en tramitación o en obras. Mientras no esté en servicio, no recibe una calificación definitiva sino una horquilla provisional, calculada sobre lo que el territorio sufre.",
+    },
+    {
+      q: "¿Quiénes son ustedes, y cómo se mantienen independientes?",
+      a: "Un observatorio independiente fundado por Franck Bardol. El método es abierto, las entidades calificadas no pagan, y nuestro funcionamiento está detallado en la sección <a href='#open'>Modelo abierto</a>.",
+    },
+    {
+      id: "faq-osint",
+      q: "¿Qué es el OSINT ambiental, y qué tiene que ver con los centros de datos?",
+      a: "OSINT significa inteligencia de fuentes abiertas, es decir, únicamente información pública. Nosotros lo aplicamos al medio ambiente: registros oficiales, imágenes de satélite, datos del Estado. Para cada centro de datos, cruzamos esa información para juzgar su lugar: agua, energía, riesgos, impacto local. Todo es público, y lo que solo declara el operador se señala como tal.",
+    },
+    {
+      id: "faq-ecosint",
+      q: "¿Es ScoreMyDataCenter una herramienta de ECOSINT, utilizable para una investigación o una verificación previa?",
+      a: "Sí. ScoreMyDataCenter practica el ECOSINT, u OSINT ambiental (<i lang='en'>environmental OSINT</i>), aplicado a los centros de datos: registros oficiales, imágenes de satélite en el espíritu del GEOINT, datos públicos. Periodistas, analistas, compradores y administraciones lo usan para investigar, verificar a un proveedor de alojamiento antes de firmar o instruir un expediente. Nuestra calificación juzga primero el lugar, y cada ficha cita sus fuentes. Ejemplo: <a href='/investigations/colossus-2/'>nuestra investigación Colossus 2</a> (en inglés), la contaminación de un centro de datos medida por satélite. Uso profesional: <a href='#contact'>contacte con nosotros</a>.",
+    },
+  ],
+  contactTitle: "Sugerir un proyecto, o contactar con el observatorio.",
+  contactCta: "Contacto",
+};
+
 /** La table servie au gabarit : `ACCUEIL[lang]`. */
-export const ACCUEIL: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE };
+export const ACCUEIL: Record<LangueDeclaree, typeof FR> = { fr: FR, en: EN, nl: NL, de: DE, es: ES };
 
 /**
  * Les trois chiffres de « pourquoi maintenant », remplis — `chiffresAccueil(lang)`.
