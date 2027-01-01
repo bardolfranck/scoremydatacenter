@@ -124,6 +124,9 @@ export const PROCEDURE: Record<string, ProcedureCountry | null> = {
   // IQ (2026-12-31) : posé AVANT le versement. Même trou déclaré que le Golfe :
   // procédure nationale non lue au TEXTE, rien n'est déclaré.
   IQ: null,
+  // CL (2027-01-01) : posé AVANT le versement. La procédure d'évaluation environnementale
+  // (SEIA, loi 19.300) n'est pas encore lue au TEXTE : rien n'est déclaré.
+  CL: null,
 };
 
 /** Pays dont le bloc national complète le socle européen plutôt que de s'y substituer. */
