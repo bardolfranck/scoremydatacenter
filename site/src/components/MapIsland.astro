@@ -182,7 +182,10 @@ const MOTS_SOURCE = Object.fromEntries(LANGUES_DECLAREES.map((lg) => [lg, {
           ${operateurIdentifie(p.operator) ? `<span class="map-popup-sub">${p.operator}</span>` : ""}
           ${place ? `<span class="map-popup-sub">${place}</span>` : ""}
           <div class="map-popup-grades">
-            ${p.band_central
+            ${p.locality_band
+              // Fourchette de localité (Franck 2026-12-31) : deux lettres, aucune centrale.
+              ? `<span>${labels.site} ${p.locality_band.split("–").map((g: string) => chip(g)).join("–")} · ${labels.locality ?? "position connue à la ville seulement"}</span>`
+              : p.band_central
               // Projet en plage : l'infobulle dit la MÊME chose que la fiche, lettres en
               // couleur — « probable D · plage B–E ». Afficher d'abord la puce neutre de
               // `grade_site` puis le probable juste en dessous disait deux fois la même
@@ -268,7 +271,7 @@ const MOTS_SOURCE = Object.fromEntries(LANGUES_DECLAREES.map((lg) => [lg, {
       // données) et en_attente (note retenue — veille, ou bande plus large que le
       // plancher). Les deux se peignent en neutre. Sans ce second cas la classe
       // `dot-en_attente` n'existe pas en CSS et la pastille sort sans couleur.
-      const na = p.grade_site === "insufficient_data" || p.grade_site === "en_attente";
+      const na = p.grade_site === "insufficient_data" || p.grade_site === "en_attente" || !!p.locality_band;
       const dot = document.createElement("span");
       dot.className = `map-dot ${na ? "dot-na" : `dot-${p.grade_site.toLowerCase()}`}${tier === 0 ? " mw-unknown" : ""}`;
       // Le titre au survol nommait le site : il n'est plus dans le point (voir detailsSite).
@@ -399,16 +402,19 @@ const MOTS_SOURCE = Object.fromEntries(LANGUES_DECLAREES.map((lg) => [lg, {
             // muette là où la fiche affiche « probable D » — deux surfaces, deux récits, la
             // famille de bug qu'on vient de réparer. Le peindre en disque plein aurait dit
             // l'inverse : une note définitive qu'on n'a pas.
+            // Fourchette de localité : même anneau creux que la plage, couleur de la lettre BASSE.
             "circle-color": ["case",
-              ["has", "band_central"], "#ffffff",
+              ["any", ["has", "band_central"], ["has", "locality_band"]], "#ffffff",
               ["match", ["get", "grade_site"],
                 "A", GC.A, "B", GC.B, "C", GC.C, "D", GC.D, "E", GC.E, GC.X]],
             "circle-radius": ["interpolate", ["linear"], ["zoom"],
               5, ["match", ["get", "size_tier"], 3, 5.5, 2, 4.5, 1, 3.6, 3],
               11, ["match", ["get", "size_tier"], 3, 12, 2, 9, 1, 6.5, 5]],
-            "circle-stroke-width": ["case", ["has", "band_central"], 2.6, 1.4],
+            "circle-stroke-width": ["case", ["any", ["has", "band_central"], ["has", "locality_band"]], 2.6, 1.4],
             "circle-stroke-color": ["case",
               ["has", "band_central"], ["match", ["get", "band_central"],
+                "A", GC.A, "B", GC.B, "C", GC.C, "D", GC.D, "E", GC.E, GC.X],
+              ["has", "locality_band"], ["match", ["get", "grade_site"],
                 "A", GC.A, "B", GC.B, "C", GC.C, "D", GC.D, "E", GC.E, GC.X],
               "#ffffff"],
             "circle-opacity": 0.96,

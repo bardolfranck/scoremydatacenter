@@ -22,6 +22,7 @@ export const onRequestGet: PagesFunction = async ({ request }) => {
     .sort((a, b) => a.d - b.d)
     .slice(0, PLAFOND)
     .map(({ f }) => ({ type: "Feature", geometry: f.geometry,
-                       properties: { id: f.properties.id, name: f.properties.name, grade_site: f.properties.grade_site } }));
+                       properties: { id: f.properties.id, name: f.properties.name, grade_site: f.properties.grade_site,
+                                     ...(f.properties.locality_band ? { locality_band: f.properties.locality_band } : {}) } }));
   return reponse({ centre: centre.geometry.coordinates, voisins });
 };

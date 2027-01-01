@@ -39,7 +39,7 @@ FONCTIONS_DATA = RACINE / "site" / "functions" / "_data"
 # et `t`, le rang qui permet de demander UN site au serveur quand on clique dessus.
 # Tout ce qui nomme un site passe par functions/api/carte/*, un site par requête.
 # Liste FERMÉE : un champ ajouté à l'artefact ne fuit pas tant qu'on ne l'ajoute pas ici.
-CHAMPS_POINT_SITE = ("grade_site", "size_tier", "band_central", "country")
+CHAMPS_POINT_SITE = ("grade_site", "size_tier", "band_central", "locality_band", "country")
 CHAMPS_POINT_VEILLE = ("kind", "country")
 
 

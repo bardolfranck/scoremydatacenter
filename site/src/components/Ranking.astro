@@ -298,6 +298,7 @@ const coordsParId: Record<string, [number, number]> = Object.fromEntries(
                       label={t.thSite}
                       grade={dc.grades.site}
                       band={bandOf(dc)}
+                      locality={dc.grades.site.locality_band ? { low: dc.grades.site.locality_band.low, high: dc.grades.site.locality_band.high } : null}
                       confidence={dc.confidence.level}
                       confidenceLabel={t.confidence[dc.confidence.level]}
                       renderConfidence={false}
@@ -312,7 +313,9 @@ const coordsParId: Record<string, [number, number]> = Object.fromEntries(
                         republierait un point sans son incertitude — la famille de bug qui a
                         produit « Google Bissen · dans les 3 % les moins bien notés » sous une
                         fiche qui disait ne pas savoir. */}
-                    {bandOf(dc)
+                    {dc.grades.site.locality_band
+                      ? <span class="rail-label rail-label-prov">{t.locality ?? "position connue à la ville seulement"}</span>
+                      : bandOf(dc)
                       ? <span class="rail-label rail-label-prov">{probableLabel(dc)}</span>
                       : p
                       ? <Fragment><span class="rail-track" aria-hidden="true"><i class="rail-cursor" style={`left:${p.pos}%`}></i></span><span class="rail-label">{p.label}</span></Fragment>

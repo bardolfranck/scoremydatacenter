@@ -471,6 +471,8 @@ h1 { max-width: 16ch; font-size: clamp(2.6rem, 4.6vw, 5rem); line-height: 1.0; l
    (the plage's other edge). Same colours/coupling as any grade; the small chip is dimmed and tucked. */
 .scorebadge-band { display: flex; align-items: center; gap: 14px; }
 .gradechip-loupe { display: inline-flex; align-items: flex-start; }
+.gradechip-range { display: inline-flex; align-items: center; gap: 4px; }
+.gradechip-range-sep { color: var(--muted); font-weight: 600; }
 .gradechip-loupe .gc-adjacent { margin-left: -8px; margin-top: -5px; transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 0 3px var(--surface, #fff); }
 .scorebadge-prov { color: var(--muted); font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; }
 @media (prefers-color-scheme: dark) { .gradechip-loupe .gc-adjacent { box-shadow: 0 0 0 3px #141a24; } }

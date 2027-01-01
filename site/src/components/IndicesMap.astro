@@ -146,7 +146,10 @@ const markers = Object.entries(INDICES.countries as Record<string, any>)
     // Un pays dont la lettre est retenue porte la puce neutre, comme partout ailleurs.
     eligible: !!e.eligible && /^[A-E]$/.test(e.grade ?? ""),
     grade: /^[A-E]$/.test(e.grade ?? "") ? e.grade : null,
-    title: /^[A-E]$/.test(e.grade ?? "")
+    band: e.locality_band ?? null,
+    title: e.locality_band
+      ? `${iso} — ${e.locality_band.band} · n=${e.n}`
+      : /^[A-E]$/.test(e.grade ?? "")
       ? `${iso} — ${e.grade}${e.reserved_from === "A" ? ` · ${T.reserved}` : ""} · ${fmtScore(e.score)} · n=${e.n} · ${etiquetteDoc(lang as LangueDeclaree, e.documentation.band)}`
       : `${iso} — ${e.en_veille ? T.veilleChoix : T.veille} (n=${e.n})`,
   }));
@@ -284,7 +287,9 @@ const markers = Object.entries(INDICES.countries as Record<string, any>)
       // Vignette = code ISO + lettre, point final (Franck 2026-11-13). Score, documentation
       // et « A réservé » vivent dans le tableau sous la carte : sur une carte de pays, ils
       // ne faisaient que charger la lecture.
-      el.innerHTML = m.eligible
+      el.innerHTML = m.eligible && m.band
+        ? `<span class="idx-chip idx-g${m.band.high}">${m.band.high}</span><span class="idx-chip idx-g${m.band.low}">${m.band.low}</span><span class="idx-mk-body"><b>${m.iso}</b></span>`
+        : m.eligible
         ? `<span class="idx-chip idx-g${m.grade}">${m.grade}</span><span class="idx-mk-body"><b>${m.iso}</b></span>`
         : `<span class="idx-chip idx-chip-veille">–</span><span class="idx-mk-body"><b>${m.iso}</b></span>`;
       new maplibregl.Marker({ element: el, anchor: m.side, offset: [m.side === "right" ? -4 : 4, 0] })

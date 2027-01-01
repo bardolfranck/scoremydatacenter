@@ -77,8 +77,10 @@ def _is_neutral(dc: dict, result: dict, watchlist: list[dict]) -> bool:
 
 
 def build_showcase(datacenters: dict[str, dict], results: dict[str, dict],
-                   watchlist: list[dict] | None = None) -> dict:
+                   watchlist: list[dict] | None = None,
+                   scores_bas: dict[str, float] | None = None) -> dict:
     watchlist = watchlist or []
+    scores_bas = scores_bas or {}
     sites = [(dc_id, dc) for dc_id, dc in sorted(datacenters.items())
              if not dc_id.startswith("zz-")]
     scored = [(dc_id, dc, results[dc_id]) for dc_id, dc in sites
@@ -94,7 +96,13 @@ def build_showcase(datacenters: dict[str, dict], results: dict[str, dict],
     # c'est un test qui l'a révélée, pas une relecture.
     vivants = [t for t in scored
                if t[1]["identity"].get("project_status") not in ("decommissioned", "withdrawn")]
-    median = round(_median([r["grades"]["site"]["score"] for _, _, r in vivants]), 1) if vivants else None
+    # Fourchette de localité (Franck 2026-12-31) : la fiche pèse dans l'ÉTALON par sa lettre
+    # basse. Elle n'est ni démo ni pastille du mur : la vitrine y montrerait une lettre seule
+    # là où la fiche publie une fourchette.
+    etalon = [r["grades"]["site"]["score"] for _, _, r in vivants] + [
+        s for i, s in scores_bas.items() if i in datacenters and not i.startswith("zz-")
+        and datacenters[i]["identity"].get("project_status") not in ("decommissioned", "withdrawn")]
+    median = round(_median(etalon), 1) if etalon else None
 
     # --- demo: the most ordinary site, exclusions first -------------------
     eligible = [(dc_id, dc, r) for dc_id, dc, r in scored if _is_neutral(dc, r, watchlist)]

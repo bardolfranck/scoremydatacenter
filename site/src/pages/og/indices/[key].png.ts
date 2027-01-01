@@ -111,7 +111,9 @@ function card(lang: Lang, iso: string): string {
   const dfmt = (d: string) => dateCourte(lang, d);
   // §1 bis: figures FROM THE EVENT — the card only changes when the country moves.
   const evDate = ev ? dfmt(ev.date) : "";
-  const grade = ev?.to?.grade ?? null;
+  // Fourchette pays (Franck 2026-12-31) : la carte dit « D–E », sans score.
+  const grade = ev?.to?.band ?? ev?.to?.grade ?? null;
+  const enFourchette = !!ev?.to?.band;
   const score = ev?.to?.score ?? null;
   const n = ev?.to?.n ?? entry?.n ?? 0;
   const scoreTxt = score === null ? "" : nombreDecimal(lang, score);
@@ -121,10 +123,11 @@ function card(lang: Lang, iso: string): string {
   const title = grade ? t.notes(name, grade) : t.veille(name);
   const docTxt = doc ? ` · ${etiquetteDoc(lang, doc.band)}` : "";
   const sub = grade
-    ? (reserved ? t.reserved : `${scoreTxt} / 100 · n = ${n}${docTxt}`)
+    ? (reserved ? t.reserved : enFourchette ? `n = ${n}${docTxt}` : `${scoreTxt} / 100 · n = ${n}${docTxt}`)
     : t.veilleSub(n);
   const sub2 = grade && reserved ? `${scoreTxt} / 100 · n = ${n}${docTxt}` : null;
-  const fill = grade ? GRADE_FILL[grade] : "#3a5474";
+  const [hiG, loG] = enFourchette ? grade.split("–") : [grade, grade];
+  const fill = grade ? GRADE_FILL[loG] : "#3a5474";
   const letter = grade ?? "–";
 
   const meta = [`${t.asOf} ${evDate}`, `${t.methodo} v${INDICES.methodology_version}`]
@@ -137,11 +140,12 @@ function card(lang: Lang, iso: string): string {
   <text x="124" y="98" font-family="Chivo Mono" font-size="13" fill="#8fa6c2">${esc(t.kicker)}</text>
 
   <rect x="64" y="170" width="240" height="240" rx="36" fill="${fill}"/>
-  <text x="184" y="352" font-family="Chivo" font-weight="900" font-size="180" fill="#ffffff" text-anchor="middle">${esc(letter)}</text>
+  ${enFourchette ? `<path d="M100 170 H184 V410 H100 A36 36 0 0 1 64 374 V206 A36 36 0 0 1 100 170 Z" fill="${GRADE_FILL[hiG]}"/>` : ""}
+  <text x="184" y="${enFourchette ? 330 : 352}" font-family="Chivo" font-weight="900" font-size="${enFourchette ? 110 : 180}" fill="#ffffff" text-anchor="middle">${esc(letter)}</text>
   ${reserved ? `<rect x="64" y="418" width="240" height="34" rx="17" fill="#1b3a5c" stroke="#3a5474"/>
   <text x="184" y="441" font-family="Chivo Mono" font-weight="600" font-size="16" fill="#c6d3e2" text-anchor="middle">${esc(t.chipReserve)}</text>` : ""}
 
-  <text x="352" y="252" font-family="Chivo" font-weight="900" font-size="52" fill="#ffffff">${esc(title)}</text>
+  <text x="352" y="252" font-family="Chivo" font-weight="900" font-size="${Math.min(52, Math.floor(784 / (title.length * 0.62)))}" fill="#ffffff">${esc(title)}</text>
   <text x="352" y="308" font-family="Chivo" font-weight="700" font-size="28" fill="#e7edf5">${esc(sub)}</text>
   ${sub2 ? `<text x="352" y="350" font-family="Chivo" font-weight="700" font-size="24" fill="#c6d3e2">${esc(sub2)}</text>` : ""}
 

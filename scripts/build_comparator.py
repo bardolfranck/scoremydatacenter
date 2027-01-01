@@ -416,6 +416,9 @@ def construire(pays: str, fiches: list[dict], libelles: dict, froid: bool, force
         bande = f.get("provisional_band") or {}
         sous_bandes = f.get("pillar_bands") or {}
         retenue = isinstance(bande.get("central"), str)
+        # Fourchette de localité (Franck 2026-12-31) : la lettre BASSE porte la fiche dans le
+        # comparateur, marquée comme fourchette — jamais comme une note arrêtée.
+        localite = g.get("locality_band") or None
         if retenue:
             note = bande["central"]
             piliers = {pid: b["central"] for pid, b in sous_bandes.items()
@@ -431,8 +434,9 @@ def construire(pays: str, fiches: list[dict], libelles: dict, froid: bool, force
             # Même lettre, pas la même affirmation : « D » définitif et « D probable » ne se
             # lisent pas pareil. Le drapeau voyage avec la lettre pour que le tableau puisse
             # le marquer, au lieu de laisser croire à une note arrêtée.
-            "note": note, "note_probable": retenue or None,
-            "note_fenetre": bande.get("band") if retenue else None,
+            "note": note, "note_probable": (retenue or bool(localite)) or None,
+            "note_fenetre": bande.get("band") if retenue else (localite or {}).get("band"),
+            "note_localite": True if localite and not retenue else None,
             "puissance_mw": f.get("power_mw"),
             "confiance": round((f.get("confidence") or {}).get("score", 0) * 100),
             "xy": positions.get(f["id"]),
