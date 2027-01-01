@@ -150,12 +150,9 @@ export const TABLES_EN_ATTENTE: Partial<Record<LangueDeclaree, readonly string[]
   //  - `acces-textes` : REMBOURSÉE le même jour (lot C) — bloc `es` écrit par l'agent natif
   //    dans `functions/_shared/acces-textes.ts`. `langueDe` ne rend toujours qu'une langue
   //    vivante : « es » reçoit `en` tant que l'espagnol n'est pas en ligne.
-  //  - `indicatorValues` : 69 libellés sur 71 posés (lot C, `config/indicatorValues.ts`).
-  //    Restent `F6/oui` et `F7/oui`, les deux appels `L()` écrits sur plusieurs lignes, que
-  //    le relevé de la livraison n'a pas vus. Le garde de chargement du module ne réclame pas
-  //    `es` et `libelleValeur` rend la valeur BRUTE pour ces deux-là. L'entrée part quand
-  //    l'agent natif les aura écrits.
-  es: ["indicatorValues"],
+  //  - `indicatorValues` : REMBOURSÉE le même jour (lot C) — 71 libellés sur 71, dont
+  //    `F6/oui` et `F7/oui`, livrés à part par l'agent natif.
+  // es : vide depuis le lot C (2027-01-01).
 };
 
 /** L'édition de cette langue publie-t-elle la fiche `id` ? */

@@ -41,16 +41,14 @@ import { fmtInt, fmtDec, type Lang } from "./stats";
 // sa mise en ligne — et réclame toutes les autres. Sans ce relevé, déclarer `es` arrêtait le
 // build au chargement de ce module.
 //
-// 🔴 REMBOURSÉE À 69 SUR 71 (2027-01-01, lot C de `echange-es`) : chaque appel `L()` d'une
-// ligne porte sa 5e valeur, espagnole, rédigée par l'agent natif. Restent DEUX libellés, les
-// seuls écrits sur plusieurs lignes — `F6/oui` et `F7/oui` — que le relevé de la livraison
-// n'a pas vus. Pas de copie de l'anglais ni d'adaptation du libellé d'indicateur : l'entrée
-// `indicatorValues` de `TABLES_EN_ATTENTE.es` reste donc, pour ces deux-là, et le cinquième
-// argument de `L()` reste optionnel jusqu'à leur arrivée.
+// 🔴 REMBOURSÉE EN ENTIER (2027-01-01, lot C de `echange-es`) : chaque appel `L()` porte sa
+// 5e valeur, espagnole, rédigée par l'agent natif — les 69 d'une ligne d'abord, puis `F6/oui`
+// et `F7/oui`, les deux seuls écrits sur plusieurs lignes, que le premier relevé n'avait pas
+// vus. L'entrée `indicatorValues` de `TABLES_EN_ATTENTE.es` est retirée, et le cinquième
+// argument de `L()` est désormais exigé.
 type Libelle = Record<Langue, string> & Partial<Record<LangueDeclaree, string>>;
 
-const L = (fr: string, en: string, nl: string, de: string, es?: string): Libelle =>
-  es === undefined ? { fr, en, nl, de } : { fr, en, nl, de, es };
+const L = (fr: string, en: string, nl: string, de: string, es: string): Libelle => ({ fr, en, nl, de, es });
 
 function exigerToutesLesLangues(nom: string, table: Record<string, Record<string, Libelle>>): void {
   const trous: string[] = [];
@@ -130,6 +128,7 @@ export const VALEURS: Record<string, Record<string, Libelle>> = {
       "a procedure is under way to align the planning document with the project",
       "procedure gestart om het bestemmingsplan aan het project aan te passen",
       "Verfahren zur Anpassung des Bauleitplans eingeleitet",
+      "procedimiento de adaptación del planeamiento urbanístico iniciado",
     ),
   },
   F2: {
@@ -159,6 +158,7 @@ export const VALEURS: Record<string, Record<string, Libelle>> = {
       "land designated for urban development in a supra-municipal plan",
       "terrein aangewezen voor verstedelijking in een bovengemeentelijk plan",
       "Gelände in einem überörtlichen Plan als Siedlungsbereich ausgewiesen",
+      "terreno designado para la urbanización en un plan supramunicipal",
     ),
   },
   F5: {
