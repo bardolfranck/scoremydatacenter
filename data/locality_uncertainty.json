@@ -337,10 +337,6 @@
   "bh-global-zone-askar": {
     "combos": [
       {
-        "F1": "adjacent_under_1km",
-        "F2": "natural_or_enaf"
-      },
-      {
         "F1": "distant_over_5km",
         "F2": "agricultural"
       },
@@ -351,10 +347,6 @@
       {
         "F1": "distant_over_5km",
         "F2": "natural_or_enaf"
-      },
-      {
-        "F1": "near_1_to_5km",
-        "F2": "natural_or_enaf"
       }
     ],
     "threshold_ha": 1,
@@ -364,15 +356,15 @@
     },
     "zone_source": "OSM admin Southern Governorate (R2522430) — repli : Askar / bloc 951 sans polygone OSM",
     "zone_km2": 2963.07,
-    "F1_d_min_m": 904.0,
-    "F1_d_max_m": 55417.0,
+    "F1_d_min_m": "aucune aire à portée",
+    "F1_d_max_m": null,
     "F2_parts": {
       "artificialized": 0.162,
       "transitional": 0.0,
       "agricultural": 0.0012,
       "natural_or_enaf": 0.8368
     },
-    "accessed": "2026-12-31",
+    "accessed": "2027-01-01",
     "method": "agent-RD, calcul-rd-fourchette-localite-2026-12-31 (OSM ODbL / TIGERweb 2020 ; WDPA / PAD-US GAP 1–2 ; Sentinel-2 IO 2023 / NLCD 2021)"
   },
   "iq-al-maraj-al-alamiya-co": {

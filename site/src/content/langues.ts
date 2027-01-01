@@ -120,7 +120,9 @@ export const PAYS_DE_LA_LANGUE: Record<LangueDeclaree, readonly string[] | "tous
   // TOUTES, comme la Suisse entière est entrée dans l'édition allemande : l'édition anglaise
   // les couvre déjà, aucun lecteur ne perd sa langue — le lecteur hispanophone en gagne une.
   // Déclaré dès la préparation ; rien n'est servi tant que `es` n'est pas vivante.
-  es: ["es", "us"],
+  // Le CHILI y entre le 2027-01-01, décision de Franck (« go Chili ») : pays hispanophone,
+  // porte de l'Amérique latine, couvert en entier dès son ouverture au corpus.
+  es: ["es", "us", "cl"],
 };
 
 // ──────────────────────────────────────────────────────────────────────────────────────────

@@ -66,6 +66,7 @@ export const COUNTRY_NAMES: Record<string, { fr: string; en: string; nl: string;
   OM: { fr: "Oman", en: "Oman", nl: "Oman", de: "Oman", es: "Omán" },
   KW: { fr: "Koweït", en: "Kuwait", nl: "Koeweit", de: "Kuwait", es: "Kuwait" },
   IQ: { fr: "Irak", en: "Iraq", nl: "Irak", de: "Irak", es: "Irak" },
+  CL: { fr: "Chili", en: "Chile", nl: "Chili", de: "Chile", es: "Chile" },
   CA: { fr: "Canada", en: "Canada", nl: "Canada", de: "Kanada", es: "Canadá" },
   NZ: { fr: "Nouvelle-Zélande", en: "New Zealand", nl: "Nieuw-Zeeland", de: "Neuseeland", es: "Nueva Zelanda" },
   AU: { fr: "Australie", en: "Australia", nl: "Australië", de: "Australien", es: "Australia" },
