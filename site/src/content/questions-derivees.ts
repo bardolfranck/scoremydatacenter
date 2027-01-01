@@ -172,23 +172,23 @@ const AFFUTAGE: Array<{
   {
     question: "W4",
     quand: (v) => v.W1 === "high" || v.W1 === "extremely_high",
-    ajout: { fr: "dans un bassin déjà en tension", en: "in a basin already under stress", nl: "in een stroomgebied dat al onder druk staat", de: "in einem bereits belasteten Einzugsgebiet", },
+    ajout: { fr: "dans un bassin déjà en tension", en: "in a basin already under stress", nl: "in een stroomgebied dat al onder druk staat", de: "in einem bereits belasteten Einzugsgebiet", es: "en una cuenca ya bajo presión", },
   },
   {
     question: "W4",
     quand: (v) => v.W2 === "bad" || v.W2 === "poor",
-    ajout: { fr: "vers un cours d'eau déjà dégradé", en: "into an already impaired watercourse", nl: "naar een al aangetaste waterloop", de: "in ein bereits beeinträchtigtes Gewässer", },
+    ajout: { fr: "vers un cours d'eau déjà dégradé", en: "into an already impaired watercourse", nl: "naar een al aangetaste waterloop", de: "in ein bereits beeinträchtigtes Gewässer", es: "hacia un curso de agua ya degradado", },
   },
   {
     question: "F4",
     quand: (v) => v.F2 === "agricultural" || v.F2 === "natural",
-    ajout: { fr: "sur un sol qui n'est pas artificialisé", en: "on land that is not already developed", nl: "op grond die nog niet verhard is", de: "auf einem Boden, der noch nicht baulich genutzt ist", },
+    ajout: { fr: "sur un sol qui n'est pas artificialisé", en: "on land that is not already developed", nl: "op grond die nog niet verhard is", de: "auf einem Boden, der noch nicht baulich genutzt ist", es: "sobre un suelo que no está artificializado", },
   },
   {
     question: "L5",
     quand: (v) => typeof v.L2 === "number" && (v.L2 as number) >= 5,
     ajout: { fr: "pour une commune que le projet dépasse largement",
-             en: "for a municipality the project dwarfs", nl: "voor een gemeente waar het project veel te groot voor is", de: "für eine Gemeinde, für die das Projekt weit überdimensioniert ist", },
+             en: "for a municipality the project dwarfs", nl: "voor een gemeente waar het project veel te groot voor is", de: "für eine Gemeinde, für die das Projekt weit überdimensioniert ist", es: "para un municipio al que el proyecto desborda ampliamente", },
   },
 ];
 
