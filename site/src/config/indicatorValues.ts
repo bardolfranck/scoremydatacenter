@@ -93,7 +93,10 @@ export const VALEURS: Record<string, Record<string, Libelle>> = {
     no_stress: L("zone sans stress hydrique mesuré", "no measured water stress in the area", "geen gemeten waterstress in het gebied", "kein gemessener Wasserstress im Gebiet", "zona sin estrés hídrico medido"),
     moderate: L("stress hydrique modéré", "moderate water stress", "matige waterstress", "mäßiger Wasserstress", "estrés hídrico moderado"),
     high: L("stress hydrique élevé", "high water stress", "hoge waterstress", "hoher Wasserstress", "estrés hídrico alto"),
-    zre_or_crisis: L("zone de répartition des eaux ou arrêté de crise", "water-allocation zone or drought order", "waterverdelingszone of droogtebesluit", "Wassermangelgebiet (ZRE) oder Krisenerlass bei Dürre", "zona francesa de déficit hídrico (ZRE) o decreto de crisis por sequía"),
+    // Libellé PAR DÉFAUT de la classe 4 : le terme de WRI Aqueduct (bws_cat 4, « Extremely
+    // High »), source de 456 des 481 fiches. VigiEau a le sien, dans VALEURS_PAR_SOURCE.
+    zre_or_crisis: L("stress hydrique extrêmement élevé", "extremely high water stress",
+      "extreem hoge waterstress", "extrem hoher Wasserstress", "estrés hídrico extremadamente alto"),
   },
   W2: {
     very_good: L("masse d'eau en très bon état", "water body in very good status", "waterlichaam in zeer goede toestand", "Wasserkörper in sehr gutem Zustand", "masa de agua en muy buen estado"),
@@ -286,8 +289,28 @@ export function uniteAffichee(indicateur: string, unite: string, lang: string): 
   return u ? libelleUnite(u, lang) : "";
 }
 
+// 🔴 W1 CLASSE 4 : LE LIBELLÉ DIT LA SOURCE LUE, PAS LE PAYS (R&D + GO Franck, 2027-01-02).
+// La même valeur `zre_or_crisis` vient de deux producteurs qui ne lisent pas le même fait :
+// WRI Aqueduct (tous pays, bws_cat 4 « Extremely High ») et VigiEau (France, niveau
+// « crise »). L'ancien libellé unique — « zone de répartition des eaux ou arrêté de crise »
+// — citait un instrument français sur des fiches chiliennes ou américaines, et la ZRE
+// elle-même : aucun producteur ne la lit. Même valeur, même barème : seul le texte change.
+// Le libellé par défaut (VALEURS) est celui d'Aqueduct ; une source dont le titre commence
+// par « VigiEau » prend le sien ici.
+const VALEURS_PAR_SOURCE: Record<string, Record<string, Array<[RegExp, Libelle]>>> = {
+  W1: {
+    zre_or_crisis: [
+      [/^VigiEau/, L("arrêté de crise sécheresse en vigueur", "drought crisis order in force",
+        "droogtecrisisbesluit van kracht", "Dürre-Krisenerlass in Kraft", "decreto de crisis por sequía en vigor")],
+    ],
+  },
+};
+exigerToutesLesLangues("VALEURS_PAR_SOURCE", Object.fromEntries(
+  Object.entries(VALEURS_PAR_SOURCE).map(([ind, vals]) => [ind, Object.fromEntries(
+    Object.entries(vals).flatMap(([v, regles]) => regles.map(([re, l]) => [`${v}@${re.source}`, l])))])));
+
 /** Le libellé d'une valeur, ou la valeur brute si elle n'en a pas encore. */
-export function libelleValeur(indicateur: string, valeur: unknown, lang: string): string {
+export function libelleValeur(indicateur: string, valeur: unknown, lang: string, sourceTitre?: string): string {
   // 🔴 UN NOMBRE S'ÉCRIT SELON LA LANGUE QUI LE LIT. `String(valeur)` rendait « 59.9 » et
   // « 3264 » au milieu d'une page néerlandaise — point décimal anglais, milliers sans
   // séparateur — relevé par la relecture native. Le français et le néerlandais écrivent
@@ -299,7 +322,8 @@ export function libelleValeur(indicateur: string, valeur: unknown, lang: string)
       : fmtDec(valeur, lang as Lang);
   }
   if (typeof valeur !== "string") return String(valeur);
-  const l = VALEURS[indicateur]?.[valeur];
+  const parSource = VALEURS_PAR_SOURCE[indicateur]?.[valeur];
+  const l = parSource?.find(([re]) => re.test(sourceTitre ?? ""))?.[1] ?? VALEURS[indicateur]?.[valeur];
   if (!l) return valeur;
   // 🔴 Un libellé qui MANQUE dans la langue rend la valeur BRUTE, jamais l'anglais : une
   // langue à moitié remplie se lirait sinon comme une langue complète, et le trou ne se

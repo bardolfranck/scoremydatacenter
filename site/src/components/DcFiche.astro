@@ -353,7 +353,7 @@ const indicatorValue = (ind: any) => {
   if (ind.status === "not_applicable") return t.indStatus.not_applicable;
   // Une clé technique n'est pas une phrase : `none_within_5km` se lit « aucun site
   // recensé … à notre connaissance ». La réserve est obligatoire sur une absence.
-  if (ind.value !== null && ind.value !== undefined) return libelleValeur(ind.id, ind.value, lang);
+  if (ind.value !== null && ind.value !== undefined) return libelleValeur(ind.id, ind.value, lang, ind.source?.title);
   if (ind.proxies) return t.procedureSeeSource;
   return "—";
 };

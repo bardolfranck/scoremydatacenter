@@ -116,7 +116,7 @@ const valeur = (i: any) => {
   const d = defById[i.id];
   const u = d?.unit ? " " + uniteAffichee(i.id, d.unit, lang) : "";
   // Le nombre passe par libelleValeur : séparateur décimal de la langue + échelle d'affichage.
-  return typeof i.value === "number" ? `${libelleValeur(i.id, i.value, lang)}${u}` : libelleValeur(i.id, i.value, lang);
+  return typeof i.value === "number" ? `${libelleValeur(i.id, i.value, lang)}${u}` : libelleValeur(i.id, i.value, lang, i.source?.title);
 };
 
 // ── LES TROIS POINTS QUI DÉCIDERONT. Choisis, pas rédigés : le pilier que le moteur

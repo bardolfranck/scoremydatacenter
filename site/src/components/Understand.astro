@@ -153,7 +153,7 @@ const faqJsonLd = qas.length
                   </table>
                 </div>
                 <PowerScale items={whatIs.scale.items} caption={whatIs.scale.caption} />
-                <p class="whatis-p">{whatIs.statsParagraph}</p>
+                <p class="whatis-p" set:html={whatIs.statsParagraph} />
                 <p class="checklist-takeaway"><strong>{t.takeawayLabel}</strong> {whatIs.takeaway}</p>
                 <p class="block-sources">
                   {whatIs.sourcesLabel}
