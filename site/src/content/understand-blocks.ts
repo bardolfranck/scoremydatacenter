@@ -993,7 +993,7 @@ export const RICH_ES: Record<string, RichBlock> = {
     sources: [
       { label: "Gossement Avocats, ley n.º 2026-403, 2026", url: "https://www.gossement-avocats.com/blog/centres-de-donnees-data-centers-ce-que-change-la-loi-de-simplification-de-la-vie-economique/" },
       { label: "Actu-Environnement, decreto de 3 de marzo de 2026 (CNDP)", url: "https://www.actu-environnement.com/ae/news/cndp-projets-saisine-decret-data-centers-eolien-mer-raccordement-lignes-electrique-sous-marines-47625.php4" },
-      { label: "Code de l'environnement, art. L.123-9", url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033038541" },
+      { label: "Code de l'environnement (Francia), art. L.123-9", url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033038541" },
       { label: "Code de l'environnement, art. R. 181-50 — plazo de recurso de los terceros, dos meses (decreto n.º 2024-423 de 10 de mayo de 2024)", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
       { label: "Code de l'environnement, art. R. 181-52 — reclamación ante el prefecto a partir de la puesta en servicio", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000033929087" },
       { label: "Code de l'environnement, art. L. 514-6, III — inadmisibilidad de los terceros instalados después de la exposición", url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000006176598" },

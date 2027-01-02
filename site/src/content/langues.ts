@@ -63,6 +63,8 @@ export type Langue = (typeof LANGUES_VIVANTES)[number];
 // ni sitemap, ni hreflang, ni sélecteur. Chaque lien des tables espagnoles part vers la page
 // ANGLAISE de la même famille (`cheminDePage` retombe sur `EDITION_DE_REPLI`).
 // La faire passer vivante est la décision de Franck, pas une conséquence de ce câblage.
+// Les routes sont bâties le 2027-01-02 (`pages/es/`, colonne `es` de `FAMILLES`), derrière le
+// portillon d'édition : rien n'en sort tant que `es` reste ici, la préviz seule les rend.
 export const LANGUES_EN_PREPARATION = ["es"] as const;
 
 /** Toutes les langues qui ont une table, servies ou non. */

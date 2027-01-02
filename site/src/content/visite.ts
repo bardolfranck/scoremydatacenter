@@ -121,7 +121,7 @@ export const VISITE: Record<LangueDeclaree, {
     ldName: "ScoreMyDataCenter — la visita en 2 minutos",
     ldDescription: "Por qué la aceptación social de un centro de datos empieza por el alcalde y los vecinos, y cómo la medimos: las parrillas del sector completadas con las cifras del territorio, agentes de IA que leen las fuentes públicas y un humano que verifica — y después el mapa y el muro satelital de los emplazamientos.",
     ldAgentName: "Cómo trabaja ScoreMyDataCenter: agentes de IA leen, un humano verifica",
-    ldAgentDescription: "Agentes recolectores recorren los registros públicos, un agente lector despoja permisos y expedientes, un verificador rechaza lo inverosímil, y un humano guarda la última puerta.",
+    ldAgentDescription: "Agentes recolectores recorren los registros públicos, un agente lector analiza permisos y expedientes, un verificador rechaza lo inverosímil, y un humano guarda la última puerta.",
   },
 };
 

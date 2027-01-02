@@ -27,9 +27,10 @@ import {
   MAX_SHEET_DEFAUT, compterFiche, couleur, maxSheet, siteDeFiche, type Decompte, type EnvQuota,
 } from "../functions/_shared/quota.ts";
 
-/** /dc/x/tech/, /fr/dc/x/tech/, /nl/dc/x/tech/, /de/dc/x/tech/ — la fiche technique (lot 2 :
- * le portrait a pris /dc/x/). */
-export const FICHE = /^\/(?:(fr|nl|de)\/)?dc\/[^/]+\/tech\/$/;
+/** /dc/x/tech/, /fr/dc/x/tech/, /nl/dc/x/tech/, /de/dc/x/tech/, /es/dc/x/tech/ — la fiche technique
+ * (lot 2 : le portrait a pris /dc/x/). `es` reconnu dès la préparation (2027-01-02) : tant que
+ * l'édition n'est pas ouverte, aucune page /es/ n'existe et l'adresse reste un 404. */
+export const FICHE = /^\/(?:(fr|nl|de|es)\/)?dc\/[^/]+\/tech\/$/;
 
 export type EnvVerrou = EnvQuota & { ASSETS: Fetcher; VERROU: KVNamespace };
 export type Valeurs = Record<string, string>;
@@ -43,7 +44,7 @@ export function langueDeFiche(pathname: string): LangueDeclaree | null {
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// `es` : en préparation (2027-01-01) — `FICHE` ne reconnaît pas /es/, la ligne n'est pas atteinte.
+// `es` : reconnue par `FICHE` depuis le 2027-01-02 (routes /es/ bâties derrière le portillon).
 const LOCALE: Record<LangueDeclaree, string> = { fr: "fr-FR", en: "en-GB", nl: "nl-NL", de: "de-DE", es: "es-ES" };
 
 /** « 1er janvier », « 1 January », « 1 januari », « 1. Januar ». */

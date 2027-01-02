@@ -410,7 +410,7 @@ const ES: typeof FR = {
   metaDescription: "El ruido de un centro de datos: refrigeración continua, grupos electrógenos en pruebas, depósitos de combustible, agua extraída. Cuánto, a qué distancia, y lo que los dictámenes ambientales documentan de verdad.",
   tagline: "Observatorio independiente",
   h1: "Las molestias de los centros de datos",
-  lead: `Un centro de datos se discute a menudo por su balance global — la electricidad, el clima. Lo que se vive desde la calle es más concreto: <strong>ruido</strong> continuo, <strong>grupos electrógenos</strong> en pruebas, <strong>depósitos de combustible</strong>, <strong>agua</strong> extraída y luego vertida. En los 41 dictámenes de la <a href="${AE}" target="_blank" rel="noopener">autoridad ambiental francesa (autorité environnementale)</a> que hemos despojado, son los grupos electrógenos los que más se repiten, por delante de los depósitos de combustible y del ruido.`,
+  lead: `Un centro de datos se discute a menudo por su balance global — la electricidad, el clima. Lo que se vive desde la calle es más concreto: <strong>ruido</strong> continuo, <strong>grupos electrógenos</strong> en pruebas, <strong>depósitos de combustible</strong>, <strong>agua</strong> extraída y luego vertida. En los 41 dictámenes de la <a href="${AE}" target="_blank" rel="noopener">autoridad ambiental francesa (autorité environnementale)</a> que hemos examinado uno a uno, son los grupos electrógenos los que más se repiten, por delante de los depósitos de combustible y del ruido.`,
   questionsH2: "Las preguntas que nos hacen",
   questions: [
     {
@@ -421,7 +421,7 @@ const ES: typeof FR = {
     {
       q: "Vivir cerca de un centro de datos, ¿es arriesgado para la salud?",
       r: `<p>No somos una autoridad sanitaria y <strong>no medimos ningún efecto sobre la salud</strong> — afirmarlo o negarlo sería igual de deshonesto. Lo que podemos decir se atiene a los hechos aportados a los expedientes.</p>
-<p>Lo que más se repite en los dictámenes de la autoridad ambiental que hemos despojado: los <strong>grupos electrógenos</strong>, los <strong>depósitos de combustible</strong> y el <strong>ruido</strong>. El ruido nocturno es el tema más constante, porque es continuo y no da tregua — es lo que distingue un centro de datos de una obra o de una carretera.</p>
+<p>Lo que más se repite en los dictámenes de la autoridad ambiental que hemos examinado: los <strong>grupos electrógenos</strong>, los <strong>depósitos de combustible</strong> y el <strong>ruido</strong>. El ruido nocturno es el tema más constante, porque es continuo y no da tregua — es lo que distingue un centro de datos de una obra o de una carretera.</p>
 <p>Publicamos estos elementos <strong>junto a la calificación, nunca dentro</strong>, y decimos en qué se apoyan. Para entender en qué momento se plantean estas preguntas en un procedimiento, véase <a href='${cheminDePage("es", "comprendre")}#droits'>Derechos y calendario</a>.</p>` },
   ],
   mesure: {
@@ -463,7 +463,7 @@ const ES: typeof FR = {
     { icone: "hazard", h2: "Cuando el emplazamiento porta él mismo un riesgo",
       corps: `<p>Algunos proyectos almacenan in situ combustible en cantidad, baterías de ion-litio, incluso hidrógeno. El emplazamiento <strong>porta</strong> entonces un riesgo, en lugar de solo sufrirlo — ya no es una molestia, es un riesgo, y se trata en el estudio de peligros (étude de dangers). Publicamos estos elementos <strong>como información, junto a la calificación</strong>, mientras la cobertura no permita calificarlos sin falsear la comparación entre emplazamientos.</p>` },
     { icone: "measure", h2: "En qué punto está la medición, en nuestra casa",
-      corps: `<p>{mesure} El detalle de las molestias, por su parte, viene de los <strong>41 dictámenes ambientales despojados</strong>: los proyectos que pasaron por evaluación, <strong>no el conjunto del parque</strong>. Estos hechos se publican <strong>junto a la calificación, no dentro</strong>.</p>
+      corps: `<p>{mesure} El detalle de las molestias, por su parte, viene de los <strong>41 dictámenes ambientales examinados</strong>: los proyectos que pasaron por evaluación, <strong>no el conjunto del parque</strong>. Estos hechos se publican <strong>junto a la calificación, no dentro</strong>.</p>
 <p>Véase <a href='${cheminDePage("es", "acceptabilite")}'>la aceptación social de los centros de datos</a>, <a href='${cheminDePage("es", "carte")}'>el mapa de los emplazamientos</a> y <a href='${cheminDePage("es", "methodologie")}'>el método</a>.</p>` },
   ],
   details: [

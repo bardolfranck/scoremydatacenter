@@ -1580,7 +1580,7 @@ const ES: typeof FR = {
       a: "Por quién los publica, nunca por lo que dicen. <b>Documentos oficiales</b>: los actos de una autoridad (licencias, resoluciones, dictámenes, decisiones judiciales). <b>Documentos de los actores del proyecto</b>: lo que publican el operador o el promotor. <b>Aportaciones y recursos de terceros</b>: las objeciones argumentadas, con cuatro condiciones — presentadas en un procedimiento oficial (recurso, información pública, participación pública), por una organización identificada (asociación, entidad local, gabinete pericial), enlazadas en su autor o en el registro oficial (si no, el acto que las registra), y nunca contadas en la calificación. No juzgamos quién tiene razón: mostramos los dos bandos, de la misma manera, con su fuente. Un comunicado, una petición o un panfleto no entran.",
     },
     {
-      q: "¿Se califican los proyectos americanos?",
+      q: "¿Se califican los proyectos estadounidenses?",
       a: "Sí, sobre el contexto del emplazamiento, con el mismo método. Pero el dato abierto es allí más escaso: la energía y el impacto local solo se miden muy parcialmente, y la mayoría de las fichas llevan una confianza documental baja — cada ficha lo dice junto a su calificación. Junto a la calificación, la capa «en seguimiento» publica las oposiciones ciudadanas ✋🏼 y las moratorias ⏸️: hechos con fuentes, que no pesan en la calificación.",
     },
     {
