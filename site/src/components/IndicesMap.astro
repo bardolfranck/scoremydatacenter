@@ -235,6 +235,9 @@ const markers = Object.entries(INDICES.countries as Record<string, any>)
             "NavigationControl.ZoomIn": "Inzoomen", "NavigationControl.ZoomOut": "Uitzoomen" },
       de: { "FullscreenControl.Enter": "Vollbild", "FullscreenControl.Exit": "Vollbild beenden",
             "NavigationControl.ZoomIn": "Vergrößern", "NavigationControl.ZoomOut": "Verkleinern" },
+      // es : livrées par l'agent natif (lot B, echange-es/site-b), posées avec les routes /es/.
+      es: { "FullscreenControl.Enter": "Pantalla completa", "FullscreenControl.Exit": "Salir de pantalla completa",
+            "NavigationControl.ZoomIn": "Acercar", "NavigationControl.ZoomOut": "Alejar" },
     };
 
     const map = new maplibregl.Map({
