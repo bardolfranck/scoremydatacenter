@@ -174,7 +174,8 @@ test("une ancienne adresse de fiche fusionnée garde son 301 (pas de redirection
 });
 
 test("seule la fiche technique passe par le verrou", async () => {
-  for (const p of ["/dc/x/tech/", "/fr/dc/x/tech/", "/nl/dc/x/tech/", "/de/dc/x/tech/"]) assert.ok(FICHE.test(p), p);
+  for (const p of ["/dc/x/tech/", "/fr/dc/x/tech/", "/nl/dc/x/tech/", "/de/dc/x/tech/", "/es/dc/x/tech/"]) assert.ok(FICHE.test(p), p);
+  assert.equal(langueDeFiche("/es/dc/x/tech/"), "es");
   for (const p of ["/dc/x/", "/fr/dc/x/", "/dc/x/tech", "/dc/x/tech/index.html", "/fr/dc/x/portrait/", "/fr/carte/", "/api/carte/site"]) {
     assert.equal(await servirFiche(get(p), env, new URL(ORIGIN + p)), null, p);
   }

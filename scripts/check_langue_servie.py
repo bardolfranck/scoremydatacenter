@@ -133,14 +133,33 @@ EXEMPTIONS_VOCABULAIRE_DE = {"/de/bibliothek/"}
 DETTE_SURFACES_DE = 0
 DETTE_VOCABULAIRE_DE = 0
 
+# 🔴 L'ESPAGNOL, DÉCLARÉ AVANT SON OUVERTURE (2027-01-02, Franck « go fais les deux réglages
+# ES »). Mêmes décisions que le néerlandais et l'allemand, relevées par la relecture native
+# du rendu (préviz du 2027-01-02, §5) : la bibliothèque n'est pas traduite, les titres d'actu
+# ne portent que fr et en. Déclarées ICI, avant que `es` passe vivante, pour que la barrière
+# juge l'édition dès son premier passage au lieu de la refuser faute de ligne.
+EXEMPTIONS_ES: dict[str, str] = {
+    "/es/biblioteca/":
+        "bibliothèque déclarée NON traduite (Franck, 2026-11-05, décision de produit qui vaut "
+        "pour toute langue) — prose payante, décidée avec son modèle",
+    "/es/":
+        "titres d'ACTU de l'accueil, produits par le pipeline de veille du dépôt privé : "
+        "`headline_i18n` ne porte que fr et en. Même cause que `/nl/` et `/de/` ; tombe le "
+        "jour où la veille émet `es`",
+}
+EXEMPTIONS_VOCABULAIRE_ES = {"/es/biblioteca/"}
+DETTE_SURFACES_ES = 0
+DETTE_VOCABULAIRE_ES = 0
+
 # Par langue, lues par la barrière. Une langue VIVANTE d'édition-pays absente d'ici fait
 # refuser la barrière : elle ne passe pas en silence.
-EXEMPTIONS = {"nl": EXEMPTIONS_NL, "de": EXEMPTIONS_DE}
-EXEMPTIONS_VOCABULAIRE_PAR_LANGUE = {"nl": EXEMPTIONS_VOCABULAIRE, "de": EXEMPTIONS_VOCABULAIRE_DE}
-DETTE_SURFACES = {"nl": DETTE_SURFACES_NL, "de": DETTE_SURFACES_DE}
-DETTE_VOCABULAIRE = {"nl": DETTE_VOCABULAIRE_NL, "de": DETTE_VOCABULAIRE_DE}
-NOM_DE_LA_LANGUE = {"nl": "néerlandais", "de": "allemand"}
-MOT_DE_LA_NOTE = {"nl": "cijfer", "de": "Bewertung"}
+EXEMPTIONS = {"nl": EXEMPTIONS_NL, "de": EXEMPTIONS_DE, "es": EXEMPTIONS_ES}
+EXEMPTIONS_VOCABULAIRE_PAR_LANGUE = {
+    "nl": EXEMPTIONS_VOCABULAIRE, "de": EXEMPTIONS_VOCABULAIRE_DE, "es": EXEMPTIONS_VOCABULAIRE_ES}
+DETTE_SURFACES = {"nl": DETTE_SURFACES_NL, "de": DETTE_SURFACES_DE, "es": DETTE_SURFACES_ES}
+DETTE_VOCABULAIRE = {"nl": DETTE_VOCABULAIRE_NL, "de": DETTE_VOCABULAIRE_DE, "es": DETTE_VOCABULAIRE_ES}
+NOM_DE_LA_LANGUE = {"nl": "néerlandais", "de": "allemand", "es": "espagnol"}
+MOT_DE_LA_NOTE = {"nl": "cijfer", "de": "Bewertung", "es": "calificación"}
 
 # Les blocs qui sont les MÊMES dans toutes les langues PAR DÉCISION, pas par négligence.
 # Chaque motif est une règle de la maison, pas une exception de confort :
