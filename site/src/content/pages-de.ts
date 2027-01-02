@@ -19,6 +19,8 @@ import { reglesDeLien } from "../config/routes";
 import { CHROME } from "./chrome";
 
 export const CLASSEMENT_DE = {
+  // Libellé de la fiche allemande : le classement retombait sur le français.
+  locality: "Standort nur auf Ortsebene bekannt",
   // Titre et description portent une PROMESSE, pas un inventaire : un compte vieillit à
   // chaque collecte (« 1 400+ » affichait encore 1 400 pour 2 195 sites notés), et un
   // « tous les sites » promettrait une exhaustivité qu'on n'a pas. « Site par site » dit
@@ -152,6 +154,8 @@ export const CARTE_DE = {
   description: "Jedes erfasste Rechenzentrum auf einer Karte: Zoomen Sie auf Ihre Gemeinde, öffnen Sie den Standort und lesen Sie seine Akzeptanzbewertung A–E – Energie, Wasser, Boden, lokale Auswirkungen, mit Quellen.",
   tagline: "Unabhängige Beobachtungsstelle",
   labels: {
+    // Libellé de la fiche allemande : la bulle de carte retombait sur le français.
+    locality: "Standort nur auf Ortsebene bekannt",
     site: "Standort",
     operator: "Projekt & Verfahren",
     confidence: { high: "Vertrauensniveau: hoch", medium: "Vertrauensniveau: mittel", low: "Vertrauensniveau: niedrig" },
