@@ -67,7 +67,7 @@ export const CLASSEMENT_ES = {
     announced: "proyecto hecho público, aún no autorizado",
     permitting: "expediente en examen por las autoridades (licencia, información pública)",
     under_construction: "las obras han comenzado",
-    operational: "en funcionamiento",
+    operational: "el emplazamiento está en funcionamiento",
     decommissioned: "emplazamiento fuera de servicio: la calificación se conserva como archivo",
     withdrawn: "proyecto denegado o retirado: la calificación se conserva como archivo",
     unknown: "fase no determinada: ninguna fuente pública dice en qué punto está este emplazamiento",
@@ -285,12 +285,12 @@ export const BIBLIOTHEQUE_ES = {
   nav: ES_NAV,
   nameplateTitle: "Los informes",
   lead:
-    "Cada informe es una foto del corpus en el día de su congelación. El sitio web, en cambio, se recalcula con cada actualización: para la calificación de hoy, la que da fe es la ficha del emplazamiento.",
+    "Cada informe es una foto del corpus en el día de su cierre. El sitio web, en cambio, se recalcula con cada actualización: para la calificación de hoy, la que da fe es la ficha del emplazamiento.",
   freeLabel: "Gratuito · vista previa libre",
   withdrawnLabel: "Informe retirado · la calificación es pública",
   readCta: "Leer →",
   editionNote:
-    "Una edición se archiva seis meses después de su congelación, o antes si el corpus europeo se ha doblado desde entonces. Sigue siendo descargable: sus cifras son las de su fecha.",
+    "Una edición se archiva seis meses después de su cierre, o antes si el corpus europeo se ha doblado desde entonces. Sigue siendo descargable: sus cifras son las de su fecha.",
   footLine: "Los informes · ScoreMyDataCenter · metodología abierta · datos ODbL · scoremydatacenter.org",
 };
 
