@@ -2567,7 +2567,8 @@ def test_le_releve_de_la_table_de_routes_voit_bien_les_familles():
     familles = _familles()
     assert len(familles) >= 30, f"{len(familles)} familles relevées — le relevé ne lit plus routes.ts"
     assert familles["fiche"] == {
-        "en": "/dc/:id/tech/", "fr": "/fr/dc/:id/tech/", "nl": "/nl/dc/:id/tech/", "de": "/de/dc/:id/tech/"
+        "en": "/dc/:id/tech/", "fr": "/fr/dc/:id/tech/", "nl": "/nl/dc/:id/tech/", "de": "/de/dc/:id/tech/",
+        "es": "/es/dc/:id/tech/",
     }, familles.get("fiche")
     # une famille volontairement à deux langues doit sortir SANS néerlandais
     assert "nl" not in familles["rapport-france"], familles["rapport-france"]

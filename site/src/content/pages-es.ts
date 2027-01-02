@@ -6,19 +6,20 @@
 //
 // Même rôle que `pages-de.ts` : classement, carte, mentions légales, contact, bibliothèque,
 // qui-sommes-nous et trois libellés divers, une constante par page, dans la structure de la
-// copie allemande. 🔴 RIEN NE LA SERT : `es` est dans `LANGUES_EN_PREPARATION`, aucune page
-// `pages/es/` n'existe et `FAMILLES` n'a pas de colonne `es`. Le jour où les routes /es/
-// seront bâties, elles liront ce fichier.
+// copie allemande. 🔴 RIEN NE LA SERT : `es` est dans `LANGUES_EN_PREPARATION`. Les routes /es/
+// sont bâties depuis le 2027-01-02 (`pages/es/[...ruta].astro` lit ce fichier), derrière le
+// portillon d'édition : elles ne rendent rien tant que `es` n'est pas vivante.
 //
 // Rédigé par l'agent natif ES (lot B, `echange-es/site-b/pages.es.json`), contrôlé par script :
 // clés ES = clés DE, placeholders, balises, nombres. Aucune traduction machine.
 // 🔴 LIENS : le rédacteur a proposé des slugs espagnols (/es/mapa/, /es/quienes-somos/…). Ils ne
-// sont PAS écrits ici : chaque chemin interne passe par `cheminDePage("es", …)`, qui retombe
-// sur la page ANGLAISE de la même famille tant que la colonne `es` n'existe pas — aucune
-// adresse /es/ que rien ne sert. `regles`, `dcwatch` et `nav` sont des EXPRESSIONS.
+// sont PAS écrits ici : chaque chemin interne passe par `cheminDePage("es", …)`, qui rend la
+// colonne `es` de `FAMILLES` (ces slugs-là, relus) — ou la page ANGLAISE de la même famille
+// quand la colonne manque. `regles`, `dcwatch` et `nav` sont des EXPRESSIONS.
 import { ES_NAV } from "../config/nav";
 import { cheminDePage, reglesDeLien } from "../config/routes";
 import { CHROME } from "./chrome";
+import { FICHE } from "./fiche";
 
 export const CLASSEMENT_ES = {
   pageTitle: "¿Qué centros de datos salen bien parados, y cuáles no?",
@@ -29,6 +30,10 @@ export const CLASSEMENT_ES = {
   mapCta: "Ver todos los proyectos en el mapa",
   searchSr: "Buscar un municipio o un proyecto",
   searchPlaceholder: "Buscar un municipio, un proyecto…",
+  // 🔴 Vu en préviz (2027-01-02) : sans cette clé, `Ranking` retombe sur son repli FRANÇAIS
+  // (« position connue à la ville seulement ») pour chaque site à fourchette de localité. Pas
+  // de phrase neuve : c'est le libellé de la fiche espagnole, livré par l'agent natif.
+  locality: FICHE.es.localityLabel,
   lieu: {
     none: "Ningún centro de datos en {lieu}.",
     nearest: "Los más cercanos, por distancia:",
@@ -142,10 +147,12 @@ export const CARTE_ES = {
     reserved: "· A reservada",
     probable: "probable",
     range: "horquilla",
+    // Même repli français que le classement, côté bulle de carte (`MapIsland`) : même libellé.
+    locality: FICHE.es.localityLabel,
     // 🔴 Un ACCESSEUR, pas une valeur : `reglesDeLien` refuse une langue sans colonne dans
     // `FAMILLES`, et tant que `es` n'a pas ses routes, l'appeler ici ferait lever le module
     // entier à son chargement. L'appel attend qu'une page le lise — ce jour-là, la colonne
-    // existera.
+    // existera. (Elle existe depuis le 2027-01-02 ; l'accesseur reste, il ne coûte rien.)
     get regles() { return reglesDeLien("es"); },
     dcwatch: CHROME.es.dcwatch,
     mapPath: `${cheminDePage("es", "carte")}`,
